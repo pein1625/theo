@@ -112,3 +112,21 @@ export const CONCEPTS = [
   { slug: 'khau-do', field: 'chup-anh', title: 'Khẩu độ', en: 'Aperture',
     blurb: 'Mở to để xoá phông, khép lại để mọi thứ đều nét.', weight: 3 },
 ];
+
+// Các cặp bài liên quan. Ở trang chủ, lái tàu tới một ngôi sao thì hiện đường nối tới những bài liên quan với nó (hai chiều, khác lĩnh vực cũng được).
+export const LINKS = [
+  ['hieu-ung-hao-quang', 'hieu-ung-cai-sung'], ['hieu-ung-gia-duoc', 'hieu-ung-nocebo'], ['hieu-ung-dau-tien', 'hieu-ung-gan-day'],
+  ['hieu-ung-dau-tien', 'hieu-ung-hao-quang'], ['hieu-ung-mo-neo', 'hieu-ung-dong-khung'], ['hieu-ung-mo-neo', 'hieu-ung-dau-tien'],
+  ['hieu-ung-dam-dong', 'hieu-ung-nguoi-ngoai-cuoc'], ['hieu-ung-dam-dong', 'hieu-ung-tiep-xuc-don-thuan'], ['hieu-ung-con-lua', 'nghich-ly-lua-chon'],
+  ['nguy-bien-chi-phi-chim', 'hieu-ung-ikea'], ['hieu-ung-zeigarnik', 'duong-cong-quen-lang'], ['dunning-kruger', 'thien-kien-xac-nhan'],
+  ['dunning-kruger', 'hieu-ung-anh-den-san-khau'], ['hieu-ung-pygmalion', 'hieu-ung-gia-duoc'],
+  ['chu-nghia-duy-ly', 'chu-nghia-kinh-nghiem'], ['chu-nghia-duy-tam', 'chu-nghia-duy-vat'], ['chu-nghia-duy-tam', 'chu-nghia-hien-thuc'],
+  ['chu-nghia-cau-truc', 'chu-nghia-hau-cau-truc'], ['chu-nghia-hau-cau-truc', 'chu-nghia-hau-hien-dai'], ['chu-nghia-hien-sinh', 'chu-nghia-hu-vo'],
+  ['chu-nghia-hien-sinh', 'hien-tuong-hoc'], ['chu-nghia-hien-sinh', 'chu-nghia-quyet-dinh'], ['chu-nghia-khac-ky', 'dao-duc-hoc-duc-hanh'],
+  ['chu-nghia-khac-ky', 'triet-hoc-phat-giao'], ['dao-gia', 'triet-hoc-phat-giao'], ['chu-nghia-vi-loi', 'dao-duc-hoc-duc-hanh'],
+  ['chu-nghia-vi-loi', 'chu-nghia-thuc-dung'], ['chu-nghia-kinh-nghiem', 'chu-nghia-hoai-nghi'], ['chu-nghia-duy-vat', 'chu-nghia-marx'],
+  ['chu-nghia-duy-vat', 'chu-nghia-tu-nhien'], ['chu-nghia-nhi-nguyen', 'chu-nghia-duy-ly'], ['chu-nghia-quyet-dinh', 'chu-nghia-tu-nhien'],
+  ['chu-nghia-tu-do', 'chu-nghia-nhan-van'], ['chu-nghia-tu-do', 'chu-nghia-marx'], ['chu-nghia-kien-tao', 'chu-nghia-hien-thuc'],
+  ['chu-nghia-kien-tao', 'chu-nghia-thuc-dung'], ['con-tau-theseus', 'triet-hoc-phat-giao'],
+  ['chu-nghia-hoai-nghi', 'thien-kien-xac-nhan'], ['nghich-ly-lua-chon', 'chu-nghia-hien-sinh'],
+];

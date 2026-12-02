@@ -30,8 +30,10 @@ export function build(fields, w, h, narrow, lite) {
   const gal = [], bounds = { x0: 0, x1: 0, y0: 0, y1: 0 };
   order.forEach((fi, rank) => {
     const f = fields[fi], n = f.list.length, R = n ? Rmax * (.5 + .5 * Math.sqrt(n / nMax)) : Rmax * .34, [cq, cr] = cells[rank];
-    const g = { fi, hue: f.hue, R, x: (cq + cr / 2) * PX, y: cr * PY, tilt: rr(.56, .78), pa: (narrow ? Math.PI / 2 : 0) + rr(-.3, .3), spin: rnd() < .5 ? -1 : 1, rot0: rnd() * TAU,
-      dust: [], minor: [], stars: [], links: [] };
+    const g = { fi, hue: f.hue, R, x: (cq + cr / 2) * PX, y: cr * PY, tilt: rr(.56, .78), pa: (narrow ? Math.PI / 2 : 0) + rr(-.3, .3), wind: rnd() < .5 ? -1 : 1, rot0: rnd() * TAU,
+      dust: [], minor: [], stars: [] };
+    // Nhánh xoắn kéo đuôi ra sau chiều quay như thiên hà thật: đi dọc nhánh ra ngoài là đi ngược chiều quay.
+    g.spin = -g.wind;
     g.ext = R * Math.hypot(g.tilt * Math.cos(g.pa), Math.sin(g.pa));
     bounds.x0 = Math.min(bounds.x0, g.x - R * 1.2); bounds.x1 = Math.max(bounds.x1, g.x + R * 1.2);
     bounds.y0 = Math.min(bounds.y0, g.y - R * 1.2); bounds.y1 = Math.max(bounds.y1, g.y + R * 1.2);
@@ -41,7 +43,7 @@ export function build(fields, w, h, narrow, lite) {
     const nD = Math.round((lite ? 240 : 400) * Math.pow(R / (100 * k), 1.35));
     for (let i = 0; i < nD; i++) {
       const core = rnd() < .16, haze = !core && rnd() < .28, q = core ? .24 * Math.pow(rnd(), 1.4) : Math.pow(rnd(), haze ? .5 : .62) * (haze ? 1.12 : 1);
-      const th = core || haze || !n ? rnd() * TAU : (rnd() * 2 | 0) * Math.PI + q * 3.5 + gauss() * (.26 + .45 * (1 - q));
+      const th = core || haze || !n ? rnd() * TAU : (rnd() * 2 | 0) * Math.PI + g.wind * q * 3.5 + gauss() * (.26 + .45 * (1 - q));
       g.dust.push({ r: R * q * 1.08, th, sz: rr(.6, 2) * (lite ? 1.15 : 1), al: rr(.16, .75) * (1 - q * .4) * (haze ? .55 : 1), sh: rnd() * 5 | 0, ph: rnd() * TAU, dx: 0, dy: 0, vx: 0, vy: 0 });
     }
     g.dust.sort((a, b) => a.sh - b.sh);
@@ -55,19 +57,12 @@ export function build(fields, w, h, narrow, lite) {
       let s;
       for (let tries = 0; tries < 40; tries++) {
         const q = n === 1 ? .34 : .2 + .76 * Math.sqrt((i + .5) / n) + rr(-.05, .05) * Math.min(1, tries);
-        s = { c, r: R * q, th: (i % 2) * Math.PI + q * 3.5 + rr(-.3, .3) * (1 + tries * .08), ph: rnd() * TAU, hov: 0, prox: 0 };
+        s = { c, r: R * q, th: (i % 2) * Math.PI + g.wind * q * 3.5 + rr(-.3, .3) * (1 + tries * .08), ph: rnd() * TAU, hov: 0, rel: 0, prox: 0 };
         const [x1, y1] = loc(s);
         if (g.stars.every(o => { const [x2, y2] = loc(o); return Math.hypot(x1 - x2, y1 - y2) > gap; })) break;
       }
       g.stars.push(s);
     });
-    // Chòm sao: nối các sao bằng cây khung ngắn nhất.
-    const P = g.stars.map(loc), inTree = [0], left = P.map((_, i) => i).slice(1);
-    while (left.length) {
-      let bi = 0, bj = 0, bd = 1e9;
-      for (const i of inTree) for (const j of left) { const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]); if (d < bd) { bd = d; bi = i; bj = j; } }
-      g.links.push([bi, bj]); inTree.push(bj); left.splice(left.indexOf(bj), 1);
-    }
     gal.push(g);
   });
   const cols = ['#ffffff', '#cdd9ff', '#ffe9c9'];
@@ -81,7 +76,7 @@ export function build(fields, w, h, narrow, lite) {
   return { gal, bg, far, neb, bounds };
 }
 
-// S: { t, T, dt, w, h, cam { x, y, z } (tâm nhìn và độ phóng), m (chuột), focus (lĩnh vực đang nổi), near (thiên hà dưới con trỏ), calm, touch, fruit, trail, shoot, ripples }
+// S: { t, T, dt, w, h, cam { x, y, z } (tâm nhìn và độ phóng), m (chuột), focus (lĩnh vực đang nổi), links ([sao, sao liên quan]), calm, touch, fruit, trail, shoot, ripples }
 export function render(c, U, S) {
   const { t, w, h, m, focus, calm } = S, { x: camX, y: camY, z } = S.cam, zk = clamp(Math.sqrt(z), .6, 1.4), e = calm ? 1 : 1 - (1 - clamp(S.T / 2.2, 0, 1)) ** 3;
   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = '#08080c'; c.fillRect(0, 0, w, h);
@@ -109,8 +104,14 @@ export function render(c, U, S) {
   }
   for (const g of U.gal) {
     const gx = (g.x - camX) * z + w / 2, gy = (g.y - camY) * z + h / 2, R = g.R * z;
-    if (gx < -R * 1.7 || gx > w + R * 1.7 || gy < -R * 1.7 || gy > h + R * 1.7) { for (const s of g.stars) s.x = undefined; continue; }
-    const dim = focus >= 0 && focus !== g.fi ? .32 : 1, rot = g.rot0 + g.spin * (calm ? 0 : t * .02 + (1 - e) * 2.4), cp = Math.cos(g.pa), sp = Math.sin(g.pa);
+    const rot = g.rot0 + g.spin * (calm ? 0 : t * .02 + (1 - e) * 2.4), cp = Math.cos(g.pa), sp = Math.sin(g.pa);
+    // Vị trí sao tính cả khi thiên hà nằm ngoài màn hình, để đường nối tới bài liên quan ở thiên hà khác vẫn chỉ đúng hướng.
+    for (const s of g.stars) {
+      const a = s.th + rot, lx = Math.cos(a) * s.r * e * z, ly = Math.sin(a) * s.r * e * z * g.tilt;
+      s.x = gx + lx * cp - ly * sp; s.y = gy + lx * sp + ly * cp;
+    }
+    if (gx < -R * 1.7 || gx > w + R * 1.7 || gy < -R * 1.7 || gy > h + R * 1.7) continue;
+    const dim = focus >= 0 && focus !== g.fi ? .32 : 1;
     let r = R * 1.9;
     c.globalAlpha = .17 * dim * e; c.drawImage(glow(g.hue, 70), gx - r, gy - r * .8, r * 2, r * 1.6);
     r = R * .42; c.globalAlpha = (g.stars.length ? .5 : .26) * dim * e; c.drawImage(glow(g.hue + 15), gx - r, gy - r, r * 2, r * 2);
@@ -140,15 +141,14 @@ export function render(c, U, S) {
       c.globalAlpha = d.al * dim * e * (calm ? 1 : .72 + .28 * Math.sin(t * 1.9 + d.ph));
       speck(c, gx + lx * cp - ly * sp, gy + lx * sp + ly * cp, d.sz * zk, d.cross);
     }
-    for (const s of g.stars) {
-      const a = s.th + rot, lx = Math.cos(a) * s.r * e * z, ly = Math.sin(a) * s.r * e * z * g.tilt;
-      s.x = gx + lx * cp - ly * sp; s.y = gy + lx * sp + ly * cp;
-    }
-    c.strokeStyle = `hsl(${g.hue},80%,76%)`; c.lineWidth = 1; c.globalAlpha = (focus === g.fi || S.near === g.fi ? .4 : .1) * e;
-    c.beginPath();
-    for (const [i, j] of g.links) { c.moveTo(g.stars[i].x, g.stars[i].y); c.lineTo(g.stars[j].x, g.stars[j].y); }
-    c.stroke();
-    for (const s of g.stars) star(c, g, s, S, dim * e, zk);
+    for (const s of g.stars) star(c, g, s, S, Math.max(dim, s.rel) * e, zk);
+  }
+  // Đường nối từ ngôi sao đang xem tới các bài liên quan: màu chuyển từ thiên hà này sang thiên hà kia, có một đốm sáng chạy dọc.
+  for (const [a, b] of S.links) {
+    const g = c.createLinearGradient(a.x, a.y, b.x, b.y), u = calm ? .5 : (t * .45 + b.ph) % 1;
+    g.addColorStop(0, `hsl(${a.g.hue},90%,80%)`); g.addColorStop(1, `hsl(${b.g.hue},90%,80%)`);
+    c.globalAlpha = b.rel * .7 * e; c.strokeStyle = g; c.lineWidth = 1.2; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+    c.drawImage(glow(b.g.hue), a.x + (b.x - a.x) * u - 6, a.y + (b.y - a.y) * u - 6, 12, 12);
   }
   for (const p of S.trail) {
     p.x += p.vx; p.y += p.vy; p.life -= S.dt * 1.5;
@@ -177,13 +177,13 @@ function speck(c, x, y, sz, cross) {
 // Một ngôi sao bài viết: quầng màu, tia chữ thập, lõi trắng. To nhỏ theo độ nổi bật của bài (weight 1 tới 5, đủ vote thì là 5);
 // mức 5 là sao vàng có thêm tia xoay. Lại gần con tàu thì sáng lên.
 function star(c, g, s, S, k, zk) {
-  const { t, m, calm } = S, lvl = s.c.votes >= S.fruit ? 5 : clamp(s.c.weight || 2, 1, 5), big = lvl === 5, sc = (.55 + .22 * lvl) * zk;
+  const { t, m, calm } = S, lvl = s.c.votes >= S.fruit ? 5 : clamp(s.c.weight || 2, 1, 5), big = lvl === 5, sc = [.7, 1, 1.4, 1.85, 2.3][lvl - 1] * zk, hv = Math.max(s.hov, s.rel * .5);
   s.prox = S.touch || !m.on ? 0 : clamp(1 - Math.hypot(s.x - m.x, s.y - m.y) / 150, 0, 1);
-  const tw = calm ? 1 : .82 + .18 * Math.sin(t * 2.3 + s.ph), r = ((big ? 17 : 13) * sc + s.prox * 9 + s.hov * 18) * tw, L = (big ? 10 : 7) * sc + s.prox * 7 + s.hov * 16;
-  c.globalAlpha = k * (.75 + s.hov * .25); c.drawImage(glow(big ? 44 : g.hue + 10), s.x - r, s.y - r, r * 2, r * 2);
-  c.strokeStyle = '#fff'; c.lineWidth = 1; c.globalAlpha = k * (.35 + s.hov * .4) * tw;
+  const tw = calm ? 1 : .82 + .18 * Math.sin(t * 2.3 + s.ph), r = ((big ? 15 : 13) * sc + s.prox * 9 + hv * 18) * tw, L = (big ? 9 : 7) * sc + s.prox * 7 + hv * 16;
+  c.globalAlpha = k * (.75 + hv * .25); c.drawImage(glow(big ? 44 : g.hue + 10), s.x - r, s.y - r, r * 2, r * 2);
+  c.strokeStyle = '#fff'; c.lineWidth = 1; c.globalAlpha = k * (.35 + hv * .4) * tw;
   c.beginPath(); c.moveTo(s.x - L, s.y); c.lineTo(s.x + L, s.y); c.moveTo(s.x, s.y - L); c.lineTo(s.x, s.y + L);
   if (big) for (let i = 0; i < 4; i++) { const a = (calm ? 0 : t * .25) + Math.PI / 4 + i * Math.PI / 2; c.moveTo(s.x, s.y); c.lineTo(s.x + Math.cos(a) * L * .7, s.y + Math.sin(a) * L * .7); }
   c.stroke();
-  c.globalAlpha = k; c.fillStyle = '#fff'; c.beginPath(); c.arc(s.x, s.y, 2.1 * sc * (1 + s.hov * .7 + s.prox * .35), 0, TAU); c.fill();
+  c.globalAlpha = k; c.fillStyle = '#fff'; c.beginPath(); c.arc(s.x, s.y, 2.1 * sc * (1 + hv * .7 + s.prox * .35), 0, TAU); c.fill();
 }

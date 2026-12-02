@@ -1,7 +1,7 @@
 // Trang chủ: vũ trụ. Thiên hà = lĩnh vực, ngôi sao = bài viết, sao vàng lớn = bài nhiều vote. Phần dựng và vẽ nằm ở cosmos.js.
 // Con trỏ là một con tàu nhỏ: đưa tàu tới mép màn hình để bay sang thiên hà khác, lăn chuột hoặc chụm ngón để phóng to, thu nhỏ.
 import { setupCanvas, mouse, clamp, lerp, reducedMotion, navigate } from './base.js';
-import { FIELDS, CONCEPTS, FRUIT_VOTES } from './concepts.js';
+import { FIELDS, CONCEPTS, LINKS, FRUIT_VOTES } from './concepts.js';
 import { build, render } from './cosmos.js';
 
 // ?demo-sao: cho vài bài số vote giả để xem sao nổi bật trông thế nào trước khi có hệ thống vote thật.
@@ -14,16 +14,19 @@ if (touch) $('hint').textContent = 'Kéo để bay · chụm hai ngón để ph�
 setTimeout(() => $('hint').classList.add('off'), 12000);
 
 let U, narrow = false, stars = [], labels = [], zFit = .4, zMin = .3, started = false, touched = false;
-let hover = null, pinned = null, shown = null, keyFocus = null, hintOff = false, inside = false, overUI = false;
+let hover = null, pinned = null, shown = null, keyFocus = null, linkFrom = null, hintOff = false, inside = false, overUI = false;
 const cam = { x: 0, y: 0, z: 1 }, to = { x: 0, y: 0, z: 1 }, ZMAX = 2.4;
 const S = { t: 0, T: reducedMotion ? 99 : 0, dt: 0, w: 0, h: 0, cam, m: { x: 0, y: 0, vx: 0, vy: 0, on: false }, focus: -1, near: -1,
-  calm: reducedMotion, touch, fruit: FRUIT_VOTES, trail: [], shoot: [], ripples: [] };
+  calm: reducedMotion, touch, fruit: FRUIT_VOTES, links: [], trail: [], shoot: [], ripples: [] };
 const F = setupCanvas(cv, layout);
 
 function layout(o) {
   narrow = o.w < 700; S.w = o.w; S.h = o.h;
   U = build(fields, o.w, o.h, narrow, narrow || touch);
-  stars = U.gal.flatMap(g => g.stars.map(s => Object.assign(s, { g })));
+  stars = U.gal.flatMap(g => g.stars.map(s => Object.assign(s, { g, kin: [] })));
+  const bySlug = Object.fromEntries(stars.map(s => [s.c.slug, s]));
+  for (const [a, b] of LINKS) if (bySlug[a] && bySlug[b]) { bySlug[a].kin.push(bySlug[b]); bySlug[b].kin.push(bySlug[a]); }
+  linkFrom = null;
   const b = U.bounds;
   zFit = Math.min(o.w / (b.x1 - b.x0), o.h / (b.y1 - b.y0)) * .96; zMin = zFit * .85;
   if (!started) {
@@ -101,17 +104,24 @@ function tick(c) {
   }
   const act = hover || pinned || keyFocus;
   S.focus = act ? act.g.fi : -1;
-  for (const s of stars) s.hov = lerp(s.hov, s === hover || s === pinned || s === keyFocus ? 1 : 0, .18);
+  if (act) linkFrom = act;
+  for (const s of stars) {
+    s.hov = lerp(s.hov, s === act ? 1 : 0, .18);
+    s.rel = lerp(s.rel, act && act.kin.includes(s) ? 1 : 0, .14);
+  }
+  S.links = linkFrom ? linkFrom.kin.filter(s => s.rel > .02).map(s => [linkFrom, s]) : [];
   render(c, U, S);
 
-  // Tên bài hiện mờ cạnh những ngôi sao ở gần con tàu (khi nhìn đủ gần, nhìn toàn cảnh thì chữ sẽ chồng lên nhau).
-  if (m.on && z > .6) {
+  // Tên bài hiện cạnh sao ở gần con tàu, sao liên quan với bài đang xem, và sao nổi bật (weight từ 4).
+  // Nhìn toàn cảnh thì ẩn, vì chữ sẽ chồng lên nhau.
+  if (z > .6) {
     c.font = '12px -apple-system, "Segoe UI", Roboto, sans-serif'; c.textBaseline = 'middle'; c.fillStyle = '#efe6d8';
     for (const s of stars) {
-      if (s.x === undefined || s.prox < .25 || s === hover) continue;
-      const right = s.x >= m.x;
-      c.globalAlpha = Math.min(.85, (s.prox - .25) * 1.3); c.textAlign = right ? 'left' : 'right';
-      c.fillText(s.c.title, s.x + (right ? 12 : -12), s.y);
+      const a = Math.max((s.prox - .25) * 1.3, s.rel * .85, (s.c.weight || 2) >= 4 ? .5 : 0) * (S.focus >= 0 && S.focus !== s.g.fi && s.rel < .1 ? .3 : 1);
+      if (a < .03 || s === act || s.x < -50 || s.x > w + 50) continue;
+      const right = m.on ? s.x >= m.x : true, off = 12 + (s.c.weight || 2) * 2;
+      c.globalAlpha = Math.min(.85, a); c.textAlign = right ? 'left' : 'right';
+      c.fillText(s.c.title, s.x + (right ? off : -off), s.y);
     }
     c.globalAlpha = 1;
   }
