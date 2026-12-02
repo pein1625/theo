@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiệu ứng đám đông · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root { --serif: "Palatino", "Palatino Linotype", Georgia, serif; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero { height: 100vh; position: relative; overflow: hidden; }
+  .hero .copy { position: absolute; left: 6vw; bottom: 14vh; max-width: min(620px, 88vw); z-index: 2; pointer-events: none; text-shadow: 0 2px 26px #000; }
+  .hero .hook { font-family: var(--serif); font-size: clamp(19px, 2vw, 25px); color: #e6dccb; margin: 16px 0 22px; max-width: 30ch; line-height: 1.4; }
+
+  .street { height: 100vh; position: relative; overflow: hidden; background: #0d0c0b; touch-action: pan-y; }
+  .street.drive { touch-action: none; }
+  .cap { position: absolute; z-index: 3; left: 50%; bottom: 5vh; transform: translateX(-50%); width: min(640px, 90vw); text-align: center;
+    padding: 18px 24px; border-radius: 16px; background: rgba(12,11,10,.8); border: 1px solid rgba(255,230,200,.1);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .cap p { font-family: var(--serif); font-size: clamp(18px, 1.8vw, 23px); line-height: 1.4; margin: 0; text-wrap: balance; transition: opacity .4s; }
+  .cap p.fade { opacity: 0; }
+  .cap small { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .cap button { margin-top: 14px; border-radius: 999px; padding: 12px 22px; border: 0; background: linear-gradient(180deg, #ffb27a, #ff8a4c);
+    color: #1a0d05; font: 600 14px var(--sans); letter-spacing: .03em; }
+  .cap button.ghost { background: none; color: var(--muted); border: 1px solid rgba(255,255,255,.18); margin-left: 8px; }
+  .cap button[hidden] { display: none; }
+  .meter { position: absolute; z-index: 3; right: 3vw; top: 4vh; width: 170px; pointer-events: none; text-shadow: 0 2px 14px #000; }
+  .meter .row { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  .meter .bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); margin: 0 0 14px; overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; width: 0; border-radius: 2px; transition: width .4s; }
+  .meter .n { font-family: var(--serif); font-size: 30px; color: #fff; line-height: 1; font-variant-numeric: tabular-nums; margin: 0 0 6px; text-transform: none; letter-spacing: 0; }
+
+  [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].st-in { opacity: 1; transform: none; }
+  .prose { max-width: 680px; margin: 0 auto; padding: 16vh 24px 4vh; }
+  .prose h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 46px); line-height: 1.12; margin: 10px 0 22px; }
+  .prose p { font-size: 18px; line-height: 1.7; color: #ddd2c2; margin: 0 0 18px; }
+  .asch { display: flex; gap: 28px; align-items: flex-end; justify-content: center; margin: 34px 0 8px; height: 150px; }
+  .asch .grp { display: flex; gap: 16px; align-items: flex-end; padding: 0 18px 10px; border-bottom: 1px solid rgba(255,255,255,.12); height: 100%; }
+  .asch i { display: block; width: 3px; border-radius: 2px; background: #e7dccb; position: relative; }
+  .asch i b { position: absolute; bottom: -26px; left: 50%; transform: translateX(-50%); font: 500 12px var(--sans); color: var(--muted); }
+  .asch i.pick { background: var(--accent); box-shadow: 0 0 14px rgba(255,138,76,.7); }
+  .asch-cap { text-align: center; font-size: 13px; color: var(--muted); margin: 34px 0 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; padding: 2vh 24px 8vh; }
+  .card { border: 1px solid rgba(255,220,180,.1); border-radius: 16px; padding: 22px; background: linear-gradient(180deg, rgba(255,160,90,.06), rgba(255,160,90,0)); }
+  .card .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .card p { margin: 0; color: #ddd2c2; font-size: 16px; line-height: 1.6; }
+  .outro { min-height: 78vh; display: grid; place-items: center; text-align: center; padding: 10vh 24px 14vh; }
+  .outro p { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 44px); max-width: 820px; line-height: 1.3; margin: 0 auto 22px; }
+  .outro .tip { font-family: var(--sans); font-size: 16px; color: #d9cebd; max-width: 560px; line-height: 1.6; margin: 0 auto; }
+  .outro .tip b { color: var(--accent); font-weight: 600; }
+  @media (max-width: 720px) {
+    .meter { top: auto; bottom: 22vh; right: 5vw; left: 5vw; width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+    .meter .n { font-size: 22px; }
+    .cap { bottom: 3vh; padding: 14px 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <canvas id="hc"></canvas>
+  <div class="copy">
+    <div class="st-field">Tâm lý</div>
+    <h1 class="st-title" data-split>Hiệu ứng đám đông</h1>
+    <div class="st-sub">Bandwagon Effect</div>
+    <p class="hook" data-split>Càng nhiều người làm, ta càng muốn làm theo.</p>
+    <div class="st-sub" id="hhint">Di chuột: cả bầy sẽ đi theo bạn</div>
+  </div>
+</section>
+
+<section class="street" id="street">
+  <canvas id="sc"></canvas>
+  <div class="meter" id="meter">
+    <div><div class="row"><span>Quán trái</span><span>★ 3.9</span></div>
+    <div class="n" id="nA">0</div><div class="bar"><i id="bA" style="background:#ff9a5c"></i></div></div>
+    <div><div class="row"><span>Quán phải</span><span>★ 4.8</span></div>
+    <div class="n" id="nB">0</div><div class="bar"><i id="bB" style="background:#7fd1c2"></i></div></div>
+  </div>
+  <div class="cap" id="cap">
+    <p id="capText">Hai quán phở cạnh nhau. Quán bên phải ngon hơn hẳn.</p>
+    <small id="capSmall">Chạm vào trước quán bên trái để thả năm người đầu tiên.</small>
+    <button id="go" hidden>Thử đi ngược dòng</button><button id="again" class="ghost" hidden>Làm lại</button>
+  </div>
+</section>
+
+<section class="prose">
+  <div class="st-field" data-reveal>Vì sao</div>
+  <h2 data-split>Không ai nếm thử. Họ chỉ nhìn người đứng trước.</h2>
+  <p data-split>Khi không chắc, ta mượn lựa chọn của người khác làm thông tin: đông thế chắc là ngon. Nhưng người thứ một trăm cũng chỉ đang nhìn chín mươi chín người trước, không ai nhìn tô phở. Vài người đứng đầu tình cờ chọn sai, cả con phố có thể sai theo.</p>
+  <p data-split>Năm 1951, Solomon Asch cho người tham gia so độ dài các đoạn thẳng, câu hỏi dễ đến mức trả lời một mình gần như không ai sai. Nhưng khi cả nhóm, đều là người đóng vai, đồng thanh nói một đáp án sai, khoảng ba phần tư người tham gia đã làm theo nhóm ít nhất một lần.</p>
+  <div class="asch" data-reveal aria-hidden="true">
+    <div class="grp"><i style="height:96px"><b>mẫu</b></i></div>
+    <div class="grp"><i style="height:62px"><b>A</b></i><i style="height:128px" class="pick"><b>B</b></i><i style="height:96px"><b>C</b></i></div>
+  </div>
+  <p class="asch-cap" data-reveal>Đáp án đúng là C. Bảy người trước bạn đều nói B.</p>
+</section>
+
+<section class="cards">
+  <div class="card" data-reveal><div class="k">Trà sữa</div><p>Thấy hàng dài, ta đứng vào trước rồi mới hỏi quán này bán món gì.</p></div>
+  <div class="card" data-reveal><div class="k">Nhóm chat</div><p>Cả nhóm bàn tán một mã cổ phiếu. Ta mua, vì sợ lỡ chuyến tàu hơn là vì hiểu nó.</p></div>
+  <div class="card" data-reveal><div class="k">Mạng xã hội</div><p>Bài nghìn lượt thích trông đúng hơn bài chục lượt thích, dù nội dung y hệt.</p></div>
+</section>
+
+<section class="outro">
+  <div>
+    <p data-split>Đám đông cho bạn biết người khác đang làm gì. Nó không cho biết điều đó có đúng không.</p>
+    <div class="tip" data-reveal>Trước khi theo, hỏi: <b>"Nếu không ai làm, mình có chọn thế này không?"</b></div>
+  </div>
+</section>
+
+<script type="module">
+import { setupCanvas, local, clamp, lerp, loopWhileVisible, reducedMotion, mouse, cursorHover, SERIF } from '../../assets/base.js';
+const rand = (a, b) => a + Math.random() * (b - a);
+const coarse = matchMedia('(pointer: coarse)').matches;
+
+// ================= HERO: murmuration =================
+{
+  const hero = document.getElementById('hero');
+  if (coarse) document.getElementById('hhint').textContent = 'Chạm và kéo: cả bầy sẽ đi theo bạn';
+  const H = setupCanvas(document.getElementById('hc'), () => { H.ctx.fillStyle = '#0b0a09'; H.ctx.fillRect(0, 0, H.w, H.h); });
+  const N = reducedMotion ? 900 : (innerWidth < 720 ? 1400 : 2600);
+  const px = new Float32Array(N), py = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N), hue = new Uint8Array(N);
+  for (let i = 0; i < N; i++) { px[i] = rand(0, H.w); py[i] = rand(0, H.h); const a = rand(0, 7); vx[i] = Math.cos(a) * 100; vy[i] = Math.sin(a) * 100; hue[i] = Math.random() < .06 ? 1 : 0; }
+  const CELL = 26; let cols = 1, rows = 1, start = new Int32Array(2), items = new Int32Array(N), cellOf = new Int32Array(N);
+  let tx = H.w * .6, ty = H.h * .45, t = 0, moved = false;
+  hero.addEventListener('pointermove', () => moved = true);
+  loopWhileVisible(hero, (dt) => {
+    const c = H.ctx, w = H.w, h = H.h; t += dt;
+    if (moved) { const m = local(H); tx = m.x; ty = m.y; }
+    else { tx = w * (.62 + .22 * Math.sin(t * .37)); ty = h * (.42 + .22 * Math.sin(t * .53 + 1)); }
+    cols = Math.ceil(w / CELL) + 1; rows = Math.ceil(h / CELL) + 1;
+    if (start.length < cols * rows + 1) start = new Int32Array(cols * rows + 1);
+    start.fill(0);
+    for (let i = 0; i < N; i++) { const k = clamp((px[i] / CELL) | 0, 0, cols - 1) + clamp((py[i] / CELL) | 0, 0, rows - 1) * cols; cellOf[i] = k; start[k + 1]++; }
+    for (let k = 0; k < cols * rows; k++) start[k + 1] += start[k];
+    const fill = start.slice(0, cols * rows);
+    for (let i = 0; i < N; i++) items[fill[cellOf[i]]++] = i;
+    for (let i = 0; i < N; i++) {
+      let ax = 0, ay = 0, cx = 0, cy = 0, sx = 0, sy = 0, n = 0;
+      const gx = cellOf[i] % cols, gy = (cellOf[i] / cols) | 0;
+      outer: for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const xx = gx + ox, yy = gy + oy; if (xx < 0 || yy < 0 || xx >= cols || yy >= rows) continue;
+        const k = xx + yy * cols;
+        for (let q = start[k]; q < start[k + 1]; q++) {
+          const j = items[q]; if (j === i) continue;
+          const dx = px[j] - px[i], dy = py[j] - py[i], d2 = dx * dx + dy * dy;
+          if (d2 > CELL * CELL) continue;
+          ax += vx[j]; ay += vy[j]; cx += dx; cy += dy; n++;
+          if (d2 < 64) { sx -= dx / (d2 + 1) * 8; sy -= dy / (d2 + 1) * 8; }
+          if (n > 14) break outer;
+        }
+      }
+      let fx = 0, fy = 0;
+      if (n) { fx += (ax / n - vx[i]) * 1.6 + cx / n * 1.2 + sx * 40; fy += (ay / n - vy[i]) * 1.6 + cy / n * 1.2 + sy * 40; }
+      const dx = tx - px[i], dy = ty - py[i], d = Math.hypot(dx, dy) + 1;
+      const pull = d > 60 ? 260 : 60;
+      fx += dx / d * pull + -dy / d * 120; fy += dy / d * pull + dx / d * 120;
+      vx[i] += fx * dt; vy[i] += fy * dt;
+      const sp = Math.hypot(vx[i], vy[i]), lim = 240, mn = 90;
+      if (sp > lim) { vx[i] *= lim / sp; vy[i] *= lim / sp; } else if (sp < mn) { vx[i] *= mn / (sp + .01); vy[i] *= mn / (sp + .01); }
+      px[i] += vx[i] * dt; py[i] += vy[i] * dt;
+      if (px[i] < -20) px[i] = w + 20; if (px[i] > w + 20) px[i] = -20; if (py[i] < -20) py[i] = h + 20; if (py[i] > h + 20) py[i] = -20;
+    }
+    c.fillStyle = 'rgba(11,10,9,.32)'; c.fillRect(0, 0, w, h);
+    c.lineCap = 'round';
+    for (const tone of [0, 1]) {
+      c.strokeStyle = tone ? 'rgba(255,150,90,.95)' : 'rgba(236,224,206,.72)'; c.lineWidth = tone ? 2 : 1.4; c.beginPath();
+      for (let i = 0; i < N; i++) { if (hue[i] !== tone) continue; c.moveTo(px[i], py[i]); c.lineTo(px[i] - vx[i] * .028, py[i] - vy[i] * .028); }
+      c.stroke();
+    }
+  });
+}
+
+// ================= STREET =================
+const street = document.getElementById('street');
+const S = setupCanvas(document.getElementById('sc'), () => { buildScene(); });
+const capText = document.getElementById('capText'), capSmall = document.getElementById('capSmall');
+const goB = document.getElementById('go'), againB = document.getElementById('again');
+const nAEl = document.getElementById('nA'), nBEl = document.getElementById('nB'), bA = document.getElementById('bA'), bB = document.getElementById('bB');
+const WALK = 0, TOQ = 1, QUEUE = 2, INSIDE = 3, LEAVE = 4;
+let shops = [], agents = [], bg = null, lay = {}, phase = 0, phaseT = 0, you = null, steam = [], seeded = -1, endT = 0, sm = 1;
+
+function buildScene() {
+  const w = S.w, h = S.h, narrow = w < 720;
+  sm = narrow ? .8 : 1;
+  lay = { walkTop: h * (narrow ? .4 : .38), walkBot: h * (narrow ? .7 : .82), door: h * (narrow ? .33 : .3) };
+  const sw = Math.min(w * (narrow ? .4 : .2), 300), sd = h * (narrow ? .16 : .19);
+  shops = [
+    { i: 0, x: w * (narrow ? .27 : .3), q: 1, name: 'PHỞ ÔNG TƯ', star: '3.9', color: '#ff9a5c', aw: ['#7c2b20', '#e7d6c0'] },
+    { i: 1, x: w * (narrow ? .73 : .66), q: 2.2, name: 'PHỞ BÀ SÁU', star: '4.8', color: '#7fd1c2', aw: ['#1f5a4e', '#e7d6c0'] },
+  ];
+  for (const s of shops) { s.w = sw; s.top = lay.door - sd; s.dy = lay.door; s.n = 0; s.serveT = 0; s.inside = agents.filter(a => a.state === INSIDE && a.shop === s.i).length; }
+  // background
+  bg = document.createElement('canvas'); bg.width = Math.round(w * devicePixelRatio); bg.height = Math.round(h * devicePixelRatio);
+  const c = bg.getContext('2d'); c.scale(devicePixelRatio, devicePixelRatio);
+  c.fillStyle = '#141311'; c.fillRect(0, 0, w, h);
+  // sidewalk
+  c.fillStyle = '#1d1b18'; c.fillRect(0, 0, w, lay.door + 14);
+  c.strokeStyle = 'rgba(255,255,255,.035)'; c.lineWidth = 1;
+  for (let x = 0; x < w; x += 34) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, lay.door + 14); c.stroke(); }
+  for (let y = 0; y < lay.door + 14; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+  c.fillStyle = '#2a2722'; c.fillRect(0, lay.door + 14, w, 5);
+  // asphalt grain
+  for (let i = 0; i < w * h / 90; i++) { c.fillStyle = `rgba(255,255,255,${rand(0, .03)})`; c.fillRect(rand(0, w), rand(lay.door + 19, h), 1, 1); }
+  // lane dashes
+  c.strokeStyle = 'rgba(240,220,170,.16)'; c.lineWidth = 3; c.setLineDash([26, 22]);
+  const mid = (lay.walkTop + lay.walkBot) / 2 + 20;
+  c.beginPath(); c.moveTo(0, mid); c.lineTo(w, mid); c.stroke(); c.setLineDash([]);
+  // street lamps
+  for (let x = w * .1; x < w; x += Math.max(260, w / 4.5)) {
+    const g = c.createRadialGradient(x, lay.door + 30, 0, x, lay.door + 30, 220);
+    g.addColorStop(0, 'rgba(255,190,120,.16)'); g.addColorStop(1, 'rgba(255,190,120,0)');
+    c.fillStyle = g; c.fillRect(x - 220, lay.door - 190, 440, 440);
+    c.fillStyle = '#ffd9a8'; c.beginPath(); c.arc(x, lay.door + 8, 3, 0, 7); c.fill();
+  }
+  // shops
+  for (const s of shops) {
+    const x0 = s.x - s.w / 2;
+    const glow = c.createRadialGradient(s.x, s.dy + 10, 0, s.x, s.dy + 10, s.w * .9);
+    glow.addColorStop(0, s.i ? 'rgba(160,240,220,.12)' : 'rgba(255,190,120,.16)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = glow; c.fillRect(s.x - s.w, s.dy - s.w, s.w * 2, s.w * 2);
+    // awning stripes (top-down)
+    const n = 9, sw2 = s.w / n;
+    for (let k = 0; k < n; k++) { c.fillStyle = s.aw[k % 2]; c.fillRect(x0 + k * sw2, s.top, sw2 + .5, s.dy - s.top - 10); }
+    c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(x0, s.top, s.w, (s.dy - s.top) * .35);
+    // scalloped edge
+    c.fillStyle = s.aw[0];
+    for (let k = 0; k < n * 2; k++) { c.beginPath(); c.arc(x0 + (k + .5) * s.w / (n * 2), s.dy - 10, s.w / (n * 4), 0, Math.PI); c.fill(); }
+    // sign
+    const fs = clamp(s.w * .085, 11, 20);
+    c.fillStyle = 'rgba(10,9,8,.82)'; const sh = fs * 2.7;
+    c.beginPath(); c.roundRect(x0 + s.w * .1, s.top + (s.dy - s.top) * .2, s.w * .8, sh, 6); c.fill();
+    c.fillStyle = '#f3e6cf'; c.font = `600 ${fs}px ${SERIF}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(s.name, s.x, s.top + (s.dy - s.top) * .2 + sh * .36);
+    c.fillStyle = s.i ? '#ffd36b' : '#b7aa96'; c.font = `500 ${fs * .62}px -apple-system, sans-serif`;
+    c.fillText(s.i ? '★ 4.8 · gia truyền 30 năm' : '★ 3.9', s.x, s.top + (s.dy - s.top) * .2 + sh * .74);
+    // door mat
+    c.fillStyle = 'rgba(255,230,190,.12)'; c.fillRect(s.x - 14, s.dy - 6, 28, 8);
+  }
+  for (const a of agents) { a.x = clamp(a.x, 0, w); a.y = clamp(a.y, 0, h); }
+}
+
+function spawnWalker(a, edge) {
+  const w = S.w;
+  a.y = rand(lay.walkTop, lay.walkBot);
+  a.dir = a.y < (lay.walkTop + lay.walkBot) / 2 + 20 ? 1 : -1;
+  a.x = edge ? (a.dir > 0 ? rand(-60, -5) : w + rand(5, 60)) : rand(0, w);
+  a.vx = a.dir * rand(40, 60) * sm; a.vy = 0; a.state = WALK; a.shop = -1; a.speed = rand(38, 62) * sm;
+  a.check = rand(0, 4); a.tint = 0; a.lane = a.y;
+}
+function init() {
+  const w = S.w, h = S.h;
+  const N = clamp(Math.round(w * h / (w < 720 ? 700 : 1100)), 380, 1500);
+  agents = Array.from({ length: N }, () => { const a = {}; spawnWalker(a, false); return a; });
+  for (const s of shops) { s.n = 0; s.inside = 0; s.serveT = 0; }
+  phase = 0; phaseT = 0; you = null; seeded = -1; endT = 0;
+  street.classList.remove('drive');
+  setCap('Hai quán phở cạnh nhau. Quán bên phải ngon hơn hẳn.', coarse ? 'Chạm vào trước quán bên trái để thả năm người đầu tiên.' : 'Bấm vào trước quán bên trái để thả năm người đầu tiên.');
+  goB.hidden = againB.hidden = true;
+}
+let capKey = '';
+function setCap(a, b = '') {
+  if (capKey === a + b) return; capKey = a + b;
+  capText.classList.add('fade');
+  setTimeout(() => { capText.textContent = a; capSmall.textContent = b; capSmall.style.display = b ? '' : 'none'; capText.classList.remove('fade'); }, 250);
+}
+
+function seed(si) {
+  if (seeded >= 0) return;
+  seeded = si; phase = 1; phaseT = 0;
+  const s = shops[si];
+  // five passers-by step out of the street and stand at the door
+  const pick = agents.filter(a => a.state === WALK).sort((p, q) => Math.hypot(p.x - s.x, p.y - s.dy) - Math.hypot(q.x - s.x, q.y - s.dy)).slice(0, 5);
+  pick.forEach((a, k) => { a.x = s.x + (k - 2) * 7; a.y = s.dy + 14 + (k % 2) * 6; a.vx = a.vy = 0; a.state = QUEUE; a.shop = si; a.tint = 1; a.flash = 1.5; });
+  setCap('Năm người đứng chờ. Người qua đường liếc thấy, ghé vào xem…');
+}
+street.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  const p = local(S);
+  if (phase === 0) {
+    const si = p.x < S.w / 2 ? 0 : 1;
+    if (p.y < lay.walkBot) seed(si);
+  }
+});
+goB.addEventListener('click', () => {
+  phase = 3; phaseT = 0; goB.hidden = true; street.classList.add('drive');
+  const target = shops[1 - seeded];
+  you = { x: S.w * .5, y: lay.walkBot - 10, vx: 0, vy: 0, tx: S.w * .5, ty: lay.walkBot - 10, trail: [] };
+  setCap('Bạn là chấm trắng. Đưa nó tới quán ' + (target.i ? 'bên phải' : 'bên trái') + '.', coarse ? 'Chạm và kéo để dẫn đường.' : 'Di chuột để dẫn đường.');
+});
+againB.addEventListener('click', init);
+for (const b of [goB, againB]) { b.addEventListener('pointerenter', () => cursorHover(true)); b.addEventListener('pointerleave', () => cursorHover(false)); }
+street.addEventListener('pointermove', e => { if (you && phase === 3) { const p = local(S); you.tx = p.x; you.ty = p.y; } });
+
+// spatial hash
+const CELL = 14; let grid = new Map();
+function buildGrid() {
+  grid = new Map();
+  for (const a of agents) { if (a.state === INSIDE) continue; const k = ((a.x / CELL) | 0) * 1e4 + ((a.y / CELL) | 0); let l = grid.get(k); if (!l) grid.set(k, l = []); l.push(a); }
+}
+
+function step(dt) {
+  const w = S.w, h = S.h;
+  phaseT += dt;
+  buildGrid();
+  const nTot = shops[0].n + shops[1].n;
+  const r0 = 5.2 * sm;
+  for (const a of agents) {
+    if (a.state === INSIDE) { a.t -= dt; if (a.t <= 0) { const s = shops[a.shop]; a.state = LEAVE; a.x = s.x + rand(-10, 10); a.y = s.dy + 4; a.vx = 0; a.vy = 20; s.inside--; a.tint = 0; } continue; }
+    let fx = 0, fy = 0;
+    // neighbours
+    let sx = 0, sy = 0, ax = 0, ay = 0, n = 0;
+    const gx = (a.x / CELL) | 0, gy = (a.y / CELL) | 0;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const l = grid.get((gx + i) * 1e4 + gy + j); if (!l) continue;
+      for (const b of l) {
+        if (b === a) continue;
+        const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < r0 * r0 * 4 && d2 > 1e-4) { const d = Math.sqrt(d2); const k = (r0 * 2 - d) / (r0 * 2); sx += dx / d * k; sy += dy / d * k; }
+        if (d2 < 400) { ax += b.vx; ay += b.vy; n++; }
+      }
+    }
+    if (you) { const dx = a.x - you.x, dy = a.y - you.y, d2 = dx * dx + dy * dy; if (d2 < 260 && d2 > 1e-3) { const d = Math.sqrt(d2); sx += dx / d * 1.4; sy += dy / d * 1.4; } }
+    fx += sx * 900; fy += sy * 900;
+    let desire = 0, dvx = 0, dvy = 0;
+    if (a.state === WALK) {
+      dvx = a.dir * a.speed; dvy = (a.lane - a.y) * .8;
+      if (n) { fx += (ax / n - a.vx) * 1.2; fy += (ay / n - a.vy) * .6; }
+      a.check -= dt;
+      if (a.check < 0) {
+        a.check = rand(3.2, 4.8);
+        const p = seeded < 0 ? .0016 : clamp(.004 + .0015 * nTot, 0, .1) * Math.max(0, 1 - nTot / 600) + (phase === 3 ? .03 : 0);
+        if (a.x > w * .05 && a.x < w * .95 && Math.random() < p) {
+          const wA = (shops[0].q + shops[0].n + shops[0].inside * .5) ** 2, wB = (shops[1].q + shops[1].n + shops[1].inside * .5) ** 2;
+          a.shop = Math.random() < wA / (wA + wB) ? 0 : 1; a.state = TOQ;
+        }
+      }
+      if (a.x > w + 70 || a.x < -70) spawnWalker(a, true);
+      desire = 2.2;
+    } else if (a.state === TOQ || a.state === QUEUE) {
+      const s = shops[a.shop];
+      const dx = s.x - a.x, dy = (s.dy + 10) - a.y, d = Math.hypot(dx, dy) + .01;
+      const sp = a.state === TOQ ? a.speed * 1.25 : clamp(d * .5, 0, 18);
+      dvx = dx / d * sp; dvy = dy / d * sp;
+      desire = a.state === TOQ ? 2.4 : 1.6;
+      if (a.state === TOQ) { a.tint = Math.min(1, a.tint + dt * .8); if (d < 30 + Math.sqrt(s.n) * 6 * sm) { a.state = QUEUE; } }
+    } else if (a.state === LEAVE) {
+      dvx = (a.x < S.w / 2 ? -1 : 1) * a.speed; dvy = (lay.walkTop + 30 - a.y) * .6;
+      desire = 2;
+      if (a.y > lay.walkTop + 10) { a.state = WALK; a.dir = Math.sign(dvx); a.lane = a.y + rand(0, 60); a.check = rand(6, 10); }
+    }
+    a.vx += ((dvx - a.vx) * desire + fx) * dt; a.vy += ((dvy - a.vy) * desire + fy) * dt;
+    const sp = Math.hypot(a.vx, a.vy), lim = 95 * sm; if (sp > lim) { a.vx *= lim / sp; a.vy *= lim / sp; }
+    a.x += a.vx * dt; a.y += a.vy * dt;
+    if (a.y < lay.door + 6 && a.state !== LEAVE) { a.y = lay.door + 6; a.vy = Math.max(0, a.vy); }
+    if (a.y > h - 6) a.y = h - 6;
+    if (a.flash) a.flash = Math.max(0, a.flash - dt);
+  }
+  // service: the one nearest the door goes in
+  for (const s of shops) {
+    s.n = 0; let best = null, bd = 1e9;
+    for (const a of agents) if (a.shop === s.i && a.state === QUEUE) { s.n++; const d = Math.hypot(a.x - s.x, a.y - s.dy); if (d < bd) { bd = d; best = a; } }
+    s.serveT -= dt;
+    if (best && s.serveT <= 0 && bd < 26) { s.serveT = 2.4; best.state = INSIDE; best.t = rand(14, 22); s.inside++; }
+  }
+  // you
+  if (you) {
+    let ax = 0, ay = 0, n = 0;
+    const gx = (you.x / CELL) | 0, gy = (you.y / CELL) | 0;
+    for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
+      const l = grid.get((gx + i) * 1e4 + gy + j); if (!l) continue;
+      for (const b of l) { const d = Math.hypot(b.x - you.x, b.y - you.y); if (d < 26) { ax += b.vx; ay += b.vy; n++; if (d < 9) { you.vx += (you.x - b.x) / (d + .1) * 40 * dt * 20; you.vy += (you.y - b.y) / (d + .1) * 40 * dt * 20; } } }
+    }
+    const dx = you.tx - you.x, dy = you.ty - you.y, d = Math.hypot(dx, dy) + .01;
+    const want = Math.min(62 * sm, d * 3);
+    const crowd = clamp(n / 7, 0, 1) * .62;
+    const tvx = lerp(dx / d * want, n ? ax / n : 0, crowd), tvy = lerp(dy / d * want, n ? ay / n : 0, crowd);
+    you.vx += (tvx - you.vx) * Math.min(1, dt * 4); you.vy += (tvy - you.vy) * Math.min(1, dt * 4);
+    you.x = clamp(you.x + you.vx * dt, 4, w - 4); you.y = clamp(you.y + you.vy * dt, lay.door + 6, h - 6);
+    you.pull = crowd;
+    if (phaseT % .06 < dt) { you.trail.push([you.x, you.y]); if (you.trail.length > 60) you.trail.shift(); }
+  }
+}
+
+function drawShopsLive(c, t) {
+  for (const s of shops) {
+    // lit windows: number of people eating inside
+    const k = clamp(s.inside / 14, 0, 1);
+    const g = c.createRadialGradient(s.x, s.dy - 4, 0, s.x, s.dy - 4, 50 + 40 * k);
+    g.addColorStop(0, s.i ? `rgba(150,240,220,${.1 + .2 * k})` : `rgba(255,190,120,${.1 + .25 * k})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(s.x - 100, s.dy - 100, 200, 200);
+  }
+  // steam over the better stall
+  const s = shops[1];
+  if (Math.random() < .25) steam.push({ x: s.x + rand(-s.w * .3, s.w * .3), y: s.dy - 14, life: 1, r: rand(4, 9) });
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (const p of steam) {
+    p.y -= 14 * (1 / 60); p.x += Math.sin(t * 2 + p.y * .1) * .3; p.life -= 1 / 120; p.r += .05;
+    c.fillStyle = `rgba(230,240,240,${p.life * .06})`; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill();
+  }
+  c.restore();
+  steam = steam.filter(p => p.life > 0);
+}
+
+let t = 0;
+buildScene();
+init();
+document.fonts.load(`600 20px Palatino`, 'Ở').then(() => buildScene());
+loopWhileVisible(street, (dt) => {
+  const c = S.ctx, w = S.w, h = S.h; t += dt;
+  const sdt = reducedMotion ? dt * .5 : dt;
+  const nSteps = Math.min(Math.ceil(sdt / (1 / 60)), 3);
+  for (let i = 0; i < nSteps; i++) step(sdt / nSteps);
+  if (phase === 0 && phaseT > 9) { seed(0); }
+  const nA = shops[0].n, nB = shops[1].n, big = shops[seeded < 0 ? 0 : seeded].n;
+  if (phase === 1 && big > 40) { phase = 2; phaseT = 0; setCap('Không ai trong số họ đã nếm thử.', 'Họ chỉ thấy người khác đang đứng đó.'); }
+  if (phase === 2 && phaseT > 6 && big > 90 && goB.hidden) {
+    setCap(seeded === 0 ? 'Quán bên phải vẫn ngon hơn. Gần như không ai sang.' : 'Lần này đám đông chọn đúng quán ngon, nhờ năm người đầu tiên chứ không nhờ vị phở.', 'Giờ thử làm người đi ngược.');
+    goB.hidden = false;
+  }
+  if (phase === 3 && you) {
+    const tgt = shops[1 - seeded];
+    if (Math.hypot(you.x - tgt.x, you.y - tgt.dy) < 34) { phase = 4; phaseT = 0; setCap('Bạn tới được rồi. Có thấy dòng người kéo bạn đi không?', 'Đi ngược đám đông luôn tốn sức hơn đi xuôi.'); againB.hidden = false; }
+    else if (phaseT > 20) { phase = 4; setCap('Mệt đúng không? Mỗi bước đi ngược, dòng người lại kéo bạn về.', 'Ngoài đời, sức kéo ấy là ánh mắt, lời bàn tán, nỗi sợ lạc loài.'); againB.hidden = false; }
+  }
+  nAEl.textContent = nA; nBEl.textContent = nB;
+  bA.style.width = Math.min(100, nA / 3) + '%'; bB.style.width = Math.min(100, nB / 3) + '%';
+
+  // draw
+  c.drawImage(bg, 0, 0, w, h);
+  drawShopsLive(c, t);
+  if (phase === 0) {
+    for (const s of shops) {
+      if (s.i !== 0) continue;
+      const pr = (t * .8) % 1;
+      c.strokeStyle = `rgba(255,138,76,${1 - pr})`; c.lineWidth = 2; c.beginPath(); c.arc(s.x, s.dy + 22, 12 + pr * 40, 0, 7); c.stroke();
+    }
+  }
+  const R = 2.6 * sm;
+  // trails for walkers (velocity streaks)
+  c.strokeStyle = 'rgba(200,188,170,.16)'; c.lineWidth = R * 1.2; c.lineCap = 'round'; c.beginPath();
+  for (const a of agents) if (a.state === WALK || a.state === TOQ) { c.moveTo(a.x, a.y); c.lineTo(a.x - a.vx * .12, a.y - a.vy * .12); }
+  c.stroke();
+  const groups = [[], [], []];
+  for (const a of agents) { if (a.state === INSIDE) continue; groups[a.shop < 0 || a.tint < .5 ? 2 : a.shop].push(a); }
+  const cols = ['#ffa46a', '#8fe0d0', '#cfc3b2'];
+  groups.forEach((g, gi) => {
+    c.fillStyle = cols[gi]; c.beginPath();
+    for (const a of g) { c.moveTo(a.x + R, a.y); c.arc(a.x, a.y, R, 0, 7); }
+    c.fill();
+  });
+  for (const a of agents) if (a.flash) { c.strokeStyle = `rgba(255,200,150,${a.flash / 1.5})`; c.lineWidth = 1.5; c.beginPath(); c.arc(a.x, a.y, R + 6 * (1.5 - a.flash), 0, 7); c.stroke(); }
+  if (you) {
+    c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 2; c.beginPath();
+    you.trail.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.lineTo(you.x, you.y); c.stroke();
+    const pulse = 1 + Math.sin(t * 6) * .15;
+    c.fillStyle = 'rgba(255,255,255,.14)'; c.beginPath(); c.arc(you.x, you.y, 16 * pulse, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 1.5; c.beginPath(); c.arc(you.x, you.y, 10, 0, 7); c.stroke();
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(you.x, you.y, 5, 0, 7); c.fill();
+    c.font = '600 11px -apple-system, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillText('BẠN', you.x, you.y - 14);
+    if (phase === 3) {
+      // the pull: an arrow showing how hard the crowd drags you
+      const p = you.pull || 0;
+      if (p > .1) {
+        c.strokeStyle = `rgba(255,255,255,${p * .8})`; c.lineWidth = 1.5; c.beginPath();
+        c.moveTo(you.x, you.y); c.lineTo(you.x + you.vx * .5, you.y + you.vy * .5); c.stroke();
+      }
+      const tgt = shops[1 - seeded], pr = (t * .8) % 1;
+      c.strokeStyle = tgt.i ? `rgba(143,224,208,${1 - pr})` : `rgba(255,164,106,${1 - pr})`; c.lineWidth = 2; c.beginPath(); c.arc(tgt.x, tgt.dy + 14, 10 + pr * 34, 0, 7); c.stroke();
+    }
+  }
+});
+</script>
+</body>
+</html>

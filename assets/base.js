@@ -6,7 +6,7 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const SERIF = '"Iowan Old Style","Palatino Linotype",Georgia,serif';
+export const SERIF = '"Palatino","Palatino Linotype",Georgia,serif';
 
 export const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false, moved: false };
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; });
@@ -57,7 +57,7 @@ export function loopWhileVisible(el, fn) {
   let on = false, prev = performance.now();
   new IntersectionObserver(es => { on = es[0].isIntersecting; }, { threshold: 0 }).observe(el);
   const tick = now => {
-    const dt = Math.min(.05, (now - prev) / 1000); prev = now;
+    const dt = Math.max(0, Math.min(.05, (now - prev) / 1000)); prev = now;
     if (on) fn(dt, now / 1000);
     requestAnimationFrame(tick);
   };
