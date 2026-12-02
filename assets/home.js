@@ -123,7 +123,7 @@ function tick(c) {
       const dx = gx - w / 2, dy = gy - h / 2, f = Math.min((w / 2 - l.wFar / 2 - 12) / Math.abs(dx || 1), (dy < 0 ? h / 2 - 30 : h / 2 - 76) / Math.abs(dy || 1));
       l.el.style.setProperty('--a', Math.atan2(dy, dx).toFixed(2) + 'rad');
       l.el.style.transform = `translate(${w / 2 + dx * f - l.wFar / 2}px,${h / 2 + dy * f - 15}px)`;
-    } else l.el.style.transform = `translate(${gx - l.wNear / 2}px,${Math.min(gy + l.g.R * z * .82 + 8, h - 52)}px)`;
+    } else l.el.style.transform = `translate(${gx - l.wNear / 2}px,${Math.min(gy + l.g.ext * z + 10, h - 52)}px)`;
   }
   pick(); placeCard();
 }

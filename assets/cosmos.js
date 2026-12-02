@@ -19,8 +19,9 @@ export function build(fields, w, h, narrow, lite) {
   const rr = (a, b) => a + (b - a) * rnd(), gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
   const k = narrow ? w / 390 : Math.min(w / 1440, h / 900);
   const order = fields.map((_, i) => i).sort((a, b) => fields[b].list.length - fields[a].list.length);
-  const nMax = Math.max(1, ...fields.map(f => f.list.length)), Rmax = Math.min(w, h) * (narrow ? .42 : .36), PX = w * .82, PY = h * .82;
-  // Xếp theo vòng lục giác quanh tâm: lĩnh vực nhiều bài nhất ở giữa, hai thiên hà cạnh nhau cách nhau gần một màn hình.
+  const nMax = Math.max(1, ...fields.map(f => f.list.length)), Rmax = Math.min(Math.max(w, h) * .36, Math.min(w, h) * .68), PX = w * 1.04, PY = h * 1.04;
+  // Xếp theo vòng lục giác quanh tâm: lĩnh vực nhiều bài nhất ở giữa, hai thiên hà cạnh nhau cách nhau một màn hình.
+  // Đĩa thiên hà nằm theo chiều dài của màn hình (ngang trên máy tính, dọc trên điện thoại) để phủ gần kín khung nhìn.
   const cells = [[0, 0]];
   for (let ring = 1; cells.length < fields.length; ring++) {
     let q = ring, r = 0;
@@ -29,7 +30,9 @@ export function build(fields, w, h, narrow, lite) {
   const gal = [], bounds = { x0: 0, x1: 0, y0: 0, y1: 0 };
   order.forEach((fi, rank) => {
     const f = fields[fi], n = f.list.length, R = n ? Rmax * (.5 + .5 * Math.sqrt(n / nMax)) : Rmax * .34, [cq, cr] = cells[rank];
-    const g = { fi, hue: f.hue, R, x: (cq + cr / 2) * PX, y: cr * PY, tilt: rr(.5, .88), pa: rr(-.6, .6), spin: rnd() < .5 ? -1 : 1, rot0: rnd() * TAU, dust: [], stars: [], links: [] };
+    const g = { fi, hue: f.hue, R, x: (cq + cr / 2) * PX, y: cr * PY, tilt: rr(.56, .78), pa: (narrow ? Math.PI / 2 : 0) + rr(-.3, .3), spin: rnd() < .5 ? -1 : 1, rot0: rnd() * TAU,
+      dust: [], minor: [], stars: [], links: [] };
+    g.ext = R * Math.hypot(g.tilt * Math.cos(g.pa), Math.sin(g.pa));
     bounds.x0 = Math.min(bounds.x0, g.x - R * 1.2); bounds.x1 = Math.max(bounds.x1, g.x + R * 1.2);
     bounds.y0 = Math.min(bounds.y0, g.y - R * 1.2); bounds.y1 = Math.max(bounds.y1, g.y + R * 1.2);
     // Nhóm màu của lĩnh vực: năm sắc quanh màu chủ, từ đậm tới gần trắng.
@@ -37,11 +40,15 @@ export function build(fields, w, h, narrow, lite) {
     // Bụi sao: hai nhánh xoắn và một lõi dày. Lĩnh vực chưa có bài chỉ là một đám tinh vân nhỏ chưa thành hình.
     const nD = Math.round((lite ? 240 : 400) * Math.pow(R / (100 * k), 1.35));
     for (let i = 0; i < nD; i++) {
-      const core = rnd() < .2, q = core ? .24 * Math.pow(rnd(), 1.4) : Math.pow(rnd(), .62);
-      const th = core || !n ? rnd() * TAU : (rnd() * 2 | 0) * Math.PI + q * 3.5 + gauss() * (.26 + .45 * (1 - q));
-      g.dust.push({ r: R * q * 1.08, th, sz: rr(.6, 2) * (lite ? 1.15 : 1), al: rr(.16, .75) * (1 - q * .4), sh: rnd() * 5 | 0, ph: rnd() * TAU, dx: 0, dy: 0, vx: 0, vy: 0 });
+      const core = rnd() < .16, haze = !core && rnd() < .28, q = core ? .24 * Math.pow(rnd(), 1.4) : Math.pow(rnd(), haze ? .5 : .62) * (haze ? 1.12 : 1);
+      const th = core || haze || !n ? rnd() * TAU : (rnd() * 2 | 0) * Math.PI + q * 3.5 + gauss() * (.26 + .45 * (1 - q));
+      g.dust.push({ r: R * q * 1.08, th, sz: rr(.6, 2) * (lite ? 1.15 : 1), al: rr(.16, .75) * (1 - q * .4) * (haze ? .55 : 1), sh: rnd() * 5 | 0, ph: rnd() * TAU, dx: 0, dy: 0, vx: 0, vy: 0 });
     }
     g.dust.sort((a, b) => a.sh - b.sh);
+    // Sao phụ: những ngôi sao nhỏ, mờ rải khắp đĩa và ra ngoài mép, không ứng với bài viết nào, chỉ để bầu trời đầy đặn.
+    for (let i = Math.round((lite ? 34 : 80) * R / Rmax) + 14; i > 0; i--)
+      g.minor.push({ r: R * Math.sqrt(rnd()) * 1.3, th: rnd() * TAU, sz: rr(1.1, 2.3), al: rr(.3, .75), sh: 1 + (rnd() * 4 | 0), ph: rnd() * TAU, cross: rnd() < .45 });
+    g.minor.sort((a, b) => a.sh - b.sh);
     // Sao bài viết: rải dọc hai nhánh xoắn, từ gần lõi ra mép, không đứng sát nhau.
     const loc = s => [Math.cos(s.th) * s.r, Math.sin(s.th) * s.r * g.tilt], gap = Math.max(24 * k, R * .09);
     f.list.forEach((c, i) => {
@@ -64,9 +71,14 @@ export function build(fields, w, h, narrow, lite) {
     gal.push(g);
   });
   const cols = ['#ffffff', '#cdd9ff', '#ffe9c9'];
-  const bg = Array.from({ length: lite ? 240 : 560 }, () => { const z = rr(.15, 1); return { x: rnd() * w, y: rnd() * h, z, sz: z * 1.3 + .35, ph: rnd() * TAU, col: cols[rnd() * 3 | 0] }; })
+  const bg = Array.from({ length: lite ? 320 : 760 }, () => { const z = rr(.15, 1); return { x: rnd() * w, y: rnd() * h, z, sz: z * 1.3 + .35, ph: rnd() * TAU, col: cols[rnd() * 3 | 0] }; })
     .sort((a, b) => a.col < b.col ? -1 : 1);
-  return { gal, bg, bounds };
+  // Khoảng không giữa các thiên hà: sao lẻ trôi theo vũ trụ và vài đám tinh vân mờ mang màu của các lĩnh vực.
+  const bw = bounds.x1 - bounds.x0 + w, bh = bounds.y1 - bounds.y0 + h, at = () => [bounds.x0 - w / 2 + rnd() * bw, bounds.y0 - h / 2 + rnd() * bh];
+  const far = Array.from({ length: Math.round((lite ? 26 : 46) * bw * bh / (w * h)) }, () => { const [x, y] = at(); return { x, y, sz: rr(.9, 2.2), al: rr(.25, .8), ph: rnd() * TAU, col: cols[rnd() * 3 | 0], cross: rnd() < .3 }; })
+    .sort((a, b) => a.col < b.col ? -1 : 1);
+  const neb = Array.from({ length: Math.round(1.6 * bw * bh / (w * h)) }, () => { const [x, y] = at(); return { x, y, r: rr(.3, .62) * Math.max(w, h), hue: fields[rnd() * fields.length | 0].hue, al: rr(.05, .1) }; });
+  return { gal, bg, far, neb, bounds };
 }
 
 // S: { t, T, dt, w, h, cam { x, y, z } (tâm nhìn và độ phóng), m (chuột), focus (lĩnh vực đang nổi), near (thiên hà dưới con trỏ), calm, touch, fruit, trail, shoot, ripples }
@@ -82,6 +94,19 @@ export function render(c, U, S) {
     c.fillRect((((b.x - camX * b.z * .12) % w + w) % w - w / 2) * zs + w / 2, (((b.y - camY * b.z * .12) % h + h) % h - h / 2) * zs + h / 2, b.sz, b.sz);
   }
   c.globalCompositeOperation = 'lighter';
+  for (const n of U.neb) {
+    const x = (n.x - camX) * z + w / 2, y = (n.y - camY) * z + h / 2, r = n.r * z;
+    if (x < -r || x > w + r || y < -r || y > h + r) continue;
+    c.globalAlpha = n.al * e; c.drawImage(glow(n.hue, 60), x - r, y - r * .7, r * 2, r * 1.4);
+  }
+  last = '';
+  for (const f of U.far) {
+    const x = (f.x - camX) * z + w / 2, y = (f.y - camY) * z + h / 2;
+    if (x < -8 || x > w + 8 || y < -8 || y > h + 8) continue;
+    if (f.col !== last) c.fillStyle = last = f.col;
+    c.globalAlpha = f.al * e * (calm ? 1 : .7 + .3 * Math.sin(t * 1.3 + f.ph));
+    speck(c, x, y, f.sz * zk, f.cross);
+  }
   for (const g of U.gal) {
     const gx = (g.x - camX) * z + w / 2, gy = (g.y - camY) * z + h / 2, R = g.R * z;
     if (gx < -R * 1.7 || gx > w + R * 1.7 || gy < -R * 1.7 || gy > h + R * 1.7) { for (const s of g.stars) s.x = undefined; continue; }
@@ -107,6 +132,13 @@ export function render(c, U, S) {
       if (d.sh !== sh) c.fillStyle = g.shades[sh = d.sh];
       c.globalAlpha = d.al * dim * e * (calm ? 1 : .7 + .3 * Math.sin(t * 1.6 + d.ph));
       c.fillRect(x, y, d.sz * zk, d.sz * zk);
+    }
+    sh = -1;
+    for (const d of g.minor) {
+      const a = d.th + rot, lx = Math.cos(a) * d.r * e * z, ly = Math.sin(a) * d.r * e * z * g.tilt;
+      if (d.sh !== sh) c.fillStyle = g.shades[sh = d.sh];
+      c.globalAlpha = d.al * dim * e * (calm ? 1 : .72 + .28 * Math.sin(t * 1.9 + d.ph));
+      speck(c, gx + lx * cp - ly * sp, gy + lx * sp + ly * cp, d.sz * zk, d.cross);
     }
     for (const s of g.stars) {
       const a = s.th + rot, lx = Math.cos(a) * s.r * e * z, ly = Math.sin(a) * s.r * e * z * g.tilt;
@@ -134,6 +166,12 @@ export function render(c, U, S) {
   }
   S.trail = S.trail.filter(p => p.life > 0); S.shoot = S.shoot.filter(p => p.life > 0); S.ripples = S.ripples.filter(p => p.life > 0);
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+}
+
+// Một đốm sao nhỏ không ứng với bài viết nào; cross = có thêm tia chữ thập mảnh.
+function speck(c, x, y, sz, cross) {
+  c.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+  if (cross) { const L = sz * 2.4; c.fillRect(x - L, y - .35, L * 2, .7); c.fillRect(x - .35, y - L, .7, L * 2); }
 }
 
 // Một ngôi sao bài viết: quầng màu, tia chữ thập, lõi trắng. To nhỏ theo độ nổi bật của bài (weight 1 tới 5, đủ vote thì là 5);
