@@ -22,7 +22,7 @@ const F = setupCanvas(cv, layout);
 
 function layout(o) {
   narrow = o.w < 700; S.w = o.w; S.h = o.h;
-  U = build(fields, o.w, o.h, narrow, narrow || touch);
+  U = build(fields, o.w, o.h, narrow, narrow || touch, LINKS);
   stars = U.gal.flatMap(g => g.stars.map(s => Object.assign(s, { g, kin: [] })));
   const bySlug = Object.fromEntries(stars.map(s => [s.c.slug, s]));
   for (const [a, b] of LINKS) if (bySlug[a] && bySlug[b]) { bySlug[a].kin.push(bySlug[b]); bySlug[b].kin.push(bySlug[a]); }

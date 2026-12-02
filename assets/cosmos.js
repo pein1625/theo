@@ -12,8 +12,8 @@ export function glow(h, s = 95) {
   return glows[key] = cv;
 }
 
-// fields: [{ hue, list }]. Trả về các thiên hà (toạ độ thế giới, tâm là thiên hà lớn nhất), sao nền và khung bao của cả vũ trụ.
-export function build(fields, w, h, narrow, lite) {
+// fields: [{ hue, list }], links: các cặp slug bài liên quan. Trả về các thiên hà (toạ độ thế giới, tâm là thiên hà lớn nhất), sao nền và khung bao của cả vũ trụ.
+export function build(fields, w, h, narrow, lite, links = []) {
   let seed = 23;
   const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const rr = (a, b) => a + (b - a) * rnd(), gauss = () => (rnd() + rnd() + rnd() - 1.5) / 1.5;
@@ -63,6 +63,37 @@ export function build(fields, w, h, narrow, lite) {
       }
       g.stars.push(s);
     });
+    // Bài liên quan đứng gần nhau: đổi chỗ các sao trên nhánh xoắn cho tới khi tổng độ dài đường nối ngắn nhất,
+    // rồi kéo nhẹ mỗi sao về phía các bài liên quan với nó, vẫn giữ khoảng cách tối thiểu giữa hai sao.
+    const idx = Object.fromEntries(g.stars.map((s, i) => [s.c.slug, i]));
+    const E = links.filter(([a, b]) => a in idx && b in idx).map(([a, b]) => [idx[a], idx[b]]);
+    if (E.length) {
+      const slot = g.stars.map(s => [Math.cos(s.th) * s.r, Math.sin(s.th) * s.r]), at = slot.map((_, i) => i);
+      const cost = () => E.reduce((sum, [a, b]) => sum + Math.hypot(slot[at[a]][0] - slot[at[b]][0], slot[at[a]][1] - slot[at[b]][1]), 0);
+      let best = cost();
+      for (let pass = 0, better = true; better && pass < 12; pass++) {
+        better = false;
+        for (let i = 0; i < at.length; i++) for (let j = i + 1; j < at.length; j++) {
+          [at[i], at[j]] = [at[j], at[i]];
+          const c2 = cost();
+          if (c2 < best - 1e-6) { best = c2; better = true; } else [at[i], at[j]] = [at[j], at[i]];
+        }
+      }
+      const P = at.map(k => [...slot[k]]), kin = P.map(() => []), min = gap * 1.25 / g.tilt;
+      for (const [a, b] of E) { kin[a].push(b); kin[b].push(a); }
+      for (let it = 0; it < 8; it++) {
+        P.forEach((p, i) => {
+          if (!kin[i].length) return;
+          p[0] += (kin[i].reduce((sum, j) => sum + P[j][0], 0) / kin[i].length - p[0]) * .08;
+          p[1] += (kin[i].reduce((sum, j) => sum + P[j][1], 0) / kin[i].length - p[1]) * .08;
+        });
+        for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+          const dx = P[j][0] - P[i][0], dy = P[j][1] - P[i][1], d = Math.hypot(dx, dy) || 1;
+          if (d < min) { const push = (min - d) / 2 / d; P[i][0] -= dx * push; P[i][1] -= dy * push; P[j][0] += dx * push; P[j][1] += dy * push; }
+        }
+      }
+      g.stars.forEach((s, i) => { s.r = clamp(Math.hypot(P[i][0], P[i][1]), R * .14, R); s.th = Math.atan2(P[i][1], P[i][0]); });
+    }
     gal.push(g);
   });
   const cols = ['#ffffff', '#cdd9ff', '#ffe9c9'];
