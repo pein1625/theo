@@ -7,13 +7,32 @@
 <meta name="description" content="Sổ tay kiến thức đời sống: mỗi lĩnh vực là một thiên hà, mỗi bài viết là một ngôi sao.">
 <link rel="stylesheet" href="assets/base.css">
 <style>
-  html, body { background: #08080c; overflow-x: hidden; }
-  #sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
-  #space { height: 100vh; }
+  html, body { height: 100%; background: #08080c; overflow: hidden; overscroll-behavior: none; }
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Trang chủ thay con trỏ chung bằng một con tàu nhỏ: mũi quay theo hướng bay, đuôi phụt lửa theo tốc độ. */
+  .st-dot, .st-ring { display: none; }
+  #ship { position: fixed; left: 0; top: 0; z-index: 100; width: 40px; height: 40px; pointer-events: none; opacity: 0; transition: opacity .4s;
+    filter: drop-shadow(0 0 6px rgba(120,190,255,.55)); will-change: transform; }
+  #ship.on { opacity: 1; }
+  #ship svg { display: block; overflow: visible; }
+  #ship .flame { transform-origin: -8px 0; transform: scaleX(var(--t, .4)); }
+  #ship::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.7); opacity: 0; scale: .6; transition: opacity .25s, scale .25s; }
+  #ship.lock::after { opacity: 1; scale: 1; animation: lock 6s linear infinite; }
+  @keyframes lock { to { rotate: 360deg; } }
+  @media (pointer: coarse) { #ship, #zin, #zout { display: none; } }
+  #zoom { position: fixed; z-index: 6; right: clamp(14px, 3vw, 36px); bottom: clamp(12px, 3vh, 28px); display: flex; gap: 6px; }
+  #zoom button { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); color: var(--ink);
+    font: 17px/1 var(--sans); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: border-color .3s, background .3s; }
+  #zoom button:hover, #zoom button:focus-visible { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.1); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .fl { position: fixed; z-index: 4; left: 0; top: 0; pointer-events: none; text-align: center; white-space: nowrap; color: hsl(var(--h) 80% 74%);
+  .fl { position: fixed; z-index: 4; left: 0; top: 0; background: none; border: 0; padding: 6px 10px; text-align: center; white-space: nowrap; color: hsl(var(--h) 80% 74%);
     font: 500 11px var(--sans); letter-spacing: .24em; text-transform: uppercase; opacity: 0; transition: opacity 1.6s; }
   .fl.on { opacity: .9; }
+  .fl:hover, .fl:focus-visible { color: hsl(var(--h) 95% 84%); }
+  .fl i { display: none; font-style: normal; margin-right: 8px; rotate: var(--a, 0rad); }
+  .fl.far { background: rgba(10,10,16,.6); border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .fl.far i { display: inline-block; }
+  .fl.far small { display: none; }
   .fl small { display: block; font: italic 13px var(--serif); letter-spacing: 0; text-transform: none; color: rgba(239,230,216,.5); }
   .hint { position: fixed; z-index: 5; left: clamp(16px, 3vw, 40px); bottom: clamp(12px, 3vh, 28px); margin: 0; color: var(--muted);
     font-size: 13px; letter-spacing: .08em; pointer-events: none; transition: opacity 1.2s; }
@@ -30,19 +49,27 @@
   #card .v { color: var(--muted); }
   @media (max-width: 700px) {
     #card { left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; transform: none !important; }
-    .hint { font-size: 12px; left: 0; right: 0; text-align: center; }
+    .hint { font-size: 11px; left: 14px; right: 62px; bottom: 22px; letter-spacing: .04em; }
   }
 </style>
 </head>
 <body data-back="off">
 <canvas id="sky" aria-hidden="true"></canvas>
-<div id="space"></div>
 <h1 class="sr">Sổ tay</h1>
 <nav class="sr" id="list" aria-label="Tất cả bài viết"></nav>
-<div id="labels" aria-hidden="true"></div>
+<div id="labels"></div>
 <a id="card" href="./" tabindex="-1" aria-hidden="true"><span class="f"></span><span class="t"></span><span class="e"></span><span class="b"></span>
   <span class="go"><span>Đọc →</span><span class="v"></span></span></a>
-<p class="hint" id="hint" aria-hidden="true">Rê chuột để khuấy bụi sao · bấm vào một ngôi sao để đọc</p>
+<p class="hint" id="hint" aria-hidden="true">Lái tàu tới mép màn hình để bay sang thiên hà khác · lăn chuột để phóng to, thu nhỏ · bấm vào sao để đọc</p>
+<div id="zoom"><button id="zout" aria-label="Thu nhỏ">−</button><button id="zin" aria-label="Phóng to">+</button><button id="zfit" aria-label="Xem toàn cảnh vũ trụ">◎</button></div>
+<div id="ship" aria-hidden="true"><svg viewBox="-20 -20 40 40" width="40" height="40">
+  <defs><linearGradient id="fl" x1="1" x2="0"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#7fd0ff"/><stop offset="1" stop-color="#3a7bff" stop-opacity="0"/></linearGradient></defs>
+  <path class="flame" d="M-8 -2.6 L-22 0 L-8 2.6 Z" fill="url(#fl)"/>
+  <path d="M-3 -4 L-10 -11 L-12.5 -10 L-8.5 -3.5 Z M-3 4 L-10 11 L-12.5 10 L-8.5 3.5 Z" fill="#9fb0c9"/>
+  <path d="M14 0 C8 -4.2 0 -5 -8 -4.2 L-10 0 L-8 4.2 C0 5 8 4.2 14 0 Z" fill="#eef2f8"/>
+  <path d="M-8 -4.2 L-10 0 L-8 4.2 L-5.5 4.3 L-5.5 -4.3 Z" fill="#ff8a4c"/>
+  <ellipse cx="4.5" cy="0" rx="3.4" ry="1.9" fill="#3fb4ff"/>
+</svg></div>
 <script type="module" src="assets/home.js"></script>
 </body>
 </html>
