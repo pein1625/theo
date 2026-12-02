@@ -50,3 +50,10 @@ a { color: inherit; }
   transition: color .4s, letter-spacing .6s cubic-bezier(.2,.7,.2,1); }
 .st-next-b { color: var(--muted); }
 .st-next:hover .st-next-t { color: var(--accent); letter-spacing: .01em; }
+
+/* Trang tóm tắt: khái niệm mới có chữ, chưa có phần tương tác riêng. */
+.st-simple { max-width: 760px; margin: 0 auto; padding: 22vh 24px 12vh; }
+.st-simple p { color: #d8cdbd; }
+.st-simple h2 { font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 40px 0 8px; }
+.st-simple .st-lead { font-family: var(--serif); font-size: clamp(22px, 2.8vw, 32px); line-height: 1.35; color: var(--ink); margin: 28px 0; }
+.st-simple .st-note { margin-top: 48px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); color: var(--muted); font-size: 14px; }
