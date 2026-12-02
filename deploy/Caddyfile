@@ -1,0 +1,16 @@
+:80 {
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# File không gắn hash và site đổi thường xuyên: trình duyệt luôn hỏi lại (ETag → 304).
+		Cache-Control "no-cache"
+	}
+
+	# Cả repo được mount vào /srv: chỉ index.html, assets/ và c/ là site, phần còn lại trả 404.
+	@private path */.* /tools /tools/* /deploy /deploy/* /node_modules /node_modules/* /docker-compose.yml /BRIEF.md /README.md /package.json /package-lock.json
+	respond @private 404
+
+	file_server
+}

@@ -1,0 +1,14 @@
+services:
+  web:
+    image: caddy:2
+    container_name: theo-web
+    restart: unless-stopped
+    volumes:
+      - .:/srv:ro
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [edge]
+
+networks:
+  edge:
+    external: true
+    name: omniroute_default
