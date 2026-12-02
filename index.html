@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay · kiến thức đời sống, kể bằng chuyển động</title>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  #bg { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  .blob { position: fixed; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%;
+    pointer-events: none; z-index: 1; filter: blur(80px); opacity: .32; transition: background 1s; mix-blend-mode: screen; }
+  .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(260px, 30%) 1fr; min-height: 100vh; }
+  aside { position: sticky; top: 0; height: 100vh; padding: 8vh 3vw 6vh 5vw; display: flex; flex-direction: column; }
+  .mark { font-family: var(--serif); font-size: clamp(64px, 8vw, 128px); line-height: .9; margin: 0; letter-spacing: -.02em; }
+  .mark i { color: var(--accent); font-style: normal; }
+  .tag { color: var(--muted); margin: 18px 0 0; max-width: 300px; font-size: 15px; }
+  nav.fields { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+  nav.fields button { all: unset; display: flex; align-items: baseline; gap: 10px; font-size: 15px; color: var(--muted);
+    padding: 3px 0; transition: color .3s, transform .3s; }
+  nav.fields button .n { font-size: 11px; font-variant-numeric: tabular-nums; opacity: .7; }
+  nav.fields button .bar { width: 0; height: 1px; background: var(--accent); transition: width .4s; align-self: center; }
+  nav.fields button.on { color: var(--ink); }
+  nav.fields button.on .bar, nav.fields button:hover .bar { width: 22px; }
+  nav.fields button.soon { opacity: .45; }
+  nav.fields button:hover { color: var(--ink); }
+
+  main { padding: 8vh 5vw 20vh 2vw; }
+  .group { margin-bottom: 8vh; }
+  .ghead { display: flex; align-items: baseline; gap: 14px; margin: 0 0 2vh; }
+  .ghead .st-field { font-size: 11px; }
+  .ghead .line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,.14), transparent); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li a { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); align-items: baseline; text-decoration: none; padding: 1.1vh 0;
+    border-top: 1px solid rgba(255,255,255,.06); transition: opacity .4s; }
+  li .num { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .1em; transition: color .3s; }
+  li .t { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 50px); line-height: 1.1; display: inline-block;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1), color .3s;
+    background: linear-gradient(90deg, var(--hc, var(--accent)) 0 50%, var(--ink) 50% 100%); background-size: 200% 100%;
+    background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent;
+    transition: transform .6s cubic-bezier(.2,.7,.2,1), background-position .6s cubic-bezier(.2,.7,.2,1); }
+  li .en { font-size: 12px; color: var(--muted); letter-spacing: .08em; margin-left: 32px; opacity: 0; transition: opacity .4s; white-space: nowrap; }
+  li .b { grid-column: 2; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); color: #cfc3b2; font-size: 15px; }
+  li .b > span { overflow: hidden; }
+  ol:hover li a { opacity: .35; }
+  ol:hover li a:hover, li a:focus-visible { opacity: 1; }
+  li a:hover .t, li a:focus-visible .t { transform: translateX(18px); background-position: 0 0; }
+  li a:hover .num { color: var(--accent); }
+  li a:hover .en { opacity: 1; }
+  li a:hover .b, li a:focus-visible .b { grid-template-rows: 1fr; }
+  li a:hover .b > span { padding: 6px 0 4px 18px; }
+  .soon-card { color: var(--muted); font-size: 15px; padding: 2vh 0; border-top: 1px solid rgba(255,255,255,.06); }
+
+  li { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+  li.in { opacity: 1; transform: none; }
+
+  @media (max-width: 820px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); }
+    aside { position: relative; height: auto; padding: 10vh 6vw 4vh; }
+    nav.fields { flex-direction: row; overflow-x: auto; gap: 18px; margin-top: 5vh; padding-bottom: 6px; }
+    nav.fields button { white-space: nowrap; }
+    main { padding: 0 6vw 16vh; }
+    li .en { display: none; }
+    li .b { grid-template-rows: 1fr; }
+    li .b > span { padding: 2px 0 6px; font-size: 14px; }
+    ol:hover li a { opacity: 1; }
+  }
+</style>
+</head>
+<body data-back="off">
+<canvas id="bg"></canvas>
+<div class="blob" id="blob"></div>
+<div class="wrap">
+  <aside>
+    <h1 class="mark">Sổ<br>tay<i>.</i></h1>
+    <p class="tag">Kiến thức đời sống, kể bằng chuyển động. Mỗi khái niệm là một trải nghiệm nhỏ để chạm vào.</p>
+    <nav class="fields" id="fields"></nav>
+  </aside>
+  <main id="list"></main>
+</div>
+
+<script type="module">
+import { setupCanvas, mouse, loopWhileVisible, reducedMotion } from './assets/base.js';
+import { FIELDS, CONCEPTS } from './assets/concepts.js';
+
+const list = document.getElementById('list'), nav = document.getElementById('fields'), blob = document.getElementById('blob');
+let filter = 'all', hue = 18, targetHue = 18;
+
+function render() {
+  const groups = FIELDS.filter(f => filter === 'all' || f.id === filter);
+  let n = 0;
+  list.innerHTML = groups.map(f => {
+    const items = CONCEPTS.filter(c => c.field === f.id);
+    const body = items.length
+      ? `<ol>${items.map(c => `<li><a href="c/${c.slug}/" data-hue="${f.hue}" style="--hc:hsl(${f.hue} 90% 66%)">
+          <span class="num">${String(++n).padStart(2, '0')}</span>
+          <span><span class="t">${c.title}</span><span class="en">${c.en}</span></span>
+          <span class="b"><span>${c.blurb}</span></span></a></li>`).join('')}</ol>`
+      : `<div class="soon-card">Đang sưu tầm…</div>`;
+    return `<section class="group"><div class="ghead"><span class="st-field">${f.name}</span><span class="line"></span></div>${body}</section>`;
+  }).join('');
+  const lis = [...list.querySelectorAll('li')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.style.transitionDelay = (lis.indexOf(e.target) % 8) * 50 + 'ms'; e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .1 });
+  lis.forEach(li => io.observe(li));
+  list.querySelectorAll('a').forEach(a => a.addEventListener('pointerenter', () => { targetHue = +a.dataset.hue; }));
+}
+
+const total = CONCEPTS.length;
+nav.innerHTML = `<button data-f="all" class="on"><span class="bar"></span>Tất cả <span class="n">${total}</span></button>` +
+  FIELDS.map(f => {
+    const k = CONCEPTS.filter(c => c.field === f.id).length;
+    return `<button data-f="${f.id}" data-hue="${f.hue}" class="${k ? '' : 'soon'}"><span class="bar"></span>${f.name} <span class="n">${k || 'sắp có'}</span></button>`;
+  }).join('');
+nav.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  nav.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  if (b.dataset.hue) targetHue = +b.dataset.hue;
+  render();
+  scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+});
+render();
+
+// Nền: dòng hạt trôi theo trường lực, đổi màu theo lĩnh vực đang trỏ, bị con trỏ khuấy.
+const bg = document.getElementById('bg');
+const B = setupCanvas(bg);
+const P = Array.from({ length: innerWidth < 700 ? 300 : 700 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, life: Math.random() * 200 }));
+let bx = mouse.x, by = mouse.y;
+loopWhileVisible(document.body, (dt, t) => {
+  const c = B.ctx, w = B.w, h = B.h;
+  hue += ((targetHue - hue + 540) % 360 - 180) * .04;
+  bx += (mouse.x - bx) * .06; by += (mouse.y - by) * .06;
+  blob.style.transform = `translate(${bx}px,${by}px)`;
+  blob.style.background = `radial-gradient(circle, hsl(${hue} 90% 60%), transparent 65%)`;
+  c.fillStyle = 'rgba(11,10,9,.16)'; c.fillRect(0, 0, w, h);
+  c.fillStyle = `hsla(${hue},85%,68%,.35)`;
+  for (const p of P) {
+    const a = Math.sin(p.x * .0021 + t * .15) * 2.2 + Math.cos(p.y * .0027 - t * .11) * 2.2;
+    let vx = Math.cos(a) * .6, vy = Math.sin(a) * .6;
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+    if (d2 < 22000) { const f = (1 - d2 / 22000) * 2.4; vx += -dy / 150 * f; vy += dx / 150 * f; }
+    p.x += vx; p.y += vy; p.life -= 1;
+    if (p.life < 0 || p.x < 0 || p.x > w || p.y < 0 || p.y > h) { p.x = Math.random() * w; p.y = Math.random() * h; p.life = 120 + Math.random() * 200; }
+    c.fillRect(p.x, p.y, 1.2, 1.2);
+  }
+});
+</script>
+</body>
+</html>
