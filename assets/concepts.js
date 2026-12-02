@@ -9,6 +9,9 @@ export const FIELDS = [
   { id: 'qua-tang', name: 'Quà tặng', hue: 350 },
 ];
 
+// Bài có từ FRUIT_VOTES vote trở lên mọc thành quả trên cây ở trang chủ. Trường votes không bắt buộc, mặc định 0.
+export const FRUIT_VOTES = 50;
+
 export const CONCEPTS = [
   { slug: 'hieu-ung-con-lua', field: 'tam-ly', title: 'Hiệu ứng con lừa', en: "Buridan's Ass",
     blurb: 'Đứng giữa hai lựa chọn ngang nhau, chần chừ quá lâu còn tệ hơn chọn sai.' },

@@ -76,7 +76,9 @@ export function splitWords(root = document) {
   root.querySelectorAll('[data-split], [data-reveal]').forEach(el => io.observe(el));
 }
 
-let ring;
+let ring, navigateImpl = href => { location.href = href; };
+// Chuyển trang có hiệu ứng loang màu từ điểm (x, y), dùng khi điều hướng không qua thẻ <a>.
+export function navigate(href, x = innerWidth / 2, y = innerHeight / 2) { navigateImpl(href, x, y); }
 export function cursorHover(on) { ring && ring.classList.toggle('big', !!on); }
 
 function chrome() {
@@ -114,15 +116,19 @@ function chrome() {
       wipe.style.clipPath = `circle(0 at ${x}px ${y}px)`;
     }));
   }
+  navigateImpl = (href, x, y) => {
+    if (reducedMotion) { location.href = href; return; }
+    sessionStorage.setItem('st-wipe', JSON.stringify([x, y]));
+    wipe.style.transition = 'clip-path .55s cubic-bezier(.7,0,.2,1)';
+    wipe.style.clipPath = `circle(0 at ${x}px ${y}px)`;
+    requestAnimationFrame(() => { wipe.style.clipPath = `circle(150% at ${x}px ${y}px)`; });
+    setTimeout(() => { location.href = href; }, 560);
+  };
   b.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (!a || a.target || e.metaKey || e.ctrlKey || a.origin !== location.origin || a.hash || reducedMotion) return;
     e.preventDefault();
-    sessionStorage.setItem('st-wipe', JSON.stringify([e.clientX, e.clientY]));
-    wipe.style.transition = 'clip-path .55s cubic-bezier(.7,0,.2,1)';
-    wipe.style.clipPath = `circle(0 at ${e.clientX}px ${e.clientY}px)`;
-    requestAnimationFrame(() => { wipe.style.clipPath = `circle(150% at ${e.clientX}px ${e.clientY}px)`; });
-    setTimeout(() => { location.href = a.href; }, 560);
+    navigateImpl(a.href, e.clientX, e.clientY);
   });
   addEventListener('pageshow', e => { if (e.persisted) { wipe.style.transition = 'none'; wipe.style.clipPath = 'circle(0 at 50% 50%)'; } });
   if (location.pathname.includes('/c/')) nextLink(b);
