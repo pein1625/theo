@@ -87,3 +87,27 @@ export function tournamentInsights(T) {
   items.push(['🔬', 'Đừng kết luận quá tay', `Đây chỉ là một lần mô phỏng (seed ${cfg.seed}, ${T.ids.length} người chơi, ${cfg.rounds} lượt/trận, khởi đầu ${cfg.startScore} điểm). Chiến lược dẫn đầu ở đây chưa chắc tốt nhất trong mọi môi trường: đổi seed, đổi đối thủ hay số lượt, thứ hạng có thể đảo.`]);
   return items;
 }
+
+// Tổng hợp sau mỗi vòng: ai dẫn đầu, ai bị loại trong vòng, mức hợp tác so với vòng trước.
+export function cycleInsight(T, c) {
+  const nm = T.label, rank = T.ranking(), cfg = T.config;
+  const ms = T.schedule.filter(m => m.cycle === c);
+  const coopRate = k => {
+    let cc = 0, all = 0;
+    for (const m of T.schedule) if (m.cycle === k) for (const r of m.rounds) { all++; if (r.a === C && r.b === C) cc++; }
+    return all ? cc / all : null;
+  };
+  const out = T.eliminations.filter(e => T.schedule[e.matchNo - 1].cycle === c);
+  const alive = rank.filter(p => p.alive).length;
+  const parts = [`Vòng ${c}: ${nm(rank[0].id)} dẫn đầu với ${rank[0].score} điểm, còn ${alive}/${T.ids.length} người sống.`];
+  parts.push(out.length ? `Bị loại trong vòng: ${out.map(e => nm(e.id)).join(', ')}.` : 'Chưa ai bị loại trong vòng này.');
+  const now = coopRate(c), prev = c > 1 ? coopRate(c - 1) : null;
+  if (now != null) {
+    const pct = Math.round(now * 100);
+    parts.push(prev == null || Math.abs(now - prev) < .02 ? `Hợp tác đôi bên ở ${pct}% số lượt.` : `Hợp tác đôi bên ${now > prev ? 'tăng' : 'giảm'} từ ${Math.round(prev * 100)}% còn ${pct}% so với vòng trước.`);
+  }
+  const done = ms.filter(m => m.status === 'done').length;
+  if (done < ms.length) parts.push(`${ms.length - done} trận bị huỷ vì có người đã bị loại.`);
+  if (c < cfg.cycles && alive > 1) parts.push(`Điểm cộng dồn sang vòng ${c + 1}.`);
+  return parts.join(' ');
+}

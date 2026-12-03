@@ -4,7 +4,7 @@ import { markDone, nextLevel, HUB } from '../../../assets/game/game.js';
 import { C, D, PAYOFF } from './payoff.js';
 import { STRATEGIES, byId } from './strategies/index.js';
 import { createTournament, LIMITS } from './engine.js';
-import { matchInsight, tournamentInsights, fmt } from './insights.js';
+import { matchInsight, tournamentInsights, cycleInsight, fmt } from './insights.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -23,7 +23,8 @@ const randomSeed = () => String(Math.floor(Math.random() * 9000) + 1000);
 const urlSeed = new URLSearchParams(location.search).get('seed');
 $('cSeed').value = urlSeed || randomSeed();
 // ?n=1,0,2,… = số người chơi từng chiến lược theo thứ tự STRATEGIES.
-const urlN = new URLSearchParams(location.search).get('n');
+const urlN = new URLSearchParams(location.search).get('n'), urlV = +new URLSearchParams(location.search).get('v');
+if (urlV) $('cCycles').value = urlV;
 if (urlN) urlN.split(',').forEach((v, i) => { if (STRATEGIES[i]) counts[STRATEGIES[i].id] = Math.max(0, Math.min(LIMITS.perRole, Math.floor(+v) || 0)); });
 const total = () => Object.values(counts).reduce((a, b) => a + b, 0);
 for (const s of [...STRATEGIES].reverse()) if (total() > LIMITS.total) counts[s.id] = Math.max(0, counts[s.id] - (total() - LIMITS.total));
@@ -54,6 +55,7 @@ const readCfg = () => ({
   counts: { ...counts },
   startScore: Math.max(1, Math.min(99, Math.floor(+$('cStart').value) || 10)),
   rounds: Math.max(1, Math.min(50, Math.floor(+$('cRounds').value) || 10)),
+  cycles: Math.max(1, Math.min(LIMITS.cycles, Math.floor(+$('cCycles').value) || 3)),
   seed: $('cSeed').value.trim() || randomSeed(),
 });
 function refresh() {
@@ -64,12 +66,12 @@ function refresh() {
     const [minus, plus] = d.querySelectorAll('button');
     minus.disabled = v <= 0; plus.disabled = v >= LIMITS.perRole || full;
   });
-  $('sum').textContent = `${n} người chơi (${roles} chiến lược) · ${c.startScore} điểm khởi đầu · ${c.rounds} lượt mỗi trận · ${n * (n - 1) / 2} trận Round Robin`;
+  $('sum').textContent = `${n} người chơi (${roles} chiến lược) · ${c.startScore} điểm khởi đầu · ${c.rounds} lượt mỗi trận · ${n * (n - 1) / 2} trận mỗi vòng, tối đa ${Math.max(1, Math.min(c.cycles, Math.floor(LIMITS.matches / Math.max(1, n * (n - 1) / 2)) || 1))} vòng`;
   $('warn').hidden = n >= 2; $('warn').textContent = 'Cần ít nhất 2 người chơi để có trận đấu.';
   $('lim').textContent = `Giới hạn để giải chạy mượt: tối đa ${LIMITS.perRole} người mỗi chiến lược, ${LIMITS.total} người cả giải (${LIMITS.total * (LIMITS.total - 1) / 2} trận). Hiện ${n}/${LIMITS.total}.`;
   $('start').disabled = n < 2;
 }
-['cStart', 'cRounds', 'cSeed'].forEach(id => $(id).addEventListener('input', refresh));
+['cStart', 'cRounds', 'cCycles', 'cSeed'].forEach(id => $(id).addEventListener('input', refresh));
 $('cDice').onclick = () => { $('cSeed').value = randomSeed(); refresh(); };
 $('start').onclick = () => begin(readCfg());
 refresh();
@@ -88,11 +90,11 @@ function begin(cfg) {
   const my = runId;
   T = createTournament(cfg);
   finished = false; paused = false; instant = false; stepReq = false; open.clear();
-  history.replaceState(null, '', `?seed=${encodeURIComponent(cfg.seed)}&n=${STRATEGIES.map(x => cfg.counts[x.id]).join(',')}`);
+  history.replaceState(null, '', `?seed=${encodeURIComponent(cfg.seed)}&n=${STRATEGIES.map(x => cfg.counts[x.id]).join(',')}&v=${cfg.cycles}`);
   $('play').classList.remove('quick'); $('fin').hidden = true; $('bShowEnd').hidden = true; $('concl').hidden = true;
   $('seedChip').textContent = `seed ${cfg.seed}`;
   syncControls(); switchTab('board'); payTable($('miniPay'));
-  $('lbRows').innerHTML = ''; rowEls = {}; delete $('elims').dataset.n;
+  $('lbRows').innerHTML = ''; rowEls = {}; delete $('elims').dataset.n; for (const k in cycleNotes) delete cycleNotes[k];
   buildFighters(); renderBoard(false); renderMatches(); renderProgress(null);
   caption('<small>Sẵn sàng</small><p>Giải đấu sắp bắt đầu…</p>');
   $('strip').innerHTML = ''; setFighter('a', null); setFighter('b', null);
@@ -131,15 +133,31 @@ $('bSkip').onclick = () => { instant = true; paused = false; $('play').classList
 async function play(my) {
   let m;
   while ((m = T.nextMatch())) {
-    if (instant) { while (m.status === 'live') T.playRound(m); continue; } // "Chạy hết": bỏ qua hiển thị, vẽ một lần ở finish
+    if (instant) { while (m.status === 'live') T.playRound(m); noteCycle(m.cycle); continue; } // "Chạy hết": bỏ qua hiển thị, vẽ một lần ở finish
     await intro(m, my);
     while (m.status === 'live') {
       if (instant) { T.playRound(m); continue; }
       await gate(my); await doRound(m, my);
     }
     if (!instant) await outro(m, my);
+    if (noteCycle(m.cycle) && !instant) await cycleBreak(m.cycle, my);
   }
   await finish(my);
+}
+
+// Ghi kết luận của vòng ngay khi trận cuối của vòng xong (một lần cho mỗi vòng). Trả true nếu vừa đóng vòng.
+const cycleNotes = {};
+function noteCycle(c) {
+  if (cycleNotes[c] || !T.cycleDone(c)) return false;
+  cycleNotes[c] = cycleInsight(T, c);
+  return true;
+}
+async function cycleBreak(c, my) {
+  renderMatches(); renderBoard(!instant); switchTab('board');
+  const box = $('concl'); box.hidden = false;
+  box.innerHTML = `<small>Tổng hợp vòng ${c}/${T.config.cycles}</small><p>${esc(cycleNotes[c])}</p>`;
+  caption(`<small>Hết vòng ${c}</small><p>Mọi cặp còn sống đã gặp nhau một lần. Bảng xếp hạng đã cập nhật.</p>`);
+  await tick(3.2, my);
 }
 
 async function intro(m, my) {
@@ -147,7 +165,7 @@ async function intro(m, my) {
   $('strip').innerHTML = Array.from({ length: m.maxRounds }, () => '<div class="pip empty"><i></i><i></i></div>').join('');
   setFighter('a', m.a); setFighter('b', m.b);
   $('rndNo').textContent = '–'; markCell(null);
-  caption(`<small>Trận ${m.no}/${T.schedule.length}</small><p>${tag(m.a)} <b>VS</b> ${tag(m.b)}</p><p>Hai bên vào trận với ${T.players[m.a].score} và ${T.players[m.b].score} điểm. Điểm mang từ các trận trước, không reset.</p>`);
+  caption(`<small>Vòng ${m.cycle}/${T.config.cycles} · Trận ${m.no}/${T.schedule.length}</small><p>${tag(m.a)} <b>VS</b> ${tag(m.b)}</p><p>Hai bên vào trận với ${T.players[m.a].score} và ${T.players[m.b].score} điểm. Điểm mang từ các trận trước, không reset.</p>`);
   await tick(1.3, my);
 }
 
@@ -248,7 +266,8 @@ function renderProgress(m) {
   const alive = Object.values(T.players).filter(p => p.alive).length;
   const shown = m ? m.no : done + cancelled >= total ? total : done + 1;
   $('pTitle').textContent = finished ? 'Giải đấu kết thúc' : m ? `Trận ${m.no}: ${label(m.a)} VS ${label(m.b)}` : 'Chuẩn bị…';
-  $('pMatch').innerHTML = `Trận <b>${shown}/${total}</b>${cancelled ? ` · huỷ ${cancelled}` : ''}`;
+  const cyc = m ? m.cycle : finished ? T.config.cycles : (T.schedule[Math.min(shown, total) - 1] || {}).cycle || 1;
+  $('pMatch').innerHTML = `Vòng <b>${cyc}/${T.config.cycles}</b> · Trận <b>${shown}/${total}</b>${cancelled ? ` · huỷ ${cancelled}` : ''}`;
   $('pRound').innerHTML = m ? `Lượt <b>${m.rounds.length}/${m.maxRounds}</b>` : '';
   $('pAlive').innerHTML = `Còn sống <b>${alive}/${T.ids.length}</b>`;
   $('pBar').style.width = `${(done + cancelled) / total * 100}%`;
@@ -281,7 +300,14 @@ function renderBoard(animate) {
 /* ───────── Lịch + lịch sử trận ───────── */
 function renderMatches() {
   const list = $('mList'); list.innerHTML = '';
+  let lastCycle = 0;
   for (const m of T.schedule) {
+    if (m.cycle !== lastCycle && T.config.cycles > 1) {
+      lastCycle = m.cycle;
+      const h = document.createElement('div'); h.className = 'cyc';
+      h.innerHTML = `<b>Vòng ${m.cycle}/${T.config.cycles}</b>${cycleNotes[m.cycle] ? `<span>${esc(cycleNotes[m.cycle])}</span>` : ''}`;
+      list.append(h);
+    }
     const el = document.createElement('div'); el.className = `mi ${m.status}`;
     const name = id => esc(label(id));
     let res = m.status === 'pending' ? 'Chưa đấu' : m.status === 'live' ? 'Đang đấu…' : m.status === 'cancelled' ? `Huỷ: ${name(m.cancelReason)} đã bị loại` : '';
@@ -343,6 +369,8 @@ function showEnd() {
     <h4>Thống kê chiến lược</h4>
     <div class="tbx"><table class="tb"><thead><tr><th>#</th><th>Chiến lược</th><th>Hợp tác</th><th>Phản bội</th><th>% Hợp tác</th><th>% Phản bội</th><th>Payoff/lượt</th><th>Thắng–Thua–Hoà</th></tr></thead><tbody>
     ${rank.map((p, i) => `<tr><td>${i + 1}</td><td class="who">${esc(label(p.id))}</td><td>${p.coop}</td><td>${p.defect}</td><td>${pct(p.coop, p.rounds)}</td><td>${pct(p.defect, p.rounds)}</td><td>${p.rounds ? (p.totalPayoff / p.rounds).toFixed(2).replace('.', ',') : '–'}</td><td>${p.wins}–${p.losses}–${p.draws}</td></tr>`).join('')}</tbody></table></div>
+
+    ${cfg.cycles > 1 ? `<h4>Diễn biến theo vòng</h4><ul class="ins">${Array.from({ length: cfg.cycles }, (_, i) => i + 1).filter(c => cycleNotes[c]).map(c => `<li><span class="e">🔄</span><b>Vòng ${c}</b><span>${esc(cycleNotes[c])}</span></li>`).join('')}</ul>` : ''}
 
     <h4>Nhận xét</h4>
     <ul class="ins">${tournamentInsights(T).map(([e, t, d]) => `<li><span class="e">${e}</span><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>

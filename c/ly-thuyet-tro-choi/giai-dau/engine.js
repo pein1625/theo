@@ -5,7 +5,7 @@ import { createRng, shuffle } from './rng.js';
 import { STRATEGIES, byId } from './strategies/index.js';
 
 // Giới hạn tính toán: số trận = N(N−1)/2, nên tổng người chơi bị chặn để giải không quá nặng.
-export const LIMITS = { perRole: 10, total: 36 };
+export const LIMITS = { perRole: 10, total: 36, cycles: 10, matches: 2000 };
 
 const newPlayer = (id, sid, k, score) => ({
   id, sid, k, score, alive: true, elim: null,
@@ -15,7 +15,8 @@ const newPlayer = (id, sid, k, score) => ({
 });
 
 // counts = { strategyId: số người chơi dùng chiến lược đó }. Mỗi người chơi có id riêng `${strategyId}#${k}`.
-export function createTournament({ counts, startScore = 10, rounds = 10, seed = 1 }) {
+// Một vòng (cycle) = mọi cặp người chơi gặp nhau đúng 1 trận. Giải có `cycles` vòng, điểm cộng dồn qua các vòng.
+export function createTournament({ counts, startScore = 10, rounds = 10, cycles = 3, seed = 1 }) {
   const rng = createRng(seed);
   const per = {}, ids = [], players = {};
   for (const s of STRATEGIES) {
@@ -25,13 +26,18 @@ export function createTournament({ counts, startScore = 10, rounds = 10, seed = 
   if (ids.length > LIMITS.total) throw new Error(`Tối đa ${LIMITS.total} người chơi`);
   const pairs = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.push([ids[i], ids[j]]);
-  shuffle(pairs, rng);
-  const schedule = pairs.map(([x, y], i) => {
-    const flip = rng() < .5;
-    return { no: i + 1, a: flip ? y : x, b: flip ? x : y, status: 'pending', maxRounds: rounds, rounds: [], net: { a: 0, b: 0 }, eliminated: [], result: null, endedBy: null, cancelReason: null };
-  });
+  // Chặn tổng số trận để giải không quá nặng: bớt số vòng nếu cần (luôn giữ ít nhất 1 vòng).
+  cycles = Math.max(1, Math.min(LIMITS.cycles, Math.floor(cycles) || 1, Math.floor(LIMITS.matches / Math.max(1, pairs.length)) || 1));
+  const schedule = [];
+  for (let c = 1; c <= cycles; c++) {
+    const order = shuffle([...pairs], rng);
+    for (const [x, y] of order) {
+      const flip = rng() < .5;
+      schedule.push({ no: schedule.length + 1, cycle: c, a: flip ? y : x, b: flip ? x : y, status: 'pending', maxRounds: rounds, rounds: [], net: { a: 0, b: 0 }, eliminated: [], result: null, endedBy: null, cancelReason: null });
+    }
+  }
   const eliminations = [];
-  const T = { config: { counts: per, startScore, rounds, seed }, ids, players, schedule, eliminations };
+  const T = { config: { counts: per, startScore, rounds, cycles, seed }, ids, players, schedule, eliminations };
 
   // Tên hiển thị: thêm #k khi chiến lược có nhiều người chơi.
   T.label = id => { const p = players[id], n = byId[p.sid].name; return per[p.sid] > 1 ? `${n} #${p.k}` : n; };
@@ -41,6 +47,7 @@ export function createTournament({ counts, startScore = 10, rounds = 10, seed = 
     if (m) m.status = 'live';
     return m || null;
   };
+  T.cycleDone = c => schedule.every(m => m.cycle !== c || m.status === 'done' || m.status === 'cancelled');
   T.isOver = () => schedule.every(m => m.status === 'done' || m.status === 'cancelled');
 
   T.playRound = m => {

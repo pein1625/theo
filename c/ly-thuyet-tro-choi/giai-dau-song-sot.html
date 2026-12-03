@@ -45,6 +45,8 @@
   .rs .cnt button:disabled { opacity: .3; cursor: default; }
   .rs .cnt output { min-width: 34px; text-align: center; font: 600 16px var(--sans); color: #fffaf0; }
   .lim { color: #a99d89; font-size: 13px; margin-top: 10px; }
+  .cyc { padding: 10px 8px 6px; font-size: 13px; color: #cfc4b1; border-top: 1px solid var(--line); margin-top: 6px; }
+  .cyc b { display: block; font: 600 11px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--me); margin-bottom: 3px; }
   .rs.off { opacity: .35; filter: grayscale(.9); }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 26px 0 8px; }
   .btn.big { font-size: 17px; padding: 15px 30px; }
@@ -226,6 +228,7 @@
         <div class="cfg">
           <div>Điểm khởi đầu<small>Hết điểm (≤ 0) là bị loại</small></div><input id="cStart" type="number" min="1" max="99" value="10" inputmode="numeric">
           <div>Số lượt mỗi trận<small>Trận dừng sớm nếu có người bị loại</small></div><input id="cRounds" type="number" min="1" max="50" value="10" inputmode="numeric">
+          <div>Số vòng<small>Mỗi vòng, mọi cặp gặp nhau một trận; điểm cộng dồn</small></div><input id="cCycles" type="number" min="1" max="10" value="3" inputmode="numeric">
           <div>Random seed<small>Cùng seed, cùng giải đấu</small></div>
           <div class="seedrow"><input id="cSeed" class="seed" type="text" maxlength="20" autocomplete="off" spellcheck="false"><button id="cDice" class="chip" title="Seed ngẫu nhiên" aria-label="Seed ngẫu nhiên">🎲</button></div>
         </div>
