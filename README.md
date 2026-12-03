@@ -14,8 +14,10 @@ node tools/serve.mjs 5173
 ## Thêm một khái niệm
 
 1. Thêm một dòng vào `assets/concepts.js` (slug, tiêu đề, blurb, lĩnh vực).
-2. Viết trang ở `c/{slug}/index.html`. Mỗi trang tự chứa CSS và JS của nó, dùng khung chung trong `assets/base.css`
-   và `assets/base.js`.
+2. Viết nội dung ở `content/{slug}.json` (3 tình huống hoặc câu hỏi, khái niệm, phòng tránh, áp dụng; schema ở đầu
+   `tools/build-pages.mjs`), rồi chạy `node tools/build-pages.mjs {slug}` để sinh `c/{slug}/index.html`.
+3. Bài liên quan ở cuối trang lấy từ `LINKS` trong `assets/concepts.js`. Minh hoạ tương tác (nếu có) đặt ở
+   `c/{slug}/minh-hoa.html`, trang bài tự hiện nút dẫn tới.
 
 Khung trang, API của `base.js` và yêu cầu kỹ thuật nằm trong [`BRIEF.md`](BRIEF.md).
 
