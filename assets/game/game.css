@@ -83,3 +83,24 @@
   .bubble { font-size: 13px; padding: 8px 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .nar.pop, .mx td.open, .end .in { animation: none; } }
+
+/* Màn chọn cấp độ của một game. */
+.pick { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 70px 18px 24px; overflow-y: auto;
+  background: radial-gradient(ellipse at 50% 40%, rgba(20,14,26,.86), rgba(8,6,5,.96)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pick .in { max-width: 860px; width: 100%; text-align: center; animation: pop .6s; }
+.pick .st-title { font-size: clamp(42px, 8vw, 96px); margin: 8px 0 6px; }
+.pick .sub { font-family: var(--serif); font-size: clamp(17px, 2vw, 22px); color: #f3e8d6; max-width: 36ch; margin: 10px auto 28px; line-height: 1.4; }
+.pick .caps { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 12px; }
+.pick .caps a { display: flex; flex-direction: column; gap: 4px; height: 100%; text-align: left; text-decoration: none; border-radius: 16px; padding: 16px 16px 14px; transition: transform .25s, border-color .25s; }
+.pick .caps a:hover { transform: translateY(-3px); border-color: var(--me); }
+.pick .caps a.next { border-color: var(--me); box-shadow: 0 0 0 1px var(--me), 0 14px 40px rgba(0,0,0,.35); }
+.pick .caps span { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #a99d8a; }
+.pick .caps a.done span { color: #b6f0a8; }
+.pick .caps b { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; color: #fffaf0; }
+.pick .caps small { font-size: 13.5px; color: #c9bda9; line-height: 1.45; }
+.pick .row, .end .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.end .txt { color: #ddd2c2; margin: 0 0 18px; }
+.end .txt p { margin: 0 0 10px; }
+.end ul { text-align: left; color: #ddd2c2; margin: 0 0 18px; padding-left: 20px; font-size: 15px; line-height: 1.55; }
+.end li + li { margin-top: 6px; }
+.end { overflow-y: auto; }

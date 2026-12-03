@@ -18,13 +18,13 @@
 <main class="lv">
   <div class="scene" id="scene">
     <canvas id="cv"></canvas>
-    <div class="legend glass"><span><i style="background:#d09062"></i>30 khách mê cà phê</span><span><i style="background:#ff9ec7"></i>24 khách mê trà sữa</span></div>
+    <div class="legend glass" id="legend"><span><i style="background:#d09062"></i>30 khách mê cà phê</span><span><i style="background:#ff9ec7"></i>24 khách mê trà sữa</span></div>
   </div>
 
   <aside class="side">
     <div class="lvhead">
-      <div class="t"><small>Lý thuyết trò chơi · Game 1</small><b>Quán Bên Kia Đường</b></div>
-      <a class="chip" href="./">← Bài</a><a class="chip" href="pho-tro-choi.html">🗺 Phố</a>
+      <div class="t"><small id="lvTag">Lý thuyết trò chơi</small><b>Quán Bên Kia Đường</b></div>
+      <a class="chip" href="./">← Bài</a><a class="chip" href="?">☰ Cấp</a>
     </div>
     <div class="stats">
       <div class="stat"><small>Ngày</small><b id="sDay">1/5</b></div>
@@ -36,31 +36,24 @@
   </aside>
 </main>
 
-<div class="end hide" id="end">
-  <div class="in glass">
-    <div class="st-field">Hoàn thành game 1</div>
-    <h1 class="st-title">Quán Bên Kia Đường</h1>
-    <p id="endText"></p>
-    <div class="row">
-      <a class="btn me" id="next" hidden></a>
-      <a class="btn ghost" href="pho-tro-choi.html">🗺 Phố Trò Chơi</a>
-      <button class="btn ghost" id="again">↺ Chơi lại</button>
-    </div>
-  </div>
-</div>
-
 <script type="module">
-import { $, wait, money, narrator, matrix, markDone, nextLevel } from '../../assets/game/game.js';
+import { $, wait, money, narrator, matrix, levelFromUrl, levelMenu, levelEnd } from '../../assets/game/game.js';
 import { street } from '../../assets/game/street.js';
 
-const ITEMS = ['cà phê', 'trà sữa'], ICON = ['☕', '🧋'], FANS = [30, 24], DAYS = 5;
+const ID = 'quan-ben-kia-duong';
+const LEVELS = [
+  { name: 'Hai quán, hai món', idea: 'Một mình thì dễ chọn. Có quán đối diện thì lãi của bạn tuỳ vào họ.' },
+  { name: 'Treo biển trước', idea: 'Cam kết trước, rồi bỏ tiền đổi luật chơi.' },
+];
+const ITEMS = ['cà phê', 'trà sữa'], ICON = ['☕', '🧋'], FANS = [30, 24];
+let DAYS = 5;
 const FAN_COLOR = ['#d09062', '#ff9ec7'];
 // Lãi theo đơn vị 100k: khách cùng món chia đôi, ai không có món mình thích thì bỏ đi.
 const pay = (a, b) => a === b ? [FANS[a] / 2, FANS[b] / 2] : [FANS[a], FANS[b]];
 const bestVs = b => pay(0, b)[0] >= pay(1, b)[0] ? 0 : 1;
 
 const say = narrator($('nar'));
-const mx = matrix($('mx'), { rows: ITEMS.map((s, i) => `${ICON[i]} ${s}`), cols: ITEMS.map((s, i) => `${ICON[i]} ${s}`), me: 'Bạn', them: 'Chị Mai', pay });
+let mx = matrix($('mx'), { rows: ITEMS.map((s, i) => `${ICON[i]} ${s}`), cols: ITEMS.map((s, i) => `${ICON[i]} ${s}`), me: 'Bạn', them: 'Chị Mai', pay });
 
 // ---------- scene ----------
 const signText = v => v === 'rent' ? 'CHO THUÊ' : v === 'wait' ? '· · ·' : `${ICON[v]} ${ITEMS[v].toUpperCase()}`;
@@ -106,7 +99,7 @@ function maiPlan() {
 
 const nightFall = () => st.night(1), morning = () => st.night(0);
 
-async function play() {
+async function lv1() {
   setDay(); tally();
   await say('Bạn vừa thuê được một ki-ốt đầu hẻm. Mỗi tối bạn chọn mai bán <b>cà phê</b> hay <b>trà sữa</b>.');
   await say('Trong hẻm có 30 khách mê cà phê và 24 khách mê trà sữa. Mỗi ly lãi 100k. Ai không mua được món mình thích thì đi chỗ khác.');
@@ -160,7 +153,7 @@ async function play() {
       : 'Để ý: lãi của bạn hôm nay không chỉ do bạn chọn. Nó còn tuỳ vào chị Mai bán gì.');
   }
   mx.clear('now', 'alt');
-  await reveal();
+  return reveal();
 }
 
 async function reveal() {
@@ -191,15 +184,68 @@ async function reveal() {
 
   const best = FANS[0] + log.slice(1).reduce((s, l) => s + pay(bestVs(l.op), l.op)[0], 0);
   const hits = log.slice(1).filter(l => l.me === bestVs(l.op)).length;
-  markDone('quan-ben-kia-duong', { score: total[0], best, quiz });
-  $('endText').innerHTML = `Bạn lãi <b>${money(total[0])}</b> trong ${DAYS} ngày. Nếu mỗi ngày đều đoán trúng món của chị Mai, bạn có thể được ${money(best)}. Bạn chọn đúng món tốt nhất ${hits}/${DAYS - 1} ngày, trả lời đúng ${quiz}/2 câu hỏi.`;
-  const nx = nextLevel('quan-ben-kia-duong');
-  if (nx) Object.assign($('next'), { hidden: false, href: nx.href, textContent: `▶ Game tiếp: ${nx.name}` });
-  $('end').classList.remove('hide');
+  return `<p>Bạn lãi <b>${money(total[0])}</b> trong ${DAYS} ngày. Nếu mỗi ngày đều đoán trúng món của chị Mai, bạn có thể được ${money(best)}.</p><p>Bạn chọn đúng món tốt nhất ${hits}/${DAYS - 1} ngày, trả lời đúng ${quiz}/2 câu hỏi.</p>`;
 }
-$('again').onclick = () => location.reload();
 
-play();
+// Cấp 2: hai quán đã quen nhau. Ai cam kết món trước thì người kia phải chọn theo; trang trí quán làm đổi bảng lợi ích.
+async function lv2() {
+  DAYS = 2; day = 1; setDay();
+  shops[1].lit = 1; tallyOn[1] = true; tally();
+  setSign(0, 'wait'); setSign(1, 'wait');
+  mx.revealAll(); $('mxw').classList.remove('hide');
+  mx.mark('eq', [[0, 1], [1, 0]]);
+  await say('Hai quán đã bán cạnh nhau một thời gian. Mỗi tối cùng đoán nhau, có hôm trùng món, cả hai chia đôi khách.');
+  await say('Hai ô viền vàng là hai kết cục yên ổn: mỗi người một món. Ô trên cho bạn 3,0tr, ô dưới chỉ 2,4tr. Làm sao để về được ô trên?');
+  mx.clear('eq');
+  const c = await say('Lần này bạn đi trước: sơn biển cố định, in ly in menu, cả tháng không đổi được. Chị Mai thấy rồi mới chọn. Bạn treo biển gì?', { buttons: SELL });
+  setSign(0, c); await wait(.6);
+  const op = 1 - c;
+  think(`Biển bên kia sơn chết “${ITEMS[c]}” rồi, không đổi được nữa. Chị mà bán ${ITEMS[c]} là chia đôi khách. Chị bán ${ITEMS[op]}.`);
+  await say(`Bạn treo biển ${it(c)} cả tháng. Chị Mai nhìn sang và tính…`, { buttons: [{ label: 'Xem chị Mai chọn ›', value: 1 }] });
+  setSign(1, op); await wait(.6);
+  await runDay([c, op]);
+  let [a, b] = pay(c, op); total[0] += a; total[1] += b; shops.forEach(s => { s.earned = 0; }); tally();
+  mx.mark('now', [[c, op]]); hush();
+  await say(c === 0
+    ? `Chị Mai bán trà sữa. Bạn lãi <b>${money(a)}</b>, ô tốt nhất cho bạn. Bạn không đoán giỏi hơn, chỉ là bạn bỏ bớt lựa chọn của mình, nên chị Mai hết đường chọn khác.`
+    : `Chị Mai bán cà phê. Bạn lãi ${money(a)}, chị ${money(b)}. Treo biển cà phê thì bạn đã ở ô 3,0tr: người đi trước được chọn ô có lợi cho mình.`);
+  await say('Đó là sức mạnh của <b>cam kết</b>. Nhưng nó chỉ có tác dụng khi người kia tin là bạn không đổi: biển sơn cố định thì tin được, một câu nói miệng thì không.');
+
+  day = 2; setDay(); mx.clear('now');
+  setSign(0, 1); setSign(1, 0);
+  think('Tháng này chị đi trước: biển cà phê sơn cố định rồi nhé!');
+  await say('Tháng sau chị Mai học được chiêu này và treo biển cà phê trước. Bạn đành bán trà sữa, 2,4tr một ngày.');
+  hush();
+  const deco = await say('Còn một cách: đổi chính trò chơi. Trang trí quán thành tiệm trà sữa thật xinh, tốn 300k mỗi ngày, kéo thêm 12 khách mê trà sữa tới hẻm. Làm không?', { buttons: [{ label: '🌸 Trang trí quán', value: 1, cls: 'me' }, { label: 'Thôi, bán như cũ', value: 0, cls: 'ghost' }] });
+  if (deco) {
+    shops[0].deco = true; FANS[1] = 36;
+    $('legend').lastChild.innerHTML = '<i style="background:#ff9ec7"></i>36 khách mê trà sữa';
+    mx = matrix($('mx'), { rows: ITEMS.map((s, i) => `${ICON[i]} ${s}`), cols: ITEMS.map((s, i) => `${ICON[i]} ${s}`), me: 'Bạn', them: 'Chị Mai', pay: (x, y) => { const v = pay(x, y); return [v[0] - (x === 1 ? 3 : 0), v[1]]; } });
+    mx.revealAll(); mx.focusCol(0); mx.best('a', [1, 0]);
+    await say(`Bảng lợi ích đổi ngay: chị Mai bán cà phê thì trà sữa cho bạn ${money(33)} sau khi trừ tiền trang trí, hơn hẳn 3,0tr của ô cũ bạn mơ.`);
+    mx.focusCol(null); mx.best(null);
+  }
+  say('Ngày mới bắt đầu…', { buttons: [] });
+  await runDay([1, 0]);
+  [a, b] = pay(1, 0); if (deco) a -= 3;
+  total[0] += a; total[1] += b; shops.forEach(s => { s.earned = 0; }); tally();
+  mx.mark('now', [[1, 0]]);
+  await say(deco
+    ? `Bạn lãi <b>${money(a)}</b> một ngày, chị Mai vẫn ${money(b)}. Bạn không thắng bằng cách đoán giỏi hơn, mà bằng cách <b>đổi luật chơi</b>: làm cho bảng lợi ích có lợi cho mình.`
+    : `Bạn lãi ${money(a)}. Nếu trang trí, khách trà sữa đông thêm và bạn được ${money(33)} một ngày sau khi trừ chi phí. Khi bất lợi, đừng chỉ tìm nước đi tốt hơn, hãy tìm cách <b>đổi luật chơi</b>.`);
+  return `<p>Bạn lãi <b>${money(total[0])}</b>, chị Mai ${money(total[1])}.</p><ul>
+    <li><b>Cam kết:</b> tự khoá lựa chọn của mình trước, công khai và không rút lại được, khiến người kia phải chọn theo.</li>
+    <li><b>Đổi luật chơi:</b> khi đang bất lợi, thay đổi chính bảng lợi ích thay vì chỉ đoán nước đi.</li></ul>`;
+}
+
+const k = levelFromUrl(LEVELS.length);
+if (!k) levelMenu({ id: ID, field: 'Lý thuyết trò chơi · Game 1', title: 'Quán Bên Kia Đường', sub: 'Một ki-ốt đầu hẻm, một quán đối diện. Mỗi cấp thêm một tình tiết.', levels: LEVELS });
+else {
+  $('lvTag').textContent = `Cấp ${k} · ${LEVELS[k - 1].name}`;
+  document.title = `Cấp ${k} · ${document.title}`;
+  const html = await [lv1, lv2][k - 1]();
+  levelEnd({ id: ID, k: k - 1, levels: LEVELS, html });
+}
 </script>
 </body>
 </html>

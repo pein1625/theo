@@ -5,8 +5,8 @@ import { clamp, reducedMotion } from '../base.js';
 
 export const HUB = '../ly-thuyet-tro-choi/pho-tro-choi.html';
 export const LEVELS = [
-  { id: 'quan-ben-kia-duong', name: 'Quán Bên Kia Đường', idea: 'Quyết định hay trò chơi', learn: 'Đọc bảng lợi ích', icon: '☕', href: '../ly-thuyet-tro-choi/minh-hoa.html', ready: true },
-  { id: 'cuoc-chien-gia', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội', icon: '🏷️', href: '../song-de-tu-nhan/minh-hoa.html', ready: true },
+  { id: 'quan-ben-kia-duong', name: 'Quán Bên Kia Đường', idea: 'Quyết định hay trò chơi', learn: 'Đọc bảng lợi ích, cam kết', icon: '☕', href: '../ly-thuyet-tro-choi/minh-hoa.html', ready: true, levels: 2 },
+  { id: 'cuoc-chien-gia', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội, đổi luật chơi', icon: '🏷️', href: '../song-de-tu-nhan/minh-hoa.html', ready: true, levels: 4 },
   { id: 'o-khong-ai-muon-roi', name: 'Ô Không Ai Muốn Rời', idea: 'Cân bằng Nash', learn: 'Phản ứng tốt nhất', icon: '🎯', href: '../can-bang-nash/minh-hoa.html' },
   { id: 'ice-cream-wars', name: 'Ice Cream Wars', idea: 'Luật Hotelling', learn: 'Cạnh tranh vị trí', icon: '🍦', href: '../luat-hotelling/minh-hoa.html', ready: true },
   { id: 'muoi-phien-cho', name: 'Mười Phiên Chợ', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng', icon: '🔁', href: '../ly-thuyet-tro-choi/muoi-phien-cho.html' },
@@ -25,6 +25,50 @@ export function markDone(id, info = {}) {
   const p = progress(); p.done[id] = { ...p.done[id], ...info, at: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {}
 }
+export function markLevel(id, k) {
+  const d = progress().done[id] || {}, lv = new Set(d.levels || []); lv.add(k);
+  markDone(id, { levels: [...lv].sort() });
+}
+export const levelsDone = (id, p = progress()) => (p.done[id] && p.done[id].levels || []).length;
+// Game chơi xong khi qua đủ mọi cấp (game không chia cấp: khi có bản ghi).
+export function gameDone(l, p = progress()) { return !!p.done[l.id] && (!l.levels || levelsDone(l.id, p) >= l.levels); }
+
+// Cấp đang chơi đọc từ ?cap=N (1-based). Không có thì trả 0 để trang hiện màn chọn cấp.
+export function levelFromUrl(n) { const k = +new URLSearchParams(location.search).get('cap'); return k >= 1 && k <= n ? k : 0; }
+const capHref = k => location.pathname + (k ? `?cap=${k}` : '');
+
+// Màn chọn cấp: mỗi cấp một thẻ, cấp nào cũng chơi được, cấp đã qua có dấu ✓.
+export function levelMenu({ id, field, title, sub, levels, back = './' }) {
+  const done = new Set((progress().done[id] || {}).levels || []);
+  const el = document.createElement('div'); el.className = 'pick';
+  el.innerHTML = `<div class="in"><div class="st-field"></div><h1 class="st-title"></h1><p class="sub"></p><ol class="caps"></ol>
+    <div class="row"><a class="chip" href="${back}">← Đọc bài</a><a class="chip" href="${HUB}">🗺 Phố Trò Chơi</a></div></div>`;
+  el.querySelector('.st-field').textContent = field; el.querySelector('.st-title').textContent = title; el.querySelector('.sub').textContent = sub;
+  const ol = el.querySelector('.caps');
+  levels.forEach((l, k) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a class="glass${done.has(k) ? ' done' : ''}" href="${capHref(k + 1)}"><span>Cấp ${k + 1}${done.has(k) ? ' · ✓ đã qua' : ''}</span><b></b><small></small></a>`;
+    li.querySelector('b').textContent = l.name; li.querySelector('small').textContent = l.idea;
+    ol.append(li);
+  });
+  const next = levels.findIndex((_, k) => !done.has(k));
+  if (next >= 0) ol.children[next].firstChild.classList.add('next');
+  document.body.append(el);
+}
+
+// Màn kết thúc một cấp: chơi lại, sang cấp sau, hoặc (cấp cuối) sang game kế tiếp.
+export function levelEnd({ id, k, levels, title, html, extra = '' }) {
+  markLevel(id, k);
+  const el = document.createElement('div'); el.className = 'end';
+  const last = k === levels.length - 1, nx = last && nextLevel(id);
+  el.innerHTML = `<div class="in glass"><div class="st-field">Qua cấp ${k + 1}/${levels.length}</div><h1 class="st-title"></h1><div class="txt"></div>${extra}
+    <div class="row">${!last ? `<a class="btn me" href="${capHref(k + 2)}">▶ Cấp ${k + 2}: ${levels[k + 1].name}</a>` : nx ? `<a class="btn me" href="${nx.href}">▶ Game tiếp: ${nx.name}</a>` : ''}
+    <a class="btn ghost" href="${capHref(k + 1)}">↺ Chơi lại</a><a class="btn ghost" href="${capHref(0)}">☰ Các cấp</a><a class="btn ghost" href="${HUB}">🗺 Phố</a></div></div>`;
+  el.querySelector('.st-title').textContent = title || levels[k].name;
+  el.querySelector('.txt').innerHTML = html;
+  document.body.append(el);
+}
+
 // Game kế tiếp đã làm xong (sau id), để màn kết thúc gợi ý chơi tiếp.
 export function nextLevel(id) { const i = LEVELS.findIndex(l => l.id === id); return LEVELS.slice(i + 1).find(l => l.ready) || null; }
 

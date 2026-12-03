@@ -71,6 +71,16 @@ export function street(scene, { shops, fmt = v => v, bubbleTitle = 'Đối thủ
       ctx.arc(x + kw * .56 / n, ay + ah, kw * .56 / n, 0, Math.PI); ctx.closePath(); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    if (s.deco) {
+      const t = performance.now() / 400;
+      for (let k = 0; k <= 10; k++) {
+        const x = cx - kw * .56 + k * kw * 1.12 / 10;
+        ctx.fillStyle = ['#ffcf6b', '#ff9ec7', '#8fe3d0'][k % 3]; ctx.globalAlpha = .6 + .4 * Math.sin(t + k);
+        ctx.beginPath(); ctx.arc(x, ay - 3, 3, 0, 7); ctx.arc(cx - kw / 2 - 4, top + k * (gy - top) / 10, 2.6, 0, 7); ctx.arc(cx + kw / 2 + 4, top + k * (gy - top) / 10, 2.6, 0, 7); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.font = `${Math.round(kw * .14)}px sans-serif`; ctx.textAlign = 'center';
+      ctx.fillText('🌸', cx - kw * .42, gy - 4); ctx.fillText('🌿', cx + kw * .42, gy - 4);
+    }
     const sw = kw * .96, sh = kh * .24, sy = ay - sh - 6, f = Math.abs(Math.cos(Math.PI * clamp(s.flip, 0, 1)));
     ctx.save(); ctx.translate(cx, sy + sh / 2); ctx.scale(1, Math.max(.02, f));
     ctx.fillStyle = s.lit ? '#1a1310' : '#141110'; rr(-sw / 2, -sh / 2, sw, sh, 8); ctx.fill();
@@ -171,7 +181,7 @@ export function street(scene, { shops, fmt = v => v, bubbleTitle = 'Đối thủ
       speed = 1; ffBtn.hidden = false;
       return new Promise(r => { dayDone = () => { ffBtn.hidden = true; r(); }; });
     },
-    think(text, i = 1) { bubbleAt = i; bubble.querySelector('span').textContent = text; placeBubble(); bubble.classList.remove('hide'); },
+    think(text, i = 1, title) { bubbleAt = i; if (title) bubble.querySelector('small').textContent = title; bubble.querySelector('span').textContent = text; placeBubble(); bubble.classList.remove('hide'); },
     hush() { bubble.classList.add('hide'); },
   };
   return api;

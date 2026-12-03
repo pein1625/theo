@@ -62,24 +62,24 @@
 
 <script type="module">
 import { setupCanvas, loopWhileVisible, reducedMotion } from '../../assets/base.js';
-import { LEVELS, progress } from '../../assets/game/game.js';
+import { LEVELS, progress, gameDone, levelsDone } from '../../assets/game/game.js';
 
 const HUES = ['#ff9a5c', '#4fd6c0', '#ffc23d', '#ff7aa8', '#8fb8ff', '#b6f07a', '#ffb86b', '#6fd3ff', '#d9a6ff'];
 
 function render() {
-  const p = progress(), ready = LEVELS.filter(l => l.ready), done = ready.filter(l => p.done[l.id]).length;
+  const p = progress(), ready = LEVELS.filter(l => l.ready), done = ready.filter(l => gameDone(l, p)).length;
   document.getElementById('pText').textContent = `Đã chơi ${done}/${ready.length} game · ${LEVELS.length - ready.length} game sắp ra`;
   document.getElementById('pBar').style.width = `${done / ready.length * 100}%`;
-  const next = ready.find(l => !p.done[l.id]) || ready[0], play = document.getElementById('play');
+  const next = ready.find(l => !gameDone(l, p)) || ready[0], play = document.getElementById('play');
   play.href = next.href;
-  play.textContent = `▶ ${p.done[next.id] ? 'Chơi lại' : 'Chơi'} game ${LEVELS.indexOf(next) + 1}: ${next.name}`;
+  play.textContent = `▶ ${gameDone(next, p) ? 'Chơi lại' : 'Chơi'} game ${LEVELS.indexOf(next) + 1}: ${next.name}`;
   const ol = document.getElementById('lvls'); ol.innerHTML = '';
   LEVELS.forEach((l, i) => {
-    const state = !l.ready ? 'soon' : p.done[l.id] ? 'done' : 'go';
-    const tag = { soon: 'Sắp ra', done: '✓ Đã chơi', go: 'Chơi ngay' }[state];
+    const state = !l.ready ? 'soon' : gameDone(l, p) ? 'done' : 'go', part = l.levels ? levelsDone(l.id, p) : 0;
+    const tag = { soon: 'Sắp ra', done: '✓ Đã chơi', go: part ? `${part}/${l.levels} cấp` : 'Chơi ngay' }[state];
     const li = document.createElement('li'); li.className = 'lvl ' + state; li.style.setProperty('--c', HUES[i % HUES.length]);
     const inner = `<div class="awn"></div><div class="body"><div class="top"><span>Game ${i + 1}</span><span class="tag ${state}">${tag}</span></div>
-      <div class="ic">${l.icon}</div><b>${l.name}</b><span class="idea">${l.idea}</span><span class="learn">${l.learn}</span></div>`;
+      <div class="ic">${l.icon}</div><b>${l.name}</b><span class="idea">${l.idea}</span><span class="learn">${l.learn}${l.levels ? ` · ${l.levels} cấp độ` : ''}</span></div>`;
     li.innerHTML = l.ready ? `<a href="${l.href}">${inner}</a>` : `<div class="card">${inner}</div>`;
     ol.append(li);
   });
