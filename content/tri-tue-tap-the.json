@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Đoán số kẹo trong lọ",
+      "s": "Cô giáo đặt một lọ kẹo lên bàn, cho cả lớp bốn mươi bạn đoán có bao nhiêu viên. Từng bạn đoán chênh rất xa, nhưng trung bình của cả lớp chỉ lệch vài viên.",
+      "why": "Mỗi người đoán sai một kiểu, người đoán quá cao, người quá thấp. Khi gộp lại, các cái sai triệt tiêu nhau và phần đúng còn lại. Điều kiện là mỗi người phải tự đoán, không nhìn bài nhau." },
+    { "t": "Bản đồ biết chỗ kẹt xe",
+      "s": "Bạn mở Google Maps, thấy đoạn đường phía trước chuyển màu đỏ và được gợi ý đi đường khác. Không có ai đứng đó báo kẹt xe cả.",
+      "why": "Hàng nghìn chiếc điện thoại của người đang đi trên đường cho biết họ đang chạy nhanh hay chậm. Không ai biết toàn cảnh, nhưng gộp lại thì có bức tranh giao thông chính xác hơn bất kỳ người quan sát nào." },
+    { "t": "Hỏi khán giả trường quay",
+      "s": "Trong “Ai là triệu phú”, người chơi có thể gọi điện cho người thân hoặc hỏi ý kiến khán giả. Người thân thường là người hiểu biết, khán giả chỉ là người qua đường.",
+      "why": "Theo số liệu James Surowiecki dẫn từ bản Mỹ, người thân trả lời đúng khoảng 65%, còn đáp án được khán giả chọn nhiều nhất đúng khoảng 91%. Một đám đông đa dạng, mỗi người biết một chút, có thể thắng một người giỏi." }
+  ],
+  "concept": [
+    "Trí tuệ tập thể là khả năng một nhóm người, khi ý kiến được gộp lại đúng cách, đưa ra câu trả lời hoặc quyết định tốt hơn hầu hết từng thành viên, đôi khi tốt hơn cả chuyên gia. Wikipedia, các thị trường dự báo, hay những cuộc thi giải bài toán khó trên mạng đều dựa trên ý này.",
+    "Năm 1907, Francis Galton thống kê gần 800 phiếu đoán cân nặng một con bò ở hội chợ. Con số ở giữa của cả đám đông là 1.207 pound, con bò thật nặng 1.198 pound. Hơn một thế kỷ trước đó, Condorcet đã chứng minh **định lý bồi thẩm đoàn**: nếu mỗi người đúng nhiều hơn sai một chút và họ suy nghĩ độc lập, nhóm càng đông thì biểu quyết đa số càng chắc chắn đúng.",
+    "Năm 2004, James Surowiecki tóm lại trong cuốn **Trí tuệ đám đông** bốn điều kiện: ý kiến **đa dạng**, mỗi người **độc lập**, thông tin **phân tán** (mỗi người biết một phần), và có cách **gộp** lại. Khi thiếu độc lập, mọi người nhìn nhau mà làm, trí tuệ tập thể biến thành **hiệu ứng đám đông**. Nghiên cứu của Anita Woolley (2010) cho thấy nhóm thông minh không phải nhóm có nhiều người IQ cao, mà là nhóm biết lắng nghe và để mọi người lần lượt lên tiếng."
+  ],
+  "people": "Marquis de Condorcet, Francis Galton, James Surowiecki, Anita Woolley",
+  "guard": [
+    { "t": "Đám đông chỉ khôn khi độc lập", "d": "Nếu ai cũng đọc cùng một nguồn, nghe cùng một người, hay thấy kết quả trước khi đoán, cái sai không còn triệt tiêu mà cộng dồn. Đó là lúc đám đông trở nên ngốc nghếch." },
+    { "t": "Đừng hỏi đám đông câu cần chuyên môn sâu", "d": "Gộp ý nhiều người tốt cho việc ước lượng, dự đoán, đánh giá. Với câu hỏi chỉ vài chuyên gia hiểu (chẩn đoán bệnh hiếm, thiết kế cầu), đông người không bù được thiếu hiểu biết." },
+    { "t": "Coi chừng nhóm quá giống nhau", "d": "Mười người cùng nghề, cùng tuổi, cùng quan điểm thường sai cùng một kiểu. Đa dạng không phải để cho đẹp, mà để các cái sai khác nhau." }
+  ],
+  "use": [
+    { "t": "Thu ý kiến riêng trước khi bàn", "d": "Trước buổi họp ước lượng thời gian hay ngân sách, cho mỗi người tự ghi con số của mình rồi mới mở ra so. Lấy trung vị làm điểm khởi đầu cho thảo luận." },
+    { "t": "Hỏi chính mình nhiều lần", "d": "Đoán một con số, vài ngày sau đoán lại như thể lần đầu, rồi lấy trung bình. Nghiên cứu cho thấy cách này thường chính xác hơn lần đoán đầu tiên." },
+    { "t": "Mời người ngoài ngành", "d": "Khi nhóm bế tắc, hỏi một người khác hẳn nền tảng. Họ không biết nhiều bằng bạn, nhưng họ biết những thứ bạn không biết." }
+  ]
+}

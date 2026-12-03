@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết quyết định · Sổ tay</title>
+<meta name="description" content="Chọn tốt khi chưa biết trước kết quả: cân khả năng xảy ra, cân cái được mất.">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body style="--h: 232">
+<main class="st-art">
+  <header>
+    <div class="st-field">Tư duy</div>
+    <h1 class="st-title" data-split>Lý thuyết quyết định</h1>
+    <p class="st-sub">Decision Theory</p>
+    <p class="st-lead" data-split>Chọn tốt khi chưa biết trước kết quả: cân khả năng xảy ra, cân cái được mất.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Có mang áo mưa không?</b><p>Dự báo nói khả năng mưa 40%. Mang áo mưa thì cồng kềnh, không mang mà mưa thì ướt sũng trước buổi gặp khách quan trọng.</p></li>
+      <li data-reveal><span class="n">02</span><b>Bảo hiểm xe máy</b><p>Bảo hiểm thân vỏ xe mỗi năm vài trăm nghìn. Tính trung bình, công ty bảo hiểm thu về nhiều hơn số tiền họ phải đền. Vậy sao vẫn có người mua?</p></li>
+      <li data-reveal><span class="n">03</span><b>Việc mới lương cao</b><p>Một startup trả lương gấp rưỡi chỗ làm hiện tại, nhưng chưa rõ năm sau công ty còn trụ được không. Bạn nghĩ cả tuần mà chưa quyết.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Lý thuyết quyết định nghiên cứu cách chọn giữa nhiều phương án khi kết quả chưa chắc chắn. Mỗi quyết định có ba thành phần: <strong>các lựa chọn</strong> ta có, <strong>các tình huống</strong> có thể xảy ra, và <strong>giá trị</strong> của mỗi kết cục với ta. Ngành có hai nhánh: nhánh chuẩn tắc hỏi nên chọn thế nào cho hợp lý, nhánh mô tả hỏi con người thật sự chọn ra sao.</p>
+    <p>Năm 1738, Daniel Bernoulli nhận ra người ta không chọn theo số tiền kỳ vọng mà theo <strong>độ hữu ích</strong> của số tiền đó: thêm một triệu với người nghèo quý hơn với người giàu. Năm 1944, John von Neumann và Oskar Morgenstern chứng minh rằng ai chọn theo vài nguyên tắc nhất quán thì như đang tối đa hoá <strong>hữu ích kỳ vọng</strong>. Năm 1954, Leonard Savage mở rộng cho cả những xác suất do ta tự ước lượng.</p>
+    <p>Frank Knight (1921) phân biệt <strong>rủi ro</strong>, khi biết xác suất như tung xúc xắc, với <strong>bất định</strong>, khi không ai biết xác suất như chuyện startup sống hay chết. Một bài học quan trọng: <strong>quyết định tốt khác kết quả tốt</strong>. Có thể chọn đúng mà vẫn gặp xui, hay chọn ẩu mà gặp may. Muốn tiến bộ, hãy chấm điểm cách mình quyết định, đừng chỉ chấm theo kết quả.</p>
+    <p class="st-people"><b>Gương mặt tiêu biểu</b> Daniel Bernoulli, Frank Knight, John von Neumann, Leonard Savage, Howard Raiffa</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Có mang áo mưa không?</b><p>Quyết định không chỉ phụ thuộc vào khả năng mưa, mà còn vào cái giá của từng kết cục. Ướt trước buổi gặp khách tệ hơn nhiều so với vác theo cái áo mưa, nên 40% đã đủ để mang.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Bảo hiểm xe máy</b><p>Người mua chấp nhận mất một khoản nhỏ chắc chắn để tránh một khoản lớn hiếm khi xảy ra. Với họ, nỗi đau mất trắng chiếc xe nặng hơn nhiều so với con số trung bình.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Việc mới lương cao</b><p>Đây là quyết định dưới bất định: không biết chắc kết quả, thậm chí không biết rõ xác suất. Lý thuyết quyết định giúp tách bài toán ra thành các lựa chọn, kết cục, khả năng xảy ra và giá trị của từng kết cục.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Đừng chấm quyết định bằng kết quả</b><span>Lái xe say rượu về nhà an toàn không làm quyết định đó đúng. Xem lại thông tin và lý lẽ lúc quyết định, không chỉ xem may hay rủi.</span></li>
+    <li data-reveal><b>Đừng quên lựa chọn thứ ba</b><span>Nhiều quyết định khó vì ta chỉ thấy hai phương án. Trước khi chọn, hỏi thêm: còn cách nào khác không, có thể hoãn, thử nhỏ hay kết hợp không?</span></li>
+    <li data-reveal><b>Cẩn thận với xác suất rất nhỏ</b><span>Ta hay phóng đại những rủi ro hiếm mà đáng sợ (máy bay rơi) và xem nhẹ rủi ro thường gặp (té xe). Tìm con số thật trước khi để nỗi sợ quyết định.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Vẽ cây quyết định đơn giản</b><span>Với quyết định lớn, viết ra mỗi lựa chọn, những gì có thể xảy ra, khả năng xảy ra và bạn được mất bao nhiêu. Chỉ cần một tờ giấy, mọi thứ đã rõ hơn nhiều.</span></li>
+    <li data-reveal><b>Hỏi “có quay lại được không?”</b><span>Quyết định đảo ngược được (thử một món ăn, thử một khoá học) thì quyết nhanh. Quyết định khó đảo ngược (bán nhà, nghỉ việc) mới đáng bỏ nhiều thời gian.</span></li>
+    <li data-reveal><b>Ghi lại lý do trước khi chọn</b><span>Viết vài dòng vì sao bạn chọn thế và bạn đoán điều gì sẽ xảy ra. Vài tháng sau đọc lại, bạn học được nhiều hơn là chỉ nhớ kết quả.</span></li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="../../assets/base.js"></script>
+</body>
+</html>

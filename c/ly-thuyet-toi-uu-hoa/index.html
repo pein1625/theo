@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lý thuyết tối ưu hoá · Sổ tay</title>
+<meta name="description" content="Tìm phương án tốt nhất trong những gì được phép: biết mình muốn gì và bị giới hạn bởi gì.">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body style="--h: 232">
+<main class="st-art">
+  <header>
+    <div class="st-field">Tư duy</div>
+    <h1 class="st-title" data-split>Lý thuyết tối ưu hoá</h1>
+    <p class="st-sub">Optimization Theory</p>
+    <p class="st-lead" data-split>Tìm phương án tốt nhất trong những gì được phép: biết mình muốn gì và bị giới hạn bởi gì.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Ứng dụng gọi xe tìm đường</b><p>Bạn đặt xe đi sân bay. Trong chưa tới một giây, ứng dụng đã chọn ra một lộ trình giữa hàng nghìn cách đi khác nhau qua các con hẻm, ngã tư.</p></li>
+      <li data-reveal><span class="n">02</span><b>Vali 7 cân</b><p>Vé máy bay giá rẻ chỉ cho mang 7 cân hành lý xách tay. Bạn đứng trước đống đồ, cân nhắc nên bỏ đôi giày hay cuốn sách, mang áo khoác hay thêm hai cái áo thun.</p></li>
+      <li data-reveal><span class="n">03</span><b>Chia lương cuối tháng</b><p>Lương 15 triệu phải chia cho tiền nhà, ăn uống, đi lại, gửi về quê, tiết kiệm và một chút vui chơi. Tăng chỗ này thì phải bớt chỗ khác.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Lý thuyết tối ưu hoá nghiên cứu cách tìm phương án tốt nhất trong những phương án được phép. Mọi bài toán tối ưu có ba phần: <strong>biến</strong> (những gì ta được chọn), <strong>mục tiêu</strong> (thứ muốn làm lớn nhất hoặc nhỏ nhất) và <strong>ràng buộc</strong> (giới hạn không được vượt qua). Đặt được ba phần này cho rõ thường đã giải được một nửa bài toán.</p>
+    <p>Từ thế kỷ 17, Pierre de Fermat nhận ra ở đỉnh hay đáy của một đường cong, độ dốc bằng không, và đây là nền của cách tìm cực trị bằng đạo hàm. Joseph-Louis Lagrange thêm cách xử lý ràng buộc. Năm 1939, Leonid Kantorovich đặt nền cho <strong>quy hoạch tuyến tính</strong> để phân bổ sản xuất. Năm 1947, George Dantzig đưa ra <strong>thuật toán đơn hình</strong> giải bài toán này hiệu quả, nay được dùng khắp nơi từ lập lịch bay tới phân bổ hàng hoá.</p>
+    <p>Hai bài học quan trọng: thứ nhất, có <strong>tối ưu cục bộ</strong> và <strong>tối ưu toàn cục</strong>. Leo lên đỉnh đồi gần nhất không có nghĩa là đã tới đỉnh núi cao nhất. Thứ hai, nhiều bài toán quá lớn để tìm chính xác lời giải tốt nhất, nên người ta dùng các phương pháp <strong>gần đúng</strong> và chấp nhận lời giải đủ tốt. Herbert Simon gọi lối chọn này là <strong>thoả mãn</strong> (satisficing), và ngoài đời đó thường là cách khôn ngoan.</p>
+    <p class="st-people"><b>Gương mặt tiêu biểu</b> Pierre de Fermat, Joseph-Louis Lagrange, Leonid Kantorovich, George Dantzig, Edsger Dijkstra</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Ứng dụng gọi xe tìm đường</b><p>Đây là bài toán tìm đường ngắn nhất. Nếu thử từng cách thì mất cả đời, nhưng thuật toán như của Dijkstra (1959) chỉ cần đi lần lượt từ những điểm gần nhất và không bao giờ phải quay lại.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Vali 7 cân</b><p>Mỗi món có ích lợi và cân nặng riêng, tổng cân nặng không vượt quá 7 cân. Đây là bài toán cái túi kinh điển: chọn sao cho tổng lợi ích lớn nhất trong giới hạn cho phép.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Chia lương cuối tháng</b><p>Bạn đang tối ưu một điều gì đó (sống thoải mái, yên tâm về tương lai) dưới một ràng buộc rõ ràng là tổng tiền. Mọi bài toán tối ưu đều có hình dạng này.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Tối ưu sai mục tiêu</b><span>Công ty chấm điểm nhân viên theo số cuộc gọi thì nhân viên gọi nhiều mà không giải quyết gì. Khi một con số trở thành mục tiêu, nó dễ không còn đo được thứ ta thật sự muốn (luật Goodhart).</span></li>
+    <li data-reveal><b>Đừng tối ưu tới mức không còn dư</b><span>Lịch làm việc kín từng phút, kho hàng không còn tồn, ngân sách không dư đồng nào đều rất hiệu quả, cho tới khi có một bất ngờ nhỏ. Để lại khoảng đệm cho những điều không lường trước.</span></li>
+    <li data-reveal><b>Đừng mắc kẹt ở đỉnh đồi nhỏ</b><span>Cải thiện từng chút một có thể đưa bạn tới một chỗ “tốt nhất quanh đây” nhưng xa cái tốt nhất thật. Thỉnh thoảng thử một hướng khác hẳn để xem có đỉnh cao hơn không.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Viết rõ mục tiêu và ràng buộc</b><span>Trước một quyết định khó, viết một dòng mình muốn tối đa điều gì, và những giới hạn nào không được vượt. Nhiều lựa chọn sẽ tự loại khi ràng buộc đã rõ.</span></li>
+    <li data-reveal><b>Đi tìm nút thắt</b><span>Một hệ thống chỉ nhanh bằng khâu chậm nhất của nó. Muốn cải thiện, tìm khâu đang giới hạn cả hệ thống và tập trung vào đó, thay vì cải thiện chỗ đã đủ nhanh.</span></li>
+    <li data-reveal><b>Đủ tốt rồi thì dừng</b><span>Với quyết định nhỏ như chọn quán ăn hay mua áo, đặt trước một tiêu chuẩn “đủ tốt” và chọn phương án đầu tiên đạt chuẩn. Phần thời gian tiết kiệm được đáng giá hơn chút khác biệt.</span></li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="../../assets/base.js"></script>
+</body>
+</html>

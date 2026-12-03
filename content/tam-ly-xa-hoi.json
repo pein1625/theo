@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Trong thang máy",
+      "s": "Bạn bước vào thang máy, mọi người đều đứng quay mặt về phía cửa, im lặng nhìn lên bảng số. Bạn cũng đứng y như vậy, dù không ai dặn.",
+      "why": "Chỉ cần có người khác ở đó, ta đã điều chỉnh mình theo những chuẩn mực ngầm. Phần lớn hành vi hằng ngày được định hình bởi người xung quanh nhiều hơn ta nghĩ." },
+    { "t": "Mình kẹt xe, họ lười",
+      "s": "Đồng nghiệp đi họp muộn, bạn nghĩ “người gì mà vô tổ chức”. Hôm sau chính bạn muộn, và bạn biết rõ là tại kẹt xe ở Hàng Xanh.",
+      "why": "Ta hay giải thích hành vi của người khác bằng tính cách, còn của mình bằng hoàn cảnh. Tâm lý xã hội gọi đây là lỗi quy kết cơ bản." },
+    { "t": "Lên chức là khác",
+      "s": "Một người bạn hiền lành được đề bạt làm trưởng nhóm. Vài tháng sau, bạn thấy anh nói năng cứng rắn hơn, ít hỏi ý mọi người hơn.",
+      "why": "Vai trò và vị trí trong nhóm thay đổi cách ta cư xử. Không phải anh đổi bản chất, mà tình huống mới đòi hỏi và cho phép những hành vi mới." }
+  ],
+  "concept": [
+    "Tâm lý xã hội nghiên cứu cách suy nghĩ, cảm xúc và hành vi của một người bị ảnh hưởng bởi sự có mặt của người khác, dù người đó có mặt thật, chỉ được tưởng tượng, hay được ngầm hiểu. Gordon Allport đưa ra định nghĩa này năm 1954, và nó vẫn được dùng tới nay.",
+    "Ngành nổi tiếng nhờ những thí nghiệm cho thấy **tình huống mạnh hơn tính cách** ta tưởng. Năm 1951, Solomon Asch cho thấy người ta trả lời sai theo nhóm trong câu hỏi rất dễ. Đầu thập niên 1960, Stanley Milgram cho thấy khoảng hai phần ba người tham gia sẵn sàng bấm tới mức “sốc điện” cao nhất chỉ vì người mặc áo blouse bảo tiếp tục. Năm 1957, Leon Festinger mô tả **bất hoà nhận thức**: khi hành động trái với niềm tin, ta hay sửa niềm tin cho khớp.",
+    "Những chủ đề chính gồm thái độ và thuyết phục, sự tuân thủ và phục tùng, định kiến giữa các nhóm, sức hút giữa người với người, giúp đỡ và gây hấn. Từ khoảng năm 2011, ngành trải qua **khủng hoảng tái lập**: một số kết quả nổi tiếng không lặp lại được khi làm lại cẩn thận, nên những phát hiện mới nên được đọc với chút dè dặt."
+  ],
+  "people": "Kurt Lewin, Gordon Allport, Solomon Asch, Stanley Milgram, Leon Festinger, Henri Tajfel",
+  "guard": [
+    { "t": "Hỏi hoàn cảnh trước khi phán xét", "d": "Khi ai đó cư xử tệ, thử nghĩ xem hoàn cảnh nào khiến một người bình thường cũng làm vậy. Bạn sẽ đoán đúng hơn và đỡ nặng lời hơn." },
+    { "t": "Cảnh giác với mệnh lệnh có vẻ chính danh", "d": "Đồng phục, chức danh, giọng chắc nịch làm ta dễ làm theo mà không hỏi. Việc gì trái lương tâm thì vẫn trái, dù ai bảo." },
+    { "t": "Coi chừng tự biện minh", "d": "Lỡ chọn rồi, ta hay tìm lý do để thấy mình chọn đúng. Khi thấy mình ra sức bào chữa, đó là lúc nên nhìn lại bằng con mắt người ngoài." }
+  ],
+  "use": [
+    { "t": "Thiết kế tình huống thay vì trông vào ý chí", "d": "Muốn ăn ít đồ ngọt, đừng để bánh kẹo trên bàn. Muốn cả nhóm đúng giờ, bắt đầu họp đúng giờ dù chưa đủ người. Thay đổi tình huống dễ hơn thay đổi con người." },
+    { "t": "Hành động trước, niềm tin theo sau", "d": "Làm một việc nhỏ đều đặn (chạy 10 phút, đọc 5 trang) khiến bạn dần thấy mình là “người chạy bộ”, “người đọc sách”. Bất hoà nhận thức có thể làm việc cho bạn." },
+    { "t": "Tạo một mục tiêu chung", "d": "Hai nhóm hay đối đầu sẽ xích lại khi cùng phải giải một việc mà không nhóm nào làm một mình được. Dùng cách này khi hoà giải hai phòng ban hay hai anh em trong nhà." }
+  ]
+}
