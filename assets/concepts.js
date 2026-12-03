@@ -143,6 +143,8 @@ export const CONCEPTS = [
     blurb: 'Cùng một tờ tiền, mỗi năm mua được ít hơn.' },
   { slug: 'lai-kep', field: 'kinh-te', title: 'Lãi kép', en: 'Compound Interest',
     blurb: 'Lãi sinh ra lãi: chậm lúc đầu, rồi tăng vọt.', weight: 3 },
+  { slug: 'luat-hotelling', field: 'kinh-te', title: 'Luật Hotelling', en: "Hotelling's Law · Median Voter Theorem",
+    blurb: 'Cạnh tranh giành khách khiến các bên dồn về đứng giữa và ngày càng giống nhau.', weight: 3 },
   { slug: 'khau-do', field: 'chup-anh', title: 'Khẩu độ', en: 'Aperture',
     blurb: 'Mở to để xoá phông, khép lại để mọi thứ đều nét.', weight: 3 },
 ];
@@ -177,4 +179,5 @@ export const LINKS = [
   ['chu-nghia-cau-truc', 'chu-nghia-kien-tao'], ['chu-nghia-hau-hien-dai', 'chu-nghia-hoai-nghi'], ['hien-tuong-hoc', 'chu-nghia-duy-tam'],
   ['chu-nghia-nhan-van', 'chu-nghia-hien-sinh'], ['tro-choi-tong-bang-khong', 'ban-tay-vo-hinh'], ['tu-duy-dao-nguoc', 'chu-nghia-khac-ky'],
   ['lam-phat', 'cung-va-cau'], ['lai-kep', 'chi-phi-co-hoi'], ['khau-do', 'hieu-ung-dong-khung'], ['khau-do', 'thien-kien-xac-nhan'],
+  ['luat-hotelling', 'can-bang-nash'], ['luat-hotelling', 'ly-thuyet-tro-choi'], ['luat-hotelling', 'ban-tay-vo-hinh'],
 ];
