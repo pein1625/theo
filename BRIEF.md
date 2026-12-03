@@ -9,6 +9,9 @@ khiến người xem **tự cảm nhận** hiệu ứng trên chính mình, rồ
 - `assets/base.css`, `assets/base.js` — khung dùng chung (hạt nhiễu, con trỏ, nút "← Sổ tay", chuyển trang,
   chữ hiện dần). **Không sửa.** Cần thêm gì vào khung → ghi vào báo cáo cuối.
 - `assets/concepts.js` — danh mục (slug, tiêu đề, blurb). **Không sửa.**
+- `assets/game/` — ngoại lệ có chủ ý cho chuỗi game lý thuyết trò chơi (hub `c/ly-thuyet-tro-choi/pho-tro-choi.html`):
+  `game.js` (danh sách game, tiến độ, lời dẫn, bảng lợi ích), `street.js` (cảnh con phố), `game.css`. Mỗi game là
+  `c/{slug}/minh-hoa.html` của bài tương ứng và import từ đây; thêm game mới thì thêm một dòng vào `LEVELS`.
 - `assets/vendor/three.module.js` — three.js r187 (import `../../assets/vendor/three.module.js`).
 - `c/{slug}/index.html` — một trang = một khái niệm. Mỗi trang tự chứa CSS + JS của nó (có thể thêm file
   cạnh nó trong cùng thư mục). Các trang không phụ thuộc nhau.
