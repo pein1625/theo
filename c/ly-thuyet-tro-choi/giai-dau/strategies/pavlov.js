@@ -2,7 +2,7 @@ import { C, D } from '../payoff.js';
 // Win-stay, lose-shift: lượt trước được từ +1 trở lên thì giữ nguyên, ít hơn thì đổi.
 const last = history => history[history.length - 1];
 export default {
-  id: 'pavlov', name: 'Pavlov', icon: '🔔', color: '#ffd166',
+  id: 'pavlov', name: 'Kẻ linh hoạt', icon: '🔔', color: '#ffd166',
   rule: 'Lượt trước được +1 trở lên thì giữ nguyên hành động, dưới +1 thì đổi.',
   decide: ({ history }) => {
     if (!history.length) return C;

@@ -1,7 +1,7 @@
 import { C } from '../payoff.js';
 // Chỉ nhìn lịch sử của trận hiện tại: view.history là của riêng trận này.
 export default {
-  id: 'tit-for-tat', name: 'Tit for Tat', icon: '🪞', color: '#4fd6c0',
+  id: 'tit-for-tat', name: 'Người sòng phẳng', icon: '🪞', color: '#4fd6c0',
   rule: 'Lượt đầu hợp tác, sau đó bắt chước nước đi vừa rồi của đối thủ.',
   decide: ({ history }) => history.length ? history[history.length - 1].opp : C,
   why: ({ history }) => history.length
