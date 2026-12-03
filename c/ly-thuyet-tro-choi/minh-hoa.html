@@ -7,11 +7,12 @@
 <link rel="stylesheet" href="../../assets/base.css">
 <link rel="stylesheet" href="game.css">
 <style>
-  .hero { position: relative; min-height: 78vh; min-height: 78dvh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 90px 20px 40px; }
+  .hero { position: relative; min-height: 64vh; min-height: 64dvh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 90px 20px 40px; }
   .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .hero .in { position: relative; z-index: 1; max-width: 760px; }
   .hero .st-title { font-size: clamp(52px, 10vw, 128px); text-shadow: 0 4px 40px rgba(0,0,0,.6); margin: 10px 0 8px; }
   .hero .hook { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 26px); line-height: 1.4; color: #f3e8d6; margin: 18px auto 0; max-width: 32ch; }
+  .hero .play { display: inline-block; margin-top: 28px; padding: 15px 28px; font-size: 16px; text-decoration: none; }
   .street { max-width: 1120px; margin: 0 auto; padding: 0 20px 10vh; }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
   .bar .p { flex: 1; min-width: 200px; }
@@ -46,6 +47,7 @@
     <h1 class="st-title">Phố Trò Chơi</h1>
     <div class="st-sub">9 màn chơi · mỗi màn một khái niệm</div>
     <p class="hook">Trên con phố này, lãi lỗ của bạn luôn tuỳ vào người khác. Mở từng quán để hiểu vì sao.</p>
+    <a class="btn me play" id="play" href="#"></a>
   </div>
 </header>
 
@@ -69,7 +71,11 @@ function render() {
   const p = progress(), done = LEVELS.filter(l => p.done[l.id]).length, ready = LEVELS.filter(l => l.ready).length;
   document.getElementById('pText').textContent = `Đã xong ${done}/${LEVELS.length} màn · ${ready} màn đã mở cửa`;
   document.getElementById('pBar').style.width = `${done / LEVELS.length * 100}%`;
-  document.getElementById('unlock').hidden = p.all;
+  document.getElementById('unlock').hidden = !LEVELS.some((l, i) => l.ready && !isOpen(i, p));
+  const nextI = LEVELS.findIndex((l, i) => l.ready && isOpen(i, p) && !p.done[l.id]), playI = nextI >= 0 ? nextI : 0;
+  const play = document.getElementById('play');
+  play.href = `${LEVELS[playI].id}.html`;
+  play.textContent = `▶ ${nextI >= 0 ? 'Chơi' : 'Chơi lại'} màn ${playI + 1}: ${LEVELS[playI].name}`;
   const ol = document.getElementById('lvls'); ol.innerHTML = '';
   LEVELS.forEach((l, i) => {
     const open = isOpen(i, p), d = p.done[l.id];
