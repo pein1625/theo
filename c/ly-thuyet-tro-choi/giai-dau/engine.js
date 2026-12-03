@@ -2,19 +2,27 @@
 // Tournament State = players + schedule + eliminations; Match State = schedule[i].rounds; Strategy State = trong từng module.
 import { C, D, payoff } from './payoff.js';
 import { createRng, shuffle } from './rng.js';
-import { byId } from './strategies/index.js';
+import { STRATEGIES, byId } from './strategies/index.js';
 
-const newPlayer = (id, score) => ({
-  id, score, alive: true, elim: null,
+// Giới hạn tính toán: số trận = N(N−1)/2, nên tổng người chơi bị chặn để giải không quá nặng.
+export const LIMITS = { perRole: 10, total: 36 };
+
+const newPlayer = (id, sid, k, score) => ({
+  id, sid, k, score, alive: true, elim: null,
   matches: 0, wins: 0, losses: 0, draws: 0,
   coop: 0, defect: 0, rounds: 0, totalPayoff: 0,
   suckered: {}, exploited: {}, // suckered[x] = số lần mình hợp tác mà x phản bội; exploited[x] = ngược lại
 });
 
-export function createTournament({ strategies, startScore = 10, rounds = 10, seed = 1 }) {
+// counts = { strategyId: số người chơi dùng chiến lược đó }. Mỗi người chơi có id riêng `${strategyId}#${k}`.
+export function createTournament({ counts, startScore = 10, rounds = 10, seed = 1 }) {
   const rng = createRng(seed);
-  const ids = [...strategies];
-  const players = Object.fromEntries(ids.map(id => [id, newPlayer(id, startScore)]));
+  const per = {}, ids = [], players = {};
+  for (const s of STRATEGIES) {
+    per[s.id] = Math.max(0, Math.min(LIMITS.perRole, Math.floor(counts[s.id]) || 0));
+    for (let k = 1; k <= per[s.id]; k++) { const id = `${s.id}#${k}`; ids.push(id); players[id] = newPlayer(id, s.id, k, startScore); }
+  }
+  if (ids.length > LIMITS.total) throw new Error(`Tối đa ${LIMITS.total} người chơi`);
   const pairs = [];
   for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.push([ids[i], ids[j]]);
   shuffle(pairs, rng);
@@ -23,7 +31,10 @@ export function createTournament({ strategies, startScore = 10, rounds = 10, see
     return { no: i + 1, a: flip ? y : x, b: flip ? x : y, status: 'pending', maxRounds: rounds, rounds: [], net: { a: 0, b: 0 }, eliminated: [], result: null, endedBy: null, cancelReason: null };
   });
   const eliminations = [];
-  const T = { config: { strategies: ids, startScore, rounds, seed }, players, schedule, eliminations };
+  const T = { config: { counts: per, startScore, rounds, seed }, ids, players, schedule, eliminations };
+
+  // Tên hiển thị: thêm #k khi chiến lược có nhiều người chơi.
+  T.label = id => { const p = players[id], n = byId[p.sid].name; return per[p.sid] > 1 ? `${n} #${p.k}` : n; };
 
   T.nextMatch = () => {
     const m = schedule.find(x => x.status === 'pending');
@@ -38,9 +49,9 @@ export function createTournament({ strategies, startScore = 10, rounds = 10, see
     const hB = m.rounds.map(r => ({ me: r.b, opp: r.a, myPay: r.payB, oppPay: r.payA }));
     const vA = Object.freeze({ round: n, history: hA, rng }), vB = Object.freeze({ round: n, history: hB, rng });
     // Hai bên chọn từ cùng một trạng thái cũ, rồi mới áp dụng cả hai.
-    const a = byId[m.a].decide(vA), b = byId[m.b].decide(vB);
+    const a = byId[A.sid].decide(vA), b = byId[B.sid].decide(vB);
     if ((a !== C && a !== D) || (b !== C && b !== D)) throw new Error('Hành động không hợp lệ');
-    const whyA = byId[m.a].why(vA, a), whyB = byId[m.b].why(vB, b);
+    const whyA = byId[A.sid].why(vA, a), whyB = byId[B.sid].why(vB, b);
     const [payA, payB] = payoff(a, b);
     A.score += payA; B.score += payB;
     for (const [p, act, pay, opp, oppAct] of [[A, a, payA, B, b], [B, b, payB, A, a]]) {

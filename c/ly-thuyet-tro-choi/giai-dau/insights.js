@@ -2,12 +2,12 @@
 import { C, D } from './payoff.js';
 import { byId } from './strategies/index.js';
 
-const nm = id => byId[id].name;
 export const fmt = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
 const sum = o => Object.values(o).reduce((s, v) => s + v, 0);
 const top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1])[0];
 
-export function matchInsight(m) {
+// nm(id) = tên hiển thị của người chơi (T.label).
+export function matchInsight(m, nm) {
   const n = m.rounds.length, A = nm(m.a), B = nm(m.b);
   const cc = m.rounds.filter(r => r.a === C && r.b === C).length;
   const dd = m.rounds.filter(r => r.a === D && r.b === D).length;
@@ -40,7 +40,7 @@ export function matchInsight(m) {
 
 export function tournamentInsights(T) {
   const ps = Object.values(T.players), out = T.outcome(), rank = T.ranking();
-  const cfg = T.config, items = [];
+  const cfg = T.config, items = [], nm = T.label;
   const rankOf = id => rank.findIndex(p => p.id === id) + 1;
 
   // 1. Ai tồn tại lâu nhất
@@ -74,6 +74,16 @@ export function tournamentInsights(T) {
   for (const m of T.schedule) for (const r of m.rounds) { all++; if (r.a === C && r.b === C) cc++; if (r.a === D && r.b === D) dd++; }
   if (all) items.push(['🤝', 'Hợp tác đôi bên', `${cc}/${all} lượt cả hai cùng hợp tác (mỗi bên +1), ${dd}/${all} lượt cùng phản bội (0 – 0). Tổng điểm cả giải tăng 2 mỗi lượt hợp tác đôi bên, chỉ tăng 1 mỗi lượt phản bội người hợp tác, và không tăng khi cùng phản bội.`]);
 
-  items.push(['🔬', 'Đừng kết luận quá tay', `Đây chỉ là một lần mô phỏng (seed ${cfg.seed}, ${cfg.strategies.length} chiến lược, ${cfg.rounds} lượt/trận, khởi đầu ${cfg.startScore} điểm). Chiến lược dẫn đầu ở đây chưa chắc tốt nhất trong mọi môi trường: đổi seed, đổi đối thủ hay số lượt, thứ hạng có thể đảo.`]);
+  // 6. Theo nhóm: chỉ khi có chiến lược nhiều người chơi, so sánh điểm trung bình từng chiến lược.
+  const groups = Object.entries(cfg.counts).filter(([, n]) => n > 0).map(([sid, n]) => {
+    const g = ps.filter(p => p.sid === sid);
+    return { sid, n, avg: g.reduce((t, p) => t + p.score, 0) / n, alive: g.filter(p => p.alive).length };
+  }).sort((x, y) => y.avg - x.avg);
+  if (groups.some(g => g.n > 1) && groups.length > 1) {
+    const [b, w] = [groups[0], groups[groups.length - 1]], f1 = v => v.toFixed(1).replace('.', ',');
+    items.push(['👥', 'Theo từng chiến lược', `${byId[b.sid].name} có điểm trung bình cao nhất (${f1(b.avg)}, ${b.alive}/${b.n} còn sống); ${byId[w.sid].name} thấp nhất (${f1(w.avg)}, ${w.alive}/${w.n} còn sống). Khi nhiều người cùng chiến lược, thành công của một chiến lược còn phụ thuộc vào việc nó gặp bao nhiêu người giống mình và bao nhiêu người khác kiểu.`]);
+  }
+
+  items.push(['🔬', 'Đừng kết luận quá tay', `Đây chỉ là một lần mô phỏng (seed ${cfg.seed}, ${T.ids.length} người chơi, ${cfg.rounds} lượt/trận, khởi đầu ${cfg.startScore} điểm). Chiến lược dẫn đầu ở đây chưa chắc tốt nhất trong mọi môi trường: đổi seed, đổi đối thủ hay số lượt, thứ hạng có thể đảo.`]);
   return items;
 }

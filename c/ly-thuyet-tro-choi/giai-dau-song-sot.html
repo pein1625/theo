@@ -40,6 +40,11 @@
   .rs b { font-family: var(--serif); font-weight: 500; font-size: 19px; color: #fffaf0; }
   .rs b i { font: 600 11px var(--sans); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--c); margin-left: 8px; }
   .rs span { font-size: 13.5px; color: #cfc4b1; line-height: 1.45; }
+  .rs .cnt { grid-column: 2; display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+  .rs .cnt button { width: 30px; height: 30px; border-radius: 9px; font: 600 17px/1 var(--sans); color: var(--cream); background: rgba(255,255,255,.08); border: 1px solid var(--line); cursor: pointer; }
+  .rs .cnt button:disabled { opacity: .3; cursor: default; }
+  .rs .cnt output { min-width: 34px; text-align: center; font: 600 16px var(--sans); color: #fffaf0; }
+  .lim { color: #a99d89; font-size: 13px; margin-top: 10px; }
   .rs.off { opacity: .35; filter: grayscale(.9); }
   .go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 26px 0 8px; }
   .btn.big { font-size: 17px; padding: 15px 30px; }
@@ -125,8 +130,8 @@
   .panel h4:first-child { margin-top: 2px; }
   .note { margin: 8px 4px 0; font-size: 12.5px; line-height: 1.45; color: #a99d8a; }
   .lbx { overflow-x: auto; scrollbar-width: thin; }
-  .lb { position: relative; min-width: 424px; }
-  .lr { display: grid; grid-template-columns: 20px minmax(128px, 1fr) 40px 32px 48px 30px 30px 66px; gap: 4px; align-items: center; padding: 8px 6px; border-radius: 10px; font-size: 13px; color: #e6dccb; font-variant-numeric: tabular-nums; }
+  .lb { position: relative; min-width: 404px; }
+  .lr { display: grid; grid-template-columns: 20px minmax(118px, 1fr) 40px 32px 48px 30px 30px 60px; gap: 2px; align-items: center; padding: 8px 6px; border-radius: 10px; font-size: 13px; color: #e6dccb; font-variant-numeric: tabular-nums; }
   .lr.h { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #8d826f; padding-top: 2px; padding-bottom: 4px; }
   .lr:not(.h) { border-top: 1px solid rgba(255,255,255,.06); }
   .lr > span:nth-child(n+3) { text-align: right; }
@@ -208,7 +213,7 @@
     <div class="st-field">Lý thuyết trò chơi · Song đề tù nhân</div>
     <h1 class="st-title">Giải Đấu Sinh Tồn</h1>
     <div class="st-sub">Prisoner's Dilemma — Survival Tournament</div>
-    <p class="lead">Chín chiến lược đấu vòng tròn với nhau, mỗi bên cầm điểm khởi đầu như nhau. Hợp tác thì cùng lời, phản bội thì ăn của người hợp tác. Hết điểm là bị loại. Bạn không chơi, bạn quan sát xem ai trụ lại.</p>
+    <p class="lead">Chín chiến lược, mỗi chiến lược một hoặc nhiều người chơi, đấu vòng tròn với nhau, ai cũng cầm điểm khởi đầu như nhau. Hợp tác thì cùng lời, phản bội thì ăn của người hợp tác. Hết điểm là bị loại. Bạn không chơi, bạn quan sát xem ai trụ lại.</p>
 
     <div class="two">
       <div class="glass card">
@@ -227,8 +232,9 @@
       </div>
     </div>
 
-    <h3>Chiến lược tham gia · chạm để bật/tắt</h3>
+    <h3>Chiến lược tham gia · chỉnh số người chơi, chạm vào thẻ để bật/tắt</h3>
     <div class="roster" id="roster"></div>
+    <p class="lim" id="lim"></p>
 
     <div class="go">
       <button id="start" class="btn me big">▶ Start Tournament</button>

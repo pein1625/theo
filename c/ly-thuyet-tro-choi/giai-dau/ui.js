@@ -3,7 +3,7 @@ import '../../../assets/base.js';
 import { markDone, nextLevel, HUB } from '../../../assets/game/game.js';
 import { C, D, PAYOFF } from './payoff.js';
 import { STRATEGIES, byId } from './strategies/index.js';
-import { createTournament } from './engine.js';
+import { createTournament, LIMITS } from './engine.js';
 import { matchInsight, tournamentInsights, fmt } from './insights.js';
 
 const $ = id => document.getElementById(id);
@@ -11,14 +11,22 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ACT = { [C]: ['🤝', 'Hợp tác'], [D]: ['🗡️', 'Phản bội'] };
 const sgn = v => `<b class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${fmt(v)}</b>`;
-const tag = id => `<b style="color:${byId[id].color}">${esc(byId[id].name)}</b>`;
+// id = id người chơi (`strategyId#k`); S(id) = chiến lược của người đó, label(id) = tên hiển thị.
+const S = id => byId[T.players[id].sid];
+const label = id => T.label(id);
+const tag = id => `<b style="color:${S(id).color}">${esc(label(id))}</b>`;
 const ID = 'giai-dau-sinh-ton';
 
 /* ───────── Màn cài đặt ───────── */
-const on = new Set(STRATEGIES.map(s => s.id));
+const counts = Object.fromEntries(STRATEGIES.map(s => [s.id, 1]));
 const randomSeed = () => String(Math.floor(Math.random() * 9000) + 1000);
 const urlSeed = new URLSearchParams(location.search).get('seed');
 $('cSeed').value = urlSeed || randomSeed();
+// ?n=1,0,2,… = số người chơi từng chiến lược theo thứ tự STRATEGIES.
+const urlN = new URLSearchParams(location.search).get('n');
+if (urlN) urlN.split(',').forEach((v, i) => { if (STRATEGIES[i]) counts[STRATEGIES[i].id] = Math.max(0, Math.min(LIMITS.perRole, Math.floor(+v) || 0)); });
+const total = () => Object.values(counts).reduce((a, b) => a + b, 0);
+for (const s of [...STRATEGIES].reverse()) if (total() > LIMITS.total) counts[s.id] = Math.max(0, counts[s.id] - (total() - LIMITS.total));
 
 function payTable(el) {
   el.innerHTML = `<tr><th class="cn">Hàng: A<br>Cột: B</th><th>B hợp tác</th><th>B phản bội</th></tr>` +
@@ -28,23 +36,37 @@ payTable($('payTable'));
 
 const roster = $('roster');
 STRATEGIES.forEach(s => {
-  const b = document.createElement('button');
-  b.className = 'rs'; b.style.setProperty('--c', s.color); b.dataset.id = s.id;
-  b.innerHTML = `<div class="ic">${s.icon}</div><b>${esc(s.name)}</b><span>${esc(s.rule)}</span>`;
-  b.onclick = () => { on.has(s.id) ? on.delete(s.id) : on.add(s.id); refresh(); };
-  roster.append(b);
+  const d = document.createElement('div');
+  d.className = 'rs'; d.style.setProperty('--c', s.color); d.dataset.id = s.id;
+  d.innerHTML = `<div class="ic">${s.icon}</div><b>${esc(s.name)}</b><span>${esc(s.rule)}</span>
+    <div class="cnt"><button type="button" data-d="-1" aria-label="Bớt một người chơi ${esc(s.name)}">−</button><output>1</output><button type="button" data-d="1" aria-label="Thêm một người chơi ${esc(s.name)}">+</button></div>`;
+  d.onclick = e => {
+    const b = e.target.closest('button');
+    if (b) counts[s.id] += +b.dataset.d;
+    else counts[s.id] = counts[s.id] ? 0 : 1; // chạm vào thẻ: bật/tắt
+    counts[s.id] = Math.max(0, Math.min(LIMITS.perRole, counts[s.id]));
+    if (total() > LIMITS.total) counts[s.id] -= total() - LIMITS.total;
+    refresh();
+  };
+  roster.append(d);
 });
 const readCfg = () => ({
-  strategies: STRATEGIES.map(s => s.id).filter(id => on.has(id)),
+  counts: { ...counts },
   startScore: Math.max(1, Math.min(99, Math.floor(+$('cStart').value) || 10)),
   rounds: Math.max(1, Math.min(50, Math.floor(+$('cRounds').value) || 10)),
   seed: $('cSeed').value.trim() || randomSeed(),
 });
 function refresh() {
-  roster.querySelectorAll('.rs').forEach(b => { b.classList.toggle('off', !on.has(b.dataset.id)); b.setAttribute('aria-pressed', on.has(b.dataset.id)); });
-  const c = readCfg(), n = c.strategies.length;
-  $('sum').textContent = `${n} chiến lược · ${c.startScore} điểm khởi đầu · ${c.rounds} lượt mỗi trận · ${n * (n - 1) / 2} trận Round Robin`;
-  $('warn').hidden = n >= 2; $('warn').textContent = 'Cần ít nhất 2 chiến lược để có trận đấu.';
+  const c = readCfg(), n = total(), roles = Object.values(counts).filter(v => v > 0).length, full = n >= LIMITS.total;
+  roster.querySelectorAll('.rs').forEach(d => {
+    const id = d.dataset.id, v = counts[id];
+    d.classList.toggle('off', !v); d.querySelector('output').textContent = v;
+    const [minus, plus] = d.querySelectorAll('button');
+    minus.disabled = v <= 0; plus.disabled = v >= LIMITS.perRole || full;
+  });
+  $('sum').textContent = `${n} người chơi (${roles} chiến lược) · ${c.startScore} điểm khởi đầu · ${c.rounds} lượt mỗi trận · ${n * (n - 1) / 2} trận Round Robin`;
+  $('warn').hidden = n >= 2; $('warn').textContent = 'Cần ít nhất 2 người chơi để có trận đấu.';
+  $('lim').textContent = `Giới hạn để giải chạy mượt: tối đa ${LIMITS.perRole} người mỗi chiến lược, ${LIMITS.total} người cả giải (${LIMITS.total * (LIMITS.total - 1) / 2} trận). Hiện ${n}/${LIMITS.total}.`;
   $('start').disabled = n < 2;
 }
 ['cStart', 'cRounds', 'cSeed'].forEach(id => $(id).addEventListener('input', refresh));
@@ -66,7 +88,7 @@ function begin(cfg) {
   const my = runId;
   T = createTournament(cfg);
   finished = false; paused = false; instant = false; stepReq = false; open.clear();
-  history.replaceState(null, '', `?seed=${encodeURIComponent(cfg.seed)}`);
+  history.replaceState(null, '', `?seed=${encodeURIComponent(cfg.seed)}&n=${STRATEGIES.map(x => cfg.counts[x.id]).join(',')}`);
   $('play').classList.remove('quick'); $('fin').hidden = true; $('bShowEnd').hidden = true; $('concl').hidden = true;
   $('seedChip').textContent = `seed ${cfg.seed}`;
   syncControls(); switchTab('board'); payTable($('miniPay'));
@@ -109,9 +131,13 @@ $('bSkip').onclick = () => { instant = true; paused = false; $('play').classList
 async function play(my) {
   let m;
   while ((m = T.nextMatch())) {
+    if (instant) { while (m.status === 'live') T.playRound(m); continue; } // "Chạy hết": bỏ qua hiển thị, vẽ một lần ở finish
     await intro(m, my);
-    while (m.status === 'live') { await gate(my); await doRound(m, my); }
-    await outro(m, my);
+    while (m.status === 'live') {
+      if (instant) { T.playRound(m); continue; }
+      await gate(my); await doRound(m, my);
+    }
+    if (!instant) await outro(m, my);
   }
   await finish(my);
 }
@@ -153,7 +179,7 @@ async function doRound(m, my) {
 async function outro(m, my) {
   renderMatches(); renderBoard(!instant);
   const box = $('concl'); box.hidden = false;
-  box.innerHTML = `<small>Kết luận trận ${m.no}: ${esc(byId[m.a].name)} VS ${esc(byId[m.b].name)}</small><p>${esc(matchInsight(m))}</p>`;
+  box.innerHTML = `<small>Kết luận trận ${m.no}: ${esc(label(m.a))} VS ${esc(label(m.b))}</small><p>${esc(matchInsight(m, label))}</p>`;
   await tick(2.4, my);
 }
 
@@ -182,8 +208,8 @@ function setFighter(side, id) {
   f.el.classList.remove('dead', 'enter'); f.el.querySelectorAll('.stamp, .pop').forEach(n => n.remove());
   f.coin.className = 'coin q'; f.coin.textContent = '?';
   if (!id) { f.ic.textContent = ''; f.nm.textContent = ''; f.sc.textContent = ''; f.fill.style.width = '0'; return; }
-  const s = byId[id];
-  f.el.style.setProperty('--c', s.color); f.ic.textContent = s.icon; f.nm.textContent = s.name;
+  const s = S(id);
+  f.el.style.setProperty('--c', s.color); f.ic.textContent = s.icon; f.nm.textContent = label(id);
   setScore(side, T.players[id].score);
   void f.el.offsetWidth; f.el.classList.add('enter');
 }
@@ -221,10 +247,10 @@ function renderProgress(m) {
   const total = T.schedule.length, done = T.schedule.filter(x => x.status === 'done').length, cancelled = T.schedule.filter(x => x.status === 'cancelled').length;
   const alive = Object.values(T.players).filter(p => p.alive).length;
   const shown = m ? m.no : done + cancelled >= total ? total : done + 1;
-  $('pTitle').textContent = finished ? 'Giải đấu kết thúc' : m ? `Trận ${m.no}: ${byId[m.a].name} VS ${byId[m.b].name}` : 'Chuẩn bị…';
+  $('pTitle').textContent = finished ? 'Giải đấu kết thúc' : m ? `Trận ${m.no}: ${label(m.a)} VS ${label(m.b)}` : 'Chuẩn bị…';
   $('pMatch').innerHTML = `Trận <b>${shown}/${total}</b>${cancelled ? ` · huỷ ${cancelled}` : ''}`;
   $('pRound').innerHTML = m ? `Lượt <b>${m.rounds.length}/${m.maxRounds}</b>` : '';
-  $('pAlive').innerHTML = `Còn sống <b>${alive}/${T.config.strategies.length}</b>`;
+  $('pAlive').innerHTML = `Còn sống <b>${alive}/${T.ids.length}</b>`;
   $('pBar').style.width = `${(done + cancelled) / total * 100}%`;
 }
 
@@ -235,9 +261,9 @@ function renderBoard(animate) {
   const before = animate ? Object.fromEntries(Object.entries(rowEls).map(([id, el]) => [id, el.getBoundingClientRect().top])) : null;
   rank.forEach((p, i) => {
     const el = rowEls[p.id] || (rowEls[p.id] = Object.assign(document.createElement('div'), { className: 'lr' }));
-    el.style.setProperty('--c', byId[p.id].color);
+    el.style.setProperty('--c', S(p.id).color);
     el.classList.toggle('dead', !p.alive);
-    el.innerHTML = `<span class="n">${i + 1}</span><span class="who"><i></i><span>${esc(byId[p.id].name)}</span></span><span class="s">${p.score}</span><span>${p.matches}</span>
+    el.innerHTML = `<span class="n">${i + 1}</span><span class="who"><i></i><span title="${esc(label(p.id))}">${esc(label(p.id))}</span></span><span class="s">${p.score}</span><span>${p.matches}</span>
       <span>${p.wins}–${p.losses}${p.draws ? `<small>·${p.draws}h</small>` : ''}</span><span>${p.coop}</span><span>${p.defect}</span>
       <span class="st">${p.alive ? '● Sống' : `✕ Loại ${p.elim.order}`}</span>`;
     wrap.append(el);
@@ -249,7 +275,7 @@ function renderBoard(animate) {
   const ul = $('elims');
   if (ul.dataset.n === String(T.eliminations.length)) return;
   ul.dataset.n = T.eliminations.length;
-  ul.innerHTML = T.eliminations.length ? T.eliminations.map(e => `<li><b>#${e.order} ${esc(byId[e.id].name)}</b> · trận ${e.matchNo}, lượt ${e.round}, còn ${e.score} điểm · bị ${tag(e.by)} đẩy tới ngưỡng 0</li>`).join('') : '<li class="empty" style="background:none;border:0">Chưa ai bị loại.</li>';
+  ul.innerHTML = T.eliminations.length ? T.eliminations.map(e => `<li><b>#${e.order} ${esc(label(e.id))}</b> · trận ${e.matchNo}, lượt ${e.round}, còn ${e.score} điểm · bị ${tag(e.by)} đẩy tới ngưỡng 0</li>`).join('') : '<li class="empty" style="background:none;border:0">Chưa ai bị loại.</li>';
 }
 
 /* ───────── Lịch + lịch sử trận ───────── */
@@ -257,7 +283,7 @@ function renderMatches() {
   const list = $('mList'); list.innerHTML = '';
   for (const m of T.schedule) {
     const el = document.createElement('div'); el.className = `mi ${m.status}`;
-    const name = id => esc(byId[id].name);
+    const name = id => esc(label(id));
     let res = m.status === 'pending' ? 'Chưa đấu' : m.status === 'live' ? 'Đang đấu…' : m.status === 'cancelled' ? `Huỷ: ${name(m.cancelReason)} đã bị loại` : '';
     if (m.status === 'done') res = `${m.net.a >= 0 ? '+' : ''}${m.net.a} / ${m.net.b >= 0 ? '+' : ''}${m.net.b}` + (m.eliminated.length ? ` · ${m.eliminated.map(name).join(', ')} bị loại` : m.result.winner ? ` · thắng: ${name(m.result.winner)}` : ' · hoà');
     const ic = { pending: '○', live: '▶', cancelled: '✕', done: '✓' }[m.status];
@@ -272,12 +298,12 @@ function renderMatches() {
   }
 }
 function matchDetail(m) {
-  const A = byId[m.a], B = byId[m.b], s0 = T.config.startScore;
+  const A = S(m.a), B = S(m.b), nA = label(m.a), nB = label(m.b);
   const startA = m.rounds.length ? m.rounds[0].scoreA - m.rounds[0].payA : 0, startB = m.rounds.length ? m.rounds[0].scoreB - m.rounds[0].payB : 0;
   const rows = m.rounds.map(r => `<tr><td>${r.n}</td><td class="${r.a}" title="${esc(r.whyA)}">${ACT[r.a][1]}</td><td class="${r.b}" title="${esc(r.whyB)}">${ACT[r.b][1]}</td><td>${sgn(r.payA)}</td><td>${sgn(r.payB)}</td><td>${r.scoreA}</td><td>${r.scoreB}</td></tr>`).join('');
   const cause = m.endedBy === 'elimination' ? m.eliminated.map(id => { const e = T.players[id].elim; return `${tag(id)} bị loại ở lượt ${e.round} khi còn ${e.score} điểm.`; }).join(' ') : `Hết ${m.maxRounds} lượt, không ai bị loại.`;
-  return `<p>${esc(matchInsight(m))}</p>${spark(m, [startA, startB], [A.color, B.color])}
-    <table class="rt"><thead><tr><th>Lượt</th><th>${esc(A.name)}</th><th>${esc(B.name)}</th><th>+/− A</th><th>+/− B</th><th>Điểm A</th><th>Điểm B</th></tr></thead><tbody>${rows}</tbody></table>
+  return `<p>${esc(matchInsight(m, label))}</p>${spark(m, [startA, startB], [A.color, B.color])}
+    <table class="rt"><thead><tr><th>Lượt</th><th>${esc(nA)}</th><th>${esc(nB)}</th><th>+/− A</th><th>+/− B</th><th>Điểm A</th><th>Điểm B</th></tr></thead><tbody>${rows}</tbody></table>
     <p>${cause}</p>`;
 }
 function spark(m, [a0, b0], [ca, cb]) {
@@ -298,9 +324,9 @@ $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) switchTa
 /* ───────── Kết quả cuối ───────── */
 function showEnd() {
   const out = T.outcome(), rank = T.ranking(), box = $('fin'), cfg = T.config;
-  const head = out.kind === 'winner' ? [`🏆 ${byId[out.winner].name}`, `Chiến lược cuối cùng còn tồn tại, với ${T.players[out.winner].score} điểm.`]
+  const head = out.kind === 'winner' ? [`🏆 ${label(out.winner)}`, `Chiến lược cuối cùng còn tồn tại, với ${T.players[out.winner].score} điểm.`]
     : out.kind === 'none' ? ['Hoà: không ai sống sót', 'Mọi chiến lược đều hết điểm.']
-    : ['Chưa có người thắng duy nhất', `Còn ${out.alive.length} chiến lược sống khi hết lịch Round Robin. Dẫn đầu về điểm: ${byId[rank[0].id].name} (${rank[0].score}).`];
+    : ['Chưa có người thắng duy nhất', `Còn ${out.alive.length} chiến lược sống khi hết lịch Round Robin. Dẫn đầu về điểm: ${label(rank[0].id)} (${rank[0].score}).`];
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
   const nx = nextLevel(ID);
   box.innerHTML = `<div class="in glass"><div class="st-field">Kết quả chung cuộc · seed ${esc(cfg.seed)}</div>
@@ -308,15 +334,15 @@ function showEnd() {
 
     <h4>Bảng xếp hạng (theo điểm) và trạng thái</h4>
     <div class="tbx"><table class="tb"><thead><tr><th>#</th><th>Chiến lược</th><th>Điểm cuối</th><th>Số trận</th><th>Trạng thái</th></tr></thead><tbody>
-    ${rank.map((p, i) => `<tr><td>${i + 1}</td><td class="who">${byId[p.id].icon} ${esc(byId[p.id].name)}</td><td>${p.score}</td><td>${p.matches}</td><td class="${p.alive ? 'alive' : 'gone'}">${p.alive ? '● Còn sống' : `✕ Loại #${p.elim.order}`}</td></tr>`).join('')}</tbody></table></div>
+    ${rank.map((p, i) => `<tr><td>${i + 1}</td><td class="who">${S(p.id).icon} ${esc(label(p.id))}</td><td>${p.score}</td><td>${p.matches}</td><td class="${p.alive ? 'alive' : 'gone'}">${p.alive ? '● Còn sống' : `✕ Loại #${p.elim.order}`}</td></tr>`).join('')}</tbody></table></div>
 
     <h4>Thứ tự bị loại</h4>
     ${T.eliminations.length ? `<div class="tbx"><table class="tb"><thead><tr><th>#</th><th>Chiến lược</th><th>Trận</th><th>Lượt</th><th>Bị đẩy tới 0 bởi</th></tr></thead><tbody>
-    ${T.eliminations.map(e => `<tr><td>${e.order}</td><td class="who">${esc(byId[e.id].name)}</td><td>${e.matchNo}</td><td>${e.round}</td><td>${esc(byId[e.by].name)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Không ai bị loại.</p>'}
+    ${T.eliminations.map(e => `<tr><td>${e.order}</td><td class="who">${esc(label(e.id))}</td><td>${e.matchNo}</td><td>${e.round}</td><td>${esc(label(e.by))}</td></tr>`).join('')}</tbody></table></div>` : '<p class="sub">Không ai bị loại.</p>'}
 
     <h4>Thống kê chiến lược</h4>
     <div class="tbx"><table class="tb"><thead><tr><th>#</th><th>Chiến lược</th><th>Hợp tác</th><th>Phản bội</th><th>% Hợp tác</th><th>% Phản bội</th><th>Payoff/lượt</th><th>Thắng–Thua–Hoà</th></tr></thead><tbody>
-    ${rank.map((p, i) => `<tr><td>${i + 1}</td><td class="who">${esc(byId[p.id].name)}</td><td>${p.coop}</td><td>${p.defect}</td><td>${pct(p.coop, p.rounds)}</td><td>${pct(p.defect, p.rounds)}</td><td>${p.rounds ? (p.totalPayoff / p.rounds).toFixed(2).replace('.', ',') : '–'}</td><td>${p.wins}–${p.losses}–${p.draws}</td></tr>`).join('')}</tbody></table></div>
+    ${rank.map((p, i) => `<tr><td>${i + 1}</td><td class="who">${esc(label(p.id))}</td><td>${p.coop}</td><td>${p.defect}</td><td>${pct(p.coop, p.rounds)}</td><td>${pct(p.defect, p.rounds)}</td><td>${p.rounds ? (p.totalPayoff / p.rounds).toFixed(2).replace('.', ',') : '–'}</td><td>${p.wins}–${p.losses}–${p.draws}</td></tr>`).join('')}</tbody></table></div>
 
     <h4>Nhận xét</h4>
     <ul class="ins">${tournamentInsights(T).map(([e, t, d]) => `<li><span class="e">${e}</span><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
