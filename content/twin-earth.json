@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Hai người, một ý nghĩ",
+      "s": "Nếu bạn và người song sinh của bạn ở một hành tinh khác có cùng mọi suy nghĩ, cảm giác, cùng nói chữ “nước”, thì hai người có đang nói về cùng một thứ không?",
+      "why": "Trong đầu thì giống hệt nhau, nhưng thứ ngoài kia khác nhau. Putnam cho rằng vì vậy nghĩa của chữ cũng khác nhau." },
+    { "t": "Nghĩa ở đâu",
+      "s": "Khi bạn nói “vàng”, bạn có biết cách phân biệt vàng thật với vàng giả không? Nếu không, sao chữ của bạn vẫn chỉ đúng vàng?",
+      "why": "Ta dựa vào thế giới và vào những người hiểu biết hơn, như thợ kim hoàn hay nhà hoá học. Nghĩa không nằm gọn trong đầu mỗi người." },
+    { "t": "Trước khi có hoá học",
+      "s": "Năm 1750, chưa ai biết nước là H₂O. Vậy người lúc đó nói “nước” có cùng nghĩa với ta hôm nay không?",
+      "why": "Theo Putnam thì có, vì cả hai đều chỉ vào cùng một chất ngoài đời, dù hiểu biết trong đầu rất khác. Đây là điểm vừa mạnh vừa gây tranh cãi của ông." }
+  ],
+  "concept": [
+    "Năm 1975, trong bài The Meaning of “Meaning”, nhà triết học Mỹ **Hilary Putnam** tưởng tượng một hành tinh gọi là Trái Đất song sinh, giống Trái Đất đến từng chi tiết, chỉ khác một điều: thứ chất lỏng trong suốt chảy ở sông, rơi thành mưa, người ta uống hằng ngày ở đó không phải H₂O mà là một chất có công thức phức tạp, gọi tắt là **XYZ**. Người dân ở đó cũng gọi nó là “nước”.",
+    "Oscar trên Trái Đất và người song sinh của anh trên hành tinh kia có trạng thái tâm trí giống hệt nhau khi nghĩ về “nước”. Nhưng chữ “nước” của Oscar chỉ H₂O, còn chữ của người kia chỉ XYZ. Putnam kết luận bằng câu nổi tiếng: **“nghĩa không nằm trong đầu”**. Nghĩa của từ phụ thuộc một phần vào thế giới bên ngoài và vào cộng đồng người dùng nó. Quan điểm này được gọi là **thuyết ngoại tại về ngữ nghĩa**.",
+    "Phe phản bác, gọi là phe nội tại, cho rằng phải có một loại nghĩa nằm trong đầu, vì chính nó giải thích được hành vi: Oscar và người song sinh khát thì đều đi tìm ly nước, như nhau. Một số người phân biệt hai tầng: **nội dung hẹp** chung cho cả hai, và **nội dung rộng** phụ thuộc thế giới. Câu hỏi này liên quan chặt với vấn đề tâm trí và cơ thể."
+  ],
+  "people": "Hilary Putnam",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Tưởng đây là chuyện khoa học viễn tưởng", "d": "Hành tinh song sinh chỉ là công cụ. Câu hỏi thật là: khi ta dùng một từ, điều gì quyết định nó chỉ vào thứ gì." },
+    { "t": "Nghĩ ai cũng phải hiểu hết mới dùng đúng từ", "d": "Putnam cho thấy ta dùng đúng chữ “vàng”, “ung thư”, “lãi kép” nhờ cộng đồng biết rõ hơn mình. Không ai cần tự biết tất cả." },
+    { "t": "Bỏ qua phía phản bác", "d": "Hai người song sinh hành động y như nhau. Đừng vội loại bỏ ý rằng có phần nghĩa nằm trong đầu, nó giải thích hành vi tốt hơn." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Hỏi từ đó đang chỉ cái gì", "d": "Trong tranh cãi, hai người dùng cùng một chữ (“tự do”, “thành công”) mà chỉ hai thứ khác nhau. Hỏi rõ để tránh cãi nhau vì chữ." },
+    { "t": "Tin vào chuyên gia đúng chỗ", "d": "Chia việc hiểu nghĩa trong xã hội là bình thường. Biết khi nào nên hỏi người hiểu hơn giúp ta dùng khái niệm chính xác." },
+    { "t": "Nghĩ về AI và ngôn ngữ", "d": "Một hệ thống chưa từng chạm vào thế giới thì chữ của nó chỉ vào đâu? Thí nghiệm này đi cùng căn phòng Trung Hoa khi bàn về máy có hiểu hay không." }
+  ]
+}

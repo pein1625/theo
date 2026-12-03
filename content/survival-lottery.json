@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Một người cứu hai người",
+      "s": "Nếu cơ thể một người khoẻ mạnh có thể cứu được hai người đang chờ ghép tạng, vì sao giết một người để cứu hai lại khiến ta thấy ghê sợ?",
+      "why": "Thí nghiệm của Harris cố tình đẩy phép tính “một đổi hai” đến cùng. Sự ghê sợ của ta cho thấy đạo đức không chỉ là cộng trừ số mạng." },
+    { "t": "Bốc thăm có công bằng không",
+      "s": "Nếu ai cũng có cùng cơ hội bị chọn, và ai cũng có cùng cơ hội được cứu, thì xổ số đó bất công ở chỗ nào?",
+      "why": "Harris dùng xổ số chính là để chặn lời phản đối “thiên vị”. Nếu vẫn thấy sai, ta phải tìm lý do ở chỗ khác: quyền với thân thể, nỗi sợ, lòng tin." },
+    { "t": "Không cứu có phải là giết",
+      "s": "Nếu bác sĩ có thể cứu hai bệnh nhân mà không làm, vậy bác sĩ có “giết” họ không?",
+      "why": "Lập luận của Harris dựa vào ý rằng để chết và giết không khác nhau về đạo đức. Ai không chấp nhận xổ số thường phải bảo vệ sự khác biệt này." }
+  ],
+  "concept": [
+    "Năm 1975, nhà triết học Anh **John Harris** viết bài The Survival Lottery. Ông tưởng tượng một xã hội mà mỗi người có một mã số. Khi có hai hay nhiều bệnh nhân sắp chết vì thiếu tạng, máy tính bốc ngẫu nhiên một người khoẻ mạnh. Người đó bị giết không đau đớn, và nội tạng của họ cứu những người kia.",
+    "Harris không thật sự kêu gọi làm như vậy. Ông muốn chỉ ra rằng nếu ta tin **chỉ hệ quả mới quan trọng** và để người chết khi có thể cứu cũng sai như giết, thì rất khó tìm ra lý do chặt chẽ để bác bỏ xổ số. Mỗi lần xổ số được chạy, số người sống sót tăng lên, và ai cũng có lợi về mặt cơ hội sống.",
+    "Phản bác chính: một xã hội như thế khiến mọi người **sống trong sợ hãi** và mất lòng tin vào bệnh viện; mỗi người có **quyền với thân thể mình** mà không phép tính nào lấy đi được; có sự khác nhau thật giữa giết và để chết; và những bệnh nhân tự gây ra bệnh không có quyền đòi người khác trả giá. Thí nghiệm này gần với biến thể “bác sĩ phẫu thuật” của **bài toán xe điện**."
+  ],
+  "people": "John Harris",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Tưởng Harris cổ vũ giết người", "d": "Bài viết là một phép thử logic. Mục đích là buộc người đọc phải nói rõ vì sao họ phản đối, chứ không phải đề xuất chính sách." },
+    { "t": "Chỉ phản đối bằng cảm xúc", "d": "“Nghe ghê quá” chưa phải là lý lẽ. Giá trị của thí nghiệm nằm ở chỗ tìm ra nguyên tắc nằm sau cảm giác ghê sợ đó." },
+    { "t": "Quên chi phí vô hình", "d": "Phép tính một đổi hai bỏ qua nỗi sợ, mất lòng tin, sự xói mòn quan hệ giữa bác sĩ và bệnh nhân. Những thứ này khó đo nhưng có thật." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Kiểm tra một nguyên tắc đến tận cùng", "d": "Khi tin vào một quy tắc, thử đẩy nó đến trường hợp cực đoan. Nếu kết quả khiến bạn phản đối, quy tắc ấy cần thêm điều kiện." },
+    { "t": "Hiểu vì sao hiến tạng là tự nguyện", "d": "Hệ thống hiến tạng dựa vào sự đồng ý. Xổ số sinh tồn cho thấy vì sao: bỏ sự đồng ý đi thì mất cả thứ quý hơn số tạng thu được." },
+    { "t": "Tính cả lòng tin vào phép tính", "d": "Trong công ty hay cộng đồng, một quyết định có lợi trên giấy mà làm mọi người lo sợ thì về lâu dài thường lỗ." }
+  ]
+}

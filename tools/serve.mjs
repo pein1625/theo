@@ -1,4 +1,4 @@
-// Server tĩnh tối giản cho dev: node tools/serve.mjs [port]
+// Minimal static dev server: node tools/serve.mjs [port]
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

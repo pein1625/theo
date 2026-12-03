@@ -1,0 +1,32 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Ai nhắc trưởng nhóm",
+      "s": "Nhóm đặt luật: “Trưởng nhóm nhắc deadline cho đúng những ai không tự nhớ deadline”. Trưởng nhóm cũng hay quên. Vậy anh có phải tự nhắc mình không?",
+      "why": "Nếu anh tự nhắc thì anh là người tự nhớ, nên không được nhắc. Nếu không nhắc thì anh là người không tự nhớ, nên phải được nhắc. Luật không sai với ai khác, chỉ vỡ khi áp vào chính người thi hành." },
+    { "t": "Thủ quỹ đóng quỹ lớp",
+      "s": "Lớp quy định: “Thủ quỹ thu quỹ của tất cả những ai không tự nộp vào quỹ”. Thủ quỹ cũng là một thành viên. Cô nộp tiền của mình vào quỹ thì tính là tự nộp hay được thu?",
+      "why": "Câu hỏi nghe như chuyện vặt, nhưng nó cùng cấu trúc với nghịch lý thợ cạo: một quy tắc chia mọi người làm hai nhóm, rồi người thi hành lại không thuộc được nhóm nào." },
+    { "t": "Danh sách các danh sách",
+      "s": "Bạn lập danh sách “những danh sách không có tên chính nó”. Danh sách việc cần làm không ghi chính nó, nên được vào. Còn danh sách vừa lập thì sao?",
+      "why": "Đây là bước nhảy từ ông thợ cạo sang toán học. Russell đã dùng câu chuyện thợ cạo để minh hoạ nghịch lý về tập hợp có cùng cấu trúc này." }
+  ],
+  "concept": [
+    "Ở một làng nọ có ông thợ cạo, và luật làng nói: **ông cạo râu cho tất cả, và chỉ những, người đàn ông trong làng không tự cạo râu**. Câu hỏi: ai cạo râu cho ông thợ cạo? Nếu ông tự cạo, ông là người tự cạo nên không được ông cạo. Nếu ông không tự cạo, ông thuộc nhóm phải được ông cạo. Câu trả lời nào cũng dẫn tới mâu thuẫn.",
+    "Bertrand Russell dùng câu chuyện này để minh hoạ cho nghịch lý về tập hợp mang tên ông. Lời giải của bài thợ cạo thì đơn giản: **không thể có ông thợ cạo nào như thế**. Mô tả về ông tự mâu thuẫn, giống như “hình vuông có ba cạnh”. Làng có thể có luật đó trên giấy, nhưng không ai thực hiện được nó.",
+    "Bài học là: không phải cứ mô tả được bằng lời thì có thể tồn tại. Một quy tắc **tự áp vào chính nó** dễ tạo ra mâu thuẫn. Với ông thợ cạo, ta chỉ cần nói làng không có người đó. Với tập hợp trong toán học, chuyện khó hơn nhiều, vì người ta tưởng mọi mô tả đều định nghĩa được một tập hợp."
+  ],
+  "people": "Bertrand Russell",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Viết luật quên chính người thi hành", "d": "Quy định cho “mọi người” nhưng do một người trong số đó thực thi thì dễ có chỗ hở. Khi soạn nội quy, hỏi thêm: luật này áp vào chính người áp nó ra sao?" },
+    { "t": "Tìm mẹo lách thay vì nhận ra vô lý", "d": "Người ta hay đáp “ông thợ cạo là phụ nữ” hoặc “ông để râu”. Những mẹo đó né câu hỏi. Điểm chính là mô tả ban đầu không thể đúng." },
+    { "t": "Tưởng mô tả được là có thật", "d": "Kế hoạch, yêu cầu, bản mô tả công việc có thể đọc trơn tru mà vẫn tự mâu thuẫn. Thử áp từng điều khoản vào trường hợp biên trước khi tin." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Kiểm tra trường hợp tự tham chiếu", "d": "Khi đặt quy tắc phân loại, thử áp nó vào chính nó hoặc vào người đặt ra nó. Đây là cách nhanh để phát hiện lỗi thiết kế." },
+    { "t": "Dùng như câu đố nhập môn", "d": "Thợ cạo là cửa vào dễ nhất cho nghịch lý Russell, nghịch lý kẻ nói dối và định lý Gödel. Nắm cấu trúc ở đây thì đọc các bài kia nhẹ hơn." },
+    { "t": "Chấp nhận “không tồn tại” là một câu trả lời", "d": "Khi mọi phương án đều mâu thuẫn, có khi vấn đề nằm ở đề bài. Bỏ một giả định đầu vào thường dễ hơn cố tìm đáp án." }
+  ]
+}

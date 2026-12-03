@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Nếu tua lại hôm qua",
+      "s": "Nếu tua thời gian về đúng sáng hôm qua, mọi thứ y hệt, kể cả từng ý nghĩ trong đầu, bạn có thể chọn khác đi không?",
+      "why": "Chủ nghĩa quyết định trả lời là không: cùng nguyên nhân, cùng quy luật thì chỉ có một kết quả. Lựa chọn của bạn cũng là một mắt xích trong chuỗi nhân quả." },
+    { "t": "Cậu bé trộm xe",
+      "s": "Một cậu thiếu niên trộm xe máy. Cậu lớn lên trong gia đình bạo lực, bỏ học từ lớp sáu. Cậu đáng bị trách đến mức nào?",
+      "why": "Nếu mọi hành vi đều do nguyên nhân có trước định đoạt, câu hỏi về trách nhiệm trở nên khó. Đây là lõi của cuộc tranh luận lâu đời về **ý chí tự do**." },
+    { "t": "Thầy bói bảo gặp hạn",
+      "s": "Thầy bói nói năm nay bạn gặp hạn. Bạn có tin đời mình đã được định sẵn không?",
+      "why": "Cần tách hai chuyện. Thuyết định mệnh nói kết cục đã định bất kể ta làm gì. Chủ nghĩa quyết định nói kết quả xảy ra thông qua chính hành động của ta, nên nỗ lực của bạn vẫn là một nguyên nhân thật." }
+  ],
+  "concept": [
+    "Chủ nghĩa quyết định, còn gọi là thuyết tất định, cho rằng mọi việc xảy ra đều là kết quả tất yếu của những gì có trước nó cộng với quy luật tự nhiên. Biết đủ về trạng thái hiện tại thì về nguyên tắc có thể suy ra cả tương lai. Lựa chọn của con người cũng không nằm ngoài chuỗi nhân quả ấy.",
+    "Baruch Spinoza ở thế kỷ 17 cho rằng mọi thứ diễn ra theo tất yếu của tự nhiên, và con người tưởng mình tự do chỉ vì không biết nguyên nhân hành động của mình. Baron d'Holbach ở thế kỷ 18 trình bày một phiên bản duy vật triệt để. Năm 1814, Pierre-Simon Laplace hình dung một trí tuệ biết vị trí và lực của mọi hạt thì sẽ thấy trước được toàn bộ tương lai, về sau gọi là **con quỷ của Laplace**.",
+    "Cuộc tranh luận chính là với ý chí tự do. Phe **tương thích**, như Hume, cho rằng tự do nghĩa là hành động theo mong muốn của mình mà không bị ép, và điều đó vẫn có trong một thế giới tất định. Phe **không tương thích** cho rằng hai thứ loại trừ nhau. Vật lý lượng tử ở thế kỷ 20 làm chuyện phức tạp thêm, vì một số hiện tượng ở cấp hạt dường như mang tính xác suất."
+  ],
+  "people": "Baruch Spinoza, Pierre-Simon Laplace, Baron d'Holbach",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Buông xuôi", "d": "“Đằng nào cũng đã định” là thuyết định mệnh chứ không phải chủ nghĩa quyết định. Việc bạn cố gắng hay không chính là một nguyên nhân làm kết quả khác đi." },
+    { "t": "Lấy hoàn cảnh làm cớ", "d": "Hiểu nguyên nhân hành vi của mình không xóa trách nhiệm. Nó giúp bạn thay đổi nguyên nhân, chứ không phải để bào chữa." },
+    { "t": "Khắt khe với người khác", "d": "Ngược lại, quên hoàn cảnh của người khác khiến ta phán xét quá dễ. Hiểu nguyên nhân giúp công bằng hơn, dù vẫn cần giữ ranh giới." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Sửa môi trường thay vì trông vào ý chí", "d": "Muốn bớt lướt điện thoại trước khi ngủ, để điện thoại sạc ở phòng khác. Thay đổi nguyên nhân dễ hơn cưỡng lại kết quả." },
+    { "t": "Bớt tự dằn vặt", "d": "Nhìn lại một quyết định sai, hỏi lúc ấy mình biết gì, mệt ra sao, chịu áp lực gì. Thấy chuỗi nguyên nhân thì rút kinh nghiệm được mà không tự hành hạ." },
+    { "t": "Nhìn hành vi qua nguyên nhân", "d": "Đồng nghiệp hay cáu, thử tìm nguyên nhân: con nhỏ, việc quá tải, bị ép tiến độ. Hiểu được thì dễ tìm cách làm việc cùng hơn." }
+  ]
+}

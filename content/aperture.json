@@ -1,0 +1,31 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Ảnh chân dung xoá phông",
+      "s": "Bạn chụp người yêu trong quán cà phê, hậu cảnh lộn xộn bàn ghế và người qua lại. Mở khẩu f/1.8 và đứng gần, nền tan thành những mảng màu mềm.",
+      "why": "Khẩu mở to làm vùng nét mỏng lại. Chỉ khuôn mặt nằm trong vùng nét, mọi thứ phía sau bị mờ đi nên chủ thể nổi bật." },
+    { "t": "Ảnh phong cảnh ruộng bậc thang",
+      "s": "Đứng trên đèo ở Mù Cang Chải, bạn muốn cả ruộng lúa gần chân lẫn dãy núi xa đều rõ nét. Ảnh chụp ở f/2 thì phía xa lại nhoè.",
+      "why": "Muốn từ gần tới xa đều nét cần vùng nét dày. Khép khẩu về f/8 hoặc f/11 làm vùng nét kéo dài ra, cả khung hình rõ hơn." },
+    { "t": "Đèn đường hình ngôi sao",
+      "s": "Chụp phố đi bộ Hồ Gươm buổi tối, có tấm đèn đường hiện thành những ngôi sao nhiều cánh, có tấm lại chỉ là đốm tròn.",
+      "why": "Khi khép khẩu nhỏ như f/11 hay f/16, ánh sáng đi qua các cánh khẩu tạo thành tia sao. Khẩu mở to thì đèn ngoài vùng nét thành đốm tròn mờ, chính là hình của lỗ khẩu." }
+  ],
+  "concept": [
+    "Khẩu độ là độ mở của lỗ cho ánh sáng đi qua ống kính, được tạo bởi các lá thép xếp vòng tròn. Nó được ghi bằng số f như f/1.8, f/4, f/11. Số f là tiêu cự chia cho đường kính lỗ mở, nên **số càng nhỏ thì lỗ càng to**. Đây là điểm hay gây nhầm cho người mới.",
+    "Khẩu độ ảnh hưởng hai thứ. Một là lượng sáng: dãy f/1.4, f/2, f/2.8, f/4, f/5.6, f/8, f/11, f/16 mỗi nấc khép lại cho vào một nửa lượng sáng so với nấc trước. Hai là **độ sâu trường ảnh**, tức vùng từ gần tới xa trông nét: khẩu mở to cho vùng nét mỏng và nền mờ, khẩu khép lại cho vùng nét dày.",
+    "Độ mờ nền còn phụ thuộc khoảng cách và tiêu cự: đứng càng gần chủ thể, dùng ống càng dài, nền càng mờ. Điện thoại thường có khẩu cố định và cảm biến nhỏ, nên chế độ chân dung xoá phông bằng phần mềm chứ không phải bằng khẩu thật."
+  ],
+  "guardTitle": "Lỗi hay gặp",
+  "guard": [
+    { "t": "Mở hết khẩu khi chụp nhóm", "d": "Chụp nhóm năm sáu người đứng hai hàng ở f/1.8, hàng sau sẽ mờ. Khép về f/4 tới f/5.6 để cả nhóm cùng nét." },
+    { "t": "Khép quá nhỏ cho chắc ăn", "d": "Ở f/16 hay f/22, ảnh bắt đầu mềm đi do nhiễu xạ ánh sáng qua lỗ quá nhỏ. Phong cảnh thường nét nhất quanh f/8 tới f/11." },
+    { "t": "Quên bù sáng khi khép khẩu", "d": "Khép từ f/2.8 xuống f/8 là mất ba nấc sáng. Trong nhà hay lúc chiều tối, nhớ tăng ISO, giảm tốc độ hoặc dùng chân máy, nếu không ảnh sẽ tối hoặc rung." }
+  ],
+  "useTitle": "Chọn khẩu độ theo cảnh",
+  "use": [
+    { "t": "Chân dung, đồ ăn: f/1.4 tới f/2.8", "d": "Mở to để tách chủ thể khỏi nền. Lấy nét vào mắt; ở f/1.4 vùng nét rất mỏng nên chỉ lệch một chút là mắt đã mờ." },
+    { "t": "Đường phố, du lịch, nhóm người: f/5.6 tới f/8", "d": "Vùng nét đủ dày cho cả người lẫn bối cảnh, ánh sáng vẫn dư khi trời sáng. Đây cũng là khoảng mà nhiều ống kính cho ảnh sắc nhất." },
+    { "t": "Phong cảnh, kiến trúc, đèn đêm: f/8 tới f/11", "d": "Cho cả cảnh gần lẫn xa đều rõ, và tạo tia sao đẹp cho đèn. Dùng chân máy khi thiếu sáng." }
+  ]
+}

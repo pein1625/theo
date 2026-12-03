@@ -1,9 +1,9 @@
-// Cảnh con phố đêm dùng chung cho các game lý thuyết trò chơi: các quán có mái hiên và biển hiệu lật được,
-// khách đi tới quán rồi mua, tiền bay lên, bong bóng suy nghĩ của đối thủ, nút tua nhanh.
+// Night street scene shared by the game-theory games: shops with awnings and flippable signs,
+// customers walking to a shop and buying, money floating up, the opponent's thought bubble, a fast-forward button.
 import { setupCanvas, clamp, lerp, loopWhileVisible, reducedMotion } from '../base.js';
 import { wait } from './game.js';
 
-// scene: phần tử chứa <canvas>. shops: [{ x (0..1), label, color, lit, sign }]. fmt: định dạng tiền ở nhãn quán.
+// scene: the element containing the <canvas>. shops: [{ x (0..1), label, color, lit, sign }]. fmt: money formatter for shop labels.
 export function street(scene, { shops, fmt = v => v, bubbleTitle = 'Đối thủ nghĩ' }) {
   const canvas = scene.querySelector('canvas');
   scene.insertAdjacentHTML('beforeend', `<div class="bubble hide"><small></small><span></span></div><button class="btn ghost ff" hidden>⏩ Tua nhanh</button>`);
@@ -162,7 +162,7 @@ export function street(scene, { shops, fmt = v => v, bubbleTitle = 'Đối thủ
     setSign(i, text) { const s = shops[i]; s.prev = s.sign; s.sign = text; s.flip = reducedMotion ? 1 : 0; },
     night(v) { nightTo = v; return wait(v ? .8 : .5); },
     async light(i, on = 1) { for (let t = 0; t <= 1; t += .1) { shops[i].lit = on ? t : 1 - t; await wait(.05); } shops[i].lit = on; },
-    // groups: [{ shop (chỉ số quán, -1 = không mua được), n, color, value, coin }]
+    // groups: [{ shop (shop index, -1 = could not buy), n, color, value, coin }]
     run(groups) {
       const { gy, kw } = geo();
       shops.forEach(s => { s.earned = 0; });

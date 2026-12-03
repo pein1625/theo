@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Buổi phỏng vấn",
+      "s": "Ứng viên ăn mặc chỉn chu, nói năng lưu loát. Người phỏng vấn tự dưng tin anh ta cũng chăm chỉ và giữ lời, dù chưa hỏi câu nào về chuyện đó.",
+      "why": "Ấn tượng tốt về vẻ ngoài và cách nói trở thành màu nền. Những phẩm chất chưa được kiểm chứng được tô theo màu đó." },
+    { "t": "Ca sĩ quảng cáo kem đánh răng",
+      "s": "Ca sĩ bạn yêu thích hát hay thì liên quan gì đến kem đánh răng? Vậy mà lời giới thiệu của họ vẫn khiến tuýp kem 40 nghìn trông đáng tin hơn.",
+      "why": "Thiện cảm với một tài năng lan sang những thứ chẳng dính dáng gì. Nhãn hàng trả tiền cho người nổi tiếng chính là để mượn hào quang đó." },
+    { "t": "Học sinh giỏi Toán",
+      "s": "Một em giỏi Toán dễ được thầy cô xem là ngoan, chăm và giỏi cả những môn khác, kể cả khi bài văn của em chỉ ở mức trung bình.",
+      "why": "Một điểm nổi bật làm người chấm kỳ vọng các mặt khác cũng tốt, rồi vô tình chấm theo kỳ vọng ấy." }
+  ],
+  "concept": [
+    "Đánh giá từng mặt của một người rất tốn sức. Não đi đường tắt: lấy một ấn tượng nổi bật nhất làm màu nền, rồi tô mọi chi tiết còn lại cho khớp. Một nụ cười, một bộ vest hay một tấm huy chương có thể làm ta tin người đó cũng thông minh, tử tế và đáng tin.",
+    "Năm 1920, Edward Thorndike nhờ các sĩ quan chấm điểm binh lính của họ ở nhiều mặt như ngoại hình, trí tuệ, sự trung thành, khả năng chỉ huy. Ông thấy các điểm số dính vào nhau một cách lạ lùng: ai được chấm cao ở một mặt thì thường cao ở mọi mặt. Nisbett và Wilson (1977) cho sinh viên xem cùng một giảng viên, khi thì niềm nở, khi thì lạnh lùng. Ai xem bản niềm nở thấy cả ngoại hình, điệu bộ, giọng nói của ông dễ chịu hơn, và khẳng định chuyện mình quý ông không hề ảnh hưởng đến các đánh giá đó.",
+    "Chiều ngược lại cũng đúng: một điểm xấu nổi bật kéo cả con người tối đi, gọi là hiệu ứng cái sừng."
+  ],
+  "guard": [
+    { "t": "Chấm theo từng tiêu chí", "d": "Khi phải đánh giá nhiều người, như chấm bài hay tuyển dụng, chấm một tiêu chí cho tất cả mọi người rồi mới sang tiêu chí tiếp theo. Đừng chấm trọn một người rồi mới sang người khác." },
+    { "t": "Tách người nói khỏi điều được nói", "d": "Một bác sĩ giỏi chưa chắc rành đầu tư, một doanh nhân thành công chưa chắc hiểu dinh dưỡng. Hỏi “người này có chuyên môn ở đúng việc này không?”." },
+    { "t": "Tìm bằng chứng cho từng phẩm chất", "d": "Trước khi cho bạn mới quen vay 50 triệu hay giao việc quan trọng cho người mới, tìm bằng chứng riêng cho sự đáng tin, đừng suy ra từ vẻ ngoài lịch sự." }
+  ],
+  "use": [
+    { "t": "Chăm chút ấn tượng đầu tiên", "d": "Đi phỏng vấn hay gặp khách hàng, đúng giờ, ăn mặc gọn gàng và chuẩn bị kỹ phần mở đầu. Ấn tượng tốt ban đầu sẽ phủ lên phần còn lại." },
+    { "t": "Đưa thế mạnh nhất lên trước", "d": "Trong CV, hồ sơ năng lực hay trang bán hàng, đặt thành tích nổi bật nhất ở đầu. Người đọc sẽ đọc phần sau với thiện cảm sẵn có." },
+    { "t": "Khen đúng một điểm cụ thể ở người khác", "d": "Với con cái hay đồng nghiệp, ghi nhận một điểm mạnh rõ ràng giúp họ tự tin hơn ở cả những việc khác. Đây là mặt tích cực của hào quang." }
+  ]
+}

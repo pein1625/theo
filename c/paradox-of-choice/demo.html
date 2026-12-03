@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nghịch lý lựa chọn · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  body { overflow-x: hidden; }
+  .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; touch-action: pan-y; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero .copy { position: absolute; z-index: 2; left: 7vw; top: 16vh; max-width: 560px; pointer-events: none; }
+  .st-title { margin-bottom: 6px; }
+  .en { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 18px; margin-bottom: 26px; }
+  .hook { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; margin: 0 0 14px; }
+  .hook em { font-style: normal; color: var(--accent); }
+
+  /* ---------- Jam stall ---------- */
+  .shop { position: relative; padding: 13vh 24px 10vh; max-width: 1180px; margin: 0 auto; }
+  .head { text-align: center; max-width: 720px; margin: 0 auto 34px; scroll-margin-top: 64px; }
+  .head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 52px); line-height: 1.1; margin: 10px 0 14px; }
+  .head p { color: #d8cdbd; margin: 0 auto 22px; max-width: 560px; }
+  .btn { font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #140d07; background: var(--ink);
+    border: 0; border-radius: 999px; padding: 16px 28px; transition: transform .25s, opacity .4s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(239,230,216,.35); }
+  .hide { display: none !important; }
+  .more { max-width: 520px; margin: 0 auto 18px; }
+  .more .cnt { font-family: var(--serif); font-size: 56px; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .more .cnt small { font-size: 16px; color: var(--muted); margin-left: 8px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 40px; background: transparent; margin: 4px 0 0; touch-action: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #6b4a2e, var(--accent)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; margin-top: -12px;
+    background: var(--ink); box-shadow: 0 0 0 7px rgba(255,138,76,.18), 0 4px 18px rgba(0,0,0,.6); }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #6b4a2e, var(--accent)); }
+  input[type=range]::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--ink); }
+  .ticks { position: relative; height: 16px; font-size: 12px; color: var(--muted); margin: 0 15px; }
+  .ticks span { position: absolute; transform: translateX(-50%); }
+
+  .watch { position: sticky; top: 16px; z-index: 20; margin: 0 auto 14px; width: max-content; padding: 9px 18px; border-radius: 999px;
+    background: rgba(20,14,10,.85); box-shadow: inset 0 0 0 1px rgba(255,138,76,.35); font: 600 14px/1 var(--sans);
+    letter-spacing: .08em; color: var(--ink); font-variant-numeric: tabular-nums; backdrop-filter: blur(6px); transition: opacity .4s; }
+  .watch b { color: var(--accent); font-weight: 600; }
+  .watch .rec { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff5a4c; margin-right: 9px; vertical-align: 1px; animation: rec 1s steps(2) infinite; }
+  @keyframes rec { 50% { opacity: .2; } }
+  .watch.off { opacity: 0; pointer-events: none; }
+
+  .stall { position: relative; border-radius: 10px; padding: 26px 22px 18px;
+    background: radial-gradient(120% 80% at 50% 0%, rgba(255,170,90,.12), transparent 60%), #120d0a;
+    box-shadow: inset 0 0 0 1px rgba(255,200,150,.08), 0 30px 80px rgba(0,0,0,.5); }
+  .awning { position: absolute; left: -6px; right: -6px; top: -26px; height: 30px; border-radius: 6px 6px 0 0;
+    background: repeating-linear-gradient(90deg, #b8352a 0 46px, #f1e3c8 46px 92px);
+  }
+  .awning::after { content: ''; position: absolute; left: 0; right: 0; bottom: -10px; height: 12px;
+    background: radial-gradient(circle at 23px 0, #b8352a 0 22px, transparent 23px) 0 0 / 92px 12px repeat-x,
+      radial-gradient(circle at 69px 0, #f1e3c8 0 22px, transparent 23px) 0 0 / 92px 12px repeat-x; }
+  .sign { text-align: center; font-family: var(--serif); font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: #e9c48f; margin: 6px 0 16px; }
+  .shelf { --s: 120px; --R: calc(var(--s) * 1.5); display: grid; grid-template-columns: repeat(auto-fit, var(--s)); justify-content: center;
+    grid-auto-rows: var(--R); justify-items: center; align-items: end; padding: 0 4px;
+    background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--R) - 9px), #6e4a2c calc(var(--R) - 9px), #3b2616 var(--R)); }
+  .jar { --w: calc(var(--s) * .78); position: relative; width: var(--w); height: calc(var(--w) * 1.22); margin-bottom: 9px; border: 0; padding: 0;
+    background: none; transform-origin: 50% 100%; transition: filter .3s; color: inherit; font: inherit; }
+  .jar .lid { position: absolute; left: 17%; right: 17%; top: 0; height: 15%; border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(#fff6 0, transparent 40%), var(--lid); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  .jar .lid::after { content: ''; position: absolute; left: -6%; right: -6%; bottom: -14%; height: 26%; border-radius: 2px; background: inherit; filter: brightness(.8); }
+  .jar .gl { position: absolute; left: 6%; right: 6%; top: 15%; bottom: 0; border-radius: 22% 22% 16% 16% / 16% 16% 12% 12%;
+    background: linear-gradient(90deg, rgba(255,255,255,.25) 0, rgba(255,255,255,0) 22%, rgba(255,255,255,0) 72%, rgba(255,255,255,.12) 86%, rgba(255,255,255,0)),
+      linear-gradient(var(--c1), var(--c2));
+    box-shadow: inset 0 calc(var(--w) * -.08) calc(var(--w) * .14) rgba(0,0,0,.35), 0 4px 8px rgba(0,0,0,.45); }
+  .jar .lb { position: absolute; left: 18%; right: 18%; top: 46%; height: 28%; border-radius: 2px; background: #f4e8d0;
+    display: grid; place-items: center; overflow: hidden; color: #5a2e14; font: 600 calc(var(--w) * .11)/1 var(--serif); text-align: center; }
+  .shelf.tiny .jar .lb { font-size: 0; }
+  .jar:hover, .jar:focus-visible { filter: brightness(1.25) drop-shadow(0 0 10px rgba(255,180,110,.5)); outline: none; }
+  .jar.picked { filter: brightness(1.3) drop-shadow(0 0 16px rgba(255,180,110,.9)); }
+  .shelf.locked .jar { pointer-events: none; }
+  .shelf.locked .jar:not(.picked) { filter: brightness(.78) saturate(.8); }
+  .tip { position: fixed; z-index: 60; pointer-events: none; padding: 7px 12px; border-radius: 6px; background: rgba(15,11,8,.92);
+    box-shadow: inset 0 0 0 1px rgba(255,200,150,.2); font: 15px var(--serif); white-space: nowrap; opacity: 0; transition: opacity .2s; }
+  .tip.on { opacity: 1; }
+
+  .sheet { position: fixed; z-index: 70; left: 50%; bottom: 22px; width: min(460px, calc(100vw - 28px)); transform: translate(-50%, 130%);
+    transition: transform .5s cubic-bezier(.2,.8,.2,1); border-radius: 14px; padding: 22px; background: #17110d;
+    box-shadow: inset 0 0 0 1px rgba(255,200,150,.18), 0 30px 80px rgba(0,0,0,.7); display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; }
+  .sheet.on { transform: translate(-50%, 0); }
+  .sheet .big { --s: 118px; display: grid; place-items: end center; height: 130px; }
+  .sheet h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.15; }
+  .sheet p { margin: 0 0 4px; color: #cfc4b4; font-size: 14px; }
+  .sheet .price { color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  .sheet .acts { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sheet .btn { padding: 13px 18px; font-size: 12px; }
+
+  .sat { text-align: center; margin: 30px auto 0; max-width: 620px; }
+  .sat h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.4vw, 30px); margin: 0 0 16px; }
+  .stars { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .stars button { width: 96px; padding: 12px 6px; border: 0; border-radius: 8px; background: rgba(255,255,255,.05); color: var(--ink);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); font: 13px var(--sans); transition: background .25s, transform .2s; }
+  .stars button b { display: block; font: 500 26px/1.1 var(--serif); color: var(--accent); }
+  .stars button:hover { background: rgba(255,138,76,.16); transform: translateY(-2px); }
+
+  /* ---------- Results ---------- */
+  .result { max-width: 980px; margin: 0 auto; padding: 8vh 24px 4vh; }
+  .result h2, .why h2, .life h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 52px); line-height: 1.1; margin: 10px 0 22px; }
+  .bars { display: grid; gap: 16px; margin: 10px 0 18px; }
+  .bar { display: grid; grid-template-columns: 130px 1fr 170px; gap: 16px; align-items: center; }
+  .bar .k { font-size: 13px; color: var(--muted); letter-spacing: .06em; }
+  .bar .k b { display: block; font: 500 22px/1.1 var(--serif); color: var(--ink); letter-spacing: 0; }
+  .bar .track { height: 14px; border-radius: 7px; background: rgba(255,255,255,.06); overflow: hidden; }
+  .bar .track i { display: block; height: 100%; width: 0; border-radius: 7px; background: linear-gradient(90deg, #a0542a, var(--accent));
+    transition: width 1.6s cubic-bezier(.2,.7,.2,1); }
+  .bar .v { font: 500 20px var(--serif); font-variant-numeric: tabular-nums; }
+  .bar .v small { display: block; font: 12px var(--sans); color: var(--muted); }
+  .msg { font-family: var(--serif); font-size: clamp(19px, 2vw, 23px); line-height: 1.5; color: #e6dccd; max-width: 760px; }
+  .study { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 46px; }
+  .booth { padding: 22px; border-radius: 8px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .booth h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 500; font-size: 24px; }
+  .booth .sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .crowd { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-bottom: 16px; }
+  .crowd i { aspect-ratio: 1; border-radius: 50%; background: rgba(239,230,216,.12); transition: background .5s, transform .5s; }
+  .crowd i.s { background: rgba(255,138,76,.45); }
+  .crowd i.b { background: #ffd27a; transform: scale(1.35); box-shadow: 0 0 8px rgba(255,210,122,.8); }
+  .nums { display: flex; gap: 22px; }
+  .nums div { font-size: 13px; color: var(--muted); }
+  .nums b { display: block; font: 500 34px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .nums .buy b { color: #ffd27a; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin: 18px 0 0; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 18px; max-width: 760px; }
+
+  .why, .life { max-width: 980px; margin: 0 auto; padding: 14vh 24px 6vh; }
+  .lead { font-family: var(--serif); font-size: clamp(19px, 2vw, 24px); line-height: 1.5; max-width: 760px; color: #e6dccd; }
+  .lead p { margin: 0 0 18px; }
+  .items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .item { padding: 26px 22px 24px; border-radius: 6px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .item .t { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .item h3 { margin: 0 0 8px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.25; }
+  .item p { margin: 0; color: #cfc4b4; font-size: 15px; }
+  .outro { min-height: 64vh; display: grid; place-items: center; text-align: center; padding: 12vh 24px; }
+  .outro .line { font-family: var(--serif); font-size: clamp(28px, 4vw, 54px); line-height: 1.2; max-width: 880px; margin: 0 auto 30px; }
+  .tipx { max-width: 620px; margin: 0 auto; color: #d8cdbd; }
+  .tipx b { color: var(--accent); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: 12px; display: block; margin-bottom: 8px; }
+
+  @media (max-width: 760px) {
+    .hero .copy { left: 24px; right: 24px; top: 13vh; }
+    .shop { padding-left: 14px; padding-right: 14px; }
+    .stall { padding: 22px 10px 14px; }
+    .bar { grid-template-columns: 92px 1fr; row-gap: 2px; }
+    .bar .v { grid-column: 2; }
+    .study, .items { grid-template-columns: 1fr; }
+    .stars button { width: 58px; font-size: 11px; }
+    .sheet { grid-template-columns: 70px 1fr; padding: 18px; gap: 12px; }
+    .sheet .big { --s: 84px; height: 100px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .watch .rec { animation: none; } .sheet { transition: none; } .bar .track i { transition: none; } }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <canvas id="hcv"></canvas>
+  <div class="copy">
+    <div class="st-field">Tâm lý</div>
+    <h1 class="st-title" data-split>Nghịch lý lựa chọn</h1>
+    <div class="en">Paradox of Choice</div>
+    <p class="hook">Càng nhiều thứ để chọn, <em>càng khó vui</em> với thứ mình chọn.</p>
+    <div class="st-sub" id="hhint">Rê chuột để gạt mấy hũ mứt sang bên</div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="head">
+    <div class="st-field" id="hField">Thử đi chợ Tết</div>
+    <h2 id="hTitle">Quầy mứt của cô Hai</h2>
+    <p id="hText">Bạn cần mua một hũ mứt làm quà. Quầy có sáu loại. Cứ chọn như ngoài đời, trang sẽ bấm giờ.</p>
+    <div class="more hide" id="more">
+      <div class="cnt"><span id="cnt">6</span><small>loại mứt</small></div>
+      <input type="range" id="rng" min="0" max="1000" value="0" data-hover>
+      <div class="ticks"><span style="left:0">6</span><span style="left:35.4%">24</span><span style="left:71.9%">100</span><span style="left:100%">300</span></div>
+    </div>
+    <button class="btn" id="go">Vào quầy chọn</button>
+    <button class="btn hide" id="go2">Chọn ở quầy này</button>
+  </div>
+  <div class="watch off" id="watch"><i class="rec"></i><b id="clock">0,0</b> giây</div>
+  <div class="stall"><div class="awning"></div><div class="sign" id="sign">Mứt Tết · 6 loại</div><div class="shelf" id="shelf"></div></div>
+  <div class="sat hide" id="sat">
+    <h3 id="satQ">Bạn ưng hũ này đến đâu?</h3>
+    <div class="stars" id="stars"></div>
+  </div>
+</section>
+<div class="tip" id="tip"></div>
+<div class="sheet" id="sheet">
+  <div class="big" id="sBig"></div>
+  <div>
+    <h3 id="sName"></h3>
+    <p id="sNote"></p>
+    <p class="price" id="sPrice"></p>
+    <div class="acts"><button class="btn" id="take">Lấy hũ này</button><button class="btn ghost" id="back">Xem tiếp</button></div>
+  </div>
+</div>
+
+<section class="result hide" id="result">
+  <div class="st-field">Kết quả của bạn</div>
+  <h2 id="rTitle"></h2>
+  <div class="bars">
+    <div class="bar"><div class="k">Quầy nhỏ<b id="k1"></b></div><div class="track"><i id="b1"></i></div><div class="v" id="v1"></div></div>
+    <div class="bar"><div class="k">Quầy lớn<b id="k2"></b></div><div class="track"><i id="b2"></i></div><div class="v" id="v2"></div></div>
+  </div>
+  <p class="msg" id="rMsg"></p>
+  <div class="study" id="study">
+    <div class="booth"><h3>Quầy 24 loại</h3><div class="sub">Iyengar &amp; Lepper (2000), siêu thị ở California</div>
+      <div class="crowd" data-stop="60" data-buy="2"></div>
+      <div class="nums"><div><b>60%</b>khách qua đường dừng lại</div><div class="buy"><b>3%</b>người dừng lại mua</div></div></div>
+    <div class="booth"><h3>Quầy 6 loại</h3><div class="sub">Cùng quầy, cùng hãng mứt, đổi luân phiên vài giờ một lần</div>
+      <div class="crowd" data-stop="40" data-buy="12"></div>
+      <div class="nums"><div><b>40%</b>khách qua đường dừng lại</div><div class="buy"><b>30%</b>người dừng lại mua</div></div></div>
+  </div>
+  <div class="legend"><span><i style="background:rgba(239,230,216,.2)"></i>đi ngang</span><span><i style="background:rgba(255,138,76,.6)"></i>dừng lại nếm thử</span><span><i style="background:#ffd27a"></i>mua</span></div>
+  <p class="note">Mỗi chấm là một khách qua đường. Quầy nhiều loại hút người hơn, nhưng người ta nếm rồi đi. Các nghiên cứu lặp lại sau này cho kết quả không đồng đều: hiệu ứng rõ khi các món khó so sánh và người mua chưa biết mình muốn gì, mờ hẳn khi họ đã có sẵn món ưa thích.</p>
+</section>
+
+<section class="why">
+  <div class="st-field">Vì sao lại thế</div>
+  <h2 data-split>Mỗi lựa chọn thêm vào là thêm một thứ để tiếc.</h2>
+  <div class="lead">
+    <p data-split>Với sáu hũ, ta so được hết rồi chọn. Với ba trăm hũ, não mệt trước khi kịp so: ta chần chừ, chọn đại, hoặc bỏ đi tay không.</p>
+    <p data-split>Và dù đã chọn, những hũ chưa thử vẫn lởn vởn trong đầu. Barry Schwartz (2004) gọi đây là nghịch lý: tự do chọn lựa nhiều hơn không làm ta vui hơn, nhiều khi còn ngược lại.</p>
+  </div>
+</section>
+
+<section class="life">
+  <div class="st-field">Trong đời sống</div>
+  <h2 data-split>Bạn đã từng đứng trước “quầy 300 hũ”.</h2>
+  <div class="items">
+    <div class="item"><div class="t">Trà sữa</div><h3>Menu tám mươi món</h3><p>Đọc hết một lượt, cuối cùng vẫn gọi “như mọi khi”, rồi nhìn ly của bạn và thấy tiếc.</p></div>
+    <div class="item"><div class="t">Tối thứ Bảy</div><h3>Lướt phim nửa tiếng</h3><p>Hàng nghìn bộ phim trên ứng dụng. Lướt mãi đến lúc buồn ngủ, chưa xem được bộ nào.</p></div>
+    <div class="item"><div class="t">Mua sắm online</div><h3>Mười nghìn kết quả</h3><p>Gõ “quà Tết” trên sàn, mở hai mươi tab so giá. Mua xong vẫn nghĩ chắc còn chỗ rẻ hơn.</p></div>
+  </div>
+</section>
+
+<section class="outro">
+  <div>
+    <p class="line" data-split>Nhiều lựa chọn cho ta cảm giác tự do. Ít lựa chọn mới cho ta quyết định.</p>
+    <div class="tipx" data-reveal><b>Mẹo</b>Trước khi vào quầy hay mở app, tự đặt “đủ tốt” là gì, chỉ hai ba tiêu chí. Gặp món đầu tiên đạt hết thì lấy, đừng đi tìm món tốt nhất.</div>
+  </div>
+</section>
+
+<script type="module">
+import { setupCanvas, local, mouse, clamp, lerp, ease, loopWhileVisible, reducedMotion } from '../../assets/base.js';
+
+const fine = matchMedia('(pointer: fine)').matches;
+let seed = 7; const srand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+/* ---------- catalog of 300 jars ---------- */
+const FLAVORS = [
+  ['dâu tây', 350, 'chua ngọt, thơm nồng'], ['gừng', 42, 'cay ấm, ngọt sắc'], ['dừa', 40, 'béo, ngọt dịu'], ['me', 22, 'chua ngọt, dẻo'],
+  ['sen', 48, 'bùi, thanh'], ['chanh dây', 46, 'chua gắt, thơm'], ['bí', 80, 'giòn, ngọt mát'], ['khoai lang', 28, 'dẻo, bùi'],
+  ['cà rốt', 26, 'giòn, ngọt'], ['quất', 34, 'chua nhẹ, the'], ['mãng cầu', 90, 'chua thanh'], ['xoài', 44, 'ngọt đậm'],
+  ['thơm', 52, 'chua ngọt, mọng'], ['táo', 8, 'giòn, thanh'], ['mận', 330, 'chua, giòn'], ['sấu', 70, 'chua dịu, giòn'],
+  ['đu đủ', 30, 'ngọt mềm'], ['ổi', 345, 'thơm, hơi chát'], ['việt quất', 250, 'chua ngọt, đậm'], ['cam', 36, 'thơm vỏ, hơi đắng'],
+  ['bưởi', 55, 'đắng nhẹ, thanh'], ['nho', 290, 'ngọt, mọng'], ['vải', 355, 'ngọt thơm'], ['chuối', 50, 'dẻo, ngọt đậm'],
+  ['mít', 45, 'thơm nồng'], ['hồng', 18, 'dẻo, ngọt lịm'], ['kiwi', 95, 'chua, mát'], ['đào', 15, 'thơm, mềm'],
+  ['cà chua bi', 5, 'chua ngọt, lạ miệng'], ['tắc', 38, 'chua, the mát']];
+const VARIANTS = [['', ''], ['ít đường', 'ngọt nhẹ'], ['mật ong', 'thơm mật'], ['rượu vang', 'hậu vị vang'], ['sấy dẻo', 'dai mềm'],
+  ['gừng non', 'cay nhẹ'], ['quế', 'thơm quế'], ['muối ớt', 'mặn cay'], ['vani', 'thơm vani'], ['hạt chia', 'lấm tấm hạt']];
+const LIDS = ['#b8352a', '#d9a441', '#2f5d50', '#7a2d52', '#c9c2b4', '#3b4b78', '#e07b39', '#5b3a22'];
+const CAT = [];
+for (let v = 0; v < VARIANTS.length; v++) for (let f = 0; f < FLAVORS.length; f++) CAT.push({ f, v });
+const head = CAT.slice(0, 30), rest = CAT.slice(30);
+for (let i = head.length - 1; i > 0; i--) { const j = srand() * (i + 1) | 0; [head[i], head[j]] = [head[j], head[i]]; }
+for (let i = rest.length - 1; i > 0; i--) { const j = srand() * (i + 1) | 0; [rest[i], rest[j]] = [rest[j], rest[i]]; }
+const firstSix = [0, 1, 2, 3, 4, 5].map(f => head.find(x => x.f === f));
+const ITEMS = [...firstSix, ...head.filter(x => !firstSix.includes(x)), ...rest].map((x, i) => {
+  const [fn, hue, taste] = FLAVORS[x.f], [vn, vnote] = VARIANTS[x.v];
+  const l = 42 + srand() * 18;
+  return { id: i, name: 'Mứt ' + fn + (vn ? ' ' + vn : ''), short: fn, note: taste + (vnote ? ', ' + vnote : ''),
+    price: (45 + Math.round(srand() * 19) * 5) + '.000đ', c1: `hsl(${hue},${60 + srand() * 25}%,${l + 10}%)`, c2: `hsl(${hue},${55 + srand() * 25}%,${l - 14}%)`,
+    lid: LIDS[(srand() * LIDS.length) | 0], tilt: (srand() - .5) * 6, dx: (srand() - .5) * 8, hue, light: l };
+});
+
+/* =================== Intro: rain of jam jars =================== */
+{
+  const hero = document.getElementById('hero');
+  const H = setupCanvas(document.getElementById('hcv'));
+  if (!fine) document.getElementById('hhint').textContent = 'Chạm để gạt mấy hũ mứt sang bên';
+  let bodies = [], spawnAcc = 0, mode = 'fill', modeT = 0, k = 0;
+  const RM = () => (H.w < 760 ? 15 : 22);
+  loopWhileVisible(hero, (dt, t) => {
+    const c = H.ctx, w = H.w, h = H.h, rm = RM();
+    if (bodies.length === 0 && (reducedMotion || !H.started)) {
+      H.started = true;
+      for (let i = 0, N = reducedMotion ? 160 : Math.round(w * h / 9000); i < N; i++) { bodies.push({ x: w * (.04 + .92 * Math.random()), y: h - Math.random() * h * .3, px: 0, py: 0, r: rm * (.7 + Math.random() * .45), it: ITEMS[k++ % 300] }); }
+      bodies.forEach(b => { b.px = b.x; b.py = b.y; });
+    }
+    if (!reducedMotion) {
+      if (mode === 'fill') {
+        spawnAcc += dt * (8 + bodies.length * .05);
+        while (spawnAcc > 1) {
+          spawnAcc--; const it = ITEMS[k++ % 300];
+          const x = w * (.08 + .84 * Math.random()), r = rm * (.7 + Math.random() * .45);
+          bodies.push({ x, y: -r * 2, px: x + (Math.random() - .5) * 2, py: -r * 2 - 2, r, it });
+        }
+        const top = bodies.reduce((m, b) => Math.abs(b.y - b.py) < .4 && b.y < m ? b.y : m, h);
+        if (top < h * (w < 760 ? .5 : .6) || bodies.length > 420) { mode = 'hold'; modeT = t; }
+      } else if (mode === 'hold' && t - modeT > 2.5) { mode = 'drain'; modeT = t; }
+      else if (mode === 'drain') { bodies = bodies.filter(b => b.y < h + 80); if (!bodies.length) mode = 'fill'; }
+    }
+    const m = local(H), floor = mode === 'drain' ? h + 9999 : h - 2, g = 900 * dt * dt;
+    for (const b of bodies) {
+      const vx = (b.x - b.px) * .985, vy = (b.y - b.py) * .985;
+      b.px = b.x; b.py = b.y; b.x += vx; b.y += vy + g;
+      const dx = b.x - m.x, dy = b.y - m.y, d2 = dx * dx + dy * dy, R = fine ? 110 : (mouse.down ? 110 : 0);
+      if (d2 < R * R) { const d = Math.sqrt(d2) + .1, f = (1 - d / R) * 7; b.x += dx / d * f; b.y += dy / d * f; }
+    }
+    const cell = rm * 2.4, grid = new Map();
+    for (let it = 0; it < 3; it++) {
+      grid.clear();
+      for (const b of bodies) { const key = ((b.x / cell) | 0) + ',' + ((b.y / cell) | 0); (grid.get(key) || grid.set(key, []).get(key)).push(b); }
+      for (const b of bodies) {
+        const cx = (b.x / cell) | 0, cy = (b.y / cell) | 0;
+        for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
+          const arr = grid.get((cx + ox) + ',' + (cy + oy)); if (!arr) continue;
+          for (const o of arr) {
+            if (o === b) continue;
+            const dx = o.x - b.x, dy = o.y - b.y, rr = (o.r + b.r) * .92, d2 = dx * dx + dy * dy;
+            if (d2 < rr * rr && d2 > 1e-4) { const d = Math.sqrt(d2), p = (rr - d) / d * .5; b.x -= dx * p; b.y -= dy * p; o.x += dx * p; o.y += dy * p; }
+          }
+        }
+        if (b.y + b.r > floor) b.y = floor - b.r;
+        if (b.x - b.r < 0) b.x = b.r; if (b.x + b.r > w) b.x = w - b.r;
+      }
+    }
+    c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
+    const lg = c.createRadialGradient(w * .6, h, 0, w * .6, h, h);
+    lg.addColorStop(0, 'rgba(255,140,70,.14)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = lg; c.fillRect(0, 0, w, h);
+    for (const b of bodies) {
+      const r = b.r, it = b.it;
+      c.save(); c.translate(b.x, b.y); c.rotate(clamp((b.x - b.px) * .03, -.5, .5) + it.tilt * .02);
+      c.fillStyle = `hsl(${it.hue},62%,${it.light - 4}%)`;
+      c.beginPath(); c.roundRect(-r * .82, -r * .72, r * 1.64, r * 1.62, r * .36); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.16)'; c.fillRect(-r * .62, -r * .55, r * .18, r * 1.15);
+      c.fillStyle = it.lid; c.fillRect(-r * .62, -r * 1.02, r * 1.24, r * .34);
+      c.fillStyle = 'rgba(244,232,208,.9)'; c.fillRect(-r * .48, -r * .12, r * .96, r * .48);
+      c.restore();
+    }
+  });
+}
+
+/* =================== Jam stall =================== */
+const $ = id => document.getElementById(id);
+const shelf = $('shelf'), tip = $('tip'), sheet = $('sheet');
+const jarHTML = it => `<span class="lid" style="--lid:${it.lid}"></span><span class="gl" style="--c1:${it.c1};--c2:${it.c2}"></span><span class="lb">${it.short}</span>`;
+const els = [];
+function jarEl(it) {
+  const b = document.createElement('button');
+  b.className = 'jar'; b.type = 'button'; b.dataset.id = it.id; b.innerHTML = jarHTML(it);
+  b.style.transform = `translateX(${it.dx}px) rotate(${it.tilt}deg)`;
+  b.setAttribute('aria-label', it.name);
+  return b;
+}
+const sizeFor = n => { const base = innerWidth < 760 ? 100 : 132, min = innerWidth < 760 ? 36 : 40; return Math.max(min, base * Math.pow(6 / n, .3)); };
+let count = 0;
+function setCount(n, animate = true) {
+  n = clamp(Math.round(n), 6, 300);
+  if (n === count) return;
+  const first = new Map(els.slice(0, count).map(e => [e, e.getBoundingClientRect()]));
+  while (els.length < n) els.push(jarEl(ITEMS[els.length]));
+  for (let i = count; i < n; i++) shelf.appendChild(els[i]);
+  for (let i = n; i < count; i++) els[i].remove();
+  const prev = count; count = n;
+  shelf.style.setProperty('--s', sizeFor(n) + 'px');
+  shelf.classList.toggle('tiny', sizeFor(n) < 70);
+  $('cnt').textContent = n; $('sign').textContent = `Mứt Tết · ${n} loại`;
+  if (!animate || reducedMotion) return;
+  for (let i = 0; i < n; i++) {
+    const e = els[i], f = first.get(e), base = e.style.transform;
+    if (f) {
+      const l = e.getBoundingClientRect();
+      if (!l.width) continue;
+      const dx = f.left - l.left, dy = f.bottom - l.bottom, s = f.width / l.width;
+      if (Math.abs(dx) + Math.abs(dy) + Math.abs(s - 1) < .5) continue;
+      e.animate([{ transform: `translate(${dx}px,${dy}px) scale(${s}) ${base}` }, { transform: base }],
+        { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    } else if (i >= prev) {
+      const d = Math.min(500, (i - prev) * (600 / Math.max(1, n - prev)));
+      e.animate([{ transform: `translateY(-60px) scale(0) ${base}`, opacity: 0 }, { transform: `translateY(4px) scale(1.08) ${base}`, opacity: 1, offset: .7 }, { transform: base, opacity: 1 }],
+        { duration: 520, delay: d, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    }
+  }
+}
+setCount(6, false);
+
+// jar name tooltip
+shelf.addEventListener('pointerover', e => { const j = e.target.closest('.jar'); if (!j || !fine) return; tip.textContent = ITEMS[j.dataset.id].name; tip.classList.add('on'); });
+shelf.addEventListener('pointerout', e => { if (e.target.closest('.jar')) tip.classList.remove('on'); });
+addEventListener('pointermove', e => { tip.style.left = (e.clientX + 16) + 'px'; tip.style.top = (e.clientY + 18) + 'px'; });
+
+let round = 0, active = false, t0 = 0, sel = null;
+const res = [{}, {}];
+const fmt = s => s.toFixed(1).replace('.', ',');
+function tick() { if (!active) return; $('clock').textContent = fmt((performance.now() - t0) / 1000); requestAnimationFrame(tick); }
+function startChoosing() {
+  active = true; t0 = performance.now(); $('watch').classList.remove('off'); tick();
+  shelf.classList.remove('locked');
+}
+shelf.classList.add('locked');
+$('go').addEventListener('click', () => {
+  round = 1; $('go').classList.add('hide');
+  $('hText').textContent = 'Bấm vào một hũ để xem kỹ. Ưng thì lấy.';
+  startChoosing();
+});
+shelf.addEventListener('click', e => {
+  const j = e.target.closest('.jar'); if (!j || !active) return;
+  tip.classList.remove('on');
+  if (sel) sel.classList.remove('picked');
+  sel = j; j.classList.add('picked');
+  const it = ITEMS[j.dataset.id];
+  $('sBig').innerHTML = ''; const big = jarEl(it); big.style.transform = ''; big.tabIndex = -1; $('sBig').appendChild(big);
+  $('sName').textContent = it.name; $('sNote').textContent = 'Vị: ' + it.note + '.'; $('sPrice').textContent = it.price;
+  sheet.classList.add('on');
+});
+$('back').addEventListener('click', () => { sheet.classList.remove('on'); sel && sel.classList.remove('picked'); sel = null; });
+$('take').addEventListener('click', () => {
+  if (!sel) return;
+  active = false; sheet.classList.remove('on');
+  const r = res[round - 1]; r.time = (performance.now() - t0) / 1000; r.n = count; r.item = ITEMS[sel.dataset.id];
+  $('clock').textContent = fmt(r.time);
+  shelf.classList.add('locked');
+  $('satQ').textContent = `Bạn ưng hũ ${r.item.name.toLowerCase()} đến đâu?`;
+  $('sat').classList.remove('hide');
+  $('sat').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+});
+$('stars').innerHTML = [['1', 'Tiếc'], ['2', 'Tạm'], ['3', 'Được'], ['4', 'Ưng'], ['5', 'Rất ưng']].map(([n, l]) => `<button type="button" data-v="${n}"><b>${n}</b>${l}</button>`).join('');
+$('stars').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  res[round - 1].sat = +b.dataset.v;
+  $('sat').classList.add('hide'); $('watch').classList.add('off');
+  if (sel) sel.classList.remove('picked'); sel = null;
+  if (round === 1) toRound2(); else showResult();
+});
+function toRound2() {
+  round = 2;
+  $('hField').textContent = 'Tết năm sau';
+  $('hTitle').textContent = 'Cô Hai nhập thêm hàng';
+  $('hText').textContent = 'Kéo thanh để cô bày thêm, càng nhiều càng tốt. Rồi chọn lại một hũ làm quà.';
+  $('more').classList.remove('hide');
+  document.querySelector('.head').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+}
+let pending = null;
+$('rng').addEventListener('input', () => {
+  if (pending) return;
+  pending = requestAnimationFrame(() => { pending = null; setCount(6 * Math.pow(50, +$('rng').value / 1000)); $('go2').classList.toggle('hide', count < 24); });
+});
+$('go2').addEventListener('click', () => {
+  $('more').classList.add('hide'); $('go2').classList.add('hide');
+  $('hTitle').textContent = `${count} loại mứt. Chọn một.`;
+  $('hText').textContent = 'Đồng hồ đã chạy. Bấm vào một hũ để xem kỹ.';
+  startChoosing();
+});
+function showResult() {
+  const [a, b] = res;
+  $('result').classList.remove('hide');
+  $('k1').textContent = a.n + ' loại'; $('k2').textContent = b.n + ' loại';
+  const mx = Math.max(a.time, b.time);
+  $('v1').innerHTML = `${fmt(a.time)} giây<small>hài lòng ${a.sat}/5</small>`;
+  $('v2').innerHTML = `${fmt(b.time)} giây<small>hài lòng ${b.sat}/5</small>`;
+  const ratio = b.time / Math.max(.1, a.time);
+  $('rTitle').textContent = ratio >= 1.4 ? `Bạn mất gấp ${ratio.toFixed(1).replace('.', ',')} lần thời gian.` : ratio > .8 ? 'Bạn chọn nhanh ở cả hai quầy.' : 'Bạn còn chọn nhanh hơn ở quầy lớn.';
+  const ds = b.sat - a.sat;
+  $('rMsg').innerHTML = (ratio >= 1.4 ? `Thêm ${b.n - a.n} loại mứt, bạn phải đi qua nhiều hơn, so nhiều hơn. ` : 'Có thể bạn đã đặt sẵn tiêu chí và lấy món đầu tiên đạt, cách hay nhất để thoát nghịch lý này. ')
+    + (ds < 0 ? `Vậy mà bạn lại <b>kém ưng</b> hũ chọn được ở quầy lớn hơn (${b.sat}/5 so với ${a.sat}/5). Càng nhiều món bỏ lại, càng nhiều lý do để tiếc.`
+      : ds === 0 ? `Mà mức hài lòng vẫn y như cũ (${b.sat}/5). Nhiều lựa chọn hơn không mua thêm được chút vui nào.`
+      : `Lần này bạn ưng hơn (${b.sat}/5 so với ${a.sat}/5). Với người đã biết mình thích gì, thêm lựa chọn đôi khi có ích. Hiệu ứng này phụ thuộc người và hoàn cảnh.`);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $('b1').style.width = (a.time / mx * 100) + '%'; $('b2').style.width = (b.time / mx * 100) + '%';
+  }));
+  $('result').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+}
+
+// 100 passers-by for each stall
+document.querySelectorAll('.crowd').forEach(cw => {
+  cw.innerHTML = '<i></i>'.repeat(100);
+  const dots = [...cw.children], order = dots.map((_, i) => i).sort(() => Math.random() - .5);
+  const stop = +cw.dataset.stop, buy = +cw.dataset.buy;
+  new IntersectionObserver((es, io) => {
+    if (!es[0].isIntersecting) return; io.disconnect();
+    order.forEach((idx, k) => {
+      if (k < stop) setTimeout(() => dots[idx].classList.add('s'), reducedMotion ? 0 : 300 + k * 18);
+      if (k < buy) setTimeout(() => dots[idx].classList.add('b'), reducedMotion ? 0 : 1700 + k * 120);
+    });
+  }, { threshold: .5 }).observe(cw);
+});
+</script>
+</body>
+</html>

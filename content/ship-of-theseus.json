@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Bạn của mười năm trước",
+      "s": "Tế bào trong người bạn được thay mới liên tục, suy nghĩ và sở thích cũng đổi khác. Người hứa hẹn mười năm trước và bạn hôm nay có còn là một người?",
+      "why": "Nếu cái làm nên “bạn” là vật chất, câu trả lời khó mà là có. Nếu đó là sự liên tục của ký ức và tính cách đổi dần từng chút, thì bạn vẫn là bạn, giống con tàu thay ván dần mà vẫn ra khơi." },
+    { "t": "Quán phở gia truyền",
+      "s": "Quán phở đổi chủ, đổi đầu bếp, đổi cả công thức nước dùng nhưng vẫn treo biển “gia truyền từ 1950”. Bạn đang trả tiền cho cái tên hay cho bát phở?",
+      "why": "Đây đúng là con tàu Theseus đặt trên vỉa hè. Ai coi trọng sự liên tục của thương hiệu sẽ bảo vẫn là quán cũ; ai coi trọng “ván gốc”, tức người nấu và công thức, sẽ bảo quán cũ đã mất từ lâu." },
+    { "t": "Chiếc xe máy thay hết đồ",
+      "s": "Chiếc Dream của bố đã thay máy, thay khung, thay yếm qua bao lần sửa. Nếu ai đó gom đủ đồ cũ ráp lại thành một chiếc khác, chiếc nào mới là xe của bố?",
+      "why": "Đây là phiên bản Hobbes thêm vào câu đố: hai ứng viên cùng đòi danh tính. Câu hỏi buộc ta nói rõ mình đang dùng chữ “cùng một” theo nghĩa vật liệu, nghĩa lịch sử hay nghĩa tình cảm." }
+  ],
+  "concept": [
+    "Plutarch kể rằng người Athens giữ lại con tàu của người anh hùng Theseus suốt nhiều thế kỷ. Tấm ván nào mục thì thay tấm mới, đến lúc không còn tấm ván gốc nào. Các triết gia tranh cãi: đó còn là con tàu của Theseus không? Thomas Hobbes đẩy câu đố đi xa hơn: nếu có người nhặt hết ván cũ ráp lại thành một con tàu thứ hai, con nào mới là tàu thật?",
+    "Câu đố không có đáp án được mọi người đồng ý, và đó chính là giá trị của nó. Có người cho rằng danh tính nằm ở hình dạng và sự liên tục, có người cho rằng nằm ở vật liệu. Heraclitus nói “không ai tắm hai lần trên cùng một dòng sông”, nghĩa là mọi thứ luôn đổi và “cùng một” chỉ là cách gọi cho tiện. Một hướng khác cho rằng câu hỏi nằm ở ngôn ngữ: chữ “cùng một” có nhiều nghĩa, chọn nghĩa nào thì ra đáp án đó.",
+    "Từ con tàu, câu hỏi lan sang chính con người. John Locke cho rằng danh tính cá nhân gắn với ý thức và ký ức chứ không gắn với thân xác. Ngày nay câu đố còn được dùng khi bàn về công ty, quốc gia, thương hiệu, hay một phần mềm được viết lại toàn bộ."
+  ],
+  "people": "Plutarch, Heraclitus, Thomas Hobbes, John Locke",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Tưởng có một đáp án đúng duy nhất", "d": "Hai người cãi nhau về “có còn là nó không” thường đang dùng hai nghĩa khác nhau. Trước khi tranh luận, hỏi nhau: mình đang nói về vật liệu, về chức năng hay về lịch sử?" },
+    { "t": "Dùng tên cũ để bán thứ đã khác", "d": "Một cái tên giữ nguyên dễ khiến ta tin nội dung cũng giữ nguyên. Với quán quen, sản phẩm quen hay tổ chức quen, hãy nhìn vào cái đang có thật chứ không chỉ cái biển hiệu." },
+    { "t": "Bám vào phiên bản cũ của người khác", "d": "Đối xử với một người theo con người họ của nhiều năm trước là bất công với cả hai bên. Người đổi, quan hệ cũng cần được nhìn lại." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Cho phép mình thay đổi", "d": "Nếu bạn vẫn là bạn dù đã thay nhiều “tấm ván”, thì bỏ một thói quen hay đổi một quan điểm không có nghĩa là phản bội chính mình." },
+    { "t": "Xác định phần cốt lõi", "d": "Với gia đình, nhóm làm việc hay công việc kinh doanh, hãy gọi tên vài giá trị mà nếu mất đi thì nó không còn là nó nữa. Phần còn lại cứ thay khi cần." },
+    { "t": "Sửa dần thay vì đập đi", "d": "Con tàu vẫn đi biển trong lúc được thay ván. Thay đổi lớn trong đời hay trong công việc thường bền hơn khi làm từng phần, mỗi phần vẫn giữ được mạch liên tục." }
+  ]
+}

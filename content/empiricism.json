@@ -1,0 +1,32 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Nếm canh trước khi nêm",
+      "s": "Mẹ dạy nấu canh: đừng đổ nước mắm theo công thức, cứ nêm một ít rồi nếm, thiếu thì thêm.",
+      "why": "Đó là tinh thần kinh nghiệm thu nhỏ. Hiểu biết đáng tin nhất đến từ việc thử và cảm nhận trực tiếp, chứ không từ quy tắc suy ra trên giấy." },
+    { "t": "Bé con chạm vào ấm nóng",
+      "s": "Bố mẹ nói mãi “nóng đấy, đừng sờ”, bé vẫn không hiểu. Chạm vào ấm một lần, bé nhớ cả đời.",
+      "why": "Locke ví tâm trí lúc mới sinh như tờ giấy trắng. Khái niệm “nóng” chỉ thật sự có nghĩa khi đã được nạp vào từ cảm giác." },
+    { "t": "Con gà tin người chủ",
+      "s": "Ngày nào người chủ cũng mang thóc tới, con gà kết luận người chủ là bạn. Rồi một sáng trước Tết, ông ấy mang dao.",
+      "why": "Đây là phiên bản Việt của ví dụ Bertrand Russell về bài toán quy nạp mà Hume nêu ra: kinh nghiệm quá khứ không bảo đảm tương lai. Kinh nghiệm là nguồn tri thức, nhưng cũng có giới hạn." }
+  ],
+  "concept": [
+    "Chủ nghĩa kinh nghiệm cho rằng mọi hiểu biết đều bắt đầu từ trải nghiệm của giác quan. Không có ý niệm bẩm sinh nào; ý niệm nào cũng phải truy được về điều ta đã thấy, nghe, ngửi, nếm, chạm. John Locke dùng hình ảnh **tờ giấy trắng** (tabula rasa) để mô tả tâm trí lúc mới sinh.",
+    "Francis Bacon kêu gọi xây tri thức từ quan sát và thí nghiệm có hệ thống thay vì từ sách vở cũ, đặt nền cho phương pháp khoa học. George Berkeley theo tinh thần kinh nghiệm đến mức kết luận chỉ có những gì được nhận biết. David Hume thì cho thấy giới hạn của chính trường phái mình: ta chưa bao giờ thấy “quan hệ nhân quả”, ta chỉ thấy hai việc hay đi liền nhau, rồi quen mà tin.",
+    "Đối trọng lịch sử là chủ nghĩa duy lý. Khoa học hiện đại kết hợp cả hai: giả thuyết và toán học từ lý trí, kiểm chứng bằng quan sát."
+  ],
+  "people": "Francis Bacon, John Locke, George Berkeley, David Hume",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "“Tôi thấy tận mắt” là đủ", "d": "Giác quan có thể sai và trí nhớ có thể méo. Một trải nghiệm cá nhân như “tôi uống thuốc này là khỏi” chưa phải là bằng chứng; cần nhiều trường hợp và có nhóm để so sánh." },
+    { "t": "Khái quát từ quá ít lần", "d": "Gặp hai người bán hàng gian ở một chợ không có nghĩa cả chợ gian. Cỡ mẫu nhỏ là nguồn của rất nhiều định kiến." },
+    { "t": "Coi thường điều chưa trải qua", "d": "Chưa thấy không có nghĩa là không có. Đừng gạt đi khó khăn của người khác chỉ vì bản thân chưa từng gặp." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Thử nhỏ trước khi tin lớn", "d": "Muốn biết mình có hợp nghề mới không, đi làm thử vài buổi hoặc học một khoá ngắn trước khi nghỉ việc cũ." },
+    { "t": "Ghi chép để kinh nghiệm thành dữ liệu", "d": "Ghi lại chi tiêu, giấc ngủ hay cân nặng trong vài tuần. Con số ghi chép đáng tin hơn cảm giác “hình như tháng này tiêu ít”." },
+    { "t": "Hỏi “mình biết điều này từ đâu?”", "d": "Khi tin chắc một điều, truy xem nó đến từ trải nghiệm của mình, từ người khác kể hay từ một dòng trên mạng. Nguồn càng xa, càng nên kiểm lại." }
+  ]
+}

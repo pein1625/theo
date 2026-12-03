@@ -1,5 +1,5 @@
-// Chụp phần mở màn của mọi trang và ghép thành một tấm tổng quan: node tools/sheet.mjs [--mobile]
-// Ảnh ở .check/sheet/, tấm ghép ở .check/sheet/sheet.png. In ra lỗi console theo trang.
+// Screenshots the opening of every page and stitches them into one overview sheet: node tools/sheet.mjs [--mobile]
+// Images go to .check/sheet/, the sheet to .check/sheet/sheet.png. Prints console errors per page.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ const exe = fs.readdirSync(path.join(process.env.HOME, 'Library/Caches/ms-playwr
 const server = await serve(0);
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({ executablePath: exe, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const pages = [{ slug: '', title: 'Trang chủ' }, ...CONCEPTS];
+const pages = [{ slug: '', title: 'Home' }, ...CONCEPTS];
 const errors = {};
 let i = 0;
 async function worker() {

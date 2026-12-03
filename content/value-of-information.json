@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Mua xe máy cũ",
+      "s": "Chiếc xe cũ giá 15 triệu trông còn đẹp. Anh thợ quen đòi 200 nghìn để tháo máy kiểm tra trước khi bạn trả tiền.",
+      "why": "Nếu kiểm tra có thể khiến bạn bỏ một chiếc xe hỏng máy, 200 nghìn là rẻ. Nếu bạn đã quyết mua bằng mọi giá, kết quả nào cũng không đổi được gì, và 200 nghìn ấy mất trắng." },
+    { "t": "Xem dự báo trước chuyến Đà Lạt",
+      "s": "Vé xe đã đặt, phòng đã cọc, không hoàn được. Cả tuần bạn mở app thời tiết mấy chục lần.",
+      "why": "Chuyến đi kiểu gì cũng diễn ra, nên dự báo chỉ còn đổi được một việc nhỏ: mang áo mưa hay không. Tin đáng đúng bằng phần quyết định mà nó còn đổi được." },
+    { "t": "Bán thử trước khi mở quán",
+      "s": "Định mở quán bánh tráng trộn, bạn bày bán thử ở cổng trường hai tuần trước khi thuê mặt bằng.",
+      "why": "Hai tuần bán thử tốn công, nhưng nó đến đúng lúc bạn còn rút lui được. Khi đã ký hợp đồng thuê một năm, cùng thông tin ấy gần như hết giá." }
+  ],
+  "concept": [
+    "Giá trị của thông tin là phần bạn kỳ vọng được thêm nhờ **quyết định tốt hơn** khi biết điều đó, so với khi phải quyết định mà không biết. Cách đo: tính kết quả trung bình của lựa chọn tốt nhất khi chưa có tin. Rồi tính kết quả trung bình nếu được xem tin trước rồi mới chọn. Hiệu số là mức tối đa đáng trả cho tin.",
+    "Hệ quả quan trọng nhất: **thông tin không thể đổi quyết định thì không đáng một đồng**, dù nó thú vị đến đâu. Tin có giá nhất khi bạn đang phân vân giữa các lựa chọn và chọn sai thì thiệt nhiều. Khi đã gần như chắc chắn, hoặc khi chọn sai cũng chẳng mất bao nhiêu, thêm tin gần như vô ích.",
+    "Tin không chắc chắn, như dự báo đúng tám trên mười lần, đáng ít hơn tin chắc chắn. Giá trị của **tin hoàn hảo** là cái trần: không nguồn tin nào về cùng chuyện đó đáng trả hơn mức ấy. Ronald Howard đưa cách tính này vào phân tích quyết định năm 1966."
+  ],
+  "people": "Ronald Howard, Jacob Marschak",
+  "guard": [
+    { "t": "Đừng mua tin chỉ để yên tâm", "d": "Trước khi trả tiền cho một bản tư vấn, báo cáo hay buổi kiểm tra, hỏi: kết quả nào sẽ khiến mình làm khác đi? Không có kết quả nào như vậy thì bạn đang mua cảm giác, không phải thông tin." },
+    { "t": "Coi chừng tin đến muộn", "d": "Tin hay đến đâu mà tới sau khi đã chốt thì vô giá trị cho quyết định đó. Hỏi trước khi đặt cọc, không phải sau." },
+    { "t": "Đừng trả giá tin chắc cho tin mờ", "d": "Nguồn đúng bảy trên mười lần đáng ít hơn nhiều so với nguồn luôn đúng. Trước khi trả tiền, hỏi nguồn đó từng đúng bao nhiêu lần." }
+  ],
+  "use": [
+    { "t": "Dồn công vào chỗ phân vân", "d": "Tìm hiểu kỹ những quyết định bạn đang lưỡng lự và sai thì đắt: chọn trường, chọn việc, mua nhà. Quyết định đã rõ thì làm luôn." },
+    { "t": "Tính cái trần trước khi trả", "d": "Hình dung nếu biết chắc thì bạn được thêm bao nhiêu. Đó là mức tối đa đáng trả cho bất kỳ nguồn tin nào về chuyện đó." },
+    { "t": "Thử nhỏ trước khi làm lớn", "d": "Bán thử một tuần, thuê ngắn hạn trước khi mua, học thử một buổi trước khi đóng cả khoá. Tin rẻ đến sớm thường đáng giá nhất vì bạn còn đổi ý được." }
+  ]
+}

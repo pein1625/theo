@@ -1,0 +1,32 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Đèn đỏ ở ngã tư",
+      "s": "Bạn chạy xe tới ngã tư, thấy đèn đỏ là dừng. Không ai giải thích, nhưng ai cũng hiểu.",
+      "why": "Màu đỏ tự nó không có nghĩa “dừng”. Nó có nghĩa vì đứng trong một hệ thống cùng xanh và vàng, và khác chúng. Chủ nghĩa cấu trúc nhìn mọi hệ thống ý nghĩa theo cách đó." },
+    { "t": "Gọi “chú” hay “bác”",
+      "s": "Gặp bạn của bố, bạn phải nghĩ xem nên gọi “chú” hay “bác”. Sang tiếng Anh, cả hai chỉ là “uncle”.",
+      "why": "Mỗi ngôn ngữ chia thế giới theo một tấm lưới riêng. “Chú” có nghĩa nhờ đối lập với “bác”, “cậu”, “dượng”; tiếng Anh không có những đối lập ấy nên cũng không có những nghĩa ấy." },
+    { "t": "Cổ tích na ná nhau",
+      "s": "Tấm Cám và Lọ Lem cách nhau nửa vòng trái đất, mà đều có cô gái hiền bị mẹ kế hành hạ, được phép màu giúp, rồi gặp vua hay hoàng tử.",
+      "why": "Các nhà cấu trúc như Lévi-Strauss tìm dưới lớp chi tiết khác nhau của truyện kể những cấu trúc lặp lại, thường là các cặp đối lập như thiện và ác, nghèo và giàu, tự nhiên và văn hóa." }
+  ],
+  "concept": [
+    "Chủ nghĩa cấu trúc cho rằng muốn hiểu một thứ, đừng nhìn nó riêng lẻ mà nhìn hệ thống quan hệ nó nằm trong. Ngôn ngữ, thần thoại, phong tục, cả thời trang, đều vận hành như hệ thống ký hiệu, trong đó mỗi phần tử có nghĩa nhờ khác biệt với các phần tử khác chứ không tự nó có nghĩa.",
+    "Gốc của trường phái là ngôn ngữ học của Ferdinand de Saussure, qua cuốn “Giáo trình ngôn ngữ học đại cương” do học trò in năm 1916, sau khi ông mất. Saussure phân biệt **cái biểu đạt** (âm thanh, chữ viết) với **cái được biểu đạt** (ý niệm), và cho rằng quan hệ giữa chúng là võ đoán. Roman Jakobson phát triển ngôn ngữ học cấu trúc, còn Claude Lévi-Strauss đem phương pháp này sang nhân học để phân tích quan hệ thân tộc và thần thoại.",
+    "Ở Pháp những năm 1950-1960, cấu trúc luận lan sang phê bình văn học, phân tâm học, triết học. Điểm mạnh của nó là tìm ra quy luật chung dưới bề mặt đa dạng. Điểm yếu hay bị nêu là coi nhẹ lịch sử và vai trò của từng con người cụ thể. Chính những phê phán ấy sinh ra chủ nghĩa hậu cấu trúc."
+  ],
+  "people": "Ferdinand de Saussure, Claude Lévi-Strauss, Roman Jakobson, Roland Barthes (giai đoạn đầu)",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Thấy cấu trúc ở khắp nơi", "d": "Ép mọi thứ vào các cặp đối lập gọn gàng dễ bỏ qua những chi tiết không vừa khuôn. Luôn kiểm tra lại với trường hợp cụ thể." },
+    { "t": "Quên mất con người", "d": "Nói “hệ thống quyết định” dễ thành xem nhẹ lựa chọn và trách nhiệm của cá nhân. Cấu trúc ảnh hưởng tới con người chứ không thay hẳn họ." },
+    { "t": "Coi cấu trúc là bất biến", "d": "Ngôn ngữ và phong tục đều đổi theo thời gian. Cách xưng hô ở Hà Nội hôm nay đã khác thời ông bà. Phân tích một lát cắt mà quên lịch sử sẽ cho bức tranh thiếu." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Học từ theo cặp và nhóm", "d": "Khi học ngoại ngữ hay thuật ngữ chuyên môn, học theo nhóm đối lập (nóng, ấm, mát, lạnh) thay vì từng từ rời rạc. Mỗi từ rõ nghĩa hơn khi đứng cạnh từ khác." },
+    { "t": "Đọc tín hiệu so với nền của nó", "d": "Tin nhắn “ok” cụt lủn của sếp nghĩa là gì phụ thuộc vào việc bình thường sếp nhắn thế nào. So với nền thì mới đọc đúng." },
+    { "t": "Tìm khung chung", "d": "Đọc nhiều truyện, nhiều tình huống kinh doanh, hãy tìm khung lặp lại. Nắm được khung, bạn hiểu cái mới nhanh hơn." }
+  ]
+}

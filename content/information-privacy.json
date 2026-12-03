@@ -1,0 +1,30 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Cuộc gọi biết tên bạn",
+      "s": "Bạn vừa mua căn hộ tuần trước. Hôm nay có người gọi đúng tên, chào dịch vụ nội thất cho đúng toà nhà đó. Họ lấy thông tin ở đâu?",
+      "why": "Từng mảnh nhỏ (số điện thoại, giao dịch, địa chỉ) đi qua nhiều nơi rồi được ghép lại. Mỗi mảnh vô hại, ghép lại thì thành một hồ sơ có giá để bán." },
+    { "t": "Freeship đổi vị trí",
+      "s": "App giao đồ ăn tặng mã freeship 15 nghìn nếu bạn bật vị trí “luôn luôn”. Có đáng không?",
+      "why": "Vị trí liên tục cho biết nhà bạn, chỗ làm, giờ đi giờ về, nơi bạn khám bệnh. Cái giá thật của mã giảm giá thường lớn hơn 15 nghìn, chỉ là trả sau và trả không rõ cho ai." },
+    { "t": "Từ chối rồi mà vẫn lộ",
+      "s": "Bạn không bao giờ cho app đọc danh bạ. Vậy sao app vẫn gợi ý bạn kết bạn với đúng đồng nghiệp?",
+      "why": "Bạn bè của bạn đã cho app đọc danh bạ của họ, trong đó có bạn. Quyền riêng tư không hoàn toàn là chuyện của riêng mình: người khác chia sẻ cũng làm lộ bạn." }
+  ],
+  "concept": [
+    "Quyền riêng tư thông tin là quyền quyết định ai được biết gì về mình, và dùng nó vào việc gì. Từ góc nhìn kinh tế, thông tin cá nhân là một thứ **có giá**: nó giúp công ty bán đúng hàng, định giá theo từng người, và giúp người cho vay hay bảo hiểm phân loại khách. Năm 1890, Samuel Warren và Louis Brandeis viết bài “The Right to Privacy”, gọi đó là quyền được để yên.",
+    "Các nhà kinh tế trường phái Chicago như George Stigler (1980) và Richard Posner (1981) lập luận rằng giấu thông tin có thể làm thị trường kém hiệu quả: người vay giấu nợ, người xin việc giấu điểm yếu. Đây là chỗ quyền riêng tư **xung đột với minh bạch**. Phía bên kia, các nghiên cứu sau này chỉ ra những cái giá của việc lộ: bị phân biệt giá, bị từ chối bảo hiểm, bị lừa đảo, và mất tự do khi biết mình bị theo dõi.",
+    "Có ba điều khiến quyền riêng tư khó tự bảo vệ bằng lựa chọn cá nhân. Thứ nhất, **ghép dữ liệu** tạo ra thông tin mới mà không mảnh nào chứa: vị trí cộng giỏ hàng có thể đoán ra việc mang thai. Thứ hai, **ngoại ứng**: khi bạn bè chia sẻ danh bạ hay ảnh, thông tin của bạn cũng đi theo. Thứ ba, lợi ích đến ngay còn thiệt hại đến sau và mơ hồ, nên người ta nói quan tâm tới riêng tư nhưng vẫn đổi dữ liệu lấy ưu đãi nhỏ, gọi là **nghịch lý quyền riêng tư**. Vì vậy nhiều nơi có luật riêng: châu Âu có GDPR từ 2018, Việt Nam có Nghị định 13/2023 về bảo vệ dữ liệu cá nhân."
+  ],
+  "people": "Samuel Warren, Louis Brandeis, George Stigler, Richard Posner",
+  "guard": [
+    { "t": "Hỏi “dữ liệu này đi đâu”", "d": "Trước khi bấm cho phép, nghĩ xem app có thật cần quyền đó không. App đèn pin không cần danh bạ. App giao đồ ăn cần vị trí khi đặt, không cần “luôn luôn”." },
+    { "t": "Tính cả giá trả sau", "d": "Mã giảm 20 nghìn trả ngay. Phí bảo hiểm cao hơn, giá vé đắt hơn, cuộc gọi lừa đảo đúng tên thì trả sau. Mảnh dữ liệu nào nhạy cảm (sức khoẻ, tài chính, vị trí) thì đừng bán rẻ." },
+    { "t": "Nghĩ tới người khác", "d": "Chia sẻ danh bạ, đăng ảnh có mặt bạn bè, đăng ảnh con nhỏ là chia sẻ cả thông tin của họ. Hỏi trước khi đăng, tắt đồng bộ danh bạ nếu không cần." }
+  ],
+  "use": [
+    { "t": "Chia sẻ có chọn lọc", "d": "Riêng tư không có nghĩa là giấu hết. Cho ngân hàng xem sao kê để được lãi tốt là một trao đổi rõ ràng. Cái cần tránh là trao đổi mà bạn không biết mình đang đưa gì." },
+    { "t": "Thu ít, giữ ngắn khi bạn là bên thu", "d": "Nếu bạn làm sản phẩm hay quản lý dữ liệu khách hàng, chỉ thu thứ thật cần, xoá khi xong việc. Dữ liệu không có thì không thể bị lộ." },
+    { "t": "Tách các mảnh ra", "d": "Dùng email, số điện thoại khác nhau cho mua sắm và cho việc quan trọng. Các mảnh khó ghép lại thì hồ sơ của bạn khó thành hình." }
+  ]
+}

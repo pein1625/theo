@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Tin đăng bán nhà",
+      "s": "Tin nào cũng ghi to “sổ hồng chính chủ”. Gặp một tin không nhắc gì tới giấy tờ, bạn lập tức nghi: chắc là nhà giấy tay.",
+      "why": "Người có sổ đỏ chẳng tốn gì khi khoe ra. Nên khi ai đó im lặng, người mua đoán ngay rằng họ không có gì tốt để khoe." },
+    { "t": "CV không ghi điểm",
+      "s": "Hồ sơ xin việc của bạn bè bạn đều ghi “GPA 3.6”, “IELTS 7.5”. Hồ sơ nào bỏ trống hai dòng đó, nhà tuyển dụng thường đoán là điểm thấp.",
+      "why": "Người điểm cao tự nói ra để tách mình khỏi đám đông. Nhóm còn im lặng nhỏ dần và kém dần, nên im lặng thành một tín hiệu xấu." },
+    { "t": "Quán ăn treo giấy chứng nhận",
+      "s": "Quán phở đầu ngõ treo khung giấy chứng nhận an toàn thực phẩm ngay quầy. Quán bên cạnh không treo, khách bắt đầu ngần ngại.",
+      "why": "Khi một quán chứng minh được mình sạch, quán không chứng minh bị xếp vào nhóm “có lẽ không sạch”. Không ai luật buộc mà quán vẫn phải treo." }
+  ],
+  "concept": [
+    "Công bố tự nguyện là khi người nắm thông tin tự nói ra mà không ai bắt buộc. Lý thuyết cho một kết luận bất ngờ: nếu thông tin **kiểm chứng được** và nói ra không tốn gì, thì mọi người sẽ lần lượt khai hết. Người tốt nhất khai trước. Người mua hiểu rằng ai im lặng thì kém hơn mức trung bình, nên trả giá thấp cho sự im lặng. Thế là người tốt nhất trong nhóm còn lại cũng muốn khai. Cứ thế, nhóm im lặng co lại cho tới người kém nhất. Hiện tượng này gọi là unraveling, tạm dịch là **bung chỉ**: kéo một mối, cả đường may tuột theo.",
+    "Kết quả này được Sanford Grossman và Paul Milgrom chỉ ra độc lập năm 1981. Bài học cốt lõi: **im lặng cũng là một tin**. Người mua tỉnh táo không coi sự im lặng là trung lập, mà hỏi “nếu tốt thì sao không nói?”.",
+    "Trong đời thật, dây chuyền thường dừng giữa chừng. Khi công bố tốn tiền (thuê kiểm định, làm báo cáo), người hơi tốt vẫn chọn im lặng. Khi người mua không chắc người bán có biết thông tin hay không, im lặng không còn là bằng chứng của tin xấu. Còn khi người mua cả tin, không suy ra gì từ sự im lặng, người kém nhất được lợi nhiều nhất khi giấu. Đó là lý do nhiều thứ vẫn cần luật buộc công bố."
+  ],
+  "people": "Sanford Grossman, Paul Milgrom",
+  "guard": [
+    { "t": "Hỏi điều họ không nói", "d": "Đọc quảng cáo, tin rao, hồ sơ, hãy để ý cái bị bỏ trống. Xe cũ không ghi số km, phòng trọ không ghi giá điện, đó thường là chỗ cần hỏi trước tiên." },
+    { "t": "Đừng tin im lặng là trung lập", "d": "Khi đối thủ cùng ngành ai cũng công khai một con số mà bên này không, khả năng cao con số đó không đẹp. Hỏi thẳng và đòi giấy tờ." },
+    { "t": "Nhớ rằng khai cũng có thể chọn lọc", "d": "Người bán khoe điều tốt nhưng có thể chỉ khoe phần tốt. “Máy zin” chưa chắc “không ngập nước”. Kiểm tra cả những mục quan trọng không được nhắc." }
+  ],
+  "use": [
+    { "t": "Có tin tốt thì nói sớm", "d": "Nếu bạn có chứng chỉ, đánh giá tốt hay kết quả kiểm định, nói rõ và kèm bằng chứng. Im lặng sẽ bị hiểu là không có." },
+    { "t": "Làm cho lời khai kiểm chứng được", "d": "Lời khen tự nhận ít giá trị. Một giấy kiểm định, ảnh chụp sổ, đường link tới chứng chỉ làm thông tin của bạn đáng tin hơn hẳn." },
+    { "t": "Hạ chi phí công bố cho người tốt", "d": "Nếu bạn quản lý một chợ hay một nền tảng, làm cho việc khai thông tin dễ và rẻ: mẫu sẵn, huy hiệu xác minh miễn phí. Người tốt sẽ tự khai, kéo cả chợ minh bạch theo." }
+  ]
+}

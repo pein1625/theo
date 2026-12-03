@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Hộp từ thiện ở quầy thu ngân",
+      "s": "Thối lại 3 nghìn tiền lẻ, bạn bỏ vào hộp từ thiện. Không ai bắt, không ai biết, người nhận cũng không bao giờ gặp bạn.",
+      "why": "Không có gì buộc bạn phải cho. Vậy mà nhiều người vẫn cho. Trò chơi nhà độc tài đo đúng phần “cho mà không cần lý do chiến lược” này." },
+    { "t": "Chia quà khi đi du lịch về",
+      "s": "Đi Đà Lạt về, bạn mua một túi mứt. Bạn tự quyết chia cho đồng nghiệp bao nhiêu, giữ lại cho nhà bao nhiêu, không ai đòi.",
+      "why": "Bạn có toàn quyền, người nhận không có cách nào phản đối. Phần bạn chia ra phản ánh lòng tốt, thói quen và cả việc bạn muốn người khác nghĩ gì về mình." },
+    { "t": "Tiền tip khi không ai nhìn",
+      "s": "Đặt đồ ăn qua ứng dụng, bạn có thể tip cho tài xế hoặc không. Tài xế đã đi, sẽ không biết bạn có tip hay không cho tới khi xem ứng dụng.",
+      "why": "Khi được ẩn danh hơn, người ta thường cho ít đi. Một phần sự rộng rãi đến từ chỗ có người đang nhìn." }
+  ],
+  "concept": [
+    "Một người được nhận một khoản tiền và tự quyết chia cho người thứ hai bao nhiêu, kể cả không chia gì. Người thứ hai **không có lựa chọn nào**, chỉ nhận phần được cho. Đây là bản rút gọn của **trò chơi tối hậu thư**: bỏ đi quyền từ chối của người nhận.",
+    "Nếu người ta chỉ quan tâm tới tiền của mình, người chia sẽ giữ hết. Thực tế, từ thí nghiệm của Daniel Kahneman, Jack Knetsch và Richard Thaler năm 1986 tới rất nhiều thí nghiệm sau đó, một phần lớn người chơi vẫn cho, thường khoảng một phần năm tới một phần ba số tiền, dù cũng có nhiều người không cho gì. Mức cho thấp hơn rõ so với trò chơi tối hậu thư, nghĩa là ở trò chơi kia một phần sự “công bằng” đến từ nỗi sợ bị từ chối.",
+    "Các nghiên cứu sau cho thấy con số này rất nhạy với cách đặt vấn đề. Khi người chơi được ẩn danh hoàn toàn, kể cả với người làm thí nghiệm, họ cho ít hơn. Năm 2007, John List thử cho người chia thêm quyền **lấy** tiền của người kia, và nhiều người chuyển từ cho sang lấy. Nghĩa là phần cho không chỉ là lòng tốt thuần tuý mà còn là cách cư xử ta nghĩ người khác mong đợi."
+  ],
+  "people": "Daniel Kahneman, John List",
+  "guard": [
+    { "t": "Đừng coi một lần cho là bản chất", "d": "Cùng một người có thể rất rộng rãi khi có người nhìn và rất chặt khi không ai biết. Đánh giá ai đó qua một hành động công khai dễ sai." },
+    { "t": "Cảnh giác khi mình có toàn quyền", "d": "Người nắm quyền chia (ngân sách, thưởng, việc) mà không ai kiểm tra rất dễ nghiêng về phía mình. Tự đặt quy tắc chia trước khi biết mình được bao nhiêu." },
+    { "t": "Để ý cách lựa chọn được bày ra", "d": "Chỉ thêm một lựa chọn “lấy” hay “không cho” vào danh sách cũng làm người ta đổi hành vi. Khi thấy mình đang bị dẫn, hỏi xem các lựa chọn có công bằng không." }
+  ],
+  "use": [
+    { "t": "Giữ sự minh bạch khi cần người khác cho", "d": "Gây quỹ công khai danh sách người góp, gói quà ghi tên người tặng thường nhận được nhiều hơn. Người ta rộng rãi hơn khi được thấy." },
+    { "t": "Đặt mức gợi ý", "d": "Ô tip có sẵn mức 10, 15, 20 nghìn hay hộp quyên góp ghi “mỗi người một ít” giúp người cho đỡ phân vân và cho đều tay hơn." },
+    { "t": "Làm người chia công bằng", "d": "Khi bạn là người quyết, chia sao cho nếu đổi vị trí bạn vẫn chấp nhận được. Uy tín người chia công bằng có giá trị hơn phần bạn giữ thêm." }
+  ]
+}

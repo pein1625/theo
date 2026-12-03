@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Bình luận ẩn danh",
+      "s": "Một người lịch sự ở công ty, nhưng tối về dùng nick ảo vào chửi bới một ca sĩ không quen biết.",
+      "why": "Nick ảo là chiếc nhẫn tàng hình thời nay. Khi không ai biết mình là ai, nhiều người buông những điều họ không bao giờ nói lúc bị nhìn thấy." },
+    { "t": "Trả thừa tiền",
+      "s": "Đi chợ, cô bán hàng vội vàng trả thừa năm mươi nghìn. Không ai thấy, cô cũng không nhớ.",
+      "why": "Đây là câu hỏi của chiếc nhẫn: nếu chắc chắn không ai biết, bạn có giữ lại không? Cách bạn trả lời nói lên bạn trung thực vì sợ hay vì muốn." },
+    { "t": "Sếp đi công tác",
+      "s": "Cả phòng làm việc chăm chỉ. Sếp đi công tác một tuần, buổi chiều văn phòng vắng hơn hẳn.",
+      "why": "Một phần sự chăm chỉ dựa vào việc bị nhìn thấy. Chiếc nhẫn hỏi: khi bỏ con mắt đó đi, còn lại bao nhiêu?" }
+  ],
+  "concept": [
+    "Chuyện kể trong cuốn II của Cộng hoà, tác phẩm của **Plato** viết vào khoảng thế kỷ IV trước Công nguyên. Nhân vật **Glaucon** kể về Gyges, một người chăn cừu ở xứ Lydia. Sau một trận động đất, anh tìm được chiếc nhẫn vàng, và phát hiện xoay mặt nhẫn vào trong thì mình tàng hình. Gyges dùng nó để vào cung điện, quyến rũ hoàng hậu, giết vua và chiếm ngôi.",
+    "Glaucon dùng câu chuyện để thách Socrates. Theo anh, nếu một người công chính và một kẻ bất công cùng có nhẫn, cả hai sẽ cư xử như nhau. Người ta sống đúng đắn **chỉ vì sợ bị phát hiện và trừng phạt**, chứ không vì công lý có giá trị tự thân. Ai có nhẫn mà vẫn không lợi dụng sẽ bị coi là kẻ ngốc.",
+    "Phần còn lại của Cộng hoà là câu trả lời của Socrates: kẻ bất công, dù không bị ai trừng phạt, vẫn là người **có tâm hồn rối loạn**, bị dục vọng sai khiến như nô lệ, nên không thể hạnh phúc thật. Nhiều người thấy câu trả lời này chưa thuyết phục, nhưng câu hỏi của Glaucon vẫn sống: đạo đức của ta là gì khi không có ai nhìn?"
+  ],
+  "people": "Plato, Glaucon, Socrates",
+  "guard": [
+    { "t": "Đừng xây hệ thống chỉ dựa vào lòng tốt", "d": "Nếu một quy trình chỉ chạy được khi mọi người tự giác, sớm muộn sẽ có người “đeo nhẫn”. Thêm cơ chế kiểm tra nhẹ nhàng không phải là nghi ngờ ai." },
+    { "t": "Cẩn thận với chính mình lúc ẩn danh", "d": "Trước khi đăng bình luận bằng nick ảo, hỏi: nếu tên thật hiện lên, mình có viết như thế không?" },
+    { "t": "Đừng vội kết luận ai cũng xấu", "d": "Glaucon cho rằng ai có nhẫn cũng sẽ làm bậy. Thực tế vẫn có người trả lại ví nhặt được dù không ai biết. Nhìn đời quá đen cũng là một cách hiểu sai." }
+  ],
+  "use": [
+    { "t": "Lấy chiếc nhẫn làm phép thử", "d": "Muốn biết mình coi trọng điều gì, hỏi: nếu tàng hình, mình vẫn làm việc này chứ? Câu trả lời cho thấy giá trị thật, không phải giá trị để người khác thấy." },
+    { "t": "Dạy con trung thực vì muốn", "d": "Khen con khi con tự nhận lỗi dù không ai biết. Trẻ chỉ tránh sai khi bị nhìn sẽ hư ngay khi người lớn quay đi." },
+    { "t": "Làm việc tốt cả khi không được thấy", "d": "Sống đúng khi không ai nhìn là cách xây sự tự trọng bền nhất. Đó cũng là thứ Socrates cho là phần thưởng thật của người công chính." }
+  ]
+}

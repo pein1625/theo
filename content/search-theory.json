@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Đi tìm phòng trọ",
+      "s": "Cả tuần đi xem phòng, mỗi lần mất tiền xe và một buổi chiều. Phòng thứ ba đã tạm ổn, nhưng biết đâu phòng sau rẻ hơn.",
+      "why": "Lý thuyết tìm kiếm bảo: đặt trước một mức đủ tốt. Gặp phòng rẻ hơn mức đó thì chốt ngay, đắt hơn thì đi tiếp. Mức này nằm ở chỗ công xem thêm một phòng bằng đúng khoản bạn mong tiết kiệm được nhờ lần xem đó." },
+    { "t": "Tìm việc sau khi ra trường",
+      "s": "Có lời mời lương 9 triệu. Bạn bè khuyên chờ thêm vì nghe nói chỗ khác trả 12.",
+      "why": "Mức lương thấp nhất bạn chịu nhận gọi là lương đặt trước. Có tiền dự phòng và không vội thì mức này cao, bạn đáng chờ. Mỗi tháng chờ là một tháng hết tiền thì mức này thấp xuống." },
+    { "t": "Hỏi giá ở chợ vải",
+      "s": "Ba sạp đầu tiên báo giá chênh nhau khá nhiều, vậy mà hiếm ai đi hỏi tới sạp thứ mười.",
+      "why": "Giá chênh nhau vì hỏi giá tốn công. Người mua dừng hỏi khi khoản có thể bớt thêm nhỏ hơn công đi hỏi. Món càng đắt thì càng đáng hỏi thêm vài sạp." }
+  ],
+  "concept": [
+    "Lý thuyết tìm kiếm nghiên cứu cách quyết định khi các lựa chọn **không bày sẵn một lúc** mà phải tìm từng cái, và lần tìm nào cũng tốn công. Câu hỏi trung tâm không phải cái nào tốt nhất, mà là **khi nào thì dừng**.",
+    "George Stigler, năm 1961, dùng ý này để giải thích vì sao cùng một món hàng mà mỗi nơi một giá: người mua không hỏi hết mọi nơi vì hỏi thêm tốn công. John McCall, năm 1970, đưa ra quy tắc dừng cho người tìm việc: có một **mức đặt trước**, gặp lời mời tốt hơn thì nhận, kém hơn thì tìm tiếp. Mức đó nằm ở chỗ chi phí tìm thêm một lần bằng đúng khoản lợi kỳ vọng mà lần tìm đó mang lại.",
+    "Quy tắc này có hai hệ quả dễ thấy. Tìm càng tốn thì mức đặt trước càng dễ dãi, bạn bớt kén. Thứ tìm được càng dùng lâu hoặc càng đáng tiền thì càng nên kén. Herbert Simon gọi lối chọn đủ tốt thì dừng là **thoả mãn** (satisficing), và cho rằng đó là cách người thật ra quyết định khi không thể xem hết mọi thứ."
+  ],
+  "people": "George Stigler, John McCall, Herbert Simon",
+  "guard": [
+    { "t": "Đừng tìm mãi chờ cái hoàn hảo", "d": "Mỗi lần xem thêm đều tốn. Người kén quá mức thường trả tổng chi phí cao hơn cả người chốt sớm, vì tiền và thời gian tìm cứ cộng dồn." },
+    { "t": "Đừng chốt cái đầu tiên chỉ vì ngại", "d": "Cái đầu tiên chỉ đáng nhận nếu nó đã tốt hơn mức đặt trước. Chưa biết thị trường thì hỏi người từng tìm, hoặc xem vài cái để biết giá chung rồi mới đặt mức." },
+    { "t": "Đổi mức khi tình thế đổi", "d": "Sắp hết hạn, sắp hết tiền, hay phát hiện thị trường đắt hơn mình tưởng thì hạ mức đặt trước. Giữ nguyên mức cũ là tự làm khổ mình." }
+  ],
+  "use": [
+    { "t": "Viết mức đủ tốt trước khi đi", "d": "Trước khi đi xem nhà hay đi phỏng vấn, ghi ra mức chấp nhận: giá, khoảng cách, lương. Gặp là chốt, khỏi lăn tăn." },
+    { "t": "Làm cho việc tìm rẻ đi", "d": "Gom lịch xem phòng vào một buổi, hỏi giá qua điện thoại, vào nhóm cho thuê trọ. Tìm rẻ hơn thì bạn có quyền kén hơn." },
+    { "t": "Kén theo độ lớn", "d": "Món đắt và dùng lâu như nhà, việc, xe thì đáng tìm kỹ. Món rẻ dùng một lần thì lấy cái đầu tiên đạt yêu cầu." }
+  ]
+}

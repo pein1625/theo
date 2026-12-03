@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Ván bài tố",
+      "s": "Bạn cùng phòng đẩy cả xấp tiền ra giữa chiếu, mặt tỉnh bơ. Cả hội nhìn nhau: bài đẹp thật hay đang bịp?",
+      "why": "Người tố biết bài, người nhìn thì không. Muốn đoán, bạn không xét câu \"tố\" mà xét xem người này hay tố trong những ván như thế nào. Một người tố mọi ván thì lời tố chẳng nói gì." },
+    { "t": "\"Giá gốc rồi em ơi\"",
+      "s": "Ở chợ, gần như sạp nào cũng nói đã bán giá gốc, bớt nữa là lỗ. Người mua quen tai, vẫn trả giá như thường.",
+      "why": "Khi mọi người bán đều nói cùng một câu, dù hàng lời nhiều hay ít, câu đó không giúp người mua phân biệt ai. Đây là kiểu cân bằng gộp: tín hiệu có gửi mà không mang tin." },
+    { "t": "Bảo hành năm năm",
+      "s": "Hai hãng máy lọc nước giá gần bằng nhau. Một hãng bảo hành một năm, hãng kia dám bảo hành năm năm.",
+      "why": "Hãng có máy hay hỏng mà hứa năm năm sẽ lỗ vì sửa miễn phí, nên khó bắt chước. Người mua đọc ra được chất lượng từ lời hứa đó. Đây là kiểu cân bằng tách biệt." }
+  ],
+  "concept": [
+    "Trò chơi tín hiệu có hai người đi lần lượt. Người gửi biết một điều mà người nhận không biết, gọi là **loại** của người gửi: bài mạnh hay yếu, hàng tốt hay dở, ứng viên giỏi hay thường. Người gửi chọn một **thông điệp**. Người nhận thấy thông điệp, cập nhật **niềm tin** về loại của người gửi, rồi chọn **phản ứng**. Người gửi chọn thông điệp khi đã tính trước người nhận sẽ hiểu nó ra sao.",
+    "Kết cục ổn định của trò chơi có ba dạng chính. **Tách biệt**: mỗi loại gửi một thông điệp khác nhau, người nhận đoán đúng. **Gộp**: mọi loại gửi cùng một thông điệp, nên thông điệp vô nghĩa và người nhận chỉ đoán theo tỉ lệ chung. **Bán tách biệt**: loại kém bắt chước loại tốt một phần, vừa đủ để người nhận phân vân. Tách biệt chỉ đứng vững khi thông điệp đắt hơn với loại muốn giả, nếu không thì loại kém sẽ bắt chước.",
+    "Mô hình thị trường lao động của Michael Spence năm 1973 là một trò chơi tín hiệu, trong đó bằng cấp là thông điệp. Nhà triết học David Lewis năm 1969 dùng trò chơi tín hiệu để giải thích vì sao lời nói có nghĩa: nghĩa là một quy ước mà cả hai bên cùng giữ. In-Koo Cho và David Kreps năm 1987 đưa ra **tiêu chí trực giác** để loại những cân bằng dựa trên niềm tin vô lý của người nhận."
+  ],
+  "people": "Michael Spence, David Lewis, In-Koo Cho, David Kreps",
+  "guard": [
+    { "t": "Hỏi: ai cũng nói vậy không?", "d": "Một lời hứa hay lời khoe mà loại tốt và loại kém đều nói được dễ như nhau thì không mang tin. Đừng để câu \"hàng chính hãng\" hay \"cam kết uy tín\" thay cho bằng chứng." },
+    { "t": "Cập nhật niềm tin theo kết quả thật", "d": "Ghi lại người đó đã nói gì và sau đó hoá ra thế nào. Môi giới lần nào cũng báo \"sắp hết căn\" thì lần sau câu đó đáng tin ít hơn." },
+    { "t": "Đừng để mình bị đọc vị", "d": "Nếu bạn luôn phản ứng giống nhau ở mỗi tình huống, đối phương sẽ học được và lợi dụng. Trong đàm phán hay cạnh tranh, đôi khi nên khó đoán một chút." }
+  ],
+  "use": [
+    { "t": "Chọn thông điệp kẻ kém khó bắt chước", "d": "Muốn được tin là hàng tốt, hãy hứa điều mà người bán hàng kém sẽ lỗ nếu hứa theo: bảo hành dài, hoàn tiền không cần lý do, cho dùng thử." },
+    { "t": "Giữ lời để thông điệp còn giá trị", "d": "Mỗi lần bạn nói \"việc này gấp thật\" mà không gấp, câu đó mất giá với đồng nghiệp. Dành lời nhấn mạnh cho lúc thật sự cần." },
+    { "t": "Đọc tín hiệu theo bối cảnh", "d": "Cùng một hành động, người này làm thì có nghĩa, người kia làm thì không. Trước khi kết luận, hỏi người gửi được gì nếu đang giả vờ." }
+  ]
+}

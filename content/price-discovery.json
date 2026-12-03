@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Phiên chợ sầu riêng đầu mùa",
+      "s": "Đầu mùa, chưa ai biết năm nay sầu riêng giá bao nhiêu. Vài ngày sau, thương lái và nhà vườn đã nói cùng một con số, chênh nhau chỉ vài nghìn.",
+      "why": "Mỗi người biết một mẩu: người biết vườn mình được mùa, người biết bên mua đang thiếu hàng. Qua từng lần trả giá, các mẩu tin đó dồn vào một con số chung." },
+    { "t": "Rao bán xe máy cũ",
+      "s": "Bạn đăng bán xe với giá mình nghĩ là hợp lý. Ba ngày không ai hỏi, bạn hạ giá. Hạ lần nữa thì có năm người gọi cùng lúc.",
+      "why": "Không ai biết trước giá đúng của chiếc xe. Phản ứng của người mua chính là thông tin: im lặng nghĩa là giá cao, nhiều người gọi nghĩa là giá đã thấp hơn mức họ sẵn lòng trả." },
+    { "t": "Giá vàng buổi sáng",
+      "s": "Sáng nào tiệm vàng cũng cập nhật bảng giá. Không ai ra lệnh con số đó, nhưng các tiệm khắp nơi niêm yết gần giống nhau.",
+      "why": "Giá vàng được khám phá liên tục từ hàng triệu lệnh mua bán trên thế giới và trong nước. Tiệm vàng đọc con số đó rồi điều chỉnh, chứ không tự nghĩ ra." }
+  ],
+  "concept": [
+    "Khám phá giá là quá trình **giá được tìm ra qua việc mua bán**, chứ không do ai tính sẵn. Mỗi người mua, người bán đem tới một mẩu hiểu biết riêng: hàng tốt hay xấu, mình cần gấp hay không, nơi khác đang bán bao nhiêu. Khi họ ra giá, khớp lệnh, rồi nhìn giá khớp để điều chỉnh, các mẩu đó gộp lại. Giá sau nhiều lượt thường sát với giá trị thật hơn ý kiến của gần như bất kỳ ai trong số đó.",
+    "Friedrich Hayek gọi đây là vai trò chính của giá trong bài “The Use of Knowledge in Society” (1945). Kiến thức về hàng hoá nằm rải rác trong đầu rất nhiều người, không cơ quan nào thu gom hết được. Giá là cái tín hiệu gọn nhẹ truyền đi kết quả: người ta không cần biết vì sao thiếc khan hiếm, chỉ cần thấy giá thiếc tăng là biết dùng tiết kiệm.",
+    "Vernon Smith kiểm chứng bằng thí nghiệm từ năm 1962: chỉ vài chục sinh viên, mỗi người biết giá trị riêng của mình, mua bán trong vài phiên là giá hội tụ về mức cân bằng cung cầu. Khám phá giá cần **nhiều người tham gia, có thông tin khác nhau, và được nhìn thấy giá khớp**. Thiếu một trong ba, giá dễ lệch: chợ vắng, ai cũng nghe chung một nguồn, hay giá bị giấu."
+  ],
+  "people": "Friedrich Hayek, Léon Walras, Vernon Smith",
+  "guard": [
+    { "t": "Chợ vắng thì giá kém tin cậy", "d": "Đất ở vùng ít giao dịch, đồ sưu tầm hiếm: vài người trả giá chưa đủ để giá phản ánh đúng. Hỏi thêm nhiều nơi trước khi tin một con số." },
+    { "t": "Coi chừng giá bị dựng", "d": "Một nhóm mua qua bán lại với nhau để đẩy giá đất, giá cổ phiếu lên là đang giả làm khám phá giá. Xem có giao dịch thật với người ngoài hay không." },
+    { "t": "Đám đông cùng nghe một nguồn", "d": "Khi ai cũng ra giá theo một tin đồn chung, giá không còn gộp nhiều mẩu tin độc lập. Giá hội tụ nhanh, nhưng có thể hội tụ về chỗ sai." }
+  ],
+  "use": [
+    { "t": "Ra giá thử rồi đọc phản ứng", "d": "Bán đồ cũ, cho thuê phòng: đặt giá hơi cao, xem có bao nhiêu người hỏi rồi điều chỉnh từng bước. Phản ứng của người mua là dữ liệu miễn phí." },
+    { "t": "Kết hợp mẩu tin của mình với giá chung", "d": "Bạn biết điều gì đó về món hàng, thị trường cũng biết nhiều điều khác. Đừng bỏ qua cái nào: lệch xa giá chung thì hỏi lại xem mình có thiếu thông tin không." },
+    { "t": "Dùng đấu giá khi không biết giá", "d": "Thanh lý tài sản, cho thuê mặt bằng hiếm: để nhiều người cùng trả giá công khai thường ra con số tốt hơn tự định giá." }
+  ]
+}

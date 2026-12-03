@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Nông dân bán thanh long cho thương lái",
+      "s": "Thương lái vào tận vườn báo giá 8 nghìn một ký. Nông dân không biết vựa ở chợ đầu mối đang mua bao nhiêu, đành bán. Hôm sau mới biết nơi khác trả 12 nghìn.",
+      "why": "Thiếu minh bạch thì người biết giá có lợi thế. Thương lái thấy giá cả hai đầu, nông dân chỉ thấy một con số, và chênh lệch đó thành lãi của bên nắm tin." },
+    { "t": "App so sánh giá vé máy bay",
+      "s": "Trước kia mua vé phải hỏi từng phòng vé. Giờ mở app là thấy giá mọi hãng, mọi giờ bay, và hãng nào đắt hơn hẳn thì vắng khách.",
+      "why": "Khi người mua thấy hết giá, người bán không còn giữ được mức giá cao chỉ vì khách lười hỏi. Chênh lệch giữa các nơi bán thu hẹp lại." },
+    { "t": "Giá nhà không ai công bố",
+      "s": "Mua nhà ở Việt Nam, khó biết căn bên cạnh thực sự bán bao nhiêu, vì giá ghi trên hợp đồng thường khác giá trả thật. Mỗi người mua lại phải đi dò từ đầu.",
+      "why": "Khi giao dịch không được công khai, mỗi lần mua là một lần đoán, và người môi giới nắm nhiều dữ liệu nhất có lợi thế lớn nhất." }
+  ],
+  "concept": [
+    "Minh bạch thị trường là mức độ mà người tham gia **nhìn thấy giá, khối lượng và điều kiện giao dịch** của nhau. Khi giá được công khai, người mua dễ so sánh, người bán khó ép giá, và chênh lệch giá cho cùng một món hàng ở nhiều nơi thu hẹp lại. Khi giá bị giấu, mỗi người chỉ thấy một mảnh, và bên nắm nhiều mảnh nhất thu phần lợi.",
+    "George Stigler (1961) giải thích vì sao giá có thể chênh nhau dù hàng giống hệt: đi hỏi giá tốn thời gian, nên người mua chỉ hỏi vài nơi rồi chọn, và người bán biết điều đó. Robert Jensen (2007) đo được điều ngược lại ở Kerala, Ấn Độ: khi ngư dân có điện thoại di động và gọi hỏi giá các chợ trước khi cập bến, chênh lệch giá cá giữa các chợ giảm mạnh, cá bị bỏ đi gần như hết.",
+    "Minh bạch cũng có mặt trái. Khi **chỉ người bán** thấy giá của nhau, họ dễ ngầm giữ giá chung, vì ai hạ giá sẽ bị phát hiện ngay và bị đáp trả. Một nghiên cứu năm 1997 về bê tông trộn sẵn ở Đan Mạch ghi nhận giá tăng sau khi cơ quan cạnh tranh công bố giá từng hãng. Minh bạch có lợi nhất khi nó giúp **người mua** so sánh, không chỉ giúp người bán theo dõi nhau."
+  ],
+  "people": "George Stigler, Robert Jensen",
+  "guard": [
+    { "t": "Đừng bán khi chỉ biết một giá", "d": "Trước khi bán nông sản, đồ cũ hay đất, hỏi ít nhất ba nơi. Một cuộc gọi tốn vài phút, bán hớ thì mất cả mùa." },
+    { "t": "Cảnh giác giá đồng loạt", "d": "Các nơi bán cùng tăng giá một lúc và không ai chịu giảm có thể là dấu hiệu ngầm giữ giá, không phải chi phí tăng thật." },
+    { "t": "Giá niêm yết chưa chắc là giá thật", "d": "Phí ẩn, phụ thu, khuyến mãi điều kiện làm giá trên bảng khác giá phải trả. Minh bạch thật là thấy được tổng chi phí cuối cùng." }
+  ],
+  "use": [
+    { "t": "Lập nhóm chia sẻ giá", "d": "Nông dân trong hợp tác xã, người thuê nhà trong một khu: chia sẻ giá mình bán, mình thuê thật sự. Mỗi người thêm một con số là cả nhóm bớt bị ép." },
+    { "t": "Công khai bảng giá của mình", "d": "Nếu bạn bán hàng tốt và giá hợp lý, niêm yết rõ ràng giúp khách tin và bớt mặc cả. Minh bạch là lợi thế của người bán đàng hoàng." },
+    { "t": "Dùng công cụ so sánh", "d": "App đặt vé, trang so sánh lãi suất, bảng giá nông sản của sở nông nghiệp: kiểm tra trước khi quyết định lớn." }
+  ]
+}

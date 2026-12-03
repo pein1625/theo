@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Lúc nào bạn thấy đời đáng sống nhất?",
+      "s": "Nhớ lại một ngày bạn thấy rõ cuộc sống có ý nghĩa. Lúc đó bạn đang làm gì, ở cạnh ai?",
+      "why": "Hiếm ai trả lời bằng một triết lý lớn. Thường là một việc mình làm cho ai đó, một người mình thương, hay một thử thách vừa vượt qua. Ý nghĩa hay nằm ở những chỗ cụ thể như vậy." },
+    { "t": "Ý nghĩa được tìm thấy hay được tạo ra?",
+      "s": "Có một mục đích có sẵn đang chờ bạn khám phá, hay bạn phải tự đặt ra mục đích cho mình?",
+      "why": "Đây là chỗ các trường phái chia tay nhau. Tôn giáo và nhiều triết học cổ cho rằng ý nghĩa có sẵn. Chủ nghĩa hiện sinh cho rằng ta tự tạo ra nó." },
+    { "t": "Nếu ngày mai là ngày cuối?",
+      "s": "Biết mình chỉ còn một năm, bạn sẽ bỏ việc gì và dồn sức vào việc gì?",
+      "why": "Hữu hạn khiến lựa chọn có trọng lượng. Câu hỏi này lộ ra điều bạn thật sự coi trọng, khác với điều bạn nghĩ mình nên coi trọng." }
+  ],
+  "concept": [
+    "Câu hỏi “sống để làm gì” có lẽ cũ như loài người. Các câu trả lời chia thành vài nhóm lớn. **Ý nghĩa đến từ bên trên**: một đấng tạo hoá hay một trật tự vũ trụ trao cho con người mục đích. **Ý nghĩa do mình tạo ra**: không có mục đích sẵn, mỗi người tự chọn và tự gánh, như chủ nghĩa hiện sinh của Sartre. **Không có ý nghĩa nào**: lập trường của chủ nghĩa hư vô, và Camus thì đề nghị sống trọn vẹn ngay cả khi không có câu trả lời.",
+    "Viktor Frankl, bác sĩ tâm thần từng sống sót qua trại tập trung Đức quốc xã, viết trong **Đi tìm lẽ sống** rằng con người có thể chịu đựng gần như mọi hoàn cảnh nếu có một **lý do để sống**. Ông cho rằng ý nghĩa đến từ ba nguồn: việc mình làm hay tạo ra, người hay điều mình yêu thương, và thái độ mình chọn trước nỗi khổ không tránh được.",
+    "Một số triết gia ngày nay tách hai câu hỏi: ý nghĩa **của** cuộc sống nói chung, và ý nghĩa **trong** cuộc sống của một người. Câu đầu có thể không bao giờ có lời giải chung. Câu sau thì mỗi người trả lời được, bằng cách sống."
+  ],
+  "people": "Viktor Frankl, Jean-Paul Sartre, Albert Camus, Aristotle",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Ý nghĩa không phải một đáp án duy nhất", "d": "Chờ tìm ra “sứ mệnh đời mình” rồi mới sống là đi ngược. Ý nghĩa thường được ghép lại từ nhiều việc nhỏ." },
+    { "t": "Vui và ý nghĩa không luôn trùng nhau", "d": "Nuôi con nhỏ, chăm cha mẹ ốm thường mệt hơn là vui, nhưng nhiều người coi đó là phần ý nghĩa nhất đời mình." },
+    { "t": "Đừng mượn nguyên ý nghĩa của người khác", "d": "Mục tiêu bố mẹ đặt, mạng xã hội khen, có thể hợp hoặc không hợp với bạn. Thử xem nó có còn đứng vững khi không ai khen." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Hỏi “cho ai” thay vì “để làm gì”", "d": "Việc này giúp được ai? Câu hỏi về người cụ thể dễ trả lời hơn câu hỏi về mục đích trừu tượng." },
+    { "t": "Nhìn lại cuối tuần", "d": "Ghi ra một việc trong tuần làm bạn thấy đáng. Sau vài tháng, bạn sẽ thấy mẫu số chung của những việc ấy." },
+    { "t": "Chọn thái độ khi không chọn được hoàn cảnh", "d": "Bệnh tật, mất mát có thể không tránh được. Theo Frankl, cách ta mang nó vẫn là phần ta quyết." }
+  ]
+}

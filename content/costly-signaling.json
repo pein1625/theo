@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Đám cưới ba trăm khách",
+      "s": "Nhà trai mang mâm quả đầy, đặt tiệc ba trăm khách ở nhà hàng. Ai cũng biết là tốn, nhưng vẫn làm, có nhà còn vay thêm cho đủ mặt.",
+      "why": "Một đám cưới lớn là cách nói \"nhà tôi lo được\". Câu nói suông thì ai cũng nói được. Bỏ ra một khoản lớn mà không lung lay thì chỉ nhà có điều kiện mới làm nổi." },
+    { "t": "Shop cho đổi trả 30 ngày",
+      "s": "Hai shop bán cùng một kiểu áo, cùng giá. Shop này ghi \"hàng chuẩn 100%\", shop kia cho đổi trả miễn phí trong 30 ngày. Bạn tin shop nào hơn?",
+      "why": "Chữ \"hàng chuẩn\" không tốn gì nên shop hàng kém cũng ghi được. Đổi trả thì khác: hàng kém bị trả lại nhiều, shop sẽ lỗ nặng. Chỉ shop tự tin vào hàng mới dám hứa." },
+    { "t": "Tuyển bán hàng, ưu tiên có bằng đại học",
+      "s": "Một công ty tuyển nhân viên bán hàng, việc không cần kiến thức đại học, nhưng tin tuyển dụng vẫn ghi \"ưu tiên tốt nghiệp đại học\".",
+      "why": "Bốn năm học là một cái giá lớn, và người chăm chỉ, nhanh nhạy trả giá đó nhẹ hơn. Tấm bằng vì thế báo hiệu điều nhà tuyển dụng không nhìn thấy được, kể cả khi kiến thức trong đó ít dùng tới." }
+  ],
+  "concept": [
+    "Tín hiệu tốn kém là dấu hiệu đáng tin **chính vì nó đắt**. Một tín hiệu ai cũng làm được mà không mất gì thì kẻ giả cũng làm được, và nó không còn nói lên điều gì. Chỉ khi cái giá đủ lớn để kẻ giả thấy không đáng, tín hiệu mới tách được người thật với người giả.",
+    "Mấu chốt là cái giá phải **nặng nhẹ khác nhau với từng loại người**. Con công khoẻ mang đuôi dài vẫn chạy thoát thú săn, con yếu thì không. Người giỏi đi học thấy nhẹ nhàng hơn người kém. Nếu tín hiệu tốn đều như nhau với mọi người, ai thấy đáng thì cùng làm, và nó lại vô nghĩa.",
+    "Năm 1899, Thorstein Veblen mô tả tiêu dùng phô trương: người giàu mua đồ đắt để cho thấy mình giàu. Năm 1973, Michael Spence dùng ý tín hiệu để giải thích vì sao bằng cấp có giá trên thị trường lao động. Năm 1975, nhà sinh học Amotz Zahavi nêu **nguyên lý bất lợi** (handicap principle): chiếc đuôi công nặng nề là lời khoe rằng con vật đủ khoẻ để gánh nó. Năm 1990, Alan Grafen dựng mô hình toán cho thấy nguyên lý này đứng vững."
+  ],
+  "people": "Thorstein Veblen, Michael Spence, Amotz Zahavi, Alan Grafen",
+  "guard": [
+    { "t": "Đừng tin tín hiệu rẻ", "d": "Lời tự khen, dòng chữ \"cam kết chất lượng\", vài lượt đánh giá năm sao đều gần như không tốn gì. Ai cũng làm được thì chúng không chứng minh được gì." },
+    { "t": "Coi chừng khi cái giá hết chênh", "d": "Khi bằng cấp mua được, lượt đánh giá thuê được, tín hiệu vẫn đắt nhưng kẻ giả vẫn trả nổi. Hãy hỏi: người không thật làm điều này có bị lỗ không?" },
+    { "t": "Đừng đốt tiền chỉ để chứng tỏ", "d": "Tín hiệu tốn kém dễ thành cuộc đua phí phạm: đám cưới vay nợ, xe sang trả góp. Nếu người khác đã tin bạn bằng cách khác, cái giá đó là lãng phí." }
+  ],
+  "use": [
+    { "t": "Bảo hành thay cho lời hứa", "d": "Nếu bạn bán hàng tốt, hãy cho đổi trả hoặc bảo hành dài. Với bạn chi phí thấp vì ít khách trả lại. Với đối thủ hàng kém, đó là gánh nặng họ không dám nhận." },
+    { "t": "Chọn tín hiệu khó bắt chước", "d": "Khi xin việc, một sản phẩm thật bạn đã làm (dự án, bài viết, portfolio) khó làm giả hơn nhiều so với một dòng \"thành thạo\" trong CV." },
+    { "t": "Đọc tín hiệu bằng câu hỏi về cái giá", "d": "Gặp một lời quảng cáo hay lời hứa, tự hỏi: nếu họ nói sai, họ mất gì? Mất càng nhiều, lời đó càng đáng tin." }
+  ]
+}

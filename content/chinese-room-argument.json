@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Học thuộc đáp án",
+      "s": "Một bạn học sinh thuộc lòng lời giải của cả cuốn sách bài tập, đi thi gặp đúng dạng thì làm đúng hết. Đổi đề một chút là bí.",
+      "why": "Bạn ấy làm theo quy tắc mà không hiểu vì sao. Nhìn từ ngoài, bài làm giống người hiểu bài. Đó đúng là tình thế trong căn phòng của Searle." },
+    { "t": "Chatbot trả lời trôi chảy",
+      "s": "Bạn hỏi một chatbot về một bài thơ, nó phân tích hay như thầy giáo. Bạn tự hỏi: nó có hiểu bài thơ không, hay chỉ ghép chữ rất giỏi?",
+      "why": "Đây là câu hỏi Searle đặt ra từ năm 1980, giờ trở thành câu hỏi thời sự. Trả lời giỏi chưa chắc đã có nghĩa là hiểu." },
+    { "t": "Nói tiếng Anh theo mẫu câu",
+      "s": "Một người bán hàng ở phố cổ thuộc vài chục câu tiếng Anh, đáp lời khách rất trơn tru. Khách hỏi ngoài kịch bản thì chỉ cười.",
+      "why": "Anh ấy dùng câu đúng chỗ mà chưa nắm ý nghĩa từng chữ. Ranh giới giữa “dùng được” và “hiểu” là trọng tâm của thí nghiệm này." }
+  ],
+  "concept": [
+    "Năm 1980, nhà triết học Mỹ **John Searle** công bố bài Minds, Brains, and Programs. Ông tưởng tượng mình ngồi trong một căn phòng kín, không biết chữ Hán nào. Qua khe cửa, người ta đưa vào những mẩu giấy viết chữ Hán. Searle có một cuốn sách hướng dẫn bằng tiếng Anh: thấy ký hiệu này thì trả ra ký hiệu kia. Làm theo đủ kỹ, câu trả lời của ông khiến người bên ngoài tin trong phòng có người hiểu tiếng Trung.",
+    "Searle muốn bác bỏ cái ông gọi là **AI mạnh**: ý tưởng rằng một chương trình máy tính chạy đúng thì thật sự có tâm trí và hiểu biết. Theo ông, chương trình chỉ xử lý **cú pháp** (hình dạng ký hiệu và quy tắc ghép chúng), còn hiểu biết cần **ngữ nghĩa** (ký hiệu đó nói về điều gì). Ông trong phòng làm đúng việc của chiếc máy, mà không hiểu một chữ.",
+    "Phản bác nổi tiếng nhất là **phản hồi hệ thống**: người trong phòng không hiểu, nhưng cả hệ thống gồm người, sách và giấy thì có thể hiểu. Searle đáp: cứ để tôi học thuộc cả cuốn sách, tôi vẫn không hiểu tiếng Trung. Ngoài ra còn phản hồi robot (gắn máy vào thân thể có giác quan thì sẽ hiểu) và phản hồi mô phỏng não. Cuộc tranh luận đến nay vẫn chưa ngã ngũ, và nóng lên trở lại với các mô hình ngôn ngữ lớn."
+  ],
+  "people": "John Searle",
+  "guard": [
+    { "t": "Đừng lấy trôi chảy làm bằng chứng hiểu", "d": "Một người hay một cỗ máy nói trơn tru chưa chắc nắm vấn đề. Hỏi thêm một câu ngoài kịch bản là cách nhanh để kiểm tra." },
+    { "t": "Đừng học kiểu căn phòng", "d": "Thuộc lời giải mà không biết vì sao thì gặp đề lạ sẽ bí. Sau mỗi bài, tự giải thích lại bằng lời của mình." },
+    { "t": "Đừng vội kết luận theo phe nào", "d": "Searle chưa chứng minh máy không bao giờ hiểu được, người phản bác cũng chưa chứng minh ngược lại. Giữ câu hỏi mở thì nghĩ rõ hơn." }
+  ],
+  "use": [
+    { "t": "Kiểm tra hiểu bằng tình huống mới", "d": "Muốn biết nhân viên hay học sinh hiểu thật chưa, đổi bối cảnh bài toán. Ai hiểu sẽ chuyển được, ai thuộc lòng sẽ khựng lại." },
+    { "t": "Dùng AI như công cụ, có kiểm tra", "d": "Câu trả lời của chatbot có thể đúng mà không chắc có “hiểu” phía sau. Kiểm lại nguồn và logic trước khi tin." },
+    { "t": "Học ngoại ngữ qua nghĩa, không chỉ qua mẫu", "d": "Mẫu câu giúp bắt đầu nhanh. Muốn thoát khỏi căn phòng, cần hiểu từng chữ đang nói về điều gì và tự ghép câu mới." }
+  ]
+}

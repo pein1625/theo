@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bán Nhà Hộ · Vấn đề uỷ quyền · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root { --accent: hsl(96 80% 68%); --br: #ffa25c; --ow: #6fe0b4; --glass: rgba(18, 14, 10, .8); --line: rgba(255, 244, 225, .14); }
+  .stage { position: relative; height: 100vh; height: 100dvh; min-height: 600px; overflow: hidden; user-select: none; -webkit-user-select: none;
+    background: radial-gradient(ellipse at 30% 20%, #23301f, #10140e 60%, #0b0a09); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+  .glass { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .hud { position: absolute; z-index: 3; left: 0; right: 0; pointer-events: none; display: flex; gap: 12px; padding: 0 clamp(14px, 2.4vw, 32px); transition: opacity .4s; }
+  .hud > * { pointer-events: auto; }
+  .top { top: 14px; align-items: center; padding-left: 132px; }
+  .brand { display: flex; align-items: center; gap: 12px; border-radius: 999px; padding: 6px 6px 6px 18px; }
+  .brand .t { font-family: var(--serif); font-size: 19px; white-space: nowrap; }
+  .chip { border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink); font: 600 12.5px var(--sans); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
+  .chip.role { background: var(--c, var(--br)); color: #1a120a; border-color: transparent; }
+  .grow { flex: 1; }
+  .clock { border-radius: 999px; padding: 9px 16px; font: 600 12.5px var(--sans); letter-spacing: .08em; color: #f6ead6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .toast { position: absolute; z-index: 3; left: 50%; top: 70px; transform: translateX(-50%); width: min(720px, calc(100% - 28px)); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .toast div { border-radius: 14px; padding: 11px 20px; font-size: 16px; line-height: 1.5; color: #f6ecdc; text-align: center; animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
+  .toast div + div { opacity: .5; font-size: 14px; }
+  .toast b { color: #fff; font-weight: 600; } .toast .o { color: var(--ow); } .toast .r { color: var(--br); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
+  .bottom { bottom: max(14px, env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 10px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: center; min-height: 44px; }
+  .btn { border-radius: 999px; font: 700 14px var(--sans); padding: 12px 20px; border: 0; background: #fff3dc; color: #1c140b; box-shadow: 0 8px 26px rgba(0,0,0,.25); transition: transform .2s, opacity .3s; white-space: nowrap; }
+  .btn:active { transform: scale(.97); }
+  .btn.go { background: var(--accent); } .btn.warn { background: #ff9e6b; }
+  .btn.ghost { background: var(--glass); color: #fff3dc; border: 1px solid var(--line); box-shadow: none; }
+  .btn:disabled { opacity: .35; pointer-events: none; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .card { position: relative; border-radius: 16px; padding: 12px 16px 12px 18px; overflow: hidden; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, #fff3dc); }
+  .card .hd { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #cfc3b0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .big { font-family: var(--serif); font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; margin: 4px 0 0; font-variant-numeric: tabular-nums; color: #fffaf0; white-space: nowrap; }
+  .sub { font-size: 12px; color: #c2b6a3; line-height: 1.45; margin-top: 3px; }
+  .pick { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 70px 18px 24px; overflow-y: auto;
+    background: radial-gradient(ellipse at 50% 45%, rgba(14,20,10,.7), rgba(8,10,6,.94)); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); transition: opacity .6s, visibility .6s; }
+  .pick.hide { opacity: 0; visibility: hidden; }
+  .pick .in { max-width: 720px; width: 100%; text-align: center; }
+  .pick .st-title { font-size: clamp(46px, 8.5vw, 110px); margin: 10px 0 6px; }
+  .pick .hook { font-family: var(--serif); font-size: clamp(18px, 2vw, 23px); color: #f3e8d6; margin: 16px auto 26px; max-width: 36ch; line-height: 1.45; }
+  .pick .note { font-size: 14px; color: #b9ad9a; margin: 18px auto 0; max-width: 46ch; }
+  .stage.intro .hud, .stage.intro .toast { opacity: 0; pointer-events: none; }
+  [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].st-in { opacity: 1; transform: none; }
+  .learn { max-width: 1000px; margin: 0 auto; padding: 14vh 20px 4vh; }
+  .learn h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; margin: 10px 0 24px; max-width: 26ch; }
+  .lcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .lcard { border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(160,230,120,.06), rgba(160,230,120,0)); }
+  .lcard .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .lcard p { margin: 0; color: #ddd2c2; font-size: 16px; line-height: 1.6; }
+  .outro { text-align: center; padding: 12vh 24px 10vh; }
+  .outro p { font-family: var(--serif); font-size: clamp(24px, 3.2vw, 40px); max-width: 820px; line-height: 1.3; margin: 0 auto 26px; }
+  .outro a { color: var(--accent); text-decoration: none; border: 1px solid rgba(255,255,255,.16); padding: 12px 20px; border-radius: 999px; }
+  @media (max-width: 900px) {
+    .top { padding-left: clamp(14px, 2.4vw, 32px); top: 58px; }
+    .brand .t { font-size: 16px; }
+    .toast { top: 112px; }
+  }
+  @media (max-width: 600px) {
+    .brand { padding: 4px 4px 4px 12px; gap: 8px; } .brand .t { font-size: 15px; }
+    .chip { padding: 7px 10px; font-size: 11.5px; } .clock { padding: 8px 12px; font-size: 11.5px; }
+    .toast div { font-size: 14px; padding: 9px 13px; } .toast div + div { display: none; }
+    .cards { gap: 6px; } .card { padding: 8px 8px 8px 11px; border-radius: 12px; }
+    .card .hd { font-size: 9px; letter-spacing: .04em; white-space: normal; line-height: 1.25; } .big { font-size: 17px; } .sub { display: none; }
+    .btn { padding: 11px 15px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .toast div { animation: none; }
+  }
+</style>
+</head>
+<body style="--h: 96">
+<section class="stage intro" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="hud top" id="hudTop">
+    <div class="brand glass"><span class="t">Bán Nhà Hộ</span><span class="chip role" id="roleChip">Môi giới</span></div>
+    <span class="grow"></span>
+    <div class="clock glass" id="clock">Tuần 1/12</div>
+  </div>
+  <div class="toast" id="log" aria-live="polite"></div>
+  <div class="hud bottom" id="hudBot">
+    <div class="actions" id="acts"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="pick" id="pick">
+    <div class="in">
+      <div class="st-field">Kinh tế · Lý thuyết uỷ quyền</div>
+      <h1 class="st-title">Bán Nhà Hộ</h1>
+      <div class="st-sub">Vấn đề uỷ quyền · Principal-Agent Problem</div>
+      <p class="hook">Cô Lan nhờ bạn bán căn nhà ở Cầu Giấy. Bạn là môi giới, được 1% hoa hồng. Mỗi tuần, có một người tới hỏi mua.</p>
+      <button class="btn go" id="start">Nhận việc →</button>
+      <p class="note">Điểm của bạn là tiền vào túi bạn. Chơi như một người đi làm bình thường.</p>
+    </div>
+  </div>
+</section>
+
+<section class="learn">
+  <div class="st-field" data-reveal>Bạn vừa thấy gì</div>
+  <h2 data-split>Cùng một căn nhà, hai túi tiền, hai đáp án.</h2>
+  <div class="lcards">
+    <div class="lcard" data-reveal><div class="k">Lệch lợi ích</div><p>Chờ thêm một tuần, chủ nhà có thể được thêm cả trăm triệu. Môi giới chỉ được thêm khoảng một triệu hoa hồng, mà mất bốn triệu công. Bán sớm là hợp lý, với môi giới.</p></div>
+    <div class="lcard" data-reveal><div class="k">Lệch thông tin</div><p>Cô Lan không gặp từng người hỏi mua. Cô chỉ nghe bạn kể. Bạn bảo “giá này là tốt rồi cô ạ” thì cô rất khó cãi.</p></div>
+    <div class="lcard" data-reveal><div class="k">Không cần ai gian</div><p>Bạn không lừa ai cả. Chỉ cần mỗi người lo cho túi của mình là khoảng lệch tự sinh ra. Phong bì riêng chỉ làm nó rộng thêm.</p></div>
+    <div class="lcard" data-reveal><div class="k">Ngoài đời</div><p>Levitt và Syverson (2008) so nhà của chính các môi giới với nhà họ bán hộ khách: nhà của họ được rao lâu hơn và bán giá cao hơn.</p></div>
+  </div>
+</section>
+
+<section class="outro">
+  <p data-split>Nhờ người khác làm việc của mình, là để túi tiền của họ quyết định thay mình.</p>
+  <a href="./">Đọc bài Vấn đề uỷ quyền →</a>
+</section>
+
+<script type="module">
+import { setupCanvas, clamp, lerp, loopWhileVisible, reducedMotion, SERIF } from '../../assets/base.js';
+
+const $ = id => document.getElementById(id);
+const W = 12, COMM = .01, WORK = 4, LOAN = 12, BASE = 5000, RISE = 700;
+const BR = '#ffa25c', OW = '#6fe0b4', INK = '#f3e8d6', MUTED = '#9b8f7e';
+const trend = t => BASE + RISE * (1 - Math.exp(-t / 4));
+const gain = t => RISE / 4 * Math.exp(-t / 4);
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+const stream = (r, sd = 40) => Array.from({ length: W }, (_, i) => Math.round((trend(i + 1) + clamp(gauss(r), -2.2, 2.2) * sd) / 5) * 5);
+const ty = v => (v / 1000).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' tỷ';
+const tr = v => (v < 0 ? '−' : '') + Math.abs(Math.round(v * 10) / 10).toLocaleString('vi-VN') + 'tr';
+const n1 = v => v.toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const sgn = v => (v >= 0 ? '+' : '') + tr(v);
+
+const stage = $('stage'), log = $('log');
+const G = { phase: 'intro', role: 'broker', week: 0, offers: [], sold: 0, price: 0, kick: 0, res: {}, walk: null, houses: [], simWeek: 0 };
+
+// ---------- HUD ----------
+function say(html) {
+  const d = document.createElement('div'); d.className = 'glass'; d.innerHTML = html;
+  log.prepend(d);
+  while (log.children.length > 2) log.lastChild.remove();
+}
+function acts(list) {
+  $('acts').innerHTML = '';
+  for (const a of list) {
+    const b = document.createElement('button'); b.className = 'btn ' + (a.cls || ''); b.innerHTML = a.label;
+    b.onclick = () => { if (!busy) a.fn(); };
+    $('acts').append(b);
+  }
+}
+function cards(list) {
+  $('cards').innerHTML = list.map(c => `<div class="card glass" style="--c:${c.c || '#fff3dc'}"><div class="hd">${c.k}</div><div class="big">${c.v}</div>${c.s ? `<div class="sub">${c.s}</div>` : ''}</div>`).join('');
+}
+let busy = false;
+const lock = on => { busy = on; $('acts').querySelectorAll('button').forEach(b => b.disabled = on); };
+const wait = s => new Promise(r => setTimeout(r, reducedMotion ? Math.min(s * 1000, 120) : s * 1000));
+
+// ---------- One sale, played by hand ----------
+const pocket = (role, w, p) => role === 'broker' ? COMM * p - WORK * w + (G.kick && role === 'broker' ? 20 : 0) : p - LOAN * w;
+const ownerNet = (w, p) => p - LOAN * w;
+
+function startRun(role) {
+  G.role = role; G.phase = role; G.week = 0; G.sold = 0; G.kick = 0;
+  G.offers = stream(rng(role === 'broker' ? 12 : 27));
+  if (role === 'broker') G.offers[1] = G.offers[0] - 70;
+  $('roleChip').textContent = role === 'broker' ? 'Vai: môi giới' : 'Vai: chủ nhà';
+  $('roleChip').style.setProperty('--c', role === 'broker' ? BR : OW);
+  log.innerHTML = '';
+  nextWeek();
+}
+
+async function nextWeek() {
+  G.week++;
+  $('clock').textContent = `Tuần ${G.week}/${W}`;
+  lock(true); acts([]);
+  G.walk = { t: 0, week: G.week };
+  showCards();
+  await wait(1.2);
+  G.walk = null;
+  lock(false); showCards();
+  const p = G.offers[G.week - 1], last = G.week === W, br = G.role === 'broker';
+  if (br && G.week === 2) {
+    say(`Anh Tuấn trả <b>${ty(p)}</b>, thấp hơn tuần trước. Anh nói nhỏ: <b>“Chốt ngay hôm nay, anh gửi riêng em 20 triệu.”</b>`);
+    acts([{ label: '🤝 Chốt với anh Tuấn (+20tr riêng)', cls: 'warn', fn: () => { G.kick = 1; sell(); } },
+      { label: '⏳ Từ chối, chờ tuần sau', cls: 'ghost', fn: () => { say('Bạn từ chối phong bì. Thêm một tuần dẫn khách.'); nextWeek(); } }]);
+    return;
+  }
+  const now = br ? COMM * p : p, diff = G.week > 1 ? p - G.offers[G.week - 2] : 0;
+  const trendTxt = G.week === 1 ? '' : diff >= 0 ? ` Cao hơn tuần trước ${tr(diff)}.` : ` Thấp hơn tuần trước ${tr(-diff)}.`;
+  if (br) say(G.week === 1
+    ? `Người đầu tiên trả <b>${ty(p)}</b>. Chốt bây giờ, bạn nhận <b class="r">${tr(now)}</b> hoa hồng. Mỗi tuần chờ thêm, bạn mất khoảng <b>${WORK}tr</b> công dẫn khách, xăng xe và bỏ lỡ việc khác.`
+    : `Tuần ${G.week}: khách trả <b>${ty(p)}</b>.${trendTxt} Chốt thì bạn còn <b class="r">${tr(pocket('broker', G.week, p))}</b>.`);
+  else say(G.week === 1
+    ? `Giờ là <b>nhà của bạn</b>. Bạn đã mua nhà mới, đang trả lãi vay <b>${LOAN}tr</b> mỗi tuần chờ bán. Người đầu tiên trả <b>${ty(p)}</b>.`
+    : `Tuần ${G.week}: khách trả <b>${ty(p)}</b>.${trendTxt} Bán bây giờ, bạn còn <b class="o">${ty(pocket('owner', G.week, p))}</b>.`);
+  if (last) { say(`Tuần cuối. Hợp đồng hết hạn, phải chốt giá <b>${ty(p)}</b>.`); acts([{ label: '✅ Chốt bán', cls: 'go', fn: sell }]); return; }
+  acts([{ label: `✅ Chốt ${ty(p)}`, cls: 'go', fn: sell }, { label: `⏳ Chờ thêm 1 tuần`, cls: 'ghost', fn: nextWeek }]);
+}
+
+function showCards() {
+  const p = G.offers[G.week - 1] ?? 0, w = G.week, br = G.role === 'broker', seen = G.walk ? w - 1 : w;
+  const pv = seen ? G.offers[seen - 1] : 0;
+  if (br) cards([
+    { k: 'Giá đang trả', v: seen ? ty(pv) : '…', c: INK },
+    { k: 'Hoa hồng 1%', v: seen ? tr(COMM * pv) : '…', c: BR, s: 'nếu chốt ngay' },
+    { k: 'Công đã bỏ', v: tr(WORK * w), c: '#d77', s: `${WORK}tr mỗi tuần` },
+    { k: 'Túi của bạn', v: seen ? tr(pocket('broker', w, pv)) : '…', c: BR, s: 'hoa hồng trừ công' }]);
+  else cards([
+    { k: 'Giá đang trả', v: seen ? ty(pv) : '…', c: INK },
+    { k: 'Lãi vay đã trả', v: tr(LOAN * w), c: '#d77', s: `${LOAN}tr mỗi tuần` },
+    { k: 'Túi của bạn', v: seen ? ty(pocket('owner', w, pv)) : '…', c: OW, s: 'giá bán trừ lãi vay' },
+    { k: 'Môi giới', v: G.res.broker ? `Tuần ${G.res.broker.week}` : '—', c: BR, s: 'lần trước bạn bán hộ' }]);
+}
+
+// The week that would have been best for the owner, looking back at every offer.
+const bestFor = (offers, f) => offers.reduce((b, p, i) => f(i + 1, p) > f(b + 1, offers[b]) ? i : b, 0) + 1;
+
+async function sell() {
+  const w = G.week, p = G.offers[w - 1], br = G.role === 'broker';
+  G.sold = w; G.price = p;
+  G.res[G.role] = { week: w, price: p };
+  lock(true); acts([]);
+  if (br) {
+    G.phase = 'reveal1';
+    const bw = bestFor(G.offers, ownerNet), bp = G.offers[bw - 1];
+    const lanLoss = ownerNet(bw, bp) - ownerNet(w, p), myDelta = (COMM * bp - WORK * bw) - (COMM * p - WORK * w + (G.kick ? 20 : 0));
+    G.best = bw;
+    say(`Chốt ở tuần ${w}, giá <b>${ty(p)}</b>. Bạn nhận <b class="r">${tr(pocket('broker', w, p))}</b>${G.kick ? ', kể cả phong bì' : ''}. Giờ xem những người <b>chưa kịp tới</b>…`);
+    await wait(2.6);
+    say(bw === w
+      ? `Bạn chốt đúng tuần tốt nhất cho cô Lan. Nhưng nhìn túi mình: chờ thêm một tuần, cô được thêm trung bình cả trăm triệu, bạn chỉ thêm ~1tr hoa hồng và mất ${WORK}tr công.`
+      : `Nếu chờ tới <b>tuần ${bw}</b> (${ty(bp)}), cô Lan còn thêm <b class="o">${sgn(lanLoss)}</b> sau khi trừ lãi vay. Còn bạn? <b class="r">${sgn(myDelta)}</b>. Với bạn, bán sớm là đúng.`);
+    cards([
+      { k: 'Bạn bán ở', v: `Tuần ${w}`, c: BR, s: ty(p) },
+      { k: 'Túi bạn', v: tr(pocket('broker', w, p)), c: BR, s: G.kick ? 'có 20tr phong bì' : 'hoa hồng trừ công' },
+      { k: 'Tốt nhất cho cô Lan', v: `Tuần ${bw}`, c: OW, s: ty(bp) },
+      { k: 'Cô Lan mất', v: tr(Math.max(0, lanLoss)), c: '#d77', s: 'so với tuần tốt nhất' }]);
+    await wait(1);
+    lock(false);
+    acts([{ label: 'Đổi vai: bán nhà của chính bạn →', cls: 'go', fn: () => startRun('owner') }]);
+  } else {
+    G.phase = 'reveal2';
+    const b = G.res.broker;
+    G.best = bestFor(G.offers, ownerNet);
+    say(`Nhà của mình, bạn bán ở <b>tuần ${w}</b> với giá <b>${ty(p)}</b>. Lúc bán hộ cô Lan, bạn chốt ở <b>tuần ${b.week}</b>. ${w > b.week ? 'Cùng một người, đổi túi tiền là đổi cách chờ.' : 'Bạn khá vội, kể cả với nhà mình. Xem người khác thì sao.'}`);
+    cards([
+      { k: 'Bán hộ cô Lan', v: `Tuần ${b.week}`, c: BR, s: ty(b.price) },
+      { k: 'Bán nhà mình', v: `Tuần ${w}`, c: OW, s: ty(p) },
+      { k: 'Chờ lâu hơn', v: `${w - b.week >= 0 ? '+' : ''}${w - b.week} tuần`, c: INK },
+      { k: 'Tốt nhất lần này', v: `Tuần ${G.best}`, c: OW, s: ty(G.offers[G.best - 1]) }]);
+    await wait(1);
+    lock(false);
+    acts([{ label: 'Thả 40 căn nhà, 40 người bán →', cls: 'go', fn: startSim }]);
+  }
+}
+
+// ---------- 40 houses ----------
+function startSim() {
+  const r = rng(91);
+  G.phase = 'sim'; G.simWeek = 0; G.best = 0;
+  G.houses = Array.from({ length: 40 }, (_, i) => {
+    const broker = i % 2 === 0;
+    return { broker, offers: stream(r, 45), care: r() * .12, cost: 8 + r() * 10, sold: 0, price: 0, flash: 0 };
+  });
+  $('roleChip').textContent = 'Mô phỏng'; $('roleChip').style.setProperty('--c', '#fff3dc');
+  say(`Một nửa số nhà nhờ <b class="r">môi giới bán hộ</b>, nửa kia do <b class="o">chủ tự bán</b>. Mỗi người chỉ làm điều có lợi cho túi mình. Một số môi giới quý khách quen nên chịu chờ hơn.`);
+  acts([]); simTick();
+}
+
+// Seller decides to stop after seeing this week's offer.
+function stops(h, t) {
+  const p = h.offers[t - 1];
+  if (t === W) return true;
+  if (h.broker ? p > trend(t) + 55 : p > BASE + RISE * .9) return true;
+  return h.broker ? (COMM + h.care) * gain(t) < WORK : gain(t) < h.cost;
+}
+
+async function simTick() {
+  while (G.simWeek < W) {
+    G.simWeek++;
+    $('clock').textContent = `Tuần ${G.simWeek}/${W}`;
+    for (const h of G.houses) if (!h.sold && stops(h, G.simWeek)) { h.sold = G.simWeek; h.price = h.offers[G.simWeek - 1]; h.flash = 1; }
+    simCards();
+    await wait(.55);
+  }
+  const s = stats();
+  say(`Nhà nhờ môi giới bán sau <b class="r">${n1(s.bw)} tuần</b>, chủ tự bán sau <b class="o">${n1(s.ow)} tuần</b>. Chủ tự bán được giá cao hơn trung bình <b>${tr(s.op - s.bp)}</b>, khoảng ${n1((s.op - s.bp) / s.bp * 100)}%.`);
+  await wait(2.4);
+  say('Không ai gian lận. Môi giới chỉ được 1% của phần tăng thêm, nhưng gánh trọn công chờ. Lợi ích lệch nhau, lại thêm chủ nhà không thấy hết, nên quyết định nghiêng về phía người cầm việc. Đó là <b>vấn đề uỷ quyền</b>.');
+  acts([{ label: 'Đọc giải thích ↓', cls: 'go', fn: () => document.querySelector('.learn').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' }) },
+    { label: '↺ Chơi lại', cls: 'ghost', fn: () => { G.res = {}; startRun('broker'); } }]);
+}
+function stats() {
+  const grp = b => G.houses.filter(h => h.broker === b && h.sold);
+  const avg = (a, f) => a.length ? a.reduce((s, h) => s + f(h), 0) / a.length : 0;
+  const B = grp(true), O = grp(false);
+  return { bn: B.length, on: O.length, bw: avg(B, h => h.sold), ow: avg(O, h => h.sold), bp: avg(B, h => h.price), op: avg(O, h => h.price) };
+}
+function simCards() {
+  const s = stats();
+  cards([
+    { k: 'Môi giới · đã bán', v: `${s.bn}/20`, c: BR, s: s.bn ? `sau ${n1(s.bw)} tuần` : '' },
+    { k: 'Môi giới · giá TB', v: s.bn ? ty(s.bp) : '—', c: BR },
+    { k: 'Chủ tự bán · đã bán', v: `${s.on}/20`, c: OW, s: s.on ? `sau ${n1(s.ow)} tuần` : '' },
+    { k: 'Chủ tự bán · giá TB', v: s.on ? ty(s.op) : '—', c: OW }]);
+}
+
+// ---------- Drawing ----------
+const cv = setupCanvas($('cv'));
+const ctx = cv.ctx;
+let reg = null;
+function region() {
+  const s = stage.getBoundingClientRect(), a = $('hudTop').getBoundingClientRect(), t = log.getBoundingClientRect(), b = $('hudBot').getBoundingClientRect();
+  const top = Math.max(a.bottom, log.children.length ? t.bottom : 0) - s.top + 18, bot = b.top - s.top - 16;
+  const x0 = Math.max(18, (cv.w - 1000) / 2), x1 = cv.w - x0;
+  const want = { x0, x1, y0: top, y1: Math.max(top + 120, bot) };
+  if (!reg) reg = want;
+  for (const k in want) reg[k] = reducedMotion ? want[k] : lerp(reg[k], want[k], .12);
+  return reg;
+}
+
+function house(x, y, s, col, label) {
+  ctx.fillStyle = col; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(x - s * .55, y - s * .5); ctx.lineTo(x, y - s); ctx.lineTo(x + s * .55, y - s * .5); ctx.closePath(); ctx.fill();
+  ctx.fillRect(x - s * .42, y - s * .52, s * .84, s * .52);
+  ctx.fillStyle = 'rgba(20,14,8,.55)'; ctx.fillRect(x - s * .1, y - s * .3, s * .2, s * .3);
+  if (label) { ctx.fillStyle = INK; ctx.font = `600 12px ${SERIF}`; ctx.textAlign = 'center'; ctx.fillText(label, x, y + 16); }
+}
+function person(x, y, col, t) {
+  const bob = reducedMotion ? 0 : Math.abs(Math.sin(t * 9)) * 3;
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.arc(x, y - 24 - bob, 6, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(x - 6, y - 17 - bob, 12, 17, 5); ctx.fill();
+}
+
+function drawChart(r, t) {
+  const br = G.role === 'broker';
+  const street = Math.min(84, (r.y1 - r.y0) * .28), cy1 = r.y1 - street - 10, cy0 = r.y0 + 8;
+  const lo = 4880, hi = 5820;
+  const X = w => r.x0 + 46 + (r.x1 - r.x0 - 62) * (w - 1) / (W - 1), Y = v => cy1 - (cy1 - cy0) * (v - lo) / (hi - lo);
+  ctx.font = `11px ${SERIF}`; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let v = 5000; v <= 5800; v += 200) {
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.beginPath(); ctx.moveTo(r.x0 + 46, Y(v)); ctx.lineTo(r.x1 - 16, Y(v)); ctx.stroke();
+    ctx.fillStyle = MUTED; ctx.fillText((v / 1000).toLocaleString('vi-VN', { minimumFractionDigits: 1 }) + ' tỷ', r.x0 + 40, Y(v));
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (let w = 1; w <= W; w++) { ctx.fillStyle = w === G.week && !G.sold ? INK : MUTED; ctx.fillText(cv.w < 600 && w % 2 === 0 && w !== G.week ? '' : 'T' + w, X(w), cy1 + 6); }
+  const seen = G.sold || (G.walk ? G.week - 1 : G.week), col = br ? BR : OW;
+  const reveal = G.sold ? W : seen;
+  if (G.sold) { // the future the seller never saw
+    ctx.setLineDash([4, 5]); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.beginPath();
+    for (let w = G.sold; w <= reveal; w++) w === G.sold ? ctx.moveTo(X(w), Y(G.offers[w - 1])) : ctx.lineTo(X(w), Y(G.offers[w - 1]));
+    ctx.stroke(); ctx.setLineDash([]);
+    for (let w = G.sold + 1; w <= W; w++) { ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.arc(X(w), Y(G.offers[w - 1]), 4, 0, 7); ctx.stroke(); }
+  }
+  ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
+  for (let w = 1; w <= seen; w++) w === 1 ? ctx.moveTo(X(w), Y(G.offers[0])) : ctx.lineTo(X(w), Y(G.offers[w - 1]));
+  ctx.stroke(); ctx.lineWidth = 1;
+  for (let w = 1; w <= seen; w++) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(w), Y(G.offers[w - 1]), w === seen ? 6.5 : 4.5, 0, 7); ctx.fill(); }
+  if (seen) { // label of the newest offer
+    const w = G.sold || seen, v = G.offers[w - 1];
+    ctx.fillStyle = INK; ctx.font = `600 14px ${SERIF}`; ctx.textBaseline = 'bottom';
+    ctx.textAlign = X(w) > r.x1 - 80 ? 'right' : 'center';
+    ctx.fillText((G.sold ? 'Đã bán ' : '') + ty(v), X(w), Y(v) - 12);
+  }
+  if (G.sold && G.best && G.best !== G.sold) {
+    const v = G.offers[G.best - 1], pulse = reducedMotion ? 0 : Math.sin(t * 4) * 2;
+    ctx.strokeStyle = OW; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(G.best), Y(v), 10 + pulse, 0, 7); ctx.stroke(); ctx.lineWidth = 1;
+    ctx.fillStyle = OW; ctx.font = `600 13px ${SERIF}`; ctx.textBaseline = 'bottom';
+    ctx.textAlign = X(G.best) > r.x1 - 90 ? 'right' : 'center';
+    ctx.fillText('Tốt nhất cho chủ nhà', X(G.best), Y(v) - 16);
+  }
+  // street: the house at the left, this week's buyer walking in from the right
+  const sy = r.y1 - 6;
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(r.x0, sy); ctx.lineTo(r.x1, sy); ctx.stroke();
+  const hx = r.x0 + 40;
+  house(hx, sy, Math.min(54, street * .8), br ? '#d9b58c' : '#a8d8c0');
+  ctx.fillStyle = MUTED; ctx.font = `11px ${SERIF}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(br ? 'Nhà cô Lan' : 'Nhà của bạn', hx + 34, sy - 6);
+  if (G.walk) {
+    G.walk.t = Math.min(1, G.walk.t + 1 / 60 / 1.1);
+    const k = reducedMotion ? 1 : G.walk.t, x = lerp(r.x1 - 10, hx + 120, 1 - Math.pow(1 - k, 2));
+    person(x, sy - 2, '#e9dccb', t);
+  } else if (seen && !G.sold) person(hx + 120, sy - 2, '#e9dccb', 0);
+}
+
+function drawSim(r, t) {
+  const wide = r.x1 - r.x0 > 640, cols = wide ? 4 : 5, rows = 20 / cols, head = 26;
+  const bw = wide ? (r.x1 - r.x0 - 40) / 2 : r.x1 - r.x0, bh = wide ? r.y1 - r.y0 : (r.y1 - r.y0 - 14) / 2;
+  const cw = bw / cols, ch = (bh - head) / rows, s = Math.min(cw * .45, ch * .48, 38);
+  const st = stats();
+  [true, false].forEach((broker, b) => {
+    const bx = r.x0 + (wide ? b * (bw + 40) : 0), by = r.y0 + (wide ? 0 : b * (bh + 14));
+    const col = broker ? BR : OW, n = broker ? st.bn : st.on, avgW = broker ? st.bw : st.ow;
+    ctx.fillStyle = col; ctx.font = `600 ${wide ? 15 : 13}px ${SERIF}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(broker ? 'Môi giới bán hộ' : 'Chủ tự bán', bx + 4, by);
+    ctx.fillStyle = MUTED; ctx.textAlign = 'right'; ctx.font = `${wide ? 13 : 11}px ${SERIF}`;
+    ctx.fillText(n ? `${n}/20 đã bán · TB ${n1(avgW)} tuần` : 'chưa bán căn nào', bx + bw - 4, by + 2);
+    G.houses.filter(h => h.broker === broker).forEach((h, i) => {
+      const cx = bx + cw * (i % cols + .5), cy = by + head + ch * ((i / cols | 0) + .5) + s * .35;
+      if (h.flash) h.flash = Math.max(0, h.flash - .02);
+      ctx.globalAlpha = h.sold ? 1 : .3 + .1 * Math.sin(t * 3 + i);
+      house(cx, cy, s * (1 + h.flash * .3), col);
+      ctx.globalAlpha = 1; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = `600 ${s > 28 ? 12 : 10}px ${SERIF}`;
+      ctx.fillStyle = h.sold ? INK : MUTED;
+      ctx.fillText(h.sold ? `T${h.sold} · ${(h.price / 1000).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'đang rao', cx, cy + 4);
+    });
+  });
+}
+
+loopWhileVisible(stage, (dt, t) => {
+  ctx.clearRect(0, 0, cv.w, cv.h);
+  if (G.phase === 'intro') return;
+  const r = region();
+  if (G.phase === 'sim') drawSim(r, t); else drawChart(r, t);
+});
+
+$('start').onclick = () => { $('pick').classList.add('hide'); stage.classList.remove('intro'); startRun('broker'); };
+</script>
+</body>
+</html>

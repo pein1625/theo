@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Câu này là câu sai",
+      "s": "Nếu câu “Câu này là câu sai” đúng, thì nó sai. Nếu nó sai, thì điều nó nói là đúng. Vậy nó đúng hay sai?",
+      "why": "Đây là dạng gọn nhất của nghịch lý kẻ nói dối. Câu tự nói về chính nó và phủ định chính nó, nên không gán được đúng hay sai mà không mâu thuẫn." },
+    { "t": "Người đảo Crete",
+      "s": "Một người đảo Crete nói: “Mọi người Crete đều nói dối.” Câu đó có tự mâu thuẫn không?",
+      "why": "Không hẳn. Nếu câu đó sai, chỉ cần có một người Crete nào đó nói thật là đủ, không có mâu thuẫn. Đây là dạng cổ được nhắc nhiều nhất nhưng không phải nghịch lý thật sự." },
+    { "t": "Hai mảnh giấy",
+      "s": "Mặt trước tờ giấy ghi: “Câu ở mặt sau là đúng.” Mặt sau ghi: “Câu ở mặt trước là sai.” Mỗi câu riêng lẻ nghe bình thường. Ghép lại thì sao?",
+      "why": "Không câu nào nói về chính nó, nhưng vòng tham chiếu giữa hai câu tạo ra đúng mâu thuẫn của kẻ nói dối. Vòng lặp mới là gốc rễ, không phải chữ “này”." }
+  ],
+  "concept": [
+    "Nghịch lý kẻ nói dối có từ thời Hy Lạp cổ, thường gắn với Eubulides. Câu **“Câu này là câu sai”** không thể đúng (vì nếu đúng thì nó sai) và cũng không thể sai (vì nếu sai thì nó đúng). Nó phá vỡ một giả định nền tảng của logic cổ điển: mọi câu khẳng định đều hoặc đúng hoặc sai.",
+    "Có vài hướng giải chính. Alfred Tarski đề xuất **phân tầng ngôn ngữ**: chữ “đúng” cho các câu ở một tầng chỉ được nói từ tầng cao hơn, nên câu không thể tự nói mình đúng hay sai. Saul Kripke cho rằng có những câu **không đúng cũng không sai**, rơi vào một khoảng trống, và câu kẻ nói dối là một trong số đó. Một hướng táo bạo hơn, được Graham Priest bảo vệ, chấp nhận rằng có câu **vừa đúng vừa sai** và xây logic chịu được điều đó. Chưa hướng nào được tất cả đồng ý.",
+    "Cấu trúc tự tham chiếu của kẻ nói dối rất có ích. Kurt Gödel dùng một ý tưởng gần với nó để chứng minh định lý bất toàn: trong mọi hệ toán học đủ mạnh và nhất quán, có những câu đúng mà hệ không chứng minh được. Alan Turing dùng lập luận cùng họ để chỉ ra có những bài toán máy tính không thể giải."
+  ],
+  "people": "Eubulides, Alfred Tarski, Saul Kripke, Graham Priest, Kurt Gödel",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Lấy câu người Crete làm ví dụ chuẩn", "d": "“Mọi người Crete đều nói dối” chỉ đơn giản là sai nếu có một người Crete nói thật. Nghịch lý thật cần câu tự phủ định chính nó." },
+    { "t": "Nghĩ chỉ cần cấm câu tự nói về mình", "d": "Hai câu chỉ vào nhau cũng gây mâu thuẫn. Hơn nữa, nhiều câu tự nói về mình hoàn toàn vô hại, như “Câu này có năm chữ”." },
+    { "t": "Coi là chuyện chơi chữ", "d": "Từ kẻ nói dối mà ra định lý Gödel và giới hạn của máy tính. Đây là một trong những ý tưởng có hậu quả lớn nhất của logic." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Nhận ra lời tự triệt tiêu", "d": "“Đừng tin ai cả, kể cả tôi” hay “không có sự thật tuyệt đối” là câu tự áp vào mình. Hỏi xem câu đó áp vào chính nó thì ra sao." },
+    { "t": "Tìm vòng tham chiếu trong quy trình", "d": "Hai phòng ban chờ nhau phê duyệt, hai tài liệu dẫn chiếu nhau làm căn cứ: đó là vòng lặp kiểu kẻ nói dối trong đời thật." },
+    { "t": "Chấp nhận giới hạn của hệ thống", "d": "Gödel cho thấy hệ nào đủ mạnh cũng có câu không tự trả lời được. Một bộ luật, một bộ quy tắc cũng vậy, luôn cần người phán xét ở tầng cao hơn." }
+  ]
+}

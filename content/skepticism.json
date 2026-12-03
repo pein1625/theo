@@ -1,0 +1,32 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Tin nhắn trúng thưởng",
+      "s": "Bạn nhận tin nhắn: “Chúc mừng quý khách trúng thưởng xe SH, vui lòng chuyển 2 triệu phí làm hồ sơ.” Kèm theo là logo ngân hàng rất thật.",
+      "why": "Người hoài nghi hỏi ngay: làm sao biết điều này là thật? Logo thì ai cũng chép được; muốn tin thì cần bằng chứng khác, như gọi thẳng tổng đài chính thức." },
+    { "t": "Thực phẩm chức năng thần kỳ",
+      "s": "Một người quen bán viên uống “thải độc gan, giảm mỡ máu, chống ung thư”, kèm hàng chục ảnh chụp lời cảm ơn của khách.",
+      "why": "Hoài nghi khoa học không phủ nhận ngay, mà đòi bằng chứng tương xứng với lời hứa. Lời hứa càng lớn, bằng chứng càng phải mạnh, và lời kể của khách không thay được thử nghiệm có đối chứng." },
+    { "t": "Ký ức chắc nịch",
+      "s": "Bạn và em gái cãi nhau to về chuyện hồi bé ai làm vỡ bình hoa. Cả hai đều “nhớ rất rõ”.",
+      "why": "Ngay cả ký ức của chính mình cũng có thể sai. Hoài nghi bắt đầu từ việc thừa nhận cảm giác chắc chắn không phải là bằng chứng." }
+  ],
+  "concept": [
+    "Chủ nghĩa hoài nghi là thái độ xét lại cơ sở của mọi khẳng định: **làm sao ta biết điều đó là thật?** Thời cổ đại, Pyrrho xứ Elis khuyên ngừng phán đoán, vì với mỗi lập luận luôn có một lập luận ngược lại nặng ngang. Ông cho rằng không vội kết luận thì tâm được yên. Sextus Empiricus về sau ghi chép lại các lập luận của phái này một cách có hệ thống.",
+    "Đến thời Phục hưng, Michel de Montaigne đưa tinh thần hoài nghi vào những bài tiểu luận rất đời thường với câu hỏi “Tôi biết gì?”. David Hume nghi ngờ cả những điều ta coi là hiển nhiên, như việc mặt trời mai sẽ mọc hay quan hệ nhân quả. Descartes thì dùng hoài nghi như một công cụ để tìm ra điều không thể nghi ngờ.",
+    "Cần phân biệt hoài nghi triết học triệt để, cho rằng không thể biết gì chắc chắn, với hoài nghi khoa học, chấp nhận tri thức nhưng chỉ khi có đủ bằng chứng và luôn sẵn sàng sửa."
+  ],
+  "people": "Pyrrho, Sextus Empiricus, Michel de Montaigne, David Hume",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Nghi ngờ một chiều", "d": "Chỉ hoài nghi những điều mình không thích, còn điều hợp ý thì tin ngay, là thiên kiến chứ không phải hoài nghi. Áp cùng một tiêu chuẩn bằng chứng cho cả hai phía." },
+    { "t": "Nghi hết nên không làm gì", "d": "Không có gì chắc chắn tuyệt đối, nhưng vẫn phải quyết định. Chọn theo bằng chứng tốt nhất hiện có, và sửa khi có thông tin mới." },
+    { "t": "Biến thành thuyết âm mưu", "d": "“Đừng tin truyền thông” dễ trượt sang tin một nguồn còn kém hơn. Hoài nghi thật sự đòi bằng chứng từ cả người đang vạch trần." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Hỏi ba câu trước khi chia sẻ", "d": "Ai nói? Họ lấy thông tin từ đâu? Họ được gì nếu mình tin? Ba câu này lọc được phần lớn tin giả trong nhóm Zalo gia đình." },
+    { "t": "Chờ một nhịp với tin gây sốc", "d": "Tin càng giật gân càng nên đợi vài giờ hoặc tìm thêm một nguồn độc lập. Nhiều tin nóng tự đính chính chỉ sau một buổi." },
+    { "t": "Hoài nghi chính mình", "d": "Khi tranh cãi, thử hỏi “điều gì có thể khiến mình đổi ý?”. Nếu không nghĩ ra gì, có lẽ bạn đang bảo vệ niềm tin chứ không tìm sự thật." }
+  ]
+}

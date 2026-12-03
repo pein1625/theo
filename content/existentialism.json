@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Ngành học bố mẹ chọn",
+      "s": "Bạn học kế toán vì bố mẹ bảo “ổn định”. Mười năm sau, nếu bạn thấy đời mình nhạt, bạn sẽ trách ai?",
+      "why": "Sartre sẽ nói: kể cả khi nghe theo bố mẹ, bạn vẫn đã chọn nghe theo. Không ai chọn thay ta được, và đổ lỗi cho người khác là một cách trốn tránh tự do của chính mình." },
+    { "t": "Câu hỏi lúc ba giờ sáng",
+      "s": "Đi làm, trả nợ, nuôi con, rồi già đi. Có đêm bạn tỉnh giấc và tự hỏi: tất cả để làm gì?",
+      "why": "Hiện sinh coi câu hỏi ấy là bình thường chứ không phải dấu hiệu hỏng hóc. Đời không có sẵn ý nghĩa; ý nghĩa đến từ cách bạn sống những ngày đó và những gì bạn chọn dồn sức vào." },
+    { "t": "“Tôi vốn thế rồi”",
+      "s": "Bạn hay nói “tính tôi nóng”, “tôi không hợp với chuyện học hành”. Cái “vốn thế” ấy có thật, hay chỉ là thói quen bạn đã lặp lại đủ lâu?",
+      "why": "Câu cốt lõi của hiện sinh là “hiện hữu có trước bản chất”. Con người không sinh ra với một bản chất cố định; ta thành ra mình qua từng việc làm, nên ta cũng có thể làm khác đi." }
+  ],
+  "concept": [
+    "Chủ nghĩa hiện sinh bắt đầu từ trải nghiệm của một con người cụ thể: tôi đang sống, phải chọn, rồi sẽ chết. Câu tóm tắt nổi tiếng của Jean-Paul Sartre là **hiện hữu có trước bản chất**. Một con dao được làm ra vì đã có sẵn mục đích cắt; con người thì có mặt trên đời trước, rồi mới định nghĩa mình qua lựa chọn và hành động.",
+    "Tự do ấy vừa là món quà vừa là gánh nặng. Không có kịch bản sẵn thì cũng không có ai gánh trách nhiệm thay. Kierkegaard, người thường được coi là tiền thân của trào lưu ở thế kỷ 19, mô tả nỗi lo âu khi đứng trước khả năng lựa chọn như “cơn chóng mặt của tự do”. Nietzsche thì đặt câu hỏi con người sẽ sống thế nào khi các giá trị cũ không còn vững.",
+    "Trào lưu nở rộ ở Pháp sau Thế chiến thứ hai với Sartre, Simone de Beauvoir và Albert Camus (Camus không nhận mình là nhà hiện sinh). Beauvoir áp dụng nó vào thân phận phụ nữ: “Người ta không sinh ra là đàn bà, mà trở thành đàn bà.”"
+  ],
+  "people": "Søren Kierkegaard, Friedrich Nietzsche, Jean-Paul Sartre, Simone de Beauvoir, Albert Camus",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Coi “tự chọn” là “tự gánh hết”", "d": "Hiện sinh nhấn mạnh trách nhiệm cá nhân, nhưng hoàn cảnh nghèo khó, bệnh tật hay bất công là có thật. Đừng dùng nó để tự trách hay để phán xét người đang khó khăn." },
+    { "t": "Chìm trong cảm giác vô nghĩa", "d": "Đọc hiện sinh lúc đang buồn dễ chỉ giữ lại vế “đời không có ý nghĩa”. Vế quan trọng là vế sau: ta tự tạo ý nghĩa. Nếu cảm giác trống rỗng kéo dài, hãy tìm người để nói chuyện, kể cả chuyên gia." },
+    { "t": "Lấy “sống thật” làm cớ ích kỷ", "d": "Sống đích thực không có nghĩa là bỏ mặc mọi cam kết. Sartre cho rằng khi chọn cho mình, ta cũng đang đưa ra một hình mẫu cho người khác." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Đổi “phải” thành “chọn”", "d": "Thay “tôi phải đi làm” bằng “tôi chọn đi làm vì gia đình”. Câu thứ hai không đổi công việc, nhưng trả lại cho bạn cảm giác làm chủ." },
+    { "t": "Đặt câu hỏi cho cái “vốn thế”", "d": "Khi nghe mình nói “tôi vốn vậy”, thử làm ngược lại một lần nhỏ. Mỗi lần làm khác là một bằng chứng rằng bạn chưa bị định hình xong." },
+    { "t": "Tự hỏi điều gì đáng làm dù không ai khen", "d": "Liệt kê những việc bạn vẫn muốn làm kể cả khi không có tiền hay lời khen. Đó là manh mối cho ý nghĩa bạn đang tự xây." }
+  ]
+}

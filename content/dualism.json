@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Phần nào ra đi?",
+      "s": "Trong đám tang, người ta nói người mất “đã về với tổ tiên”. Phần nào của người ấy ra đi, khi thân xác vẫn nằm đó?",
+      "why": "Nhị nguyên trả lời rằng con người gồm hai phần khác nhau về bản chất: thân xác vật chất, và tâm trí hay linh hồn không phải vật chất. Nhiều tín ngưỡng, kể cả việc thờ cúng tổ tiên, mang dấu vết của niềm tin này." },
+    { "t": "Màu đỏ trong đầu bạn",
+      "s": "Nếu đo hết mọi tín hiệu trong não bạn lúc nhìn quả ớt chín, người ta có biết được cảm giác thấy màu đỏ của bạn ra sao không?",
+      "why": "David Chalmers gọi đây là **vấn đề khó của ý thức**. Ông cho rằng trải nghiệm chủ quan có thể là một thuộc tính không quy được về vật lý, tức một dạng nhị nguyên thuộc tính." },
+    { "t": "Tay run vì một ý nghĩ",
+      "s": "Chỉ nghĩ tới buổi phỏng vấn ngày mai mà tim bạn đã đập nhanh, tay đổ mồ hôi. Một ý nghĩ làm sao khiến cơ thể phản ứng?",
+      "why": "Đây là câu hỏi khó nhất Descartes để lại: nếu tâm trí và thể xác khác nhau về bản chất, chúng tác động lên nhau bằng cách nào? Đến nay chưa có lời giải được đồng thuận." }
+  ],
+  "concept": [
+    "Chủ nghĩa nhị nguyên trong triết học tâm trí cho rằng tâm trí và thể xác là hai thứ khác nhau về bản chất. Thân thể là vật chất, chiếm chỗ trong không gian, đo đếm được. Tâm trí là cái suy nghĩ, cảm nhận, mong muốn, và không thể quy hết về vật chất.",
+    "Plato đã phân biệt linh hồn bất tử với thân xác hữu hạn. René Descartes ở thế kỷ 17 đưa ra phiên bản nổi tiếng nhất, gọi là **nhị nguyên thực thể**: có hai loại thực thể, vật chất có quảng tính và tâm trí biết suy nghĩ. Ông cho rằng hai thứ tương tác với nhau, và đoán chỗ gặp là tuyến tùng trong não. Ngày nay, David Chalmers bảo vệ một dạng nhẹ hơn là **nhị nguyên thuộc tính**: chỉ có một loại vật chất, nhưng ý thức là thuộc tính không suy ra được từ các thuộc tính vật lý.",
+    "Nhị nguyên gần với trực giác của nhiều người và của nhiều tôn giáo. Nhưng nó vướng câu hỏi tương tác: một thứ phi vật chất làm sao tác động được lên nơ-ron? Phần lớn nhà khoa học thần kinh và nhiều triết gia hiện nay nghiêng về chủ nghĩa duy vật hoặc tự nhiên, dù “vấn đề khó” vẫn chưa được giải."
+  ],
+  "people": "Plato, René Descartes, David Chalmers (nhị nguyên thuộc tính)",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Coi nhẹ cơ thể", "d": "Nghĩ tâm trí tách hẳn khỏi thân xác dễ khiến ta bỏ bê giấc ngủ, ăn uống, vận động, trong khi chúng ảnh hưởng thẳng tới cách ta nghĩ và cảm." },
+    { "t": "Tách bệnh “tâm” khỏi bệnh “thân”", "d": "Trầm cảm, lo âu có cơ sở sinh học và đáng được chữa như bệnh khác. Câu “chỉ tại nghĩ nhiều thôi” dễ khiến người bệnh không đi khám." },
+    { "t": "Dùng nhị nguyên để chặn câu hỏi", "d": "Nói “đó là chuyện của linh hồn” không giải thích thêm được gì. Giữ trực giác của mình, nhưng vẫn tò mò về những gì khoa học đang tìm ra." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Tôn trọng trải nghiệm chủ quan", "d": "Nỗi đau không đo được bằng xét nghiệm vẫn là thật với người đang chịu. Hỏi họ thấy thế nào thay vì phán “có gì đâu”." },
+    { "t": "Dùng thân để chỉnh tâm", "d": "Hồi hộp trước khi thuyết trình, thở chậm vài nhịp, thả lỏng vai. Dù tâm và thân là một hay hai, chúng tác động lẫn nhau theo cả hai chiều." },
+    { "t": "Giữ câu hỏi mở", "d": "Khi bàn chuyện ý thức, AI hay linh hồn, tách rõ điều đã biết, điều còn tranh cãi và điều là niềm tin riêng của mình." }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Sáng thứ Hai",
+      "s": "Đang đánh răng, bạn bỗng nghĩ: dậy, đi làm, ăn, ngủ, rồi lặp lại, để làm gì? Câu hỏi ấy chợt hiện ra rồi bạn vội gạt đi.",
+      "why": "Camus mô tả đúng khoảnh khắc này: chuỗi ngày quen thuộc bỗng bị hỏi “tại sao”. Cảm giác phi lý bắt đầu từ đó." },
+    { "t": "Tai hoạ không lý do",
+      "s": "Một người tốt, sống lành mạnh, bỗng mắc bệnh nặng. Gia đình hỏi mãi “vì sao lại là anh ấy” mà không có câu trả lời.",
+      "why": "Ta muốn mọi chuyện có lý do, còn thế giới thì im lặng. Cái phi lý nằm ở khoảng vênh giữa đòi hỏi của ta và sự im lặng đó." },
+    { "t": "Vẫn làm bánh mỗi sáng",
+      "s": "Bà cụ bán bánh đầu ngõ, ba giờ sáng đã nhóm lửa, ngày nào cũng như ngày nào, mà vẫn vui vẻ trò chuyện với khách.",
+      "why": "Đây gần với hình ảnh Sisyphus hạnh phúc của Camus: công việc lặp lại không có mục đích tối hậu, nhưng người làm vẫn sống trọn vẹn trong nó." }
+  ],
+  "concept": [
+    "Chủ nghĩa phi lý bắt đầu từ một mâu thuẫn: con người **khao khát ý nghĩa và lời giải thích**, còn vũ trụ thì không đưa ra câu trả lời nào. Cái phi lý không nằm ở con người hay thế giới, mà ở **cuộc gặp gỡ giữa hai bên**.",
+    "Albert Camus trình bày ý này trong tiểu luận **Huyền thoại Sisyphus** (1942). Ông cho rằng trước cái phi lý có ba lối: tự tử, “nhảy” vào một niềm tin hứa hẹn ý nghĩa từ bên ngoài, hoặc **chấp nhận và nổi loạn**, tức là sống trọn vẹn mà không cần câu trả lời. Camus chọn lối thứ ba.",
+    "Sisyphus bị thần phạt đẩy tảng đá lên núi, đá lăn xuống, rồi đẩy lại, mãi mãi. Camus kết thúc tiểu luận bằng câu: **phải tưởng tượng Sisyphus hạnh phúc**. Ý nghĩa không được trao sẵn, nhưng cuộc sống vẫn đáng sống, thậm chí đáng sống hơn vì ta biết rõ điều đó."
+  ],
+  "people": "Albert Camus, Søren Kierkegaard (người đi trước), Franz Kafka (văn chương)",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Phi lý không phải hư vô", "d": "Hư vô nói “không gì đáng giá”. Camus nói “không có câu trả lời sẵn, nhưng vẫn sống hết mình”. Hai thái độ khác hẳn nhau." },
+    { "t": "Đừng biến nó thành cớ buông bỏ", "d": "Thấy cuộc đời phi lý không có nghĩa thôi quan tâm. Camus vẫn viết, vẫn làm báo, vẫn đứng về phía người bị áp bức." },
+    { "t": "Đang khủng hoảng thì tìm người đỡ", "d": "Nếu câu hỏi “sống để làm gì” kéo theo tuyệt vọng kéo dài, hãy nói với người thân hoặc chuyên gia tâm lý. Đó không phải là chuyện triết học suông." }
+  ],
+  "use": [
+    { "t": "Sống trong việc đang làm", "d": "Thay vì hỏi việc này phục vụ mục tiêu lớn nào, thử để tâm trọn vào chính nó: bữa cơm, cuộc trò chuyện, bước chạy." },
+    { "t": "Bớt đòi thế giới phải công bằng", "d": "Chấp nhận có những chuyện không có lý do giúp ta bớt tự dằn vặt, để còn sức lo việc tiếp theo." },
+    { "t": "Tự chọn điều mình trân trọng", "d": "Không ai trao ý nghĩa cho bạn, nên bạn được quyền tự chọn. Đó là gánh nặng, cũng là tự do." }
+  ]
+}

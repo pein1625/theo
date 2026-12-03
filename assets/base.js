@@ -1,5 +1,5 @@
-// Khung dùng chung cho mọi trang: hạt nhiễu, con trỏ, nút quay về, chuyển trang, chữ hiện dần.
-// Trang khái niệm chỉ import những helper cần dùng; hiệu ứng riêng nằm trong trang đó.
+// Shared shell for every page: grain, cursor, back button, page transitions, fade-in text.
+// Concept pages import only the helpers they need; page-specific effects live in that page.
 
 export const dpr = Math.min(devicePixelRatio || 1, 2);
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -13,7 +13,7 @@ addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY;
 addEventListener('pointerdown', e => { mouse.down = true; mouse.x = e.clientX; mouse.y = e.clientY; });
 addEventListener('pointerup', () => { mouse.down = false; });
 
-// Canvas full-size theo phần tử cha, tự xử lý DPR và resize. onResize chạy sau khi kích thước có hiệu lực.
+// Canvas sized to its parent, handling DPR and resize itself. onResize runs after the new size takes effect.
 export function setupCanvas(canvas, onResize) {
   const ctx = canvas.getContext('2d');
   const o = { canvas, ctx, w: 0, h: 0 };
@@ -33,7 +33,7 @@ export function local(el) {
   return { x: mouse.x - r.left, y: mouse.y - r.top };
 }
 
-// Lấy toạ độ điểm ảnh của một dòng chữ để ghép hạt.
+// Sample the pixel coordinates of a line of text to build particles.
 export function sampleText(text, w, h, { size = .3, y = .5, step = 3, weight = 600 } = {}) {
   w = Math.max(1, w | 0); h = Math.max(1, h | 0);
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -52,7 +52,7 @@ export function sampleText(text, w, h, { size = .3, y = .5, step = 3, weight = 6
   return pts;
 }
 
-// Vòng lặp chỉ chạy khi phần tử đang hiện trên màn hình.
+// The loop runs only while the element is on screen.
 export function loopWhileVisible(el, fn) {
   let on = false, prev = performance.now();
   new IntersectionObserver(es => { on = es[0].isIntersecting; }, { threshold: 0 }).observe(el);
@@ -77,7 +77,7 @@ export function splitWords(root = document) {
 }
 
 let ring, navigateImpl = href => { location.href = href; };
-// Chuyển trang có hiệu ứng loang màu từ điểm (x, y), dùng khi điều hướng không qua thẻ <a>.
+// Page transition with a color wash spreading from point (x, y), used when navigating without an <a> tag.
 export function navigate(href, x = innerWidth / 2, y = innerHeight / 2) { navigateImpl(href, x, y); }
 export function cursorHover(on) { ring && ring.classList.toggle('big', !!on); }
 
@@ -134,7 +134,7 @@ function chrome() {
   if (location.pathname.includes('/c/')) relatedLinks(b);
   splitWords();
 }
-// Cuối mỗi bài chỉ gợi ý các bài liên quan theo LINKS, không gợi ý "bài tiếp theo".
+// At the end of each article, suggest only related articles from LINKS, never a "next article".
 async function relatedLinks(b) {
   const { CONCEPTS, FIELDS, LINKS } = await import('./concepts.js');
   const slug = location.pathname.split('/c/')[1].split('/')[0];

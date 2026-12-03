@@ -1,0 +1,28 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Phim dở vẫn ngồi",
+      "s": "Phim dở từ phút thứ hai mươi. Bạn vẫn ngồi thêm trăm phút “cho đáng tiền vé” 120 nghìn.",
+      "why": "Tiền vé đã mất dù bạn ở lại hay về. Ngồi tiếp chỉ thêm vào khoản lỗ hai tiếng đồng hồ." },
+    { "t": "Đĩa buffet thứ tư",
+      "s": "Đã no từ đĩa thứ ba, bạn vẫn cố thêm một đĩa nữa để “gỡ” 400 nghìn. Tối về khó chịu cả đêm.",
+      "why": "Ăn thêm không lấy lại được đồng nào. Bạn chỉ đổi khoản tiền đã trả lấy thêm một cái bụng khó chịu." },
+    { "t": "Gồng lỗ cổ phiếu",
+      "s": "Mã cổ phiếu đã lỗ ba mươi phần trăm. Bạn nói “gồng thêm chút nữa”, vì bán bây giờ là mất thật.",
+      "why": "Khoản lỗ đã xảy ra rồi, bán hay giữ chỉ quyết định nó được gọi tên lúc nào. Câu hỏi đúng là với số tiền còn lại, đây có còn là chỗ tốt nhất để đặt nó không." }
+  ],
+  "concept": [
+    "Chi phí chìm là tiền, thời gian hay công sức đã bỏ ra và không lấy lại được, dù bạn chọn gì tiếp theo. Về lý, nó không nên ảnh hưởng đến quyết định. Nhưng não ghét cảm giác mất hơn là thích cảm giác được, và dừng lại nghĩa là thừa nhận mình đã mất. Bỏ thêm giúp ta hoãn cái khoảnh khắc phải gọi tên khoản lỗ, nên ta cứ bỏ.",
+    "Năm 1985, Arkes và Blumer bán vé xem kịch trọn mùa với ba mức giá ngẫu nhiên. Người trả đủ giá đi xem nhiều buổi hơn hẳn trong nửa đầu mùa diễn, dù vở kịch là như nhau. Ở tầm quốc gia, Anh và Pháp rót tiền cho máy bay Concorde suốt nhiều năm dù đã thấy rõ khó có lãi, đến mức hiện tượng này còn được gọi là “ngụy biện Concorde”."
+  ],
+  "guard": [
+    { "t": "Hỏi như thể hôm nay mới bắt đầu", "d": "“Nếu hôm nay mới bắt đầu, với những gì đang biết, mình có bỏ tiền vào đây không?” Nếu không, đó là lúc dừng, dù đã lỡ bỏ vào 200 triệu." },
+    { "t": "Đặt điểm dừng từ trước", "d": "Trước khi mở quán, học một khoá dài hay mua cổ phiếu, viết ra mức lỗ hoặc mốc thời gian mà tới đó bạn sẽ dừng. Lúc tỉnh táo đặt ra luật thì lúc tiếc mới làm theo được." },
+    { "t": "Nhờ người ngoài nhìn giúp", "d": "Người không bỏ công vào dự án không bị khoản đã chi níu kéo. Hỏi họ “nhìn từ đây trở đi, có đáng không?”." }
+  ],
+  "use": [
+    { "t": "Cho phép mình bỏ dở", "d": "Cuốn sách chán ở chương ba, khoá học không hợp sau hai buổi: bỏ được là tiết kiệm thời gian cho thứ đáng hơn. Bỏ dở đúng lúc là một kỹ năng." },
+    { "t": "Trả trước để giữ thói quen tốt", "d": "Mặt tốt của hiệu ứng này: đóng trước ba tháng phòng gym hay khoá tiếng Anh, cảm giác tiếc tiền sẽ đẩy bạn đến lớp đều hơn." },
+    { "t": "Chia dự án lớn thành nhiều chặng", "d": "Mỗi chặng kết thúc bằng một lần xem lại có nên đi tiếp không. Quyết định nhỏ và thường xuyên giúp bạn dừng sớm khi sai hướng." }
+  ]
+}

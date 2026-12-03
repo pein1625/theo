@@ -1,0 +1,29 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Menu tám mươi món",
+      "s": "Lần gần nhất bạn đứng trước menu trà sữa dài tám mươi món, bạn đã gọi gì? Có phải cuối cùng vẫn là “như mọi khi”, rồi nhìn ly của bạn bè và thấy tiếc?",
+      "why": "Quá nhiều lựa chọn làm não mệt trước khi kịp so sánh, nên ta quay về lựa chọn quen thuộc. Và những món chưa thử vẫn lởn vởn trong đầu, làm ly của mình kém ngon đi." },
+    { "t": "Nửa tiếng lướt phim",
+      "s": "Tối thứ Bảy, bạn mở Netflix với hàng nghìn bộ phim. Đã bao giờ bạn lướt mãi đến lúc buồn ngủ mà chưa xem được bộ nào chưa?",
+      "why": "Khi lựa chọn quá nhiều, cái giá của việc chọn sai có vẻ lớn hơn, nên ta trì hoãn mãi. Không chọn cũng là một cách tránh hối tiếc." },
+    { "t": "Hai mươi tab so giá",
+      "s": "Bạn gõ “nồi chiên không dầu” trên Shopee, mở hai mươi tab so giá và review. Mua xong rồi, bạn có còn nghĩ chắc ở đâu đó rẻ hơn không?",
+      "why": "Càng nhiều phương án, càng dễ tưởng tượng có một phương án tốt hơn cái mình đã chọn. Kỳ vọng cao lên còn sự hài lòng thì giảm xuống." }
+  ],
+  "concept": [
+    "Nghịch lý lựa chọn là khi có quá nhiều phương án, ta khó quyết định hơn và kém hài lòng hơn với quyết định của mình. Với vài lựa chọn, ta so được hết rồi chọn. Với hàng trăm lựa chọn, ta chần chừ, chọn đại, hoặc bỏ đi tay không. Và dù đã chọn, những phương án bị bỏ lại vẫn khiến ta tiếc.",
+    "Trong một thí nghiệm nổi tiếng của Iyengar và Lepper (2000), một quầy nếm thử mứt ở siêu thị khi bày 24 loại thu hút nhiều người ghé hơn, nhưng chỉ khoảng 3% trong số đó mua. Khi bày 6 loại, khoảng 30% người ghé mua hàng. Barry Schwartz gọi hiện tượng này là “nghịch lý lựa chọn” trong cuốn sách cùng tên năm 2004.",
+    "Cần nói thêm: các nghiên cứu lặp lại sau này cho kết quả không đồng đều. Hiệu ứng rõ nhất khi các phương án khó so sánh, khi ta không có sẵn tiêu chí, và khi ta mệt hay vội."
+  ],
+  "guard": [
+    { "t": "Định nghĩa “đủ tốt” trước", "d": "Trước khi mở app hay vào cửa hàng, viết ra hai ba tiêu chí, như “dưới 2 triệu, dung tích 5 lít, bảo hành một năm”. Gặp món đầu tiên đạt hết thì lấy." },
+    { "t": "Giới hạn số phương án", "d": "So tối đa ba lựa chọn. Lọc theo tiêu chí quan trọng nhất trước, rồi chỉ xem kỹ ba kết quả đầu." },
+    { "t": "Đóng tab sau khi mua", "d": "Đã chọn xong thì ngừng xem giá ở nơi khác. Tìm tiếp chỉ làm bạn tiếc mà không làm món đồ tốt hơn." }
+  ],
+  "use": [
+    { "t": "Đưa ít lựa chọn cho người khác", "d": "Khi bán hàng hay rủ bạn bè đi ăn, đưa ra hai ba gợi ý thay vì “ăn gì cũng được”. Người nghe quyết nhanh hơn và vui hơn." },
+    { "t": "Tự động hoá quyết định nhỏ", "d": "Lên sẵn thực đơn tuần, mặc vài bộ đồ quen cho ngày đi làm. Dành sức lực quyết định cho những việc thật sự quan trọng." },
+    { "t": "Chọn quyết định khó đảo ngược", "d": "Khi đã cân nhắc kỹ, cam kết với lựa chọn thay vì giữ đường lui. Người không thể đổi lại thường hài lòng với lựa chọn của mình hơn." }
+  ]
+}

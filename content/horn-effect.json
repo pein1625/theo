@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Một lỗi chính tả trong CV",
+      "s": "Hồ sơ ứng viên có năm năm kinh nghiệm, dự án đẹp, nhưng ngay dòng đầu viết sai tên công ty. Người tuyển dụng bắt đầu nghi luôn cả những con số bên dưới.",
+      "why": "Một lỗi nhỏ, dễ thấy trở thành ấn tượng chung. Từ đó mọi thông tin khác được đọc qua lớp kính “người này ẩu”, dù chúng chẳng liên quan gì đến chính tả." },
+    { "t": "Một đánh giá một sao",
+      "s": "Quán phở có hàng trăm lời khen trên Google Maps. Bạn đọc đúng một lời chê kèm ảnh con gián, và thế là chọn quán khác.",
+      "why": "Thông tin xấu nặng ký hơn thông tin tốt. Một bằng chứng tiêu cực đủ sống động sẽ lấn át cả trăm lời khen nhạt." },
+    { "t": "Buổi ra mắt nhà người yêu",
+      "s": "Bạn đến muộn mười phút vì kẹt xe trên đường Láng. Cả buổi sau đó bạn lễ phép, phụ dọn mâm, nhưng vẫn bị nhắc là “thanh niên thiếu chu đáo”.",
+      "why": "Ấn tượng xấu đầu tiên tô màu những gì đến sau. Lời chào lễ phép bị xem là “làm màu”, việc phụ dọn bị xem là “chữa cháy”." }
+  ],
+  "concept": [
+    "Hiệu ứng cái sừng là mặt tối của **hiệu ứng hào quang**. Khi một đặc điểm xấu nổi bật, ta không đánh giá từng phẩm chất riêng rẽ mà để ấn tượng xấu ấy chi phối tất cả. Người ăn mặc luộm thuộm bị đoán là làm việc kém, nhân viên một lần trễ hạn bị nghĩ là thiếu trách nhiệm ở mọi việc.",
+    "Edward Thorndike mô tả hiện tượng này năm 1920 khi thấy các sĩ quan chấm điểm cấp dưới: ai được đánh giá cao ở một mặt thì thường được chấm cao ở mọi mặt, và ngược lại. Baumeister cùng cộng sự (2001) tổng kết thêm rằng “cái xấu mạnh hơn cái tốt”: một lỗi gây chú ý hơn nhiều điểm cộng, và ấn tượng xấu khó gỡ hơn ấn tượng tốt.",
+    "Về mặt sinh tồn, bỏ sót một mối nguy đắt hơn bỏ lỡ một cơ hội. Vì thế não rất nhạy với cái xấu và giữ nó rất lâu, kể cả khi nó chỉ là một chi tiết vụn vặt."
+  ],
+  "guard": [
+    { "t": "Truy ngược về một chi tiết", "d": "Khi thấy mình đánh giá ai đó thấp ở mọi mặt, hỏi xem tất cả có bắt nguồn từ một điều duy nhất không. Nếu có, tách điều đó ra và chấm lại từng mặt riêng." },
+    { "t": "Tìm hai bằng chứng ngược lại", "d": "Trước khi kết luận về một người hay một quán, cố ý tìm hai điểm tốt có thật. Việc này kéo bạn khỏi chỗ chỉ nhìn chằm chằm vào vết mực." },
+    { "t": "Chấm theo tiêu chí viết sẵn", "d": "Khi tuyển người hay đánh giá nhân viên, liệt kê tiêu chí và chấm từng cái độc lập. Một lỗi ở mục này không được phép kéo điểm mục khác." }
+  ],
+  "use": [
+    { "t": "Dọn sạch lỗi nhỏ, dễ thấy", "d": "Soát chính tả CV, đến sớm năm phút, áo không nhăn. Những thứ rẻ tiền này chặn trước cái sừng có thể làm hỏng cả buổi gặp." },
+    { "t": "Chủ động gỡ ấn tượng xấu", "d": "Lỡ sai thì nhận lỗi ngay và sửa bằng việc làm cụ thể. Ấn tượng xấu khó gỡ, nên cần vài lần làm tốt liên tiếp chứ không phải một lời xin lỗi." },
+    { "t": "Đọc review chê cho đúng", "d": "Khi chọn quán hay sản phẩm, xem lời chê có lặp lại ở nhiều người không. Một lời chê lẻ loi giữa hàng trăm lời khen thường nói về một lần xui, không phải về cả quán." }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Áo phông hay sơ mi",
+      "s": "Đi đám cưới, bạn định mặc áo phông. Nhìn ảnh bạn bè khoe đồ chuẩn bị đi, bạn lặng lẽ thay sang sơ mi.",
+      "why": "Ta không muốn khác biệt quá với nhóm. Muốn được chấp nhận là một nhu cầu thật, nên ta chỉnh mình theo chuẩn của nhóm, kể cả chuyện nhỏ." },
+    { "t": "Gọi món theo bàn",
+      "s": "Lần đầu tới nhà hàng lạ, bạn không biết món nào ngon. Thấy cả bàn gọi cơm gà, bạn cũng gọi cơm gà.",
+      "why": "Khi không chắc, ta coi lựa chọn của người khác là thông tin. Đây là tuân thủ vì muốn đúng, không phải vì sợ bị chê." },
+    { "t": "Biết sai mà gật",
+      "s": "Trong họp, ai cũng gật đầu với kế hoạch của sếp. Bạn thấy có chỗ không ổn nhưng cũng gật, rồi về nhắn riêng cho đồng nghiệp.",
+      "why": "Ngoài mặt làm theo nhóm trong khi trong lòng không đồng ý là kiểu tuân thủ hay gặp nhất. Cái giá là nhóm mất đi thông tin mà bạn đang có." }
+  ],
+  "concept": [
+    "Tuân thủ là khi ta thay đổi suy nghĩ, lời nói hay hành vi để khớp với những người xung quanh. Năm 1955, Morton Deutsch và Harold Gerard chia ra hai lý do: **muốn đúng** (nhóm có thể biết điều mình chưa biết) và **muốn được chấp nhận** (không muốn bị coi là lạc loài). Lý do đầu thắng khi tình huống mơ hồ, lý do sau thắng khi ta sợ bị phán xét.",
+    "Hai thí nghiệm kinh điển cho thấy hai mặt ấy. Năm 1935, Muzafer Sherif cho người tham gia nhìn một chấm sáng trong phòng tối, chấm sáng đứng yên nhưng mắt người thấy như nó di chuyển. Khi đoán chung, ước lượng của mọi người dần **hội tụ về một con số chung** của nhóm. Năm 1951, Solomon Asch dùng câu hỏi rõ ràng về độ dài đoạn thẳng, và vẫn có nhiều người trả lời sai theo nhóm. Chỉ cần một người khác trong nhóm trả lời đúng, tỷ lệ làm theo giảm mạnh.",
+    "Tuân thủ giúp xã hội vận hành: xếp hàng, đi bên phải, giữ yên lặng ở bệnh viện. Nó chỉ thành vấn đề khi ta làm theo điều mình biết là sai, hoặc khi cả nhóm cùng im lặng và **không ai nói ra điều ai cũng nghĩ**."
+  ],
+  "people": "Muzafer Sherif, Solomon Asch, Morton Deutsch, Harold Gerard",
+  "guard": [
+    { "t": "Hỏi mình đang làm theo vì lý do gì", "d": "Vì nhóm biết nhiều hơn, hay vì sợ khác người? Nếu là vì sợ, cân xem cái giá của việc im lặng có lớn hơn không." },
+    { "t": "Làm người không đồng ý đầu tiên", "d": "Chỉ một tiếng nói khác cũng đủ phá vỡ áp lực. Bạn không cần thắng, chỉ cần nói ra để người khác dám nói theo." },
+    { "t": "Đề phòng nhóm toàn người giống mình", "d": "Nhóm càng đồng nhất thì càng dễ cùng sai. Thêm người có góc nhìn khác vào những quyết định quan trọng." }
+  ],
+  "use": [
+    { "t": "Cho mọi người viết ý kiến trước", "d": "Trong họp, để mỗi người ghi ý mình ra trước khi bàn. Bạn thu được nhiều ý thật hơn là để người có tiếng nói lớn nói trước." },
+    { "t": "Dùng chuẩn mực tốt của nhóm", "d": "Muốn bỏ thuốc, chơi với nhóm không hút. Muốn đọc sách, tham gia câu lạc bộ đọc. Sức kéo của nhóm có thể làm việc cho bạn." },
+    { "t": "Làm theo ở chuyện nhỏ, giữ mình ở chuyện lớn", "d": "Ăn mặc, chào hỏi theo nhóm cho êm. Còn chuyện đúng sai, an toàn, đạo đức thì đừng để số đông quyết thay." }
+  ]
+}

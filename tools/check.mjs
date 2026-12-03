@@ -1,6 +1,6 @@
-// Kiểm tra một trang bằng Chromium headless: lỗi console, ảnh chụp ở nhiều vị trí cuộn, có rê chuột.
-// node tools/check.mjs c/hieu-ung-mo-neo [--steps 4] [--click x,y] [--mobile]
-// Ảnh lưu ở .check/{slug}/. In ra JSON tóm tắt.
+// Checks one page in headless Chromium: console errors, screenshots at several scroll positions, with mouse movement.
+// node tools/check.mjs c/anchoring-effect [--steps 4] [--click x,y] [--mobile]
+// Screenshots go to .check/{slug}/. Prints a JSON summary.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -24,7 +24,7 @@ function findChrome() {
     const p = path.join(base, d, 'chrome-mac-arm64', 'Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
     if (fs.existsSync(p)) return p;
   }
-  throw new Error('Không tìm thấy Chromium trong ~/Library/Caches/ms-playwright');
+  throw new Error('Chromium not found in ~/Library/Caches/ms-playwright');
 }
 
 const server = await serve(0);

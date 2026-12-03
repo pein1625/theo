@@ -4,13 +4,15 @@
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
-		# File không gắn hash và site đổi thường xuyên: trình duyệt luôn hỏi lại (ETag → 304).
+		# Files carry no hash and the site changes often: browsers always revalidate (ETag → 304).
 		Cache-Control "no-cache"
 	}
 
-	# Cả repo được mount vào /srv: chỉ index.html, assets/ và c/ là site, phần còn lại trả 404.
+	# The whole repo is mounted at /srv: only index.html, assets/ and c/ are the site, everything else returns 404.
 	@private path */.* /tools /tools/* /deploy /deploy/* /node_modules /node_modules/* /docker-compose.yml /BRIEF.md /README.md /package.json /package-lock.json
 	respond @private 404
+
+	import /srv/deploy/legacy-redirects.caddy
 
 	file_server
 }

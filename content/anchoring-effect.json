@@ -1,0 +1,28 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Giá gốc gạch ngang",
+      "s": "Áo khoác ghi “Giá gốc 890k, nay còn 450k”. Bạn thấy hời và mua ngay, dù trước đó chưa từng định chi 450k cho một chiếc áo.",
+      "why": "Con số 890k là mỏ neo. Có thể chưa ai từng trả giá đó, nhưng nó làm 450k trông rẻ. Bạn so 450k với 890k chứ không so với giá trị thật của chiếc áo." },
+    { "t": "Ai ra giá trước",
+      "s": "Phỏng vấn xin việc, nhà tuyển dụng hỏi trước: “Bên mình dự kiến khoảng 15 triệu, em thấy sao?” Bạn định xin 20 triệu, cuối cùng chỉ dám nói 17.",
+      "why": "Con số 15 triệu được nói ra trước nên thành điểm xuất phát. Bạn chỉnh lên từ đó, và như mọi người, bạn dừng chỉnh quá sớm." },
+    { "t": "Món đắt nhất trong menu",
+      "s": "Đầu menu là một set bò wagyu hai triệu. Gần như không ai gọi, nhưng món bít tết 400k ngay bên dưới bỗng thấy hợp lý.",
+      "why": "Món hai triệu không để bán. Nó đặt mỏ neo cao để các món còn lại trông vừa túi tiền." }
+  ],
+  "concept": [
+    "Khi phải ước lượng một con số mà không chắc, não không tính lại từ đầu. Nó bám vào con số gần nhất vừa nghe, rồi chỉnh dần lên hoặc xuống. Vấn đề là ta thường dừng chỉnh quá sớm, nên câu trả lời vẫn nằm gần **mỏ neo**.",
+    "Trong thí nghiệm của Tversky và Kahneman (1974), người tham gia thấy một vòng quay dừng ở 10 hoặc 65, rồi đoán tỷ lệ nước châu Phi trong Liên Hợp Quốc. Nhóm thấy số 10 đoán trung vị 25%, nhóm thấy số 65 đoán 45%. Ai cũng biết con số đến từ vòng quay ngẫu nhiên, vậy mà nó vẫn kéo câu trả lời về phía mình."
+  ],
+  "guard": [
+    { "t": "Tự đặt con số của mình trước", "d": "Trước khi xem giá hay nghe đề nghị, viết ra mức bạn sẵn sàng trả hoặc muốn nhận. Con số viết sẵn là mỏ neo của chính bạn." },
+    { "t": "Hỏi “nếu không có con số kia thì sao?”", "d": "Gạch bỏ giá gốc, giá đề nghị trong đầu, rồi tự hỏi món này đáng bao nhiêu với mình." },
+    { "t": "Tham khảo nhiều nguồn", "d": "Xem giá ở ba bốn nơi, hỏi mức lương của vài người cùng nghề. Nhiều con số thì không con số nào kéo bạn quá xa." }
+  ],
+  "use": [
+    { "t": "Nói con số đầu tiên khi đàm phán", "d": "Nếu đã tìm hiểu kỹ, hãy là người ra giá trước, đặt cao hơn mức mong muốn một chút và có lý do đi kèm." },
+    { "t": "Trình bày phương án lớn trước", "d": "Khi xin ngân sách hay báo giá, đưa gói đầy đủ trước rồi mới tới gói vừa phải; gói vừa phải sẽ dễ được chấp nhận hơn." },
+    { "t": "Neo cho thói quen tốt", "d": "Đặt mục tiêu mặc định cao một chút, như 10.000 bước mỗi ngày; dù không đạt đủ, bạn thường vẫn đi nhiều hơn khi đặt 5.000." }
+  ]
+}

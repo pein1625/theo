@@ -1,0 +1,29 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Phòng khách có cần bộ sofa không?",
+      "s": "Nhà nào cũng có bộ sofa và bàn trà, nên bạn định bỏ 15 triệu mua một bộ. Nhưng cả nhà bạn thật ra hay ngồi ở đâu, làm gì?",
+      "why": "Lối nghĩ “nhà người ta có” là lập luận bằng so sánh. Hỏi từ gốc, căn phòng cần cho cả nhà ngồi ăn, xem phim, con chơi, có khi một tấm thảm lớn và bàn thấp hợp hơn." },
+    { "t": "Đám cưới nhất định phải tốn vậy sao?",
+      "s": "Ai cũng bảo cưới thì phải 30 mâm, chụp ảnh ngoại cảnh, thuê váy. Mục đích thật của ngày đó là gì?",
+      "why": "Tách ra từng mục tiêu: báo tin cho người thân, có kỷ niệm đẹp, hai gia đình gặp nhau. Dựng lại từ những mục tiêu ấy, bạn có thể ra một đám cưới khác hẳn mà vẫn đủ." },
+    { "t": "Học tiếng Anh có cần trung tâm không?",
+      "s": "Bạn định đăng ký khoá 20 triệu vì đồng nghiệp đều học ở đó. Thứ bạn thật sự cần là gì?",
+      "why": "Hỏi từ gốc: học ngoại ngữ cần nghe và nói đủ nhiều, có người sửa lỗi, và đều đặn. Từ đó có nhiều cách ghép lại, trung tâm chỉ là một trong số đó." }
+  ],
+  "concept": [
+    "Tư duy nguyên lý đầu tiên là bóc một vấn đề tới những sự thật cơ bản không thể chia nhỏ hơn, rồi tự dựng lời giải từ đó, thay vì bắt chước cách người khác đang làm. Aristotle gọi những sự thật nền ấy là điểm xuất phát đầu tiên của hiểu biết.",
+    "Phần lớn thời gian ta lập luận bằng **so sánh**: cái này giống cái kia nên làm như cái kia. Cách đó nhanh và thường ổn. Nhưng nó cũng chép luôn những giả định cũ, kể cả những giả định đã lỗi thời.",
+    "Ví dụ hay được nhắc là Elon Musk khi lập SpaceX: thay vì chấp nhận giá tên lửa trên thị trường, ông hỏi tên lửa làm từ vật liệu gì và những vật liệu đó giá bao nhiêu, rồi thấy khoảng cách rất lớn giữa hai con số. Cách làm này tốn sức, nên hợp với những quyết định lớn hoặc khi mọi lối đi quen đều bế tắc."
+  ],
+  "guard": [
+    { "t": "Đừng nhầm thói quen với sự thật", "d": "Khi nghe “xưa nay vẫn vậy”, hỏi lại: đó là quy luật hay chỉ là cách làm quen? Nhiều “bắt buộc” thật ra chỉ là mặc định." },
+    { "t": "Đừng đập đi những gì đã đúng", "d": "Có những cách làm cũ tồn tại vì lý do tốt mà bạn chưa thấy. Trước khi bỏ, tìm hiểu vì sao nó có mặt." },
+    { "t": "Đừng dùng cho mọi việc nhỏ", "d": "Chọn quán ăn trưa không cần phân tích từ gốc. Để dành cách nghĩ này cho chuyện tốn nhiều tiền, nhiều năm, hoặc khi đang bế tắc." }
+  ],
+  "use": [
+    { "t": "Hỏi “vì sao” năm lần", "d": "Mỗi câu trả lời lại hỏi tiếp “vì sao”. Sau vài lần, bạn chạm tới nhu cầu thật, thường khác xa yêu cầu ban đầu." },
+    { "t": "Tính lại chi phí từ thành phần", "d": "Báo giá sửa nhà 80 triệu? Tách ra vật liệu, công thợ, thời gian, rồi tự ước từng phần. Bạn sẽ biết chỗ nào bị đội giá." },
+    { "t": "Viết mục tiêu trước, giải pháp sau", "d": "Trước khi chọn cách làm, viết một câu “mình cần đạt được gì”. Sau đó mới liệt kê các cách, không bắt đầu từ cách người khác đang dùng." }
+  ]
+}

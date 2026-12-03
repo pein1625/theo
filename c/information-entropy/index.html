@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy thông tin · Sổ tay</title>
+<meta name="description" content="Đo mức bất ngờ trung bình của một nguồn tin.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body style="--h: 96">
+<main class="st-art">
+  <header>
+    <div class="st-field">Kinh tế</div>
+    <h1 class="st-title" data-split>Entropy thông tin</h1>
+    <p class="st-sub">Information Entropy</p>
+    <p class="st-draft">Bản nháp · chưa review</p>
+    <p class="st-lead" data-split>Đo mức bất ngờ trung bình của một nguồn tin.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Bản tin thời tiết Sài Gòn mùa khô</b><p>Tháng Ba, bản tin nói “ngày mai nắng”. Chẳng ai để tâm. Một hôm bản tin nói “chiều nay mưa to”, cả văn phòng bàn tán và đi mua áo mưa.</p></li>
+      <li data-reveal><span class="n">02</span><b>Mật khẩu 8 ký tự mà vẫn bị đoán ra</b><p>Mật khẩu dài 8 ký tự, nhưng là ngày sinh 12031995 hay dãy 12345678. Kẻ gian thử vài trăm lần là trúng.</p></li>
+      <li data-reveal><span class="n">03</span><b>Hỏi mẹ sáng nay ăn gì</b><p>Nhà bạn sáng nào cũng ăn phở, hỏi mẹ chỉ để cho có. Nhà đứa bạn thân thì mỗi sáng một món, câu trả lời lần nào cũng đáng nghe.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Năm 1948, Claude Shannon đề xuất đo thông tin bằng <strong>mức bất ngờ</strong>. Một tin có xác suất p mang −log₂ p bit: tin chắc chắn mang 0 bit, tin một phần hai mang 1 bit, tin một phần tám mang 3 bit. <strong>Entropy</strong> là mức bất ngờ trung bình của cả nguồn tin, mỗi tin tính theo tần suất nó xuất hiện.</p>
+    <p>Entropy lớn nhất khi mọi khả năng đều như nhau, và bằng 0 khi chỉ có một khả năng. Đồng xu cân đối có entropy 1 bit, xúc xắc sáu mặt khoảng 2,58 bit. Đồng xu bị chỉnh để ra ngửa 90% chỉ còn khoảng 0,47 bit.</p>
+    <p>Con số này có ý nghĩa rất thực tế. Entropy là số bit trung bình ít nhất để ghi lại mỗi tin mà không mất gì, cũng gần bằng số câu hỏi có/không trung bình ít nhất để biết nguồn vừa nói gì. Và nếu bạn dự đoán bằng một tỉ lệ sai, mức bất ngờ trung bình bạn gặp <strong>luôn cao hơn</strong> entropy.</p>
+    <p class="st-people"><b>Gương mặt tiêu biểu</b> Claude Shannon</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Bản tin thời tiết Sài Gòn mùa khô</b><p>Nguồn tin gần như lúc nào cũng nói một điều thì mỗi bản tin mang rất ít bất ngờ. Tin mưa thì bất ngờ lớn, nhưng vì hiếm nên mức bất ngờ trung bình của cả mùa vẫn thấp. Đó là entropy thấp.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Mật khẩu 8 ký tự mà vẫn bị đoán ra</b><p>Độ khó đoán không nằm ở độ dài mà ở số khả năng thật sự có thể xảy ra và chúng đều nhau đến đâu. Ngày sinh chỉ có vài chục nghìn khả năng, lại dồn vào vài năm quen thuộc, nên entropy thấp.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Hỏi mẹ sáng nay ăn gì</b><p>Nguồn càng nhiều khả năng và các khả năng càng đều nhau thì entropy càng cao. Mỗi câu trả lời từ nguồn đó cho bạn biết nhiều hơn.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Mật khẩu dài mà dễ đoán</b><span>Ngày sinh, số điện thoại, tên người yêu có ít khả năng thật sự. Ghép vài từ ngẫu nhiên không liên quan nhau, hoặc dùng trình quản lý mật khẩu.</span></li>
+    <li data-reveal><b>Nói chắc 100%</b><span>Dự đoán chắc chắn mà sai thì cái giá rất đắt. Khi chưa rõ, chia niềm tin cho các khả năng theo đúng tần suất chúng xảy ra.</span></li>
+    <li data-reveal><b>Nguồn lúc nào cũng nói một câu</b><span>Người lúc nào cũng khen, cảnh báo lúc nào cũng nhấp nháy: tin từ họ gần như không còn mang thông tin. Đừng dựa vào nguồn như vậy để ra quyết định.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Báo cáo phần bất ngờ</b><span>Khi báo cáo, bỏ phần ai cũng đoán được và nói phần lệch khỏi dự kiến. Đó mới là phần mang thông tin.</span></li>
+    <li data-reveal><b>Khó đoán khi cần khó đoán</b><span>Đá phạt đền, ra giá, chọn giờ kiểm tra đột xuất: trộn các lựa chọn cho đều. Entropy càng cao, đối phương càng khó bắt bài.</span></li>
+    <li data-reveal><b>Đo độ ổn định của một quy trình</b><span>Một quy trình tốt cho kết quả dễ đoán. Đơn hàng giao lúc sớm lúc muộn thất thường là entropy cao, đáng xem lại khâu nào gây biến động.</span></li>
+    </ul>
+  </section>
+
+  <a class="st-demo" href="demo.html">Xem minh hoạ tương tác →</a>
+</main>
+<script type="module" src="../../assets/base.js"></script>
+</body>
+</html>

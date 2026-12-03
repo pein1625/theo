@@ -1,0 +1,28 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Câu hỏi đã có đáp án",
+      "s": "Bạn gõ “cà phê có hại không” rồi gật gù với cả trang kết quả. Bạn của bạn gõ “cà phê có tốt không” và cũng gật gù với một trang khác hẳn.",
+      "why": "Cách đặt câu hỏi đã chọn sẵn câu trả lời. Mỗi người đi tìm sự đồng ý, và công cụ tìm kiếm chiều theo đúng điều đó." },
+    { "t": "Newsfeed hiểu bạn quá",
+      "s": "Bạn dừng lại xem một video chê xe điện. Hôm sau bảng tin toàn video chê xe điện, và bạn càng tin mình nghĩ đúng.",
+      "why": "Thuật toán học theo thứ bạn dừng lại xem, rồi cầm đèn pin hộ bạn. Thứ bạn thấy nhiều hơn không phải vì nó đúng hơn, mà vì bạn đã chọn nhìn nó." },
+    { "t": "Đã ghét thì làm gì cũng sai",
+      "s": "Đồng nghiệp đến trễ một lần, bạn nghĩ ngay “đúng là cái tính đó”. Mười lần đúng giờ trước đó không ai đếm.",
+      "why": "Bằng chứng khớp với ấn tượng có sẵn được ghi nhớ ngay. Bằng chứng trái chiều bị lướt qua rồi quên, nên ấn tượng cũ ngày càng chắc." }
+  ],
+  "concept": [
+    "Khi đã nghiêng về một phía, ta tìm thông tin ủng hộ nó, đọc nó dễ dãi hơn và nhớ nó lâu hơn. Thông tin trái chiều hiếm khi bị bác thẳng thừng. Nó bị lướt qua, bị soi kỹ hơn hẳn, rồi bị quên. Não không đi tìm sự thật, não đi tìm sự đồng ý.",
+    "Trong thí nghiệm 2-4-6 của Peter Wason (1960), người tham gia đoán quy luật của một dãy số và gần như chỉ thử những dãy khớp với giả thuyết của mình, hiếm ai thử dãy có thể chứng minh mình sai. Ở nghiên cứu của Lord, Ross và Lepper (1979), người ủng hộ và người phản đối án tử hình cùng đọc một bộ nghiên cứu có kết quả trái chiều. Đọc xong, cả hai phe đều tin vào quan điểm cũ của mình hơn."
+  ],
+  "guard": [
+    { "t": "Hỏi điều gì sẽ chứng minh mình sai", "d": "Thay vì hỏi “có gì cho thấy mình đúng?”, hỏi “nếu mình sai thì sẽ thấy dấu hiệu gì?”, rồi đi tìm đúng dấu hiệu đó." },
+    { "t": "Tìm lập luận mạnh nhất của phía kia", "d": "Trước khi chốt mua căn hộ hay bỏ tiền vào một khoản đầu tư, tìm cho ra lý do phản đối mạnh nhất, mạnh đến mức chính người phía đó cũng gật đầu." },
+    { "t": "Gõ câu hỏi theo hai chiều", "d": "Tra “thuốc này có tác dụng phụ gì” lẫn “thuốc này có hiệu quả không”. Đọc cả hai trang kết quả rồi mới kết luận." }
+  ],
+  "use": [
+    { "t": "Đặt kỳ vọng tốt cho người mới", "d": "Ta thấy điều ta chờ đợi. Khi nhận nhân viên mới hay gặp người lạ, bắt đầu bằng thiện chí, bạn sẽ dễ nhận ra điểm tốt của họ hơn." },
+    { "t": "Thuyết phục bằng điểm chung trước", "d": "Khi muốn ai đổi ý, đừng mở đầu bằng “anh sai rồi”. Bắt đầu từ điều họ đã tin, rồi dẫn dần sang ý mới, họ sẽ bớt phòng thủ." },
+    { "t": "Ghi lại những lần mình đã đúng", "d": "Với thói quen tốt như tập thể dục, ghi lại mỗi ngày mình thấy khoẻ hơn. Thiên kiến này sẽ giúp bạn tin vào thói quen và giữ nó lâu hơn." }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Tai nạn giữa phố",
+      "s": "Một người đi xe máy ngã trên đường Nguyễn Trãi. Người bu quanh rất đông, nhiều cánh tay giơ điện thoại quay, nhưng mãi chưa ai gọi 115.",
+      "why": "Ai cũng nghĩ chắc người khác đã gọi rồi. Thấy mọi người đứng yên, mỗi người lại đoán tình hình không quá nghiêm trọng." },
+    { "t": "Nhóm chat công ty",
+      "s": "Sếp nhắn vào nhóm 30 người: “Ai xử lý giúp lỗi trang thanh toán?”. Ba mươi người đã xem, không ai trả lời. Nhắn riêng một người thì năm phút sau đã xong.",
+      "why": "Trong nhóm đông, trách nhiệm bị chia nhỏ đến mức mỗi người chỉ thấy mình gánh một phần ba mươi. Khi được gọi đích danh, trách nhiệm quay lại trọn vẹn." },
+    { "t": "Rác trước cầu thang chung",
+      "s": "Túi rác ai đó để quên trước cầu thang chung cư nằm đó ba ngày. Cả tầng đi qua, ai cũng khó chịu nhưng không ai mang xuống.",
+      "why": "Việc của chung thì không phải việc của riêng ai. Mỗi người đều chờ người khác làm trước." }
+  ],
+  "concept": [
+    "Hiệu ứng người ngoài cuộc là khi càng nhiều người chứng kiến một tình huống cần giúp, mỗi người càng ít khả năng ra tay. Có ba lý do chính. Trách nhiệm bị chia nhỏ cho cả đám đông. Ta nhìn phản ứng của người khác để đoán tình hình, thấy ai cũng đứng yên thì nghĩ không có gì nghiêm trọng, trong khi họ cũng đang nhìn ta. Và ta ngại làm sai trước nhiều con mắt.",
+    "Năm 1968, Darley và Latané cho sinh viên trò chuyện qua bộ đàm, rồi một người giả lên cơn co giật. Khi tưởng chỉ có mình nghe thấy, 85% chạy đi báo trước khi cơn co dứt. Khi tưởng có thêm bốn người khác cùng nghe, chỉ còn 31%.",
+    "Thí nghiệm ra đời sau vụ Kitty Genovese ở New York năm 1964. Sau này người ta biết báo chí khi ấy đã thổi phồng chuyện “38 người thờ ơ”, nhưng bản thân hiệu ứng thì đã được kiểm chứng nhiều lần."
+  ],
+  "guard": [
+    { "t": "Gọi đích danh khi cần giúp", "d": "Giữa đám đông, đừng chỉ kêu “cứu với”. Chỉ vào một người: “Anh áo xanh, gọi 115 giúp tôi!”. Người được gọi tên gần như luôn làm." },
+    { "t": "Làm như thể chỉ có mình bạn", "d": "Khi là người đứng xem, tự hỏi “nếu chỉ có mình mình ở đây thì sao?”. Gọi 115 hay 113 mất một phút; gọi trùng còn hơn không ai gọi." },
+    { "t": "Đừng đọc sự im lặng của đám đông là “không sao”", "d": "Người khác đứng yên có thể vì họ cũng đang chờ bạn. Tự tiến lại hỏi “anh có ổn không?” là cách nhanh nhất để biết sự thật." }
+  ],
+  "use": [
+    { "t": "Giao việc có tên người", "d": "Trong nhóm chat hay cuộc họp, mỗi việc gắn với một người và một hạn: “Lan xử lý lỗi này trước 3 giờ chiều”. Việc giao cho “mọi người” thường không ai làm." },
+    { "t": "Chia việc chung thành phần riêng", "d": "Trực nhật, dọn hành lang, đóng quỹ lớp nên có lịch theo tên từng người. Việc chung có chủ sẽ không bị bỏ lơ." },
+    { "t": "Là người đầu tiên bước ra", "d": "Chỉ cần một người hành động, đám đông thường làm theo. Bạn hỏi thăm trước, người khác sẽ đến phụ." }
+  ]
+}

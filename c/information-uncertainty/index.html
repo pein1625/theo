@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sự bất định của thông tin · Sổ tay</title>
+<meta name="description" content="Càng khó đoán điều sắp xảy ra, tin tức mang lại càng nhiều.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body style="--h: 96">
+<main class="st-art">
+  <header>
+    <div class="st-field">Kinh tế</div>
+    <h1 class="st-title" data-split>Sự bất định của thông tin</h1>
+    <p class="st-sub">Information Uncertainty</p>
+    <p class="st-draft">Bản nháp · chưa review</p>
+    <p class="st-lead" data-split>Càng khó đoán điều sắp xảy ra, tin tức mang lại càng nhiều.</p>
+  </header>
+
+  <section>
+    <h2>Ba câu hỏi</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Vì sao xem lại trận đã biết tỉ số thì chán?</b><p>Trận chung kết phát lại vẫn y nguyên từng pha bóng, từng bàn thắng. Vậy mà biết tỉ số rồi thì xem chẳng còn hồi hộp. Điều gì đã biến mất?</p></li>
+      <li data-reveal><span class="n">02</span><b>Tìm chìa khoá, nên hỏi câu nào?</b><p>Chìa khoá thất lạc trong nhà. Hỏi “Có để trong phòng khách không?” hay “Có để trong ngăn kéo thứ ba của tủ bếp không?” thì câu nào giúp nhiều hơn?</p></li>
+      <li data-reveal><span class="n">03</span><b>Vì sao lời thầy bói nghe trúng mà chẳng giúp gì?</b><p>“Năm nay có lúc vui, có lúc buồn, quý nhân phù trợ.” Câu nào cũng đúng. Nhưng nghe xong, bạn biết thêm được điều gì?</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Trước khi biết, ta đứng trước một tập các khả năng. <strong>Sự bất định</strong> đo xem ta còn chưa biết bao nhiêu. Với n khả năng ngang nhau, nó bằng log₂ n bit: 2 khả năng là 1 bit, 64 khả năng là 6 bit. Ralph Hartley đề xuất cách đo bằng logarit này năm 1928, Claude Shannon mở rộng cho các khả năng không ngang nhau năm 1948.</p>
+    <p>Thông tin là <strong>phần bất định bị xoá đi</strong>. Một câu trả lời thu hẹp 64 khả năng còn 8 mang 3 bit. Câu trả lời càng bất ngờ thì loại được càng nhiều khả năng: nghe “có” cho một điều chỉ có 1/16 cơ hội đúng là được ngay 4 bit.</p>
+    <p>Nhưng câu trả lời bất ngờ cũng hiếm khi đến. Tính trung bình, câu hỏi tốt nhất là câu mà ta <strong>khó đoán trước câu trả lời nhất</strong>, kiểu năm mươi năm mươi: lần nào cũng được đúng 1 bit. Vì vậy chia đôi rồi chia đôi tiếp là cách tìm nhanh nhất, từ tra từ điển tới tìm lỗi trong máy tính.</p>
+    <p class="st-people"><b>Gương mặt tiêu biểu</b> Ralph Hartley, Claude Shannon</p>
+    <h3>Soi lại ba câu hỏi</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Vì sao xem lại trận đã biết tỉ số thì chán?</b><p>Sự bất định. Khi đã biết kết quả, bàn thắng không còn xoá đi điều gì bạn chưa biết, nên không còn mang tin mới. Thông tin chính là phần bất định bị xoá đi khi sự việc xảy ra.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Tìm chìa khoá, nên hỏi câu nào?</b><p>Câu thứ hai gần như chắc chắn nhận về “không”, và nghe “không” bạn gần như chẳng biết thêm gì. Câu có câu trả lời khó đoán nhất mới mang nhiều thông tin nhất, tính trung bình.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Vì sao lời thầy bói nghe trúng mà chẳng giúp gì?</b><p>Câu nói đúng với mọi khả năng thì không loại được khả năng nào. Không làm giảm bất định thì không mang thông tin, dù nghe trúng đến đâu.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Câu đúng với mọi trường hợp</b><span>Lời dự đoán, lời quảng cáo mà kết quả nào cũng khớp thì không cho bạn biết gì. Hỏi lại: nếu nó sai thì trông sẽ thế nào?</span></li>
+    <li data-reveal><b>Hỏi điều mình đã biết</b><span>Hỏi lại để được trấn an thì dễ chịu nhưng không thêm thông tin. Khi thời gian có hạn, hỏi điều mình thật sự không đoán được.</span></li>
+    <li data-reveal><b>Tin càng bất ngờ càng phải kiểm</b><span>Tin bất ngờ thay đổi nhiều điều bạn tin, nên nếu nó sai thì cũng kéo bạn đi xa. Tin giật gân trên mạng dựa đúng vào điều này. Kiểm tra nguồn trước khi chia sẻ.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Chia đôi để tìm lỗi</b><span>Máy hỏng sau khi cài 8 phần mềm? Gỡ một nửa, xem lỗi còn không, rồi chia tiếp. 8 khả năng chỉ cần 3 lần thử.</span></li>
+    <li data-reveal><b>Hỏi câu khó đoán khi phỏng vấn</b><span>Câu hỏi ai cũng trả lời giống nhau không giúp phân biệt ứng viên. Hỏi câu mà bạn không đoán trước được người kia sẽ nói gì.</span></li>
+    <li data-reveal><b>Biết mình còn chưa biết bao nhiêu</b><span>Trước một quyết định, liệt kê các khả năng còn lại. Mỗi tin mới, xem nó loại được bao nhiêu khả năng. Tin không loại được gì thì không cần chờ.</span></li>
+    </ul>
+  </section>
+
+  <a class="st-demo" href="demo.html">Xem minh hoạ tương tác →</a>
+</main>
+<script type="module" src="../../assets/base.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Màu đỏ của quả ớt",
+      "s": "Bạn nhìn quả ớt và thấy màu đỏ. Nếu không còn con mắt nào trên đời để nhìn nó, màu đỏ ấy còn tồn tại không?",
+      "why": "Người duy tâm chỉ ra rằng màu sắc, mùi vị, âm thanh đều là trải nghiệm trong tâm trí. Berkeley đi xa nhất: với ông, tồn tại nghĩa là được nhận biết, nên không có “quả ớt tự thân” tách khỏi một tâm trí nào đó." },
+    { "t": "Hai người, một cuộc cãi nhau",
+      "s": "Bạn và người yêu kể lại cùng một trận cãi nhau, nhưng nghe như hai câu chuyện khác hẳn. Vậy chuyện “thật sự” đã xảy ra là chuyện nào?",
+      "why": "Kant cho rằng ta không bao giờ gặp thế giới trần trụi; ta luôn thấy nó qua những khung có sẵn trong tâm trí. Mỗi người có thêm khung riêng của trải nghiệm, nên cùng một sự kiện thành hai thế giới." },
+    { "t": "Tờ tiền polymer",
+      "s": "Tờ 500 nghìn chỉ là một miếng nhựa in màu. Thứ gì khiến nó đổi được cả bao gạo?",
+      "why": "Giá trị của tờ tiền nằm ở niềm tin và quy ước chung trong đầu mọi người, không nằm trong miếng nhựa. Với người duy tâm, đây là một ví dụ nhỏ cho thấy tinh thần đang đỡ lấy thế giới vật chất." }
+  ],
+  "concept": [
+    "Chủ nghĩa duy tâm cho rằng, xét đến cùng, thực tại là ý thức hoặc tinh thần, hoặc ít nhất là không tách khỏi tâm trí đang nhận biết nó. Đây không phải một học thuyết duy nhất mà là một họ quan điểm. Plato cho rằng thế giới ta thấy chỉ là bóng của thế giới các Ý niệm hoàn hảo và vĩnh cửu. George Berkeley ở thế kỷ 18 nói gọn: **tồn tại là được nhận biết**.",
+    "Immanuel Kant đưa ra một phiên bản ôn hoà hơn. Ông không phủ nhận có thế giới bên ngoài, nhưng cho rằng không gian, thời gian và quan hệ nhân quả là những khuôn mà tâm trí dùng để sắp xếp kinh nghiệm. Ta chỉ biết sự vật như chúng hiện ra với ta, còn sự vật tự thân thì không biết được. Hegel sau đó coi toàn bộ lịch sử là quá trình tinh thần tự nhận thức chính mình.",
+    "Đối thủ lớn nhất của duy tâm là chủ nghĩa duy vật. Cuộc tranh luận giữa hai bên vẫn chưa ngã ngũ, nhất là quanh câu hỏi ý thức từ đâu ra."
+  ],
+  "people": "Plato, George Berkeley, Immanuel Kant, G. W. F. Hegel",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "“Nghĩ tích cực là có tất cả”", "d": "Duy tâm triết học không nói rằng cứ nghĩ mạnh thì tiền tự đến. Đừng để những lời hứa kiểu “luật hấp dẫn” mượn danh triết học để thay cho việc làm thật." },
+    { "t": "Coi nhẹ điều kiện vật chất", "d": "Bữa ăn, giấc ngủ, thu nhập vẫn tác động thẳng vào tâm trí. Chỉ chăm “tinh thần” mà bỏ qua sức khoẻ và hoàn cảnh là hiểu sai và dễ đổ lỗi cho người đang khổ." },
+    { "t": "Cho rằng thế giới của mình là thế giới thật", "d": "Nếu mỗi người nhìn qua khung riêng, thì khung của bạn cũng chỉ là một khung. Nghe người khác kể trước khi kết luận ai đúng." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Nhận ra cái khung mình đang đeo", "d": "Khi bực bội, hỏi: mình đang diễn giải chuyện này qua kinh nghiệm cũ nào? Đổi cách nhìn đôi khi đổi luôn cảm giác về sự việc." },
+    { "t": "Chăm sóc những thứ vô hình", "d": "Niềm tin, uy tín, văn hoá gia đình không cầm nắm được nhưng giữ cho nhiều thứ khác đứng vững. Đầu tư vào chúng cũng thật như đầu tư vào nhà cửa." },
+    { "t": "Hiểu ý tưởng trước, hành động sau", "d": "Muốn đổi thói quen, hãy đổi câu chuyện bạn kể về bản thân trước. Người tin “mình là người hay vận động” dễ đi bộ hơn người chỉ ép mình đi bộ." }
+  ]
+}

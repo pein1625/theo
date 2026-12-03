@@ -1,53 +1,54 @@
 # Sổ tay
 
-Trang kiến thức cá nhân tại [theo.hapk.space](https://theo.hapk.space): mỗi khái niệm là một trang riêng, giải thích
-bằng chữ ngắn, hình, animation và tương tác. Trang chủ là danh mục dẫn tới từng trang.
+Personal knowledge site at [theo.hapk.space](https://theo.hapk.space): one page per concept, explained with short text,
+images, animation and interaction. The home page is a catalogue linking to each page. Article text is Vietnamese;
+code, file names and routes are English.
 
-Site tĩnh, không build. Phần được phục vụ là `index.html`, `assets/` và `c/`; `tools/` chỉ dùng lúc dev.
+Static site, no build step for the served files. What is served is `index.html`, `assets/` and `c/`; `tools/` is for development only.
 
-## Chạy local
+## Run locally
 
 ```bash
 node tools/serve.mjs 5173
 ```
 
-## Thêm một khái niệm
+## Add a concept
 
-1. Thêm một dòng vào `assets/concepts.js` (slug, tiêu đề, blurb, lĩnh vực).
-2. Viết nội dung ở `content/{slug}.json` (3 tình huống hoặc câu hỏi, khái niệm, phòng tránh, áp dụng; schema ở đầu
-   `tools/build-pages.mjs`), rồi chạy `node tools/build-pages.mjs {slug}` để sinh `c/{slug}/index.html`.
-3. Bài chưa review: thêm `draft: true` vào dòng của bài. Trang bài hiện nhãn "Bản nháp" (kèm `noindex`), trang chủ và
-   thẻ bài liên quan ghi "nháp". Review xong thì xoá trường đó và chạy lại `build-pages.mjs`.
-4. Bài liên quan ở cuối trang lấy từ `LINKS` trong `assets/concepts.js`. Minh hoạ tương tác (nếu có) đặt ở
-   `c/{slug}/minh-hoa.html`, trang bài tự hiện nút dẫn tới.
+1. Add a row to `assets/concepts.js` (slug in English kebab-case, title, English name, blurb, field).
+2. Write the content in `content/{slug}.json` (3 situations or questions, concept, guard, use; the schema is at the top of
+   `tools/build-pages.mjs`), then run `node tools/build-pages.mjs {slug}` to generate `c/{slug}/index.html`.
+3. Articles not yet reviewed: add `draft: true` to the article's row. The page shows a "Bản nháp" (draft) label (plus `noindex`), and the home page and
+   related-article cards mark it as a draft. After review, remove the field and re-run `build-pages.mjs`.
+4. Related articles at the bottom of a page come from `LINKS` in `assets/concepts.js`. An interactive demo (if any) goes in
+   `c/{slug}/demo.html`; the article page shows a button linking to it automatically.
 
-Khung trang, API của `base.js` và yêu cầu kỹ thuật nằm trong [`BRIEF.md`](BRIEF.md).
+The page skeleton, the `base.js` API and the technical requirements are in [`BRIEF.md`](BRIEF.md).
 
 ## Deploy (VPS)
 
-Push `main`, rồi chạy:
+Push `main`, then run:
 
 ```bash
 deploy/deploy.sh
 ```
 
-Script ssh vào VPS, `git pull --ff-only` trong bản clone và in HTTP status của trang chủ.
+The script ssh-es into the VPS, runs `git pull --ff-only` in the clone and prints the HTTP status of the home page.
 
-Trên VPS:
+On the VPS:
 
-- Bản clone ở `/home/deploy/apps/theo`.
-- Container `theo-web` (Caddy, file server) mount cả repo read-only vào `/srv`, nằm trong network `omniroute_default`.
-  `deploy/Caddyfile` trả 404 cho mọi thứ không phải site (`.git`, `tools/`, `deploy/`, `BRIEF.md`, `package.json`…).
-- Caddy chính (`omniroute-caddy`) trỏ subdomain về container qua file `sites/theo.hapk.space.caddy` trong
-  `/home/deploy/apps/omniroute/caddy/`. Sửa file đó xong thì chạy `/home/deploy/apps/omniroute/caddy-apply.sh "mô tả"`.
+- The clone lives at `/home/deploy/apps/theo`.
+- The `theo-web` container (Caddy, file server) mounts the whole repo read-only at `/srv` and sits in the `omniroute_default` network.
+  `deploy/Caddyfile` answers 404 for everything that is not the site (`.git`, `tools/`, `deploy/`, `BRIEF.md`, `package.json`…).
+- The main Caddy (`omniroute-caddy`) points the subdomain at the container through `sites/theo.hapk.space.caddy` in
+  `/home/deploy/apps/omniroute/caddy/`. After editing that file, run `/home/deploy/apps/omniroute/caddy-apply.sh "description"`.
 
-Sửa `deploy/Caddyfile` thì sau khi deploy cần restart container để nó đọc file mới:
+After changing `deploy/Caddyfile`, restart the container so it reads the new file:
 
 ```bash
 ssh VPS 'cd /home/deploy/apps/theo && docker compose restart'
 ```
 
-Lần đầu:
+First time:
 
 ```bash
 git clone https://github.com/pein1625/theo.git /home/deploy/apps/theo

@@ -1,11 +1,11 @@
-// Trang chủ: vũ trụ. Thiên hà = lĩnh vực, ngôi sao = bài viết, sao vàng lớn = bài nhiều vote. Phần dựng và vẽ nằm ở cosmos.js.
-// Con trỏ là một con tàu nhỏ: đưa tàu tới mép màn hình để bay sang thiên hà khác, lăn chuột hoặc chụm ngón để phóng to, thu nhỏ.
+// Home page: the cosmos. Galaxy = field, star = article, big gold star = heavily voted article. Building and drawing live in cosmos.js.
+// The cursor is a small ship: move it to the screen edge to fly to another galaxy; scroll or pinch to zoom in and out.
 import { setupCanvas, mouse, clamp, lerp, reducedMotion, navigate } from './base.js';
 import { FIELDS, CONCEPTS, LINKS, FRUIT_VOTES } from './concepts.js';
 import { build, render } from './cosmos.js';
 
-// ?demo-sao: cho vài bài số vote giả để xem sao nổi bật trông thế nào trước khi có hệ thống vote thật.
-const demo = new URLSearchParams(location.search).has('demo-sao');
+// ?demo-star: give a few articles fake vote counts to preview highlighted stars before the real vote system exists.
+const demo = new URLSearchParams(location.search).has('demo-star');
 const items = CONCEPTS.map((c, i) => ({ ...c, votes: c.votes || (demo && i % 6 === 1 ? 50 + i * 9 : 0) }));
 const fields = FIELDS.map(f => ({ ...f, list: items.filter(c => c.field === f.id) }));
 const touch = matchMedia('(pointer: coarse)').matches, $ = id => document.getElementById(id);
@@ -30,7 +30,7 @@ function layout(o) {
   const b = U.bounds;
   zFit = Math.min(o.w / (b.x1 - b.x0), o.h / (b.y1 - b.y0)) * .96; zMin = zFit * .85;
   if (!started) {
-    // Mở màn: nhìn toàn cảnh vũ trụ rồi bay vào thiên hà lớn nhất, trừ khi người xem đã tự điều khiển.
+    // Intro: show the whole cosmos, then fly into the biggest galaxy, unless the viewer has already taken control.
     started = true;
     if (!reducedMotion) { overview(); Object.assign(cam, to); setTimeout(() => { if (!touched) fly(U.gal[0]); }, 2100); }
   }
@@ -50,7 +50,7 @@ function layout(o) {
 }
 function fly(g, z = 1) { to.x = g.x; to.y = g.y; to.z = z; }
 function overview() { const b = U.bounds; to.x = (b.x0 + b.x1) / 2; to.y = (b.y0 + b.y1) / 2; to.z = zFit; }
-// Phóng quanh điểm (mx, my) trên màn hình: điểm vũ trụ đang nằm dưới con trỏ vẫn nằm dưới con trỏ sau khi phóng.
+// Zoom around screen point (mx, my): the cosmos point under the cursor stays under it after zooming.
 function zoomAt(mx, my, f) {
   const z1 = clamp(to.z * f, zMin, ZMAX), wx = to.x + (mx - S.w / 2) / to.z, wy = to.y + (my - S.h / 2) / to.z;
   to.x = wx - (mx - S.w / 2) / z1; to.y = wy - (my - S.h / 2) / z1; to.z = z1; touched = true;
@@ -68,7 +68,7 @@ function tick(c) {
   const m = S.m, w = S.w, h = S.h, b = U.bounds;
   m.vx = clamp(mouse.x - lmx, -40, 40); m.vy = clamp(mouse.y - lmy, -40, 40); m.x = lmx = mouse.x; m.y = lmy = mouse.y; m.on = mouse.moved && !touch;
 
-  // Tàu chạm vùng mép màn hình thì vũ trụ trôi về hướng đó, càng sát mép càng nhanh; mọi hướng, kể cả chéo góc.
+  // When the ship reaches the screen edge zone, the cosmos drifts that way, faster the closer to the edge; any direction, diagonals included.
   let ex = 0, ey = 0;
   if (m.on && inside && !overUI && !drag.on) {
     const M = Math.min(110, w * .12, h * .16);
@@ -86,7 +86,7 @@ function tick(c) {
   S.near = -1;
   for (const g of U.gal) if (m.on && Math.hypot(sx(g) - m.x, sy(g) - m.y) < g.R * z) S.near = g.fi;
   if (m.on) {
-    // Con tàu: mũi quay dần theo hướng đang bay (hướng chuột hoặc hướng trôi ở mép), lửa đuôi dài theo tốc độ và để lại vệt khói sáng.
+    // The ship: its nose turns gradually toward the heading (mouse direction or edge drift), the exhaust flame lengthens with speed and leaves a glowing smoke trail.
     svx = lerp(svx, m.vx + ex * 14, .25); svy = lerp(svy, m.vy + ey * 14, .25);
     const sp = Math.hypot(svx, svy), thrust = clamp(sp / 16, 0, 1);
     if (sp > 1.2) { const d = Math.atan2(svy, svx) - sa; sa += Math.atan2(Math.sin(d), Math.cos(d)) * .22; }
@@ -112,8 +112,8 @@ function tick(c) {
   S.links = linkFrom ? linkFrom.kin.filter(s => s.rel > .02).map(s => [linkFrom, s]) : [];
   render(c, U, S);
 
-  // Tên bài hiện cạnh sao ở gần con tàu, sao liên quan với bài đang xem, và sao nổi bật (weight từ 4).
-  // Nhìn toàn cảnh thì ẩn, vì chữ sẽ chồng lên nhau.
+  // Article names show next to stars near the ship, stars related to the article being viewed, and highlighted stars (weight 4 and up).
+  // Hidden in the overview, because the text would overlap.
   if (z > .6) {
     c.font = '12px -apple-system, "Segoe UI", Roboto, sans-serif'; c.textBaseline = 'middle'; c.fillStyle = '#efe6d8';
     for (const s of stars) {
@@ -125,7 +125,7 @@ function tick(c) {
     }
     c.globalAlpha = 1;
   }
-  // Nhãn lĩnh vực nằm dưới thiên hà; thiên hà ra khỏi màn hình thì nhãn bám vào mép, kèm mũi tên chỉ hướng. Bấm nhãn để bay tới.
+  // The field label sits below its galaxy; when the galaxy leaves the screen the label sticks to the edge with a direction arrow. Click the label to fly there.
   for (const l of labels) {
     const gx = sx(l.g), gy = sy(l.g), far = gx < 0 || gx > w || gy < 0 || gy > h;
     if (far !== l.far) l.el.classList.toggle('far', l.far = far);
@@ -169,7 +169,7 @@ function placeCard() {
   card.style.transform = `translate(${x}px,${clamp(shown.y - ch / 2, 16, S.h - ch - 16)}px)`;
 }
 
-// Kéo để bay (chuột hoặc một ngón), chụm hai ngón để phóng. Kéo quá vài điểm ảnh thì không tính là bấm.
+// Drag to fly (mouse or one finger), pinch with two fingers to zoom. A drag beyond a few pixels does not count as a click.
 const drag = { on: false, moved: false, pts: new Map(), d0: 0 };
 cv.addEventListener('pointerdown', e => { drag.pts.set(e.pointerId, [e.clientX, e.clientY]); drag.moved = false; drag.d0 = 0; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointermove', e => {
@@ -194,7 +194,7 @@ addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.clientX, e.clientY
 addEventListener('pointermove', e => { inside = true; overUI = !!e.target.closest?.('#card, #zoom, .fl'); });
 document.documentElement.addEventListener('pointerleave', () => { inside = false; ship.classList.remove('on', 'lock'); if (hover) { hover = null; if (!pinned && !keyFocus) hide(); } });
 card.addEventListener('pointerleave', () => { if (!hover && !pinned && !keyFocus) hide(); });
-// Chuột: bấm sao là mở bài. Cảm ứng: chạm lần đầu hiện thẻ, chạm lại sao đó (hoặc thẻ) mới mở. Bấm vào khoảng trống tạo một vòng sóng đẩy bụi sao.
+// Mouse: clicking a star opens the article. Touch: the first tap shows the card, tapping that star (or the card) again opens it. Clicking empty space makes a ripple that pushes the star dust.
 cv.addEventListener('click', e => {
   if (drag.moved) return;
   if (!touch && hover) { navigate(card.href, e.clientX, e.clientY); return; }
@@ -215,7 +215,7 @@ addEventListener('keydown', e => {
   else if (e.key === 'Escape') { pinned = null; hide(); }
 });
 
-// Danh sách ẩn cho bàn phím và trình đọc màn hình: Tab tới bài nào thì bay tới thiên hà của bài đó, ngôi sao sáng lên kèm thẻ tóm tắt.
+// Hidden list for keyboard and screen readers: tabbing to an article flies to its galaxy, and the star lights up with a summary card.
 $('list').innerHTML = fields.map(f => f.list.length ? `<h2>${f.name}</h2><ul>${f.list.map(c => `<li><a href="c/${c.slug}/" data-slug="${c.slug}">${c.title}${c.draft ? ' (nháp)' : ''}: ${c.blurb}</a></li>`).join('')}</ul>` : '').join('');
 $('list').addEventListener('focusin', e => { keyFocus = stars.find(s => s.c.slug === e.target.dataset.slug) || null; if (keyFocus) { touched = true; fly(keyFocus.g); show(keyFocus); } });
 $('list').addEventListener('focusout', () => { keyFocus = null; if (!hover && !pinned) hide(); });

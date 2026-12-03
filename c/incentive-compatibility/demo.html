@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bàn Dự Báo · Tương thích động lực · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root { --glass: rgba(14, 16, 12, .82); --line: rgba(240, 255, 225, .14); --low: #ffa25c; --high: #7fc4ff; --ok: hsl(96 75% 62%); }
+  .stage { position: relative; height: 100vh; height: 100dvh; min-height: 620px; overflow: hidden; background: #0d110c; user-select: none; -webkit-user-select: none; }
+  .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .glass { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .hud { position: absolute; z-index: 3; left: 0; right: 0; display: flex; gap: 12px; padding: 0 clamp(14px, 2.4vw, 32px); pointer-events: none; transition: opacity .5s; }
+  .hud > * { pointer-events: auto; }
+  .top { top: 14px; align-items: flex-start; padding-left: 132px; }
+  .brand { display: flex; align-items: center; gap: 12px; border-radius: 999px; padding: 6px 6px 6px 18px; }
+  .brand .t { font-family: var(--serif); font-size: 19px; white-space: nowrap; }
+  .chip { border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--ink); font: 600 12.5px var(--sans); border-radius: 999px; padding: 8px 14px; white-space: nowrap; text-decoration: none; }
+  .role { background: var(--accent); color: #12170c; border-color: transparent; }
+  .mission { flex: 1; min-width: 0; text-align: center; font-family: var(--serif); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.4; color: #fbfff2; text-shadow: 0 1px 12px #000; padding-top: 6px; text-wrap: balance; pointer-events: none; }
+  .mission small { display: block; font: 600 10.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+  .mission b { color: var(--accent); font-weight: 600; }
+  .toast { position: absolute; z-index: 3; right: clamp(14px, 2.4vw, 32px); top: 276px; width: 330px; pointer-events: none; display: flex; flex-direction: column; gap: 6px; }
+  .toast div { border-radius: 14px; padding: 12px 16px; font-size: 14.5px; line-height: 1.5; color: #eef3e4; animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
+  .toast div + div { opacity: .5; font-size: 13px; }
+  .toast div + div + div { display: none; }
+  .toast b { color: #fff; }
+  @keyframes drop { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
+  .curve { position: absolute; z-index: 3; right: clamp(14px, 2.4vw, 32px); top: 76px; width: 330px; border-radius: 16px; padding: 10px 14px 8px; }
+  .curve h4 { margin: 0; font: 600 10.5px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #b7c0a8; }
+  .curve canvas { display: block; width: 100%; height: 150px; }
+  .curve[hidden] { display: none; }
+
+  .bottom { bottom: max(14px, env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 10px; }
+  .ctl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; border-radius: 20px; padding: 9px 12px; }
+  .ctl [hidden] { display: none !important; }
+  .ctl .lbl { font: 600 10.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #b7c0a8; }
+  .seg { display: inline-flex; flex-wrap: wrap; border-radius: 999px; padding: 3px; gap: 2px; background: rgba(255,255,255,.05); }
+  .seg button { border: 0; background: none; color: #e4ead8; font: 600 12.5px var(--sans); padding: 8px 12px; border-radius: 999px; white-space: nowrap; transition: background .25s, color .25s; }
+  .seg button.on { background: #eef6dd; color: #12170c; }
+  .sl { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #c8d0b8; white-space: nowrap; }
+  .sl b { color: #fbfff2; min-width: 42px; font-variant-numeric: tabular-nums; }
+  .sl input { width: 120px; accent-color: hsl(96 70% 60%); }
+  .sl i { font-style: normal; display: inline-block; width: 18px; height: 18px; border-radius: 50%; text-align: center; font: 700 11px/18px var(--sans); color: #12170c; }
+  .btn { border-radius: 999px; font: 700 13.5px var(--sans); padding: 11px 18px; border: 0; background: hsl(96 70% 64%); color: #12170c; white-space: nowrap; transition: transform .2s, opacity .3s; }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost { background: rgba(255,255,255,.08); color: #eef3e4; border: 1px solid var(--line); }
+  .btn:disabled { opacity: .4; }
+  .grow { flex: 1; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .card { position: relative; border-radius: 16px; padding: 11px 14px 10px 17px; overflow: hidden; min-width: 0; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, #eef6dd); transition: background .4s; }
+  .card .hd { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #c8d0b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .big { font-family: var(--serif); font-size: clamp(22px, 2.1vw, 31px); line-height: 1.15; margin: 4px 0 2px; font-variant-numeric: tabular-nums; color: #fbfff2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub { font-size: 12px; color: #aab39a; line-height: 1.4; }
+
+  .pick { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 60px 20px 24px; text-align: center;
+    background: radial-gradient(ellipse at 50% 45%, rgba(14,20,10,.55), rgba(8,10,6,.93)); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: opacity .6s, visibility .6s; }
+  .pick.hide { opacity: 0; visibility: hidden; }
+  .pick .st-title { font-size: clamp(46px, 8vw, 108px); margin: 10px 0 6px; }
+  .pick .hook { font-family: var(--serif); font-size: clamp(18px, 2vw, 24px); color: #eef3e4; margin: 16px auto 28px; max-width: 36ch; line-height: 1.45; }
+  .stage.intro .hud, .stage.intro .toast, .stage.intro .curve { opacity: 0; pointer-events: none; }
+
+  [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].st-in { opacity: 1; transform: none; }
+  .learn { max-width: 1000px; margin: 0 auto; padding: 14vh 20px 4vh; }
+  .learn h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; margin: 10px 0 24px; max-width: 26ch; }
+  .lcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .lcard { border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(160,230,120,.06), rgba(160,230,120,0)); }
+  .lcard .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .lcard p { margin: 0; color: #dde3d0; font-size: 16px; line-height: 1.6; }
+  .outro { text-align: center; padding: 12vh 24px 8vh; }
+  .outro p { font-family: var(--serif); font-size: clamp(24px, 3.2vw, 40px); max-width: 820px; line-height: 1.3; margin: 0 auto 26px; }
+  .outro a { color: var(--accent); text-decoration: none; border: 1px solid rgba(255,255,255,.16); padding: 12px 20px; border-radius: 999px; }
+
+  @media (max-width: 900px) {
+    .top { flex-wrap: wrap; padding-left: clamp(14px, 2.4vw, 32px); top: 58px; }
+    .brand .t { display: none; } .brand { padding: 4px; }
+    .mission { order: 3; flex-basis: 100%; padding-top: 0; font-size: 14px; }
+    .toast { left: 50%; right: auto; transform: translateX(-50%); width: calc(100% - 28px); top: auto; bottom: var(--bh, 300px); }
+    .toast div { text-align: center; padding: 9px 12px; font-size: 13.5px; } .toast div + div { display: none; }
+    .curve { left: 14px; right: 14px; width: auto; top: var(--ct, 130px); padding: 8px 12px 4px; }
+    .curve canvas { height: 110px; }
+  }
+  @media (max-width: 600px) {
+    .top { top: 12px; padding-left: 120px; flex-wrap: nowrap; }
+    .brand { margin-left: auto; }
+    .mission { position: absolute; left: 12px; right: 12px; top: 46px; }
+    .ctl { padding: 8px; gap: 6px 8px; }
+    .seg { width: 100%; } .seg button { flex: 1 1 40%; padding: 7px 4px; font-size: 11.5px; }
+    .sl { flex: 1 1 100%; font-size: 11.5px; } .sl input { flex: 1; width: auto; } .sl span { min-width: 92px; }
+    .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+    .cards { gap: 6px; }
+    .card { padding: 7px 6px 6px 10px; border-radius: 12px; }
+    .card .hd { font-size: 9px; letter-spacing: .04em; white-space: normal; line-height: 1.2; height: 2.4em; }
+    .big { font-size: 14px; white-space: normal; } .card .sub { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .toast div { animation: none; }
+  }
+</style>
+</head>
+<body style="--h: 96">
+<section class="stage intro" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="hud top">
+    <div class="brand glass"><span class="t">Bàn Dự Báo</span><span class="chip role" id="roleChip">Vai: nhân viên</span><a class="chip" href="./">← Bài</a></div>
+    <div class="mission" id="mission"></div>
+  </div>
+  <div class="curve glass" id="curve" hidden><h4 id="curveT">Thưởng kỳ vọng của Hà theo số máy báo</h4><canvas id="cc"></canvas></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <div class="hud bottom" id="bot">
+    <div class="ctl glass">
+      <span class="lbl" id="ruleLbl">Luật thưởng</span>
+      <div class="seg" id="presets" hidden>
+        <button data-p="0">Thưởng phần vượt</button><button data-p="1">Thưởng theo dự báo</button><button data-p="2">Thưởng theo doanh số</button>
+      </div>
+      <label class="sl" data-k="a" hidden><span><i style="background:#cfe8a8">A</i> Mỗi máy đã báo</span><input type="range" min="0" max="200" step="10"><b></b></label>
+      <label class="sl" data-k="b" hidden><span><i style="background:#7fc4ff">B</i> Mỗi máy bán vượt</span><input type="range" min="0" max="200" step="10"><b></b></label>
+      <label class="sl" data-k="c" hidden><span><i style="background:#ffa25c">C</i> Trừ mỗi máy hụt</span><input type="range" min="0" max="300" step="10"><b></b></label>
+      <label class="sl" id="fSl"><span>Bạn báo quý này bán</span><input type="range" id="fIn" min="40" max="180" step="1" value="100"><b id="fv">100 máy</b></label>
+      <span class="grow"></span>
+      <button class="btn" id="run">Nộp dự báo</button>
+    </div>
+    <div class="cards">
+      <div class="card glass" id="k0"><div class="hd">Dự báo so với thật</div><div class="big" id="v0">—</div><div class="sub" id="s0">trung bình cả phòng</div></div>
+      <div class="card glass" id="k1"><div class="hd">Kho sau quý</div><div class="big" id="v1">—</div><div class="sub" id="s1">nhập theo tổng dự báo</div></div>
+      <div class="card glass" id="k2"><div class="hd">Quỹ thưởng quý</div><div class="big" id="v2">—</div><div class="sub" id="s2">12 người</div></div>
+      <div class="card glass" id="k3"><div class="hd">Thưởng của Hà</div><div class="big" id="v3">—</div><div class="sub" id="s3">năng lực thật 100 máy</div></div>
+    </div>
+  </div>
+
+  <div class="pick" id="intro">
+    <div>
+      <div class="st-field">Kinh tế · Thiết kế cơ chế</div>
+      <h1 class="st-title">Bàn Dự Báo</h1>
+      <div class="st-sub">Tương thích động lực · Incentive Compatibility</div>
+      <p class="hook">Bạn là Hà, bán điều hoà. Đầu mỗi quý, công ty hỏi mỗi người sẽ bán được bao nhiêu máy để nhập hàng. Bạn biết mình bán được khoảng 100 máy. Bạn sẽ báo bao nhiêu?</p>
+      <button class="btn" id="go">Bắt đầu quý đầu tiên →</button>
+    </div>
+  </div>
+</section>
+
+<section class="learn">
+  <div class="st-field" data-reveal>Bạn vừa thấy gì</div>
+  <h2 data-split>Người ta không nói thật vì tốt bụng, mà vì luật chơi khiến nói thật có lợi nhất.</h2>
+  <div class="lcards">
+    <div class="lcard" data-reveal><div class="k">Thưởng phần vượt</div><p>Chỉ tiêu do chính mình báo, thưởng theo phần vượt chỉ tiêu: ai cũng báo thấp hết mức. Không ai xấu, luật chơi trả tiền cho việc báo thấp.</p></div>
+    <div class="lcard" data-reveal><div class="k">Thưởng theo dự báo</div><p>Thưởng theo con số hứa hẹn thì ai cũng hứa to. Công ty nhập theo lời hứa và ôm hàng tồn.</p></div>
+    <div class="lcard" data-reveal><div class="k">Không ảnh hưởng gì</div><p>Thưởng chỉ theo doanh số thật thì dự báo vô nghĩa, nên người ta báo bừa. Không có lý do để nói dối cũng chưa đủ, phải có lý do để nói thật.</p></div>
+    <div class="lcard" data-reveal><div class="k">Luật tương thích động lực</div><p>Thưởng cho con số đã báo, thưởng ít hơn cho phần vượt, trừ nhiều hơn cho phần hụt. Khi ba mức cân đúng, báo đúng năng lực là nước tốt nhất của từng người, dù chẳng ai bị kiểm tra.</p></div>
+  </div>
+</section>
+
+<section class="outro">
+  <p data-split>Muốn nghe sự thật, hãy trả công cho sự thật.</p>
+  <a href="./">Đọc bài Tương thích động lực →</a>
+</section>
+
+<script type="module">
+import { setupCanvas, clamp, lerp, loopWhileVisible, reducedMotion, SERIF } from '../../assets/base.js';
+
+const STAFF = [['Hà', 100, 15], ['Tùng', 122, 18], ['Linh', 84, 12], ['Quân', 110, 16], ['Mai', 95, 14], ['Phúc', 130, 20],
+  ['Trang', 76, 11], ['Đạt', 104, 15], ['Ngọc', 118, 17], ['Hiếu', 90, 13], ['Thảo', 126, 19], ['Sơn', 72, 10]]
+  .map(([name, mu, sd], i) => ({ i, name, mu, sd, F: 100, f: 100, A: null, a: 0, bonus: 0, why: '' }));
+const FMIN = 40, FMAX = 180;
+const PRESETS = [{ a: 0, b: 100, c: 0 }, { a: 100, b: 0, c: 0 }, { a: 100, b: 100, c: 100 }];
+const $ = id => document.getElementById(id);
+const wait = s => new Promise(r => setTimeout(r, reducedMotion ? 0 : s * 1000));
+const trd = k => `${(k / 1000).toFixed(1).replace('.', ',')} tr`;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+const erf = x => { const t = 1 / (1 + .3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; };
+const Phi = z => .5 * (1 + erf(z / Math.SQRT2)), phi = z => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+
+// Bonus (thousand VND): A per unit forecast, B per unit sold above it, minus C per unit short of it.
+let rule = { ...PRESETS[0] };
+const pay = (F, A, r = rule) => r.a * F + (A >= F ? r.b * (A - F) : -r.c * (F - A));
+function expected(F, p, r = rule) {
+  const z = (F - p.mu) / p.sd, over = p.sd * phi(z) + (p.mu - F) * (1 - Phi(z)), under = over - (p.mu - F);
+  return r.a * F + r.b * over - r.c * under;
+}
+// Each salesperson reports the number that maximises their own expected bonus. Flat curve: nothing to gain, so they guess.
+let guessSeed = 1;
+function decide(p) {
+  let best = FMIN, bv = -Infinity, lo = Infinity;
+  for (let F = FMIN; F <= FMAX; F++) { const v = expected(F, p); if (v > bv + 1e-6) { bv = v; best = F; } lo = Math.min(lo, v); }
+  if (bv - lo < 1) { p.F = Math.round(FMIN + (FMAX - FMIN) * rng(guessSeed * 31 + p.i)()); p.why = 'guess'; return; }
+  p.F = best; p.why = Math.abs(best - p.mu) <= 3 ? 'truth' : best < p.mu ? 'low' : 'high';
+}
+
+// ---------- state ----------
+let phase = 1, busy = false, quarter = 0, tried = new Set(), done = new Set(), selfTests = new Set();
+const stage = $('stage'), toastEl = $('toast');
+const cv = setupCanvas($('cv'), layout);
+const cc = setupCanvas($('cc'), drawCurve);
+let area = { top: 90, bot: 600, right: 1000 };
+function layout() {
+  const m = $('mission').getBoundingClientRect(), t = document.querySelector('.hud.top').getBoundingClientRect();
+  const b = $('bot').getBoundingClientRect(), wide = innerWidth > 900;
+  stage.style.setProperty('--bh', `${innerHeight - b.top + 8}px`);
+  stage.style.setProperty('--ct', `${Math.max(m.bottom, t.bottom) + 6}px`);
+  const cRect = !$('curve').hidden && !wide ? $('curve').getBoundingClientRect().bottom : 0;
+  const tTop = !wide && toastEl.firstChild ? toastEl.firstChild.getBoundingClientRect().top : b.top;
+  area = { top: Math.max(m.bottom, t.bottom, cRect) + 14, bot: Math.min(b.top, tTop) - 10, right: wide ? innerWidth - 380 : innerWidth - 12 };
+}
+addEventListener('resize', layout);
+
+function toast(html) {
+  const d = document.createElement('div'); d.className = 'glass'; d.innerHTML = html;
+  toastEl.prepend(d);
+  while (toastEl.children.length > 2) toastEl.lastChild.remove();
+}
+function mission(html, tag) { $('mission').innerHTML = (tag ? `<small>${tag}</small>` : '') + html; requestAnimationFrame(layout); }
+
+// ---------- controls ----------
+const sliders = [...document.querySelectorAll('.sl[data-k]')];
+function syncSliders() {
+  sliders.forEach(l => { const k = l.dataset.k; l.querySelector('input').value = rule[k]; l.querySelector('b').textContent = `${rule[k]}k`; });
+  document.querySelectorAll('#presets button').forEach(b => { const p = PRESETS[+b.dataset.p]; b.classList.toggle('on', p.a === rule.a && p.b === rule.b && p.c === rule.c); });
+}
+sliders.forEach(l => l.querySelector('input').addEventListener('input', e => { rule[l.dataset.k] = +e.target.value; ruleChanged(); }));
+document.querySelectorAll('#presets button').forEach(b => b.addEventListener('click', () => { rule = { ...PRESETS[+b.dataset.p] }; ruleChanged(+b.dataset.p); }));
+$('fIn').addEventListener('input', e => { STAFF[0].F = +e.target.value; $('fv').textContent = `${STAFF[0].F} máy`; if (phase === 3) drawCurve(); });
+
+function clearQuarter() { STAFF.forEach(p => { p.A = null; p.a = 0; }); $('v1').textContent = '—'; $('s1').textContent = 'chạy một quý để biết'; $('v2').textContent = '—'; $('v3').textContent = '—'; }
+let ruleTimer;
+function ruleChanged(preset) {
+  syncSliders(); clearQuarter(); guessSeed++;
+  STAFF.forEach(decide);
+  metrics(); drawCurve();
+  clearTimeout(ruleTimer);
+  ruleTimer = setTimeout(() => react(preset), preset != null ? 0 : 450);
+}
+
+function metrics() {
+  const rel = STAFF.reduce((s, p) => s + (p.F - p.mu) / p.mu, 0) / STAFF.length;
+  const abs = STAFF.reduce((s, p) => s + Math.abs(p.F - p.mu) / p.mu, 0) / STAFF.length;
+  const pc = x => `${Math.round(Math.abs(x) * 100)}%`;
+  $('v0').textContent = abs < .03 ? `khớp ±${pc(abs)}` : Math.abs(rel) < abs * .5 ? `lệch ±${pc(abs)}` : rel < 0 ? `thấp ${pc(rel)}` : `cao ${pc(rel)}`;
+  $('k0').style.setProperty('--c', abs < .03 ? 'var(--ok)' : Math.abs(rel) < abs * .5 ? '#d9d9d9' : rel < 0 ? 'var(--low)' : 'var(--high)');
+  $('s0').textContent = `tổng báo ${STAFF.reduce((s, p) => s + p.F, 0)} máy`;
+  return abs;
+}
+
+function react(preset) {
+  if (phase !== 2) return;
+  const ha = STAFF[0], truthE = expected(ha.mu, ha), bestE = expected(ha.F, ha);
+  const hint = ha.why === 'truth' ? `báo đúng ${ha.mu} máy là lợi nhất cho tôi` : ha.why === 'guess' ? 'báo bao nhiêu thì thưởng cũng thế, cứ báo đại' : `báo ${ha.F} máy được thưởng kỳ vọng ${trd(bestE)}, báo đúng ${ha.mu} chỉ được ${trd(truthE)}`;
+  const kinds = { low: 0, high: 0, guess: 0, truth: 0 }; STAFF.forEach(p => kinds[p.why]++);
+  if (preset === 1) { tried.add(1); toast(`Giờ ai cũng <b>hứa to</b>: báo kịch 180 máy. Công ty sẽ nhập thừa cả kho. Hà nghĩ: “${hint}.”`); }
+  else if (preset === 2) { tried.add(2); toast(`Thưởng chỉ theo doanh số thật thì con số báo chẳng ảnh hưởng gì, nên mỗi người <b>báo bừa</b>. Không ai có lý do nói dối, nhưng cũng chẳng ai có lý do nói thật.`); }
+  else if (preset === 0) toast(`Lại về luật cũ: cả phòng báo 40. Hà nghĩ: “${hint}.”`);
+  else if (kinds.truth === 12) {
+    toast(`<b>Cả 12 người báo đúng năng lực</b>, dù không ai bị kiểm tra. Hà nghĩ: “${hint}.” Giờ chạy một quý xem kho có khớp không.`);
+    if (!done.has('ic')) { done.add('ic'); mission('Bấm <b>Chạy một quý</b> để xem hàng nhập theo dự báo có khớp với hàng bán ra.', 'Việc 4/5'); }
+  } else {
+    toast(`${kinds.low ? `${kinds.low} người báo thấp. ` : ''}${kinds.high ? `${kinds.high} người báo cao. ` : ''}${kinds.guess ? `${kinds.guess} người báo bừa. ` : ''}${kinds.truth ? `${kinds.truth} người báo đúng. ` : ''}Hà nghĩ: “${hint}.”`);
+    if (++fails === 4) toast('Gợi ý: muốn báo thấp không có lợi, phần vượt phải được thưởng <b>ít hơn</b> mỗi máy đã báo. Muốn báo cao không có lợi, mỗi máy hụt phải bị trừ <b>nhiều hơn</b>. Rồi đặt A nằm đúng giữa B và C.');
+  }
+  if (!done.has('ic')) {
+    if (tried.has(1) && tried.has(2)) mission('Tự kéo ba nút <b>A, B, C</b> sao cho cả 12 người <b>tự nguyện báo đúng</b> năng lực của mình.', 'Việc 3/5');
+    else if (tried.has(1)) mission('Thử <b>Thưởng theo doanh số</b>: bỏ qua dự báo, chỉ thưởng theo số bán thật.', 'Việc 2/5');
+  }
+}
+let fails = 0;
+
+// ---------- quarter ----------
+$('run').addEventListener('click', async () => {
+  if (busy) return;
+  if (phase === 1 && quarter) { toDirector(); return; }
+  busy = true; $('run').disabled = true;
+  quarter++;
+  const r = rng(quarter * 977 + 5);
+  if (phase === 1) { STAFF.slice(1).forEach(p => { decide(p); p.pending = false; }); metrics(); }
+  STAFF.forEach(p => { p.A = Math.max(20, Math.round(p.mu + p.sd * gauss(r))); p.a = 0; p.bonus = pay(p.F, p.A); });
+  for (const p of STAFF) { p.t0 = performance.now(); await wait(.09); }
+  await wait(.9);
+  const sumF = STAFF.reduce((s, p) => s + p.F, 0), sumA = STAFF.reduce((s, p) => s + p.A, 0), gap = sumF - sumA;
+  const fund = STAFF.reduce((s, p) => s + p.bonus, 0), ha = STAFF[0];
+  $('v1').textContent = Math.abs(gap) <= 40 ? `khớp (${gap >= 0 ? '+' : ''}${gap})` : gap < 0 ? `thiếu ${-gap} máy` : `tồn ${gap} máy`;
+  $('k1').style.setProperty('--c', Math.abs(gap) <= 40 ? 'var(--ok)' : gap < 0 ? 'var(--low)' : 'var(--high)');
+  $('s1').textContent = `nhập ${sumF}, khách mua ${sumA}`;
+  $('v2').textContent = trd(fund);
+  $('v3').textContent = trd(ha.bonus); $('s3').textContent = `báo ${ha.F}, bán ${ha.A} máy`;
+  if (phase === 1) {
+    const top = STAFF.slice(1).sort((a, b) => b.bonus - a.bonus)[0];
+    toast(ha.F > 60
+      ? `Bạn báo ${ha.F} máy, bán ${ha.A}, thưởng <b>${trd(ha.bonus)}</b>. ${top.name} báo ${top.F} máy, bán ${top.A}, thưởng <b>${trd(top.bonus)}</b>. Cả phòng đã báo thấp hết mức.`
+      : `Bạn báo ${ha.F} máy, bán ${ha.A}, thưởng <b>${trd(ha.bonus)}</b>. Cả phòng cũng báo thấp hết mức như bạn: ai báo thấp thì vượt nhiều, thưởng nhiều.`);
+    await wait(1.4);
+    toast(`Công ty nhập hàng theo tổng dự báo: <b>${sumF} máy</b>. Hè này khách mua ${sumA} máy. <b>Thiếu ${sumA - sumF} máy</b>, khách sang cửa hàng khác.`);
+    mission('Quý sau, bạn được lên làm giám đốc. Đổi luật thưởng để có dự báo thật.', 'Hết quý 1');
+    $('run').textContent = 'Lên làm giám đốc →'; $('run').disabled = false; $('fSl').hidden = true;
+    busy = false; return;
+  }
+  if (phase === 2) {
+    if (done.has('ic') && !done.has('ran') && metrics() < .03) {
+      done.add('ran');
+      toast(`Nhập ${sumF} máy, khách mua ${sumA}: lệch ${Math.abs(gap)} máy, chỉ là may rủi của thị trường. Dự báo giờ đáng tin vì <b>nói thật là lợi nhất cho từng người</b>.`);
+      await wait(1.2);
+      toSelf();
+    } else toast(`Quý ${quarter}: nhập ${sumF}, khách mua ${sumA}. ${Math.abs(gap) <= 40 ? 'Gần khớp.' : gap < 0 ? `Thiếu ${-gap} máy.` : `Tồn ${gap} máy.`} Quỹ thưởng ${trd(fund)}.`);
+  }
+  if (phase === 3) {
+    selfTests.add(Math.round((ha.F - ha.mu) / 10));
+    const e = expected(ha.F, ha), eT = expected(ha.mu, ha);
+    toast(ha.F === ha.mu ? `Báo đúng 100: thưởng kỳ vọng <b>${trd(eT)}</b>, đỉnh của đường cong. Quý này bạn được ${trd(ha.bonus)}.`
+      : `Báo ${ha.F}: thưởng kỳ vọng <b>${trd(e)}</b>, ít hơn ${trd(eT - e)} so với báo đúng. Quý này may rủi bạn được ${trd(ha.bonus)}.`);
+    if (selfTests.size >= 3 && !done.has('self')) {
+      done.add('self');
+      await wait(1.2);
+      toast('Báo thấp hay báo cao đều thiệt. Luật của bạn <b>tương thích động lực</b>: nói thật là chiến lược tốt nhất của mỗi người, nên công ty nghe được sự thật mà không cần soi ai.');
+      mission('Xong. Cuộn xuống để đọc lại điều bạn vừa thấy, hoặc thử tiếp.', 'Việc 5/5 ✓');
+    }
+  }
+  busy = false; $('run').disabled = false;
+});
+
+function toDirector() {
+  phase = 2; clearQuarter();
+  $('roleChip').textContent = 'Vai: giám đốc'; $('ruleLbl').textContent = 'Luật thưởng';
+  $('presets').hidden = false; sliders.forEach(l => l.hidden = false); $('fSl').hidden = true;
+  $('run').textContent = 'Chạy một quý'; $('curve').hidden = innerWidth <= 900; cc.fit();
+  $('curveT').textContent = 'Hà tính: thưởng kỳ vọng theo số máy báo';
+  $('k3').querySelector('.hd').textContent = 'Thưởng của Hà';
+  rule = { ...PRESETS[0] }; syncSliders(); STAFF.forEach(decide); metrics(); drawCurve();
+  mission('Đây là luật cũ. Thử nút <b>Thưởng theo dự báo</b>: thưởng theo số máy mỗi người hứa.', 'Việc 1/5');
+  toast('Giờ bạn ngồi ghế giám đốc. Mỗi hàng là một nhân viên: <b>vòng rỗng</b> là năng lực thật chỉ họ biết, <b>hình thoi</b> là số họ báo. Đổi luật và xem họ tự tính lại.');
+  layout();
+}
+function toSelf() {
+  phase = 3;
+  $('roleChip').textContent = 'Vai: nhân viên';
+  $('presets').hidden = true; sliders.forEach(l => l.hidden = true); $('fSl').hidden = false; $('curve').hidden = false; cc.fit();
+  $('ruleLbl').textContent = `Luật của bạn: A ${rule.a}k · B ${rule.b}k · C ${rule.c}k`;
+  $('curveT').textContent = 'Thưởng kỳ vọng của bạn theo số máy báo';
+  $('run').textContent = 'Chốt dự báo';
+  STAFF[0].F = +$('fIn').value; drawCurve();
+  mission('Quay lại làm Hà. Thử <b>lừa luật của chính bạn</b>: kéo số báo lên xuống, chốt vài lần. Có con số nào lợi hơn 100 không?', 'Việc 5/5');
+  layout();
+}
+
+$('go').addEventListener('click', () => {
+  $('intro').classList.add('hide'); stage.classList.remove('intro');
+  STAFF.slice(1).forEach(p => { p.F = p.f = p.mu; p.pending = true; });
+  $('v0').textContent = '?'; $('s0').textContent = 'chờ mọi người nộp';
+  $('ruleLbl').textContent = 'Luật: thưởng 100k mỗi máy bán vượt số bạn báo';
+  mission('Luật thưởng: <b>100k cho mỗi máy bán vượt số mình báo</b>. Kéo thanh dưới để chọn số báo, rồi nộp.', 'Quý 1 · bạn là Hà');
+  toast('Năng lực thật của bạn là khoảng <b>100 máy</b>, may thì hơn, xui thì kém. Các đồng nghiệp cũng tự báo số của họ.');
+  layout();
+});
+
+// ---------- drawing ----------
+function drawCurve() {
+  const { ctx: c, w, h } = cc;
+  if (!w) return;
+  c.clearRect(0, 0, w, h);
+  const ha = STAFF[0], vals = [];
+  for (let F = FMIN; F <= FMAX; F += 2) vals.push([F, expected(F, ha)]);
+  let lo = Math.min(...vals.map(v => v[1])), hi = Math.max(...vals.map(v => v[1]));
+  if (hi - lo < 1000) { const m = (hi + lo) / 2; lo = m - 500; hi = m + 500; }
+  lo -= (hi - lo) * .08;
+  const X = F => 30 + (w - 38) * (F - FMIN) / (FMAX - FMIN), Y = v => h - 18 - (h - 28) * (v - lo) / (hi - lo);
+  c.font = `10px ${SERIF}`; c.fillStyle = '#8c957c'; c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1;
+  for (const F of [40, 80, 120, 160]) { c.fillText(F, X(F) - 6, h - 4); }
+  if (lo < 0 && hi > 0) { c.beginPath(); c.moveTo(30, Y(0)); c.lineTo(w - 8, Y(0)); c.stroke(); }
+  c.fillText(trd(hi).replace(' tr', ''), 0, Y(hi) + 4);
+  c.setLineDash([3, 3]); c.strokeStyle = 'rgba(200,240,160,.5)'; c.beginPath(); c.moveTo(X(ha.mu), 6); c.lineTo(X(ha.mu), h - 16); c.stroke(); c.setLineDash([]);
+  c.fillStyle = 'rgba(200,240,160,.8)'; c.fillText('thật', X(ha.mu) + 3, 14);
+  c.strokeStyle = '#eef6dd'; c.lineWidth = 2; c.beginPath();
+  vals.forEach(([F, v], k) => k ? c.lineTo(X(F), Y(v)) : c.moveTo(X(F), Y(v))); c.stroke();
+  const F = ha.F, col = ha.why === 'truth' || Math.abs(F - ha.mu) <= 3 ? '#a6e36f' : F < ha.mu ? '#ffa25c' : '#7fc4ff';
+  c.fillStyle = col; c.beginPath(); c.arc(X(F), Y(expected(F, ha)), 5, 0, 7); c.fill();
+}
+
+function diamond(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.closePath(); }
+
+loopWhileVisible(stage, (dt, t) => {
+  const { ctx: c, w, h } = cv, now = performance.now();
+  c.clearRect(0, 0, w, h);
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#142016'); g.addColorStop(1, '#0a0d09'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  if ((t * 4 | 0) !== tick) { tick = t * 4 | 0; layout(); }
+  const left = innerWidth > 600 ? 150 : 70, x0 = left + (innerWidth > 600 ? 70 : 14), x1 = Math.max(x0 + 150, area.right - 26);
+  const top = area.top + 22, rowH = clamp((area.bot - top) / STAFF.length, 18, 46);
+  const X = v => x0 + (x1 - x0) * (v - FMIN) / (FMAX - FMIN);
+  // axis
+  c.font = `11px ${SERIF}`; c.textAlign = 'center'; c.fillStyle = '#7f8a70';
+  for (let v = 40; v <= 180; v += 20) { c.fillText(v, X(v), top - 8); c.fillStyle = 'rgba(255,255,255,.04)'; c.fillRect(X(v), top, 1, rowH * STAFF.length); c.fillStyle = '#7f8a70'; }
+  c.textAlign = 'left'; c.fillText('máy / quý', x1 - 40 > X(160) ? x1 - 40 : X(170), top - 22);
+  const small = rowH < 28;
+  STAFF.forEach((p, k) => {
+    const y = top + rowH * (k + .5);
+    p.f = reducedMotion ? p.F : lerp(p.f, p.F, Math.min(1, dt * 6));
+    if (k % 2 === 0) { c.fillStyle = 'rgba(255,255,255,.025)'; c.fillRect(left - 10, y - rowH / 2, x1 - left + 26, rowH); }
+    c.font = `${k === 0 ? 700 : 500} ${small ? 12 : 14}px ${SERIF}`; c.fillStyle = k === 0 ? '#eef6dd' : '#bfc8ae'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText(k === 0 ? (innerWidth > 600 ? 'Hà (bạn)' : 'Hà ★') : p.name, innerWidth > 600 ? left - 4 : 10, y);
+    // range of likely sales, true capacity
+    c.fillStyle = 'rgba(200,240,160,.08)'; c.fillRect(X(p.mu - p.sd), y - rowH * .28, X(p.mu + p.sd) - X(p.mu - p.sd), rowH * .56);
+    const bias = p.f - p.mu, col = p.why === 'guess' ? '#d9d9d9' : Math.abs(bias) <= 3 ? '#a6e36f' : bias < 0 ? '#ffa25c' : '#7fc4ff';
+    if (!p.pending) { c.strokeStyle = col; c.globalAlpha = .55; c.lineWidth = 2; c.beginPath(); c.moveTo(X(p.mu), y); c.lineTo(X(p.f), y); c.stroke(); c.globalAlpha = 1; }
+    c.strokeStyle = 'rgba(220,245,190,.9)'; c.lineWidth = 1.6; c.beginPath(); c.arc(X(p.mu), y, small ? 5 : 7, 0, 7); c.stroke();
+    // actual sales slide in after the quarter
+    if (p.A != null && p.t0) {
+      const q = reducedMotion ? 1 : clamp((now - p.t0) / 700, 0, 1), e = 1 - Math.pow(1 - q, 3);
+      const ax = lerp(X(FMIN), X(clamp(p.A, FMIN, FMAX)), e);
+      c.fillStyle = '#fff'; c.beginPath(); c.arc(ax, y, small ? 3 : 4, 0, 7); c.fill();
+      if (q === 1 && !small) { c.font = `11px ${SERIF}`; c.fillStyle = '#e9efdd'; c.textAlign = 'center'; c.fillText(`bán ${p.A}`, ax, y + rowH * .38); }
+    }
+    c.font = `600 ${small ? 10 : 12}px ${SERIF}`; c.textAlign = 'center';
+    if (p.pending) { c.fillStyle = '#9aa48a'; c.fillText('đang tính…', X(p.mu), y - (small ? 10 : 15)); return; }
+    c.fillStyle = col; diamond(c, X(p.f), y, small ? 6 : 8); c.fill();
+    c.fillText(Math.round(p.f), X(p.f), y - (small ? 10 : 15));
+  });
+  // legend
+  if (innerWidth > 600) {
+    c.textAlign = 'left'; c.font = `12px ${SERIF}`; c.fillStyle = '#9aa48a';
+    c.fillText('○ năng lực thật, chỉ người đó biết    ◆ số họ báo    ● bán thật cuối quý', left - 4, area.bot + 2 > h ? h - 4 : Math.min(h - 4, top + rowH * STAFF.length + 16));
+  }
+});
+let tick = -1;
+syncSliders();
+</script>
+</body>
+</html>

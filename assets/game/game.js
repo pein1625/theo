@@ -1,23 +1,23 @@
-// Game lý thuyết trò chơi: danh sách game, tiến độ người chơi, lời dẫn, bảng lợi ích. Dùng chung cho hub và mọi game.
-// Mỗi game là minh hoạ của một bài (c/{slug}/minh-hoa.html); game chưa có bài riêng nằm trong c/ly-thuyet-tro-choi/.
-// Thứ tự trong LEVELS là thứ tự gợi ý, không khoá game nào.
+// Game theory games: game list, player progress, narration, payoff table. Shared by the hub and every game.
+// Each game illustrates one article (c/{slug}/demo.html); games without their own article live in c/game-theory/.
+// The order in LEVELS is a suggested order; no game is locked.
 import { clamp, reducedMotion } from '../base.js';
 
-export const HUB = '../ly-thuyet-tro-choi/pho-tro-choi.html';
+export const HUB = '../game-theory/game-street.html';
 export const LEVELS = [
-  { id: 'quan-ben-kia-duong', name: 'Quán Bên Kia Đường', idea: 'Quyết định hay trò chơi', learn: 'Đọc bảng lợi ích, cam kết', icon: '☕', href: '../ly-thuyet-tro-choi/minh-hoa.html', ready: true, levels: 2 },
-  { id: 'cuoc-chien-gia', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội, đổi luật chơi', icon: '🏷️', href: '../song-de-tu-nhan/minh-hoa.html', ready: true, levels: 4 },
-  { id: 'o-khong-ai-muon-roi', name: 'Ô Không Ai Muốn Rời', idea: 'Cân bằng Nash', learn: 'Phản ứng tốt nhất', icon: '🎯', href: '../can-bang-nash/minh-hoa.html' },
-  { id: 'ice-cream-wars', name: 'Ice Cream Wars', idea: 'Luật Hotelling', learn: 'Cạnh tranh vị trí', icon: '🍦', href: '../luat-hotelling/minh-hoa.html', ready: true },
-  { id: 'giai-dau-sinh-ton', name: 'Giải Đấu Sinh Tồn', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng, sinh tồn', icon: '🔁', href: '../ly-thuyet-tro-choi/giai-dau-song-sot.html', ready: true },
-  { id: 'hen-ma-khong-hen', name: 'Hẹn Mà Không Hẹn', idea: 'Trò chơi phối hợp', learn: 'Nhiều cân bằng', icon: '🤝', href: '../ly-thuyet-tro-choi/hen-ma-khong-hen.html' },
-  { id: 'cham-phat-den', name: 'Chấm Phạt Đền', idea: 'Tổng bằng không', learn: 'Chiến lược hỗn hợp', icon: '⚽', href: '../tro-choi-tong-bang-khong/minh-hoa.html' },
-  { id: 'chia-banh-trung-thu', name: 'Chia Bánh Trung Thu', idea: 'Trò chơi tuần tự', learn: 'Suy ngược từ cuối', icon: '🥮', href: '../ly-thuyet-tro-choi/chia-banh-trung-thu.html' },
-  { id: 'ao-ca-lang', name: 'Ao Cá Làng', idea: 'Bi kịch tài sản chung', learn: 'Nhiều người chơi', icon: '🐟', href: '../bi-kich-tai-san-chung/minh-hoa.html' },
-  { id: 'xuong-luat-choi', name: 'Xưởng Luật Chơi', idea: 'Sân tự do', learn: 'Tự đặt luật chơi', icon: '🛠️', href: '../ly-thuyet-tro-choi/xuong-luat-choi.html' },
+  { id: 'cafe-across-the-street', name: 'Quán Bên Kia Đường', idea: 'Quyết định hay trò chơi', learn: 'Đọc bảng lợi ích, cam kết', icon: '☕', href: '../game-theory/demo.html', ready: true, levels: 2 },
+  { id: 'price-war', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội, đổi luật chơi', icon: '🏷️', href: '../prisoners-dilemma/demo.html', ready: true, levels: 4 },
+  { id: 'nobody-leaves', name: 'Ô Không Ai Muốn Rời', idea: 'Cân bằng Nash', learn: 'Phản ứng tốt nhất', icon: '🎯', href: '../nash-equilibrium/demo.html' },
+  { id: 'ice-cream-wars', name: 'Ice Cream Wars', idea: 'Luật Hotelling', learn: 'Cạnh tranh vị trí', icon: '🍦', href: '../hotellings-law/demo.html', ready: true },
+  { id: 'survival-tournament', name: 'Giải Đấu Sinh Tồn', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng, sinh tồn', icon: '🔁', href: '../game-theory/survival-tournament.html', ready: true },
+  { id: 'unspoken-meetup', name: 'Hẹn Mà Không Hẹn', idea: 'Trò chơi phối hợp', learn: 'Nhiều cân bằng', icon: '🤝', href: '../game-theory/unspoken-meetup.html' },
+  { id: 'penalty-kick', name: 'Chấm Phạt Đền', idea: 'Tổng bằng không', learn: 'Chiến lược hỗn hợp', icon: '⚽', href: '../zero-sum-game/demo.html' },
+  { id: 'mooncake-split', name: 'Chia Bánh Trung Thu', idea: 'Trò chơi tuần tự', learn: 'Suy ngược từ cuối', icon: '🥮', href: '../game-theory/mooncake-split.html' },
+  { id: 'village-fish-pond', name: 'Ao Cá Làng', idea: 'Bi kịch tài sản chung', learn: 'Nhiều người chơi', icon: '🐟', href: '../tragedy-of-the-commons/demo.html' },
+  { id: 'rule-workshop', name: 'Xưởng Luật Chơi', idea: 'Sân tự do', learn: 'Tự đặt luật chơi', icon: '🛠️', href: '../game-theory/rule-workshop.html' },
 ];
 
-const KEY = 'so-tay:pho-tro-choi';
+const KEY = 'so-tay:game-street';
 export function progress() {
   try { return { done: {}, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { done: {} }; }
 }
@@ -30,14 +30,14 @@ export function markLevel(id, k) {
   markDone(id, { levels: [...lv].sort() });
 }
 export const levelsDone = (id, p = progress()) => (p.done[id] && p.done[id].levels || []).length;
-// Game chơi xong khi qua đủ mọi cấp (game không chia cấp: khi có bản ghi).
+// A game is finished once every level is passed (a game without levels: once a record exists).
 export function gameDone(l, p = progress()) { return !!p.done[l.id] && (!l.levels || levelsDone(l.id, p) >= l.levels); }
 
-// Cấp đang chơi đọc từ ?cap=N (1-based). Không có thì trả 0 để trang hiện màn chọn cấp.
-export function levelFromUrl(n) { const k = +new URLSearchParams(location.search).get('cap'); return k >= 1 && k <= n ? k : 0; }
-const capHref = k => location.pathname + (k ? `?cap=${k}` : '');
+// The current level is read from ?level=N (1-based). If absent, returns 0 so the page shows the level picker.
+export function levelFromUrl(n) { const k = +new URLSearchParams(location.search).get('level'); return k >= 1 && k <= n ? k : 0; }
+const levelHref = k => location.pathname + (k ? `?level=${k}` : '');
 
-// Màn chọn cấp: mỗi cấp một thẻ, cấp nào cũng chơi được, cấp đã qua có dấu ✓.
+// Level picker: one card per level, any level is playable, passed levels get a ✓.
 export function levelMenu({ id, field, title, sub, levels, back = './' }) {
   const done = new Set((progress().done[id] || {}).levels || []);
   const el = document.createElement('div'); el.className = 'pick';
@@ -47,7 +47,7 @@ export function levelMenu({ id, field, title, sub, levels, back = './' }) {
   const ol = el.querySelector('.caps');
   levels.forEach((l, k) => {
     const li = document.createElement('li');
-    li.innerHTML = `<a class="glass${done.has(k) ? ' done' : ''}" href="${capHref(k + 1)}"><span>Cấp ${k + 1}${done.has(k) ? ' · ✓ đã qua' : ''}</span><b></b><small></small></a>`;
+    li.innerHTML = `<a class="glass${done.has(k) ? ' done' : ''}" href="${levelHref(k + 1)}"><span>Cấp ${k + 1}${done.has(k) ? ' · ✓ đã qua' : ''}</span><b></b><small></small></a>`;
     li.querySelector('b').textContent = l.name; li.querySelector('small').textContent = l.idea;
     ol.append(li);
   });
@@ -56,27 +56,27 @@ export function levelMenu({ id, field, title, sub, levels, back = './' }) {
   document.body.append(el);
 }
 
-// Màn kết thúc một cấp: chơi lại, sang cấp sau, hoặc (cấp cuối) sang game kế tiếp.
+// End-of-level screen: replay, next level, or (last level) the next game.
 export function levelEnd({ id, k, levels, title, html, extra = '' }) {
   markLevel(id, k);
   const el = document.createElement('div'); el.className = 'end';
   const last = k === levels.length - 1, nx = last && nextLevel(id);
   el.innerHTML = `<div class="in glass"><div class="st-field">Qua cấp ${k + 1}/${levels.length}</div><h1 class="st-title"></h1><div class="txt"></div>${extra}
-    <div class="row">${!last ? `<a class="btn me" href="${capHref(k + 2)}">▶ Cấp ${k + 2}: ${levels[k + 1].name}</a>` : nx ? `<a class="btn me" href="${nx.href}">▶ Game tiếp: ${nx.name}</a>` : ''}
-    <a class="btn ghost" href="${capHref(k + 1)}">↺ Chơi lại</a><a class="btn ghost" href="${capHref(0)}">☰ Các cấp</a><a class="btn ghost" href="${HUB}">🗺 Phố</a></div></div>`;
+    <div class="row">${!last ? `<a class="btn me" href="${levelHref(k + 2)}">▶ Cấp ${k + 2}: ${levels[k + 1].name}</a>` : nx ? `<a class="btn me" href="${nx.href}">▶ Game tiếp: ${nx.name}</a>` : ''}
+    <a class="btn ghost" href="${levelHref(k + 1)}">↺ Chơi lại</a><a class="btn ghost" href="${levelHref(0)}">☰ Các cấp</a><a class="btn ghost" href="${HUB}">🗺 Phố</a></div></div>`;
   el.querySelector('.st-title').textContent = title || levels[k].name;
   el.querySelector('.txt').innerHTML = html;
   document.body.append(el);
 }
 
-// Game kế tiếp đã làm xong (sau id), để màn kết thúc gợi ý chơi tiếp.
+// The next game that is built (after id), so the end screen can suggest playing on.
 export function nextLevel(id) { const i = LEVELS.findIndex(l => l.id === id); return LEVELS.slice(i + 1).find(l => l.ready) || null; }
 
 export const $ = id => document.getElementById(id);
 export const wait = s => new Promise(r => setTimeout(r, reducedMotion ? 0 : s * 1000));
 export const money = v => (v / 10).toFixed(1).replace('.', ',') + 'tr';
 
-// Lời dẫn: mỗi dòng dừng đủ lâu để đọc, người chơi bấm Tiếp để sang dòng sau. `buttons` thay nút Tiếp bằng lựa chọn riêng.
+// Narration: each line pauses long enough to read, and the player presses Next for the following line. `buttons` replaces the Next button with custom choices.
 export function narrator(box) {
   const body = box.querySelector('.say'), who = box.querySelector('.who'), acts = box.querySelector('.acts');
   return function say(html, { by = '', buttons = null, auto = 0 } = {}) {
@@ -101,7 +101,7 @@ export function narrator(box) {
   };
 }
 
-// Bảng lợi ích 2×2: hàng là lựa chọn của bạn, cột là của đối thủ, mỗi ô ghi (lãi bạn, lãi đối thủ).
+// 2×2 payoff table: rows are your choice, columns the opponent's, each cell shows (your profit, opponent's profit).
 export function matrix(el, { rows, cols, me, them, pay, fmt = money }) {
   el.innerHTML = `<table class="mx"><thead><tr><th class="corner"><span class="cm">${them} →</span><span class="rm">${me} ↓</span></th>${cols.map((c, j) => `<th class="col" data-c="${j}">${c}</th>`).join('')}</tr></thead>
     <tbody>${rows.map((r, i) => `<tr><th class="row" data-r="${i}">${r}</th>${cols.map((_, j) => `<td data-r="${i}" data-c="${j}"><span class="q">?</span><span class="v"><b class="a"></b><b class="b"></b></span></td>`).join('')}</tr>`).join('')}</tbody></table>`;

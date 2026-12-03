@@ -1,17 +1,17 @@
-// Sinh c/{slug}/index.html từ content/{slug}.json và dòng của bài trong assets/concepts.js.
-// Chạy: node tools/build-pages.mjs [slug ...]   (không truyền slug thì sinh lại mọi bài có file nội dung)
+// Generates c/{slug}/index.html from content/{slug}.json and the article's row in assets/concepts.js.
+// Run: node tools/build-pages.mjs [slug ...]   (no slug: regenerate every article that has a content file)
 //
 // content/{slug}.json:
 // {
-//   "kind": "vd" | "hoi",           // mở bài bằng 3 tình huống thường gặp hay 3 câu hỏi liên tưởng
-//   "items": [{ "t": "tên ngắn", "s": "tình huống hoặc câu hỏi", "why": "khái niệm giải thích nó thế nào" }] × 3,
-//   "concept": ["đoạn", ...],         // trình bày khái niệm
-//   "guard": [{ "t": "", "d": "" }],  // phòng tránh rủi ro
-//   "use":   [{ "t": "", "d": "" }],  // áp dụng, tận dụng
-//   "guardTitle"?, "useTitle"?, "people"?: "Gương mặt tiêu biểu"
+//   "kind": "situations" | "questions",  // open with 3 familiar situations or 3 association questions
+//   "items": [{ "t": "short name", "s": "the situation or question", "why": "how the concept explains it" }] x 3,
+//   "concept": ["paragraph", ...],       // the concept itself
+//   "guard": [{ "t": "", "d": "" }],     // how to guard against the risk
+//   "use":   [{ "t": "", "d": "" }],     // how to apply or exploit it
+//   "guardTitle"?, "useTitle"?, "people"?: "Notable figures"
 // }
-// {"stub": true}: chỉ mục chưa có nội dung, sinh trang khung "đang soạn" để sao ở trang chủ không dẫn tới 404.
-// Chữ được escape; **đậm** thành <strong>.
+// {"stub": true}: a table-of-contents entry with no content yet; generates an "in progress" placeholder page so the star on the home page never leads to a 404.
+// Text is escaped; **bold** becomes <strong>.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { CONCEPTS, FIELDS } = await import(pathToFileURL(path.join(root, 'assets/concepts.js')));
@@ -53,7 +53,7 @@ function stubPage(c) {
 
 function page(c, d) {
   const f = FIELDS.find(x => x.id === c.field);
-  const demo = fs.existsSync(path.join(root, 'c', c.slug, 'minh-hoa.html'));
+  const demo = fs.existsSync(path.join(root, 'c', c.slug, 'demo.html'));
   const tips = list => list.map(x => `    <li data-reveal><b>${md(x.t)}</b><span>${md(x.d)}</span></li>`).join('\n');
   return `<!doctype html>
 <html lang="vi">
@@ -74,7 +74,7 @@ ${c.draft ? '    <p class="st-draft">Bản nháp · chưa review</p>\n' : ''}   
   </header>
 
   <section>
-    <h2>${d.kind === 'hoi' ? 'Ba câu hỏi' : 'Ba tình huống quen thuộc'}</h2>
+    <h2>${d.kind === 'questions' ? 'Ba câu hỏi' : 'Ba tình huống quen thuộc'}</h2>
     <ol class="st-hook">
 ${d.items.map((x, i) => `      <li data-reveal><span class="n">${n2(i)}</span><b>${md(x.t)}</b><p>${md(x.s)}</p></li>`).join('\n')}
     </ol>
@@ -83,7 +83,7 @@ ${d.items.map((x, i) => `      <li data-reveal><span class="n">${n2(i)}</span><b
   <section>
     <h2>Khái niệm</h2>
 ${d.concept.map(p => `    <p>${md(p)}</p>`).join('\n')}
-${d.people ? `    <p class="st-people"><b>Gương mặt tiêu biểu</b> ${md(d.people)}</p>\n` : ''}    <h3>Soi lại ba ${d.kind === 'hoi' ? 'câu hỏi' : 'tình huống'}</h3>
+${d.people ? `    <p class="st-people"><b>Gương mặt tiêu biểu</b> ${md(d.people)}</p>\n` : ''}    <h3>Soi lại ba ${d.kind === 'questions' ? 'câu hỏi' : 'tình huống'}</h3>
     <ol class="st-why">
 ${d.items.map((x, i) => `      <li data-reveal><span class="n">${n2(i)}</span><div><b>${md(x.t)}</b><p>${md(x.why)}</p></div></li>`).join('\n')}
     </ol>
@@ -103,7 +103,7 @@ ${tips(d.use)}
     </ul>
   </section>
 ${demo ? `
-  <a class="st-demo" href="minh-hoa.html">Xem minh hoạ tương tác →</a>
+  <a class="st-demo" href="demo.html">Xem minh hoạ tương tác →</a>
 ` : ''}</main>
 <script type="module" src="../../assets/base.js"></script>
 </body>
@@ -116,13 +116,13 @@ const slugs = want.length ? want : fs.readdirSync(path.join(root, 'content')).fi
 let n = 0;
 for (const slug of slugs) {
   const c = CONCEPTS.find(x => x.slug === slug);
-  if (!c) { console.error('không có trong concepts.js:', slug); process.exitCode = 1; continue; }
+  if (!c) { console.error('not in concepts.js:', slug); process.exitCode = 1; continue; }
   const d = JSON.parse(fs.readFileSync(path.join(root, 'content', slug + '.json'), 'utf8'));
   if (d.stub) { fs.mkdirSync(path.join(root, 'c', slug), { recursive: true }); fs.writeFileSync(path.join(root, 'c', slug, 'index.html'), stubPage(c)); n++; continue; }
   const bad = ['items', 'concept', 'guard', 'use'].filter(k => !Array.isArray(d[k]) || !d[k].length);
-  if (bad.length || d.items.length !== 3) { console.error(slug, 'thiếu hoặc sai:', bad.join(', ') || 'items phải đủ 3'); process.exitCode = 1; continue; }
+  if (bad.length || d.items.length !== 3) { console.error(slug, 'missing or invalid:', bad.join(', ') || 'items must have exactly 3 entries'); process.exitCode = 1; continue; }
   fs.mkdirSync(path.join(root, 'c', slug), { recursive: true });
   fs.writeFileSync(path.join(root, 'c', slug, 'index.html'), page(c, d));
   n++;
 }
-console.log('đã sinh', n, 'trang');
+console.log('generated', n, 'pages');

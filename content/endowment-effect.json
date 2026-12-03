@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Bán xe cũ",
+      "s": "Bạn rao chiếc xe máy cũ giá cao hơn hẳn thị trường. Người mua trả giá, bạn thấy họ “không biết của”, dù chính bạn chẳng bao giờ mua xe cũ với giá ấy.",
+      "why": "Khi một thứ đã là của mình, ta thấy nó đáng giá hơn so với khi nó còn là của người khác. Người bán và người mua nhìn cùng món đồ qua hai cái giá." },
+    { "t": "Tủ quần áo không mặc",
+      "s": "Dọn tủ, bạn cầm chiếc áo hai năm chưa mặc. Biết sẽ không mặc nữa, nhưng bỏ thì tiếc, lại nhét vào.",
+      "why": "Bỏ đi một thứ đang sở hữu được cảm nhận như mất mát. Giá trị ta gán cho nó không còn dựa vào việc nó có ích hay không." },
+    { "t": "Dùng thử bảy ngày",
+      "s": "Cửa hàng cho mang ghế massage về dùng thử một tuần, không thích thì trả. Đến hạn, nhiều nhà giữ lại luôn.",
+      "why": "Sau một tuần, chiếc ghế đã thành “của nhà mình”. Trả lại lúc này là mất đi, không còn là chỉ không mua." }
+  ],
+  "concept": [
+    "Hiệu ứng sở hữu là xu hướng **đánh giá một thứ cao hơn chỉ vì mình đang sở hữu nó**. Richard Thaler đặt tên cho hiện tượng này năm 1980. Biểu hiện rõ nhất là khoảng cách giữa **giá muốn bán** và **giá muốn mua**: với cùng một món đồ, người đang có đòi giá cao hơn nhiều so với cái giá người chưa có chịu trả.",
+    "Thí nghiệm nổi tiếng của Daniel Kahneman, Jack Knetsch và Richard Thaler (1990) phát cốc cà phê cho một nửa số sinh viên ngẫu nhiên. Người được cốc đòi giá bán cao hơn khoảng gấp đôi so với giá mà người không được cốc sẵn lòng trả. Các cốc giống hệt nhau, người nhận cốc được chọn ngẫu nhiên, nên khác biệt chỉ đến từ việc **đang cầm cốc trong tay**.",
+    "Lời giải thích thường gặp là ác cảm mất mát: bán đi là mất, còn mua vào chỉ là được, và mất nặng ký hơn được. Hiệu ứng mạnh hơn với đồ có giá trị tình cảm, và yếu đi ở người buôn bán chuyên nghiệp, vốn coi hàng hoá là thứ để bán."
+  ],
+  "people": "Richard Thaler, Daniel Kahneman, Jack Knetsch",
+  "guard": [
+    { "t": "Hỏi giá như người mua", "d": "Trước khi định giá đồ mình bán, hỏi: nếu không có nó, mình có bỏ ra chừng này tiền để mua không?" },
+    { "t": "Cảnh giác với “dùng thử miễn phí”", "d": "Đặt nhắc lịch trước ngày hết hạn và quyết như thể chưa từng dùng. Nếu không mua mới, thì trả lại." },
+    { "t": "Dọn đồ theo câu hỏi “có mua lại không”", "d": "Với mỗi món đồ, hỏi nếu mất nó hôm nay mình có mua lại không. Không thì cho đi." }
+  ],
+  "use": [
+    { "t": "Cho người khác cảm giác đã sở hữu", "d": "Khi bán hàng hay đề xuất ý tưởng, cho người kia cầm thử, dùng thử, tự chỉnh. Thứ họ đã chạm vào khó buông hơn." },
+    { "t": "Để đội tự làm chủ kế hoạch", "d": "Nhân viên được góp ý từ đầu sẽ coi kế hoạch là của mình và bảo vệ nó. Đây cũng là lý do hiệu ứng IKEA hiệu quả." },
+    { "t": "Thương lượng với người bán đồ cũ", "d": "Biết người bán đang tự định giá cao vì đó là đồ của họ, bạn kiên nhẫn đưa giá tham khảo thị trường và cho họ thời gian." }
+  ]
+}

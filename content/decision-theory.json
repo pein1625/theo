@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Có mang áo mưa không?",
+      "s": "Dự báo nói khả năng mưa 40%. Mang áo mưa thì cồng kềnh, không mang mà mưa thì ướt sũng trước buổi gặp khách quan trọng.",
+      "why": "Quyết định không chỉ phụ thuộc vào khả năng mưa, mà còn vào cái giá của từng kết cục. Ướt trước buổi gặp khách tệ hơn nhiều so với vác theo cái áo mưa, nên 40% đã đủ để mang." },
+    { "t": "Bảo hiểm xe máy",
+      "s": "Bảo hiểm thân vỏ xe mỗi năm vài trăm nghìn. Tính trung bình, công ty bảo hiểm thu về nhiều hơn số tiền họ phải đền. Vậy sao vẫn có người mua?",
+      "why": "Người mua chấp nhận mất một khoản nhỏ chắc chắn để tránh một khoản lớn hiếm khi xảy ra. Với họ, nỗi đau mất trắng chiếc xe nặng hơn nhiều so với con số trung bình." },
+    { "t": "Việc mới lương cao",
+      "s": "Một startup trả lương gấp rưỡi chỗ làm hiện tại, nhưng chưa rõ năm sau công ty còn trụ được không. Bạn nghĩ cả tuần mà chưa quyết.",
+      "why": "Đây là quyết định dưới bất định: không biết chắc kết quả, thậm chí không biết rõ xác suất. Lý thuyết quyết định giúp tách bài toán ra thành các lựa chọn, kết cục, khả năng xảy ra và giá trị của từng kết cục." }
+  ],
+  "concept": [
+    "Lý thuyết quyết định nghiên cứu cách chọn giữa nhiều phương án khi kết quả chưa chắc chắn. Mỗi quyết định có ba thành phần: **các lựa chọn** ta có, **các tình huống** có thể xảy ra, và **giá trị** của mỗi kết cục với ta. Ngành có hai nhánh: nhánh chuẩn tắc hỏi nên chọn thế nào cho hợp lý, nhánh mô tả hỏi con người thật sự chọn ra sao.",
+    "Năm 1738, Daniel Bernoulli nhận ra người ta không chọn theo số tiền kỳ vọng mà theo **độ hữu ích** của số tiền đó: thêm một triệu với người nghèo quý hơn với người giàu. Năm 1944, John von Neumann và Oskar Morgenstern chứng minh rằng ai chọn theo vài nguyên tắc nhất quán thì như đang tối đa hoá **hữu ích kỳ vọng**. Năm 1954, Leonard Savage mở rộng cho cả những xác suất do ta tự ước lượng.",
+    "Frank Knight (1921) phân biệt **rủi ro**, khi biết xác suất như tung xúc xắc, với **bất định**, khi không ai biết xác suất như chuyện startup sống hay chết. Một bài học quan trọng: **quyết định tốt khác kết quả tốt**. Có thể chọn đúng mà vẫn gặp xui, hay chọn ẩu mà gặp may. Muốn tiến bộ, hãy chấm điểm cách mình quyết định, đừng chỉ chấm theo kết quả."
+  ],
+  "people": "Daniel Bernoulli, Frank Knight, John von Neumann, Leonard Savage, Howard Raiffa",
+  "guard": [
+    { "t": "Đừng chấm quyết định bằng kết quả", "d": "Lái xe say rượu về nhà an toàn không làm quyết định đó đúng. Xem lại thông tin và lý lẽ lúc quyết định, không chỉ xem may hay rủi." },
+    { "t": "Đừng quên lựa chọn thứ ba", "d": "Nhiều quyết định khó vì ta chỉ thấy hai phương án. Trước khi chọn, hỏi thêm: còn cách nào khác không, có thể hoãn, thử nhỏ hay kết hợp không?" },
+    { "t": "Cẩn thận với xác suất rất nhỏ", "d": "Ta hay phóng đại những rủi ro hiếm mà đáng sợ (máy bay rơi) và xem nhẹ rủi ro thường gặp (té xe). Tìm con số thật trước khi để nỗi sợ quyết định." }
+  ],
+  "use": [
+    { "t": "Vẽ cây quyết định đơn giản", "d": "Với quyết định lớn, viết ra mỗi lựa chọn, những gì có thể xảy ra, khả năng xảy ra và bạn được mất bao nhiêu. Chỉ cần một tờ giấy, mọi thứ đã rõ hơn nhiều." },
+    { "t": "Hỏi “có quay lại được không?”", "d": "Quyết định đảo ngược được (thử một món ăn, thử một khoá học) thì quyết nhanh. Quyết định khó đảo ngược (bán nhà, nghỉ việc) mới đáng bỏ nhiều thời gian." },
+    { "t": "Ghi lại lý do trước khi chọn", "d": "Viết vài dòng vì sao bạn chọn thế và bạn đoán điều gì sẽ xảy ra. Vài tháng sau đọc lại, bạn học được nhiều hơn là chỉ nhớ kết quả." }
+  ]
+}

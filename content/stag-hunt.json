@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Góp vốn mở quán",
+      "s": "Ba người bạn bàn mở chung một quán cà phê. Ai cũng thích ý tưởng, nhưng chỉ cần một người rút thì quán không mở được, nên mỗi người vẫn giữ công việc cũ cho chắc.",
+      "why": "Mở quán chung là “con hươu”: lợi lớn nếu đủ người. Giữ việc cũ là “con thỏ”: ít hơn nhưng chắc chắn. Không tin người kia theo tới cùng thì ai cũng chọn thỏ." },
+    { "t": "Cả lớp cùng tắt điện thoại",
+      "s": "Lớp học thêm thống nhất cất điện thoại để tập trung. Hôm đầu ai cũng cất. Hôm sau thấy một bạn lén lướt, vài người khác cũng rút máy ra.",
+      "why": "Cùng tập trung thì ai cũng học tốt hơn. Nhưng khi thấy người khác không theo, giữ lời một mình chẳng còn ý nghĩa, và cả nhóm trượt về cách cũ." },
+    { "t": "Dọn rác cả xóm",
+      "s": "Tổ dân phố hẹn sáng Chủ nhật cùng dọn cống. Nếu đủ người thì làm một buổi là xong. Nhiều nhà ngại dậy sớm đến nơi lại thấy chỉ có vài người.",
+      "why": "Việc chung chỉ thành khi đủ người góp sức. Ai cũng sẵn lòng nếu biết người khác sẽ tới, nên vấn đề không phải lòng tốt mà là niềm tin." }
+  ],
+  "concept": [
+    "Jean-Jacques Rousseau kể câu chuyện này năm 1755: một nhóm thợ săn đi bắt hươu. Hươu to, đủ cho cả nhóm ăn no, nhưng cần mọi người giữ vị trí tới cùng. Giữa chừng một con thỏ chạy qua. Ai bỏ vị trí bắt thỏ thì chắc chắn có bữa nhỏ cho mình, còn con hươu thoát và những người kia về tay không.",
+    "Khác với **song đề tù nhân**, ở đây không ai muốn phản bội nếu tin người khác hợp tác: cùng săn hươu là tốt nhất cho tất cả. Trò chơi có hai **cân bằng Nash**: cùng săn hươu, hoặc cùng săn thỏ. Cùng săn hươu là cân bằng tốt hơn cho mọi người. Cùng săn thỏ là cân bằng **an toàn hơn**: nếu nghi ngờ người khác, chọn thỏ thì không bao giờ trắng tay. Nhóm rơi vào cân bằng nào phụ thuộc vào việc mọi người tin nhau tới đâu.",
+    "Nhà triết học Brian Skyrms cho rằng săn hươu, chứ không phải song đề tù nhân, mới là hình ảnh đúng hơn của nhiều bài toán hợp tác xã hội. Khó khăn không nằm ở lòng tham mà ở **niềm tin**: ai cũng muốn hợp tác, nhưng không ai muốn là người duy nhất giữ vị trí."
+  ],
+  "people": "Jean-Jacques Rousseau, Brian Skyrms",
+  "guard": [
+    { "t": "Đừng đọc nhầm sợ hãi thành ích kỷ", "d": "Người rút khỏi việc chung thường không phải vì tham, mà vì sợ mình ở lại một mình. Trấn an đúng chỗ hiệu quả hơn trách móc." },
+    { "t": "Một người bỏ có thể kéo cả nhóm", "d": "Trong trò săn hươu, chỉ một người bỏ là những người khác mất lý do ở lại. Để ý những dấu hiệu đầu tiên của việc bỏ cuộc và xử lý sớm." },
+    { "t": "Đừng hứa khi chưa chắc theo được", "d": "Bạn rút giữa chừng không chỉ làm hỏng việc lần này mà còn làm người khác lần sau chọn “thỏ” cho chắc." }
+  ],
+  "use": [
+    { "t": "Cho mọi người thấy người khác đã cam kết", "d": "Danh sách đăng ký, tiền đặt cọc, nhóm chat điểm danh giúp mỗi người biết mình không đơn độc. Niềm tin tăng thì nhóm tự chọn hươu." },
+    { "t": "Bắt đầu với việc nhỏ", "d": "Làm cùng nhau vài việc nhỏ, rủi ro thấp trước. Mỗi lần thành công là thêm lý do để tin nhau khi tới việc lớn." },
+    { "t": "Giảm cái giá của người giữ vị trí", "d": "Nếu ai giữ lời mà bị bỏ rơi vẫn được bù một phần, như hoàn cọc hay chia lại công, họ sẽ dễ chọn hợp tác hơn." }
+  ]
+}

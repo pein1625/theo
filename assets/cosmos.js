@@ -1,4 +1,4 @@
-// Vũ trụ ở trang chủ: mỗi lĩnh vực là một thiên hà xoắn ốc mang nhóm màu riêng, mỗi bài viết là một ngôi sao sáng trong đó.
+// The home page cosmos: each field is a spiral galaxy with its own color group, each article a bright star in it.
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 const glows = {};
@@ -12,7 +12,7 @@ export function glow(h, s = 95) {
   return glows[key] = cv;
 }
 
-// fields: [{ hue, list }], links: các cặp slug bài liên quan. Trả về các thiên hà (toạ độ thế giới, tâm là thiên hà lớn nhất), sao nền và khung bao của cả vũ trụ.
+// fields: [{ hue, list }], links: pairs of related article slugs. Returns the galaxies (world coordinates, centered on the biggest galaxy), background stars and the bounds of the whole cosmos.
 export function build(fields, w, h, narrow, lite, links = []) {
   let seed = 23;
   const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -20,8 +20,8 @@ export function build(fields, w, h, narrow, lite, links = []) {
   const k = narrow ? w / 390 : Math.min(w / 1440, h / 900);
   const order = fields.map((_, i) => i).sort((a, b) => fields[b].list.length - fields[a].list.length);
   const nMax = Math.max(1, ...fields.map(f => f.list.length)), Rmax = Math.min(Math.max(w, h) * .36, Math.min(w, h) * .68), PX = w * 1.04, PY = h * 1.04;
-  // Xếp theo vòng lục giác quanh tâm: lĩnh vực nhiều bài nhất ở giữa, hai thiên hà cạnh nhau cách nhau một màn hình.
-  // Đĩa thiên hà nằm theo chiều dài của màn hình (ngang trên máy tính, dọc trên điện thoại) để phủ gần kín khung nhìn.
+  // Laid out in hexagonal rings around the center: the field with the most articles in the middle, neighboring galaxies one screen apart.
+  // The galaxy disc follows the screen's long side (horizontal on desktop, vertical on phones) to nearly fill the viewport.
   const cells = [[0, 0]];
   for (let ring = 1; cells.length < fields.length; ring++) {
     let q = ring, r = 0;
@@ -32,14 +32,14 @@ export function build(fields, w, h, narrow, lite, links = []) {
     const f = fields[fi], n = f.list.length, R = n ? Rmax * (.5 + .5 * Math.sqrt(n / nMax)) : Rmax * .34, [cq, cr] = cells[rank];
     const g = { fi, hue: f.hue, R, x: (cq + cr / 2) * PX, y: cr * PY, tilt: rr(.56, .78), pa: (narrow ? Math.PI / 2 : 0) + rr(-.3, .3), wind: rnd() < .5 ? -1 : 1, rot0: rnd() * TAU,
       dust: [], minor: [], stars: [] };
-    // Nhánh xoắn kéo đuôi ra sau chiều quay như thiên hà thật: đi dọc nhánh ra ngoài là đi ngược chiều quay.
+    // Spiral arms trail behind the rotation like a real galaxy: moving outward along an arm goes against the rotation.
     g.spin = -g.wind;
     g.ext = R * Math.hypot(g.tilt * Math.cos(g.pa), Math.sin(g.pa));
     bounds.x0 = Math.min(bounds.x0, g.x - R * 1.2); bounds.x1 = Math.max(bounds.x1, g.x + R * 1.2);
     bounds.y0 = Math.min(bounds.y0, g.y - R * 1.2); bounds.y1 = Math.max(bounds.y1, g.y + R * 1.2);
-    // Nhóm màu của lĩnh vực: năm sắc quanh màu chủ, từ đậm tới gần trắng.
+    // The field's color group: five shades around the main hue, from deep to near white.
     g.shades = [[-24, 78, 60], [-10, 85, 68], [0, 88, 76], [14, 80, 82], [26, 55, 92]].map(([dh, s, l]) => `hsl(${f.hue + dh},${s}%,${l}%)`);
-    // Bụi sao: hai nhánh xoắn và một lõi dày. Lĩnh vực chưa có bài chỉ là một đám tinh vân nhỏ chưa thành hình.
+    // Star dust: two spiral arms and a dense core. A field with no articles is just a small unformed nebula.
     const nD = Math.round((lite ? 240 : 400) * Math.pow(R / (100 * k), 1.35));
     for (let i = 0; i < nD; i++) {
       const core = rnd() < .16, haze = !core && rnd() < .28, q = core ? .24 * Math.pow(rnd(), 1.4) : Math.pow(rnd(), haze ? .5 : .62) * (haze ? 1.12 : 1);
@@ -47,11 +47,11 @@ export function build(fields, w, h, narrow, lite, links = []) {
       g.dust.push({ r: R * q * 1.08, th, sz: rr(.6, 2) * (lite ? 1.15 : 1), al: rr(.16, .75) * (1 - q * .4) * (haze ? .55 : 1), sh: rnd() * 5 | 0, ph: rnd() * TAU, dx: 0, dy: 0, vx: 0, vy: 0 });
     }
     g.dust.sort((a, b) => a.sh - b.sh);
-    // Sao phụ: những ngôi sao nhỏ, mờ rải khắp đĩa và ra ngoài mép, không ứng với bài viết nào, chỉ để bầu trời đầy đặn.
+    // Filler stars: small dim stars scattered across the disc and beyond its edge, tied to no article, just to fill out the sky.
     for (let i = Math.round((lite ? 34 : 80) * R / Rmax) + 14; i > 0; i--)
       g.minor.push({ r: R * Math.sqrt(rnd()) * 1.3, th: rnd() * TAU, sz: rr(1.1, 2.3), al: rr(.3, .75), sh: 1 + (rnd() * 4 | 0), ph: rnd() * TAU, cross: rnd() < .45 });
     g.minor.sort((a, b) => a.sh - b.sh);
-    // Sao bài viết: rải dọc hai nhánh xoắn, từ gần lõi ra mép, không đứng sát nhau.
+    // Article stars: spread along the two spiral arms, from near the core to the edge, never touching each other.
     const loc = s => [Math.cos(s.th) * s.r, Math.sin(s.th) * s.r * g.tilt], gap = Math.max(24 * k, R * .09);
     f.list.forEach((c, i) => {
       let s;
@@ -63,8 +63,8 @@ export function build(fields, w, h, narrow, lite, links = []) {
       }
       g.stars.push(s);
     });
-    // Bài liên quan đứng gần nhau: đổi chỗ các sao trên nhánh xoắn cho tới khi tổng độ dài đường nối ngắn nhất,
-    // rồi kéo nhẹ mỗi sao về phía các bài liên quan với nó, vẫn giữ khoảng cách tối thiểu giữa hai sao.
+    // Related articles stand close together: swap stars along the arms until the total link length is shortest,
+    // then nudge each star toward its related articles, still keeping a minimum distance between stars.
     const idx = Object.fromEntries(g.stars.map((s, i) => [s.c.slug, i]));
     const E = links.filter(([a, b]) => a in idx && b in idx).map(([a, b]) => [idx[a], idx[b]]);
     if (E.length) {
@@ -99,7 +99,7 @@ export function build(fields, w, h, narrow, lite, links = []) {
   const cols = ['#ffffff', '#cdd9ff', '#ffe9c9'];
   const bg = Array.from({ length: lite ? 320 : 760 }, () => { const z = rr(.15, 1); return { x: rnd() * w, y: rnd() * h, z, sz: z * 1.3 + .35, ph: rnd() * TAU, col: cols[rnd() * 3 | 0] }; })
     .sort((a, b) => a.col < b.col ? -1 : 1);
-  // Khoảng không giữa các thiên hà: sao lẻ trôi theo vũ trụ và vài đám tinh vân mờ mang màu của các lĩnh vực.
+  // Space between galaxies: loose stars drifting with the cosmos and a few dim nebulae in the fields' colors.
   const bw = bounds.x1 - bounds.x0 + w, bh = bounds.y1 - bounds.y0 + h, at = () => [bounds.x0 - w / 2 + rnd() * bw, bounds.y0 - h / 2 + rnd() * bh];
   const far = Array.from({ length: Math.round((lite ? 26 : 46) * bw * bh / (w * h)) }, () => { const [x, y] = at(); return { x, y, sz: rr(.9, 2.2), al: rr(.25, .8), ph: rnd() * TAU, col: cols[rnd() * 3 | 0], cross: rnd() < .3 }; })
     .sort((a, b) => a.col < b.col ? -1 : 1);
@@ -107,12 +107,12 @@ export function build(fields, w, h, narrow, lite, links = []) {
   return { gal, bg, far, neb, bounds };
 }
 
-// S: { t, T, dt, w, h, cam { x, y, z } (tâm nhìn và độ phóng), m (chuột), focus (lĩnh vực đang nổi), links ([sao, sao liên quan]), calm, touch, fruit, trail, shoot, ripples }
+// S: { t, T, dt, w, h, cam { x, y, z } (view center and zoom), m (mouse), focus (the field in focus), links ([star, related star]), calm, touch, fruit, trail, shoot, ripples }
 export function render(c, U, S) {
   const { t, w, h, m, focus, calm } = S, { x: camX, y: camY, z } = S.cam, zk = clamp(Math.sqrt(z), .6, 1.4), e = calm ? 1 : 1 - (1 - clamp(S.T / 2.2, 0, 1)) ** 3;
   c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.fillStyle = '#08080c'; c.fillRect(0, 0, w, h);
   let last = '';
-  // Sao nền trượt chậm hơn thiên hà và nở nhẹ khi phóng to, lớp gần trượt nhiều hơn lớp xa.
+  // Background stars slide slower than the galaxies and swell slightly when zooming in; nearer layers slide more than far ones.
   for (const b of U.bg) {
     const zs = 1 + (z - 1) * b.z * .18;
     if (b.col !== last) c.fillStyle = last = b.col;
@@ -136,7 +136,7 @@ export function render(c, U, S) {
   for (const g of U.gal) {
     const gx = (g.x - camX) * z + w / 2, gy = (g.y - camY) * z + h / 2, R = g.R * z;
     const rot = g.rot0 + g.spin * (calm ? 0 : t * .02 + (1 - e) * 2.4), cp = Math.cos(g.pa), sp = Math.sin(g.pa);
-    // Vị trí sao tính cả khi thiên hà nằm ngoài màn hình, để đường nối tới bài liên quan ở thiên hà khác vẫn chỉ đúng hướng.
+    // Star positions are computed even when the galaxy is off screen, so links to related articles in other galaxies still point the right way.
     for (const s of g.stars) {
       const a = s.th + rot, lx = Math.cos(a) * s.r * e * z, ly = Math.sin(a) * s.r * e * z * g.tilt;
       s.x = gx + lx * cp - ly * sp; s.y = gy + lx * sp + ly * cp;
@@ -151,7 +151,7 @@ export function render(c, U, S) {
       const a = d.th + rot, lx = Math.cos(a) * d.r * e * z, ly = Math.sin(a) * d.r * e * z * g.tilt;
       let x = gx + lx * cp - ly * sp, y = gy + lx * sp + ly * cp;
       if (!calm) {
-        // Chuột khuấy bụi sao theo hướng di chuyển; sóng lan từ cú bấm đẩy bụi ra; bụi tự trôi về chỗ cũ.
+        // The mouse stirs star dust along its movement; ripples from a click push dust outward; dust drifts back to its place.
         const dx = x + d.dx - m.x, dy = y + d.dy - m.y, d2 = dx * dx + dy * dy;
         if (m.on && d2 < 16900) { const f = (1 - Math.sqrt(d2) / 130) ** 2; d.vx += m.vx * f * .07 + dx * f * .004; d.vy += m.vy * f * .07 + dy * f * .004; }
         for (const rp of S.ripples) {
@@ -174,7 +174,7 @@ export function render(c, U, S) {
     }
     for (const s of g.stars) star(c, g, s, S, Math.max(dim, s.rel) * e, zk);
   }
-  // Đường nối từ ngôi sao đang xem tới các bài liên quan: màu chuyển từ thiên hà này sang thiên hà kia, có một đốm sáng chạy dọc.
+  // Links from the star being viewed to its related articles: the color blends from one galaxy to the other, with a light spot running along.
   for (const [a, b] of S.links) {
     const g = c.createLinearGradient(a.x, a.y, b.x, b.y), u = calm ? .5 : (t * .45 + b.ph) % 1;
     g.addColorStop(0, `hsl(${a.g.hue},90%,80%)`); g.addColorStop(1, `hsl(${b.g.hue},90%,80%)`);
@@ -199,14 +199,14 @@ export function render(c, U, S) {
   c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
 }
 
-// Một đốm sao nhỏ không ứng với bài viết nào; cross = có thêm tia chữ thập mảnh.
+// A small speck of star tied to no article; cross = with an extra thin cross ray.
 function speck(c, x, y, sz, cross) {
   c.fillRect(x - sz / 2, y - sz / 2, sz, sz);
   if (cross) { const L = sz * 2.4; c.fillRect(x - L, y - .35, L * 2, .7); c.fillRect(x - .35, y - L, .7, L * 2); }
 }
 
-// Một ngôi sao bài viết: quầng màu, tia chữ thập, lõi trắng. To nhỏ theo độ nổi bật của bài (weight 1 tới 5, đủ vote thì là 5);
-// mức 5 là sao vàng có thêm tia xoay. Lại gần con tàu thì sáng lên.
+// An article star: color halo, cross rays, white core. Size follows the article's prominence (weight 1 to 5, 5 once it has enough votes);
+// level 5 is a gold star with extra rotating rays. It brightens when the ship comes near.
 function star(c, g, s, S, k, zk) {
   const { t, m, calm } = S, lvl = s.c.votes >= S.fruit ? 5 : clamp(s.c.weight || 2, 1, 5), big = lvl === 5, sc = [.7, 1, 1.4, 1.85, 2.3][lvl - 1] * zk, hv = Math.max(s.hov, s.rel * .5);
   s.prox = S.touch || !m.on ? 0 : clamp(1 - Math.hypot(s.x - m.x, s.y - m.y) / 150, 0, 1);

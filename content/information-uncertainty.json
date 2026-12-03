@@ -1,0 +1,30 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Vì sao xem lại trận đã biết tỉ số thì chán?",
+      "s": "Trận chung kết phát lại vẫn y nguyên từng pha bóng, từng bàn thắng. Vậy mà biết tỉ số rồi thì xem chẳng còn hồi hộp. Điều gì đã biến mất?",
+      "why": "Sự bất định. Khi đã biết kết quả, bàn thắng không còn xoá đi điều gì bạn chưa biết, nên không còn mang tin mới. Thông tin chính là phần bất định bị xoá đi khi sự việc xảy ra." },
+    { "t": "Tìm chìa khoá, nên hỏi câu nào?",
+      "s": "Chìa khoá thất lạc trong nhà. Hỏi “Có để trong phòng khách không?” hay “Có để trong ngăn kéo thứ ba của tủ bếp không?” thì câu nào giúp nhiều hơn?",
+      "why": "Câu thứ hai gần như chắc chắn nhận về “không”, và nghe “không” bạn gần như chẳng biết thêm gì. Câu có câu trả lời khó đoán nhất mới mang nhiều thông tin nhất, tính trung bình." },
+    { "t": "Vì sao lời thầy bói nghe trúng mà chẳng giúp gì?",
+      "s": "“Năm nay có lúc vui, có lúc buồn, quý nhân phù trợ.” Câu nào cũng đúng. Nhưng nghe xong, bạn biết thêm được điều gì?",
+      "why": "Câu nói đúng với mọi khả năng thì không loại được khả năng nào. Không làm giảm bất định thì không mang thông tin, dù nghe trúng đến đâu." }
+  ],
+  "concept": [
+    "Trước khi biết, ta đứng trước một tập các khả năng. **Sự bất định** đo xem ta còn chưa biết bao nhiêu. Với n khả năng ngang nhau, nó bằng log₂ n bit: 2 khả năng là 1 bit, 64 khả năng là 6 bit. Ralph Hartley đề xuất cách đo bằng logarit này năm 1928, Claude Shannon mở rộng cho các khả năng không ngang nhau năm 1948.",
+    "Thông tin là **phần bất định bị xoá đi**. Một câu trả lời thu hẹp 64 khả năng còn 8 mang 3 bit. Câu trả lời càng bất ngờ thì loại được càng nhiều khả năng: nghe “có” cho một điều chỉ có 1/16 cơ hội đúng là được ngay 4 bit.",
+    "Nhưng câu trả lời bất ngờ cũng hiếm khi đến. Tính trung bình, câu hỏi tốt nhất là câu mà ta **khó đoán trước câu trả lời nhất**, kiểu năm mươi năm mươi: lần nào cũng được đúng 1 bit. Vì vậy chia đôi rồi chia đôi tiếp là cách tìm nhanh nhất, từ tra từ điển tới tìm lỗi trong máy tính."
+  ],
+  "people": "Ralph Hartley, Claude Shannon",
+  "guard": [
+    { "t": "Câu đúng với mọi trường hợp", "d": "Lời dự đoán, lời quảng cáo mà kết quả nào cũng khớp thì không cho bạn biết gì. Hỏi lại: nếu nó sai thì trông sẽ thế nào?" },
+    { "t": "Hỏi điều mình đã biết", "d": "Hỏi lại để được trấn an thì dễ chịu nhưng không thêm thông tin. Khi thời gian có hạn, hỏi điều mình thật sự không đoán được." },
+    { "t": "Tin càng bất ngờ càng phải kiểm", "d": "Tin bất ngờ thay đổi nhiều điều bạn tin, nên nếu nó sai thì cũng kéo bạn đi xa. Tin giật gân trên mạng dựa đúng vào điều này. Kiểm tra nguồn trước khi chia sẻ." }
+  ],
+  "use": [
+    { "t": "Chia đôi để tìm lỗi", "d": "Máy hỏng sau khi cài 8 phần mềm? Gỡ một nửa, xem lỗi còn không, rồi chia tiếp. 8 khả năng chỉ cần 3 lần thử." },
+    { "t": "Hỏi câu khó đoán khi phỏng vấn", "d": "Câu hỏi ai cũng trả lời giống nhau không giúp phân biệt ứng viên. Hỏi câu mà bạn không đoán trước được người kia sẽ nói gì." },
+    { "t": "Biết mình còn chưa biết bao nhiêu", "d": "Trước một quyết định, liệt kê các khả năng còn lại. Mỗi tin mới, xem nó loại được bao nhiêu khả năng. Tin không loại được gì thì không cần chờ." }
+  ]
+}

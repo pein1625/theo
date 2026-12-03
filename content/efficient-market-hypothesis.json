@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Đọc tin rồi mới mua cổ phiếu",
+      "s": "Sáng nay báo đăng công ty A trúng hợp đồng lớn. Bạn mở app định mua thì giá đã tăng kịch trần từ lúc mở cửa, không còn ai bán.",
+      "why": "Hàng nghìn người đọc tin cùng lúc với bạn, có người đọc trước cả bạn. Họ mua ngay, nên giá đã tăng tới mức mới trước khi lệnh của bạn kịp tới sàn." },
+    { "t": "Mẹo chứng khoán trên nhóm chat",
+      "s": "Một nhóm chat chia sẻ “mã này chắc chắn lên”. Bạn mua theo, vài tuần sau giá vẫn lên xuống thất thường như mọi mã khác.",
+      "why": "Nếu mẹo đó đúng và ai cũng biết, giá đã lên từ trước. Thứ đã được chia sẻ rộng rãi thì thường đã nằm sẵn trong giá." },
+    { "t": "Quỹ đầu tư thua chỉ số",
+      "s": "Một quỹ thuê chuyên gia, thu phí cao, nói sẽ chọn được cổ phiếu tốt. Sau mười năm, nhiều quỹ như vậy vẫn lời ít hơn một quỹ chỉ mua theo cả rổ chỉ số.",
+      "why": "Khi giá đã phản ánh gần hết thông tin công khai, chọn mã giỏi hơn đám đông là rất khó. Phí cao thì chắc chắn bị trừ, còn phần thắng thêm thì không chắc có." }
+  ],
+  "concept": [
+    "Giả thuyết thị trường hiệu quả nói rằng **giá tài sản đã phản ánh thông tin có sẵn**. Tin mới tới đâu, người mua bán phản ứng tới đó, và giá nhảy ngay tới mức mới. Vì tin tương lai là thứ không đoán trước được, biến động giá sau đó cũng khó đoán, gần giống một bước đi ngẫu nhiên. Hệ quả: dùng thông tin ai cũng có thì khó kiếm lời cao hơn thị trường một cách đều đặn.",
+    "Eugene Fama tổng kết ý này năm 1970 và chia làm ba mức. **Dạng yếu**: giá đã chứa mọi thông tin trong lịch sử giá, nên nhìn biểu đồ không đoán được giá mai. **Dạng vừa**: giá đã chứa mọi tin công khai như báo cáo tài chính, tin tức. **Dạng mạnh**: giá chứa cả tin nội bộ. Dạng mạnh hầu như không đúng, vì người nắm tin nội bộ vẫn kiếm lời được, nên luật mới cấm giao dịch nội gián.",
+    "Đây là giả thuyết, không phải định luật. Robert Shiller chỉ ra giá có lúc dao động mạnh hơn nhiều so với những gì thông tin biện minh được, và bong bóng vẫn xảy ra. Năm 2013, Fama và Shiller cùng nhận giải Nobel kinh tế. Grossman và Stiglitz (1980) còn chỉ ra một nghịch lý: nếu giá phản ánh hết thông tin thì chẳng ai bỏ công đi tìm thông tin, mà không ai tìm thì giá lấy đâu ra thông tin. Thị trường vì thế chỉ có thể **gần** hiệu quả, đủ để người tìm tin được bù chi phí."
+  ],
+  "people": "Eugene Fama, Paul Samuelson, Robert Shiller, Burton Malkiel",
+  "guard": [
+    { "t": "Đừng chạy theo tin đã lên báo", "d": "Khi bạn đọc được tin, giá đã kịp phản ứng. Mua vì tin cũ thường là mua ở giá đã tính hết điều tốt của tin đó." },
+    { "t": "Cảnh giác với lời hứa “thắng thị trường”", "d": "Ai hứa lợi nhuận cao đều đặn mà ít rủi ro, hỏi xem họ biết điều gì mà cả thị trường không biết. Không trả lời được thì nhiều khả năng là may mắn, hoặc lừa đảo." },
+    { "t": "Đừng tin hiệu quả tuyệt đối", "d": "Thị trường gần hiệu quả không có nghĩa là giá luôn đúng. Bong bóng và hoảng loạn vẫn xảy ra, nên đừng dồn hết tiền vào một tài sản chỉ vì “giá thị trường chắc đúng”." }
+  ],
+  "use": [
+    { "t": "Đầu tư theo chỉ số", "d": "Nếu khó thắng thị trường, hãy mua cả thị trường: quỹ chỉ số hoặc ETF phí thấp, giữ lâu, đóng góp đều đặn mỗi tháng." },
+    { "t": "Coi phí là lợi nhuận chắc chắn bị mất", "d": "So các quỹ, xem phí trước. Lời thêm thì không chắc, còn mỗi phần trăm phí bị trừ đều đặn mỗi năm." },
+    { "t": "Đọc giá như một nguồn tin", "d": "Giá vé, giá nhà, giá cổ phiếu chứa ý kiến của rất nhiều người. Trước khi cho rằng giá sai, hỏi xem đám đông có thể đang biết điều gì bạn chưa biết." }
+  ]
+}

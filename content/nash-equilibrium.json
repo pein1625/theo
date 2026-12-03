@@ -1,0 +1,29 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Vì sao ai cũng đi bên phải?",
+      "s": "Ở Việt Nam ai cũng chạy xe bên phải. Không có ai đứng canh, vậy sao không ai tự ý chuyển sang bên trái?",
+      "why": "Khi mọi người đều đi bên phải, đổi sang bên trái một mình chỉ làm bạn đâm vào người khác. Không ai được lợi khi tự đổi, nên trạng thái này đứng vững. Đó là một cân bằng Nash." },
+    { "t": "Vì sao quán ăn hay mọc thành dãy?",
+      "s": "Phố nào bán lẩu thì cả dãy là lẩu, phố bán đồ điện thì cả phố đồ điện. Sao các quán không tản ra cho đỡ cạnh tranh?",
+      "why": "Khách quen đi tới phố đó để chọn. Một quán dời đi chỗ vắng sẽ mất khách, nên quán nào cũng ở lại. Mỗi quán đã chọn chỗ tốt nhất khi biết vị trí của các quán khác." },
+    { "t": "Vì sao cả lớp đều đi học thêm?",
+      "s": "Phụ huynh nào cũng than học thêm tốn kém, mất thời gian của con. Vậy mà không nhà nào dám cho con nghỉ trước.",
+      "why": "Nếu nhà khác vẫn cho học mà nhà mình nghỉ, con mình có thể tụt lại. Ai cũng chọn tốt nhất cho mình, và cả lớp mắc kẹt ở một cân bằng mà nhiều người không thích." }
+  ],
+  "concept": [
+    "Cân bằng Nash là trạng thái mà mỗi người đã chọn cách tốt nhất cho mình, khi biết những người còn lại đang chọn gì. Ở đó không ai muốn đổi nước đi **một mình**, vì đổi một mình chỉ làm mình thiệt hơn.",
+    "Khái niệm mang tên John Nash, người chứng minh năm 1950 rằng trong rất nhiều loại trò chơi luôn tồn tại ít nhất một trạng thái như vậy (khi cho phép người chơi chọn ngẫu nhiên giữa các nước đi). Công trình này góp phần đưa ông tới giải Nobel kinh tế năm 1994; cuộc đời ông được kể trong phim “A Beautiful Mind”.",
+    "Điều quan trọng: cân bằng không có nghĩa là tốt nhất. **Song đề tù nhân** có cân bằng là cả hai cùng khai, dù cùng im lặng tốt hơn. Nhiều thói quen xã hội cũng vậy: bền vững vì không ai dám đổi trước, chứ không phải vì nó hay."
+  ],
+  "guard": [
+    { "t": "Đừng nhầm ổn định với hợp lý", "d": "Một cách làm tồn tại lâu chưa chắc là cách tốt. Có thể nó chỉ là cân bằng mà mọi người mắc kẹt, như họp dài vì ai cũng ngại là người đầu tiên đề nghị rút ngắn." },
+    { "t": "Đừng đổi một mình khi luật chưa đổi", "d": "Phá cân bằng đơn lẻ thường thiệt cho người đi đầu. Trước khi làm khác số đông, tính xem bạn chịu được cái giá đó không." },
+    { "t": "Dự đoán phản ứng dây chuyền", "d": "Khi bạn thay đổi, những người khác sẽ điều chỉnh theo cho tới khi có cân bằng mới. Hãy nghĩ tới điểm dừng đó, không chỉ bước đầu tiên." }
+  ],
+  "use": [
+    { "t": "Rủ cả nhóm cùng đổi", "d": "Muốn thoát một cân bằng tệ, hãy thoả thuận để nhiều người đổi cùng lúc. Ví dụ cả nhóm phụ huynh cùng đồng ý giảm lịch học thêm thì không nhà nào bị thiệt." },
+    { "t": "Hỏi “mỗi người có muốn đổi không?”", "d": "Khi đánh giá một thoả thuận, kiểm tra từng bên: nếu ai đó có lợi khi tự ý phá vỡ, thoả thuận sẽ không bền. Thêm cơ chế để không ai muốn phá." },
+    { "t": "Chọn chỗ đứng theo người khác", "d": "Khi mở quán hay chọn nghề, nhìn những người đã có mặt. Đôi khi đứng cạnh đối thủ lại tốt hơn đứng một mình, vì khách đã quen tìm tới đó." }
+  ]
+}

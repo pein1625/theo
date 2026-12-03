@@ -1,0 +1,31 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Người cắt, người chọn",
+      "s": "Hai anh em tranh nhau miếng bánh. Mẹ bảo: anh cắt, em chọn trước. Anh cắt cẩn thận đến từng li.",
+      "why": "Người cắt không biết miếng nào sẽ về tay mình, nên cách có lợi nhất cho anh là cắt cho công bằng. Đây là bức màn vô tri thu nhỏ." },
+    { "t": "Chia phòng trọ",
+      "s": "Bốn người thuê chung một căn nhà có một phòng to, ba phòng nhỏ. Cả nhóm thống nhất cách tính tiền trước rồi mới bốc thăm phòng.",
+      "why": "Khi chưa biết mình ở phòng nào, ai cũng muốn một quy tắc chấp nhận được cho mọi phòng. Quyết định quy tắc sau khi đã biết phòng thì cãi nhau là chắc." },
+    { "t": "Luật cho người khác",
+      "s": "Một người khoẻ mạnh, lương cao phản đối tăng thuế để làm bảo hiểm y tế cho người nghèo, “vì tôi đâu có dùng”.",
+      "why": "Ông nghĩ từ vị trí mình đang đứng. Nếu không biết mình sinh ra giàu hay nghèo, khoẻ hay bệnh, có lẽ ông sẽ muốn có một tấm lưới đỡ bên dưới." }
+  ],
+  "concept": [
+    "Năm 1971, trong A Theory of Justice, nhà triết học Mỹ **John Rawls** đề nghị một cách nghĩ về xã hội công bằng: hãy tưởng tượng bạn chọn luật chơi cho xã hội từ một **vị trí ban đầu**, sau một bức màn che khuất mọi thông tin về bản thân. Bạn không biết mình sẽ là nam hay nữ, giàu hay nghèo, khoẻ hay tật nguyền, giỏi hay kém, theo tôn giáo nào.",
+    "Rawls lập luận rằng người lý trí đứng sau bức màn sẽ chọn hai nguyên tắc. Thứ nhất, mọi người có **quyền tự do cơ bản ngang nhau**. Thứ hai, bất bình đẳng về tiền bạc và vị trí chỉ chấp nhận được khi cơ hội mở cho mọi người và khi nó **có lợi nhất cho người thiệt thòi nhất**. Lý do: vì có thể chính mình rơi vào vị trí tệ nhất, ta sẽ muốn vị trí đó tốt nhất có thể.",
+    "Phản bác chính đến từ nhiều phía. **Robert Nozick** cho rằng công bằng nằm ở cách tài sản được làm ra và trao đổi, không ở hình dạng của việc phân chia. Nhà kinh tế **John Harsanyi** dùng một ý tưởng tương tự nhưng kết luận khác: người sau bức màn sẽ chọn tối đa hoá lợi ích trung bình, chứ không chỉ lo cho người kém nhất. Còn nhóm cộng đồng như **Michael Sandel** cho rằng một con người tách khỏi mọi gắn bó, gia đình, cộng đồng thì không còn là ai cả để mà chọn."
+  ],
+  "people": "John Rawls, Robert Nozick, John Harsanyi, Michael Sandel",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Tưởng Rawls muốn chia đều", "d": "Rawls chấp nhận có người giàu hơn, miễn là sự chênh lệch đó cũng nâng người nghèo nhất lên. Đó khác hẳn với chia đều mọi thứ." },
+    { "t": "Quên rằng ta luôn biết mình là ai", "d": "Bức màn là công cụ tưởng tượng. Ngoài đời ta luôn biết vị trí mình, nên phải chủ động tưởng tượng thì mới dùng được, không tự nhiên mà có." },
+    { "t": "Coi đây là đáp án cuối", "d": "Thí nghiệm giúp kiểm tra một quy tắc có thiên vị mình không. Nó không thay được tranh luận về việc cụ thể nên chia thế nào." }
+  ],
+  "use": [
+    { "t": "Đặt quy tắc trước khi biết phần ai", "d": "Chia việc nhà, chia thưởng nhóm, chia tài sản thừa kế: thống nhất cách chia trước khi gán tên. Mọi người sẽ đòi hỏi công bằng hơn." },
+    { "t": "Hỏi “nếu tôi ở phía kia?”", "d": "Trước khi ủng hộ một chính sách, tưởng tượng mình là người chịu thiệt nhiều nhất từ nó. Nếu vẫn chấp nhận được, chính sách đó khó bị coi là thiên vị." },
+    { "t": "Thiết kế cho người yếu nhất", "d": "Làm sản phẩm, quy trình hay toà nhà, nghĩ đến người dùng khó khăn nhất trước. Thứ dùng được cho họ thường dùng tốt cho tất cả." }
+  ]
+}

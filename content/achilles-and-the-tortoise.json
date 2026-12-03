@@ -1,0 +1,32 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Đuổi theo xe buýt",
+      "s": "Xe buýt vừa lăn bánh, bạn chạy theo. Tới chỗ xe vừa ở thì xe đã nhích lên, tới chỗ đó thì xe lại nhích tiếp. Thế mà khi xe phải chậm lại ở ngã tư, bạn vẫn bắt kịp.",
+      "why": "Khoảng cách thu hẹp mỗi lần một ít, nhưng thời gian cho mỗi lần cũng ngắn dần. Cộng tất cả lại ra một khoảng thời gian hữu hạn, đúng như cách Achilles vượt con rùa." },
+    { "t": "Ăn nửa cái bánh",
+      "s": "Bạn ăn nửa cái bánh, rồi nửa phần còn lại, rồi nửa phần còn lại nữa. Nghe như sẽ ăn mãi không hết, nhưng mọi mẩu ăn được cộng lại không bao giờ vượt quá một cái bánh.",
+      "why": "Đây là chuỗi 1/2 + 1/4 + 1/8 + …, có vô số số hạng mà tổng vẫn bằng 1. Chuỗi trong câu chuyện Achilles cũng thuộc loại này." },
+    { "t": "Trả nợ từng phần",
+      "s": "Mỗi tháng bạn trả một nửa số nợ còn lại. Bạn sẽ không bao giờ trả hết về lý thuyết, nhưng tổng số tiền đã trả cứ tiến sát số nợ ban đầu mà không vượt qua.",
+      "why": "Ở đây các bước giảm dần nhưng thời gian mỗi bước thì không giảm (tháng nào cũng là một tháng), nên tổng thời gian là vô hạn. Đó chính là khác biệt với Achilles, người chạy các khúc ngắn dần trong thời gian ngắn dần." }
+  ],
+  "concept": [
+    "Achilles, người chạy nhanh nhất Hy Lạp, chạy đua với một con rùa được xuất phát trước một quãng. Zeno lập luận: khi Achilles chạy tới chỗ rùa xuất phát, rùa đã đi thêm một đoạn. Khi Achilles tới điểm mới đó, rùa lại đi thêm một đoạn nhỏ hơn. Cứ thế mãi, nên Achilles **không bao giờ đuổi kịp**. Mỗi bước của lập luận đều đúng, vậy mà kết luận trái với điều ai cũng thấy.",
+    "Lời giải nằm ở **chuỗi vô hạn có tổng hữu hạn**. Giả sử Achilles nhanh gấp 10 lần và rùa đi trước 100 mét. Các khúc Achilles phải chạy là 100, 10, 1, 0,1… mét. Có vô số khúc, nhưng tổng là 111,1… mét, tức đúng 1000/9 mét. Thời gian cũng vậy: các khúc thời gian ngắn dần theo cùng tỉ lệ, cộng lại ra một con số hữu hạn. Tại điểm 1000/9 mét, Achilles ngang rùa, và sau đó vượt lên.",
+    "Lập luận của Zeno không sai ở từng bước, mà sai ở giả định ngầm: **vô số việc thì phải mất vô hạn thời gian**. Phải đến khi các nhà toán học thế kỷ 19 định nghĩa chặt chẽ giới hạn của chuỗi, câu trả lời này mới có nền vững. Đây là một trong các nghịch lý Zeno; những nghịch lý khác như mũi tên đặt ra câu hỏi khác về chuyển động."
+  ],
+  "people": "Zeno xứ Elea, Aristotle",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Nghĩ vô hạn bước là vô hạn thời gian", "d": "Chỉ đúng khi mỗi bước tốn một lượng thời gian cố định, như trả nợ mỗi tháng. Bước ngắn dần đủ nhanh thì tổng thời gian hữu hạn." },
+    { "t": "Nghĩ chuỗi nào giảm dần cũng có tổng hữu hạn", "d": "Không phải vậy. Chuỗi 1 + 1/2 + 1/3 + 1/4 + … giảm dần mà tổng vẫn lớn vô hạn. Số hạng phải giảm đủ nhanh, như chia đôi hay chia mười mỗi lần." },
+    { "t": "Bị cách kể dẫn dắt", "d": "Zeno kể cuộc đua theo các mốc do chính ông chọn, nên câu chuyện dừng trước lúc Achilles vượt. Kể theo từng giây đồng hồ thì chuyện vượt lên là hiển nhiên." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Ước lượng việc có “đuôi dài”", "d": "Sửa lỗi phần mềm, dọn nhà, viết luận văn: phần cuối luôn có thêm việc nhỏ. Hỏi xem các việc ấy nhỏ đi nhanh cỡ nào để biết có điểm dừng hay sẽ kéo dài mãi." },
+    { "t": "Đổi khung đo", "d": "Khi một vấn đề có vẻ không lối ra, thử đo nó bằng đơn vị khác. Đo theo mốc của Zeno thì Achilles thua, đo theo giây thì thắng." },
+    { "t": "Biết lúc nào nên dừng chỉnh sửa", "d": "Mỗi lần sửa bản thiết kế hay bài viết, phần cải thiện nhỏ dần như các khúc đường của Achilles. Tổng cái được có giới hạn, nên tới một lúc sửa thêm không còn đáng công." }
+  ]
+}

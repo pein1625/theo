@@ -1,0 +1,30 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Bài học tuần trước",
+      "s": "Thứ Hai bạn học thuộc 30 từ vựng tiếng Anh. Đến thứ Hai tuần sau, không mở lại lần nào, bạn đoán mình còn nhớ được bao nhiêu từ?",
+      "why": "Thường chỉ còn một phần nhỏ. Phần lớn những gì vừa học rơi rụng trong vài ngày đầu nếu không được dùng lại." },
+    { "t": "Tên người mới quen",
+      "s": "Ở tiệc cưới, bạn được giới thiệu với năm người bạn của cô dâu. Hôm sau, bạn còn nhớ tên được mấy người?",
+      "why": "Bạn chỉ nghe mỗi cái tên đúng một lần và không gọi lại lần nào. Với não, đó là thông tin không cần dùng, nên nó trôi đi rất nhanh." },
+    { "t": "Ôn thi một đêm",
+      "s": "Hồi đi học, bạn từng thức trắng ôn thi và qua môn. Một năm sau lên môn học tiếp theo, bạn còn nhớ được bao nhiêu kiến thức của môn trước?",
+      "why": "Học dồn giúp nhớ đủ lâu để thi xong, nhưng không có lần ôn nào sau đó. Đường cong cứ thế dốc xuống." }
+  ],
+  "concept": [
+    "Đường cong quên lãng mô tả việc trí nhớ phai đi theo thời gian nếu không được ôn lại. Năm 1885, Hermann Ebbinghaus tự học thuộc rất nhiều chuỗi âm tiết vô nghĩa rồi đo xem mình còn nhớ bao nhiêu sau từng khoảng thời gian. Kết quả là phần lớn rơi rụng ngay trong một hai ngày đầu, sau đó đường cong thoải dần.",
+    "Não không lưu tất cả mà giữ lại thứ được dùng lại. Mỗi lần ôn, não coi thông tin đó là “còn cần dùng” và củng cố nó, nên lần sau đường cong dốc chậm hơn. Vì vậy ôn đúng lúc, giãn cách dần, hiệu quả hơn nhồi một lần thật lâu. Đó là ý tưởng của **lặp lại ngắt quãng**, nền tảng của các ứng dụng học như Anki.",
+    "Tốc độ quên còn tuỳ thứ ta học. Những gì có ý nghĩa, gắn với điều đã biết hoặc có cảm xúc thì phai chậm hơn nhiều so với chuỗi âm tiết vô nghĩa của Ebbinghaus."
+  ],
+  "guardTitle": "Chống quên",
+  "guard": [
+    { "t": "Ôn theo lịch giãn cách", "d": "Học xong ôn lại sau 1 ngày, 3 ngày, 1 tuần, 2 tuần. Mỗi lần chỉ mất vài phút nhưng giữ kiến thức lâu hơn hẳn so với học dồn trước kỳ thi." },
+    { "t": "Ghi lại ngay sau khi đọc", "d": "Đọc xong một chương sách hay dự một buổi họp, ghi ba ý chính trong năm phút. Cuối tuần lật lại một lần." },
+    { "t": "Đừng tin cảm giác “mình nhớ rồi”", "d": "Ngay sau khi học, mọi thứ có vẻ rất rõ. Cảm giác đó đánh lừa bạn rằng không cần ôn, trong khi đường cong đang bắt đầu dốc xuống." }
+  ],
+  "use": [
+    { "t": "Tự kiểm tra thay vì đọc lại", "d": "Gập sách lại và tự hỏi “mình còn nhớ gì?”. Cố nhớ lại một điều củng cố trí nhớ mạnh hơn đọc lướt lần nữa." },
+    { "t": "Gọi tên người mới quen", "d": "Dùng tên họ vài lần trong cuộc trò chuyện, tối nhắc lại trong đầu một lần. Lần sau gặp, bạn sẽ chào đúng tên." },
+    { "t": "Nhắc lại cho người khác nhớ", "d": "Khi đào tạo nhân viên hay dạy con, chia nội dung ra nhiều buổi ngắn và nhắc lại ý cũ ở đầu mỗi buổi. Một buổi dài ba tiếng sẽ bị quên nhanh hơn." }
+  ]
+}

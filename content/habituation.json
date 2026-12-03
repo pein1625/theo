@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Mùi nhà mình",
+      "s": "Bạn đi xa một tuần, về mở cửa thì ngửi thấy rõ mùi nhà mình. Mười phút sau, mùi ấy biến mất, dù nó vẫn ở đó.",
+      "why": "Não ngừng báo về một kích thích lặp lại mà không mang thông tin gì mới. Nhờ vậy sự chú ý để dành cho thứ có thể quan trọng hơn." },
+    { "t": "Chiếc điện thoại mới",
+      "s": "Mua điện thoại mới, tuần đầu bạn cầm lên là thấy vui. Tháng sau, nó chỉ còn là một chiếc điện thoại, và bạn bắt đầu để ý mẫu sắp ra.",
+      "why": "Ta quen cả với niềm vui. Các nhà tâm lý gọi đây là thích nghi khoái lạc: mức hạnh phúc thường quay về gần chỗ cũ sau khi có được điều mình mong." },
+    { "t": "Bàn làm việc bừa bộn",
+      "s": "Đống giấy tờ trên bàn bạn chất từ từ. Mỗi ngày nhìn vào, bạn không thấy gì lạ. Đồng nghiệp mới chuyển tới thì hỏi ngay sao bàn bừa thế.",
+      "why": "Thay đổi từ từ khó bị phát hiện vì mỗi ngày chỉ khác hôm qua một chút. Người mới nhìn thấy cả quãng đường, người trong cuộc chỉ thấy từng bước nhỏ." }
+  ],
+  "concept": [
+    "Quen dần là khi phản ứng của ta với một kích thích yếu đi sau nhiều lần lặp lại, miễn là kích thích đó không kèm theo điều gì tốt hay xấu. Đây là kiểu học đơn giản nhất, có cả ở những sinh vật không có não như con sên biển. Năm 1966, Richard Thompson và William Spencer tổng kết các đặc điểm của nó, trong đó có hai điều quen thuộc: nghỉ lâu thì phản ứng hồi lại, và một kích thích lạ chen vào có thể **đánh thức** phản ứng đã ngủ.",
+    "Quen dần giúp ta khỏi kiệt sức vì phải để ý mọi thứ. Nhưng nó không chọn lọc: ta quen với tiếng tủ lạnh, cũng quen với lời nói nặng, với niềm vui có được, với rủi ro đang lớn dần. Năm 1978, Philip Brickman và cộng sự so sánh người trúng số với người không trúng, và thấy sau một thời gian, người trúng số **không hạnh phúc hơn rõ rệt** trong cuộc sống hằng ngày.",
+    "Ngược lại với quen dần là **nhạy cảm hoá**: khi kích thích mạnh hoặc gây hại, lặp lại lại khiến ta phản ứng mạnh hơn. Ai từng bị chó cắn thì nghe tiếng sủa là giật mình, càng nghe càng sợ."
+  ],
+  "people": "Richard Thompson, William Spencer, Philip Brickman",
+  "guard": [
+    { "t": "Đo thay vì cảm", "d": "Những thứ thay đổi từ từ (cân nặng, chi tiêu, giờ ngủ) khó cảm thấy. Ghi số định kỳ để thấy xu hướng mà cảm giác bỏ sót." },
+    { "t": "Đừng tin hẳn cảm giác “mua cái này sẽ vui mãi”", "d": "Niềm vui từ đồ mới thường phai nhanh hơn ta tưởng. Cân nhắc trước khi vay tiền để mua thứ chỉ vui vài tuần." },
+    { "t": "Coi chừng quen với lời nặng", "d": "Bị nói nặng nhiều thì đỡ đau, nhưng không có nghĩa nó vô hại. Hỏi một người ngoài xem họ nghe thấy thế nào." }
+  ],
+  "use": [
+    { "t": "Chia nhỏ niềm vui", "d": "Niềm vui trải ra lâu ít bị quen hơn: ăn món ngon từng chút, nghe bài hát yêu thích không quá dày, để dành phần quà cho những ngày khác nhau." },
+    { "t": "Quen dần để bớt sợ", "d": "Sợ nói trước đám đông, sợ đi xe máy: tiếp xúc từ ít tới nhiều, đều đặn, an toàn. Nỗi sợ thường giảm dần như cách tai quen tiếng ồn." },
+    { "t": "Tạo chút lạ để thấy lại cái quen", "d": "Đổi chỗ ngồi, đổi đường đi làm, sắp xếp lại phòng. Một chút mới làm ta chú ý lại những gì đã nhạt." }
+  ]
+}

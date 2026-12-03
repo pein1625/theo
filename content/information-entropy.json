@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Bản tin thời tiết Sài Gòn mùa khô",
+      "s": "Tháng Ba, bản tin nói “ngày mai nắng”. Chẳng ai để tâm. Một hôm bản tin nói “chiều nay mưa to”, cả văn phòng bàn tán và đi mua áo mưa.",
+      "why": "Nguồn tin gần như lúc nào cũng nói một điều thì mỗi bản tin mang rất ít bất ngờ. Tin mưa thì bất ngờ lớn, nhưng vì hiếm nên mức bất ngờ trung bình của cả mùa vẫn thấp. Đó là entropy thấp." },
+    { "t": "Mật khẩu 8 ký tự mà vẫn bị đoán ra",
+      "s": "Mật khẩu dài 8 ký tự, nhưng là ngày sinh 12031995 hay dãy 12345678. Kẻ gian thử vài trăm lần là trúng.",
+      "why": "Độ khó đoán không nằm ở độ dài mà ở số khả năng thật sự có thể xảy ra và chúng đều nhau đến đâu. Ngày sinh chỉ có vài chục nghìn khả năng, lại dồn vào vài năm quen thuộc, nên entropy thấp." },
+    { "t": "Hỏi mẹ sáng nay ăn gì",
+      "s": "Nhà bạn sáng nào cũng ăn phở, hỏi mẹ chỉ để cho có. Nhà đứa bạn thân thì mỗi sáng một món, câu trả lời lần nào cũng đáng nghe.",
+      "why": "Nguồn càng nhiều khả năng và các khả năng càng đều nhau thì entropy càng cao. Mỗi câu trả lời từ nguồn đó cho bạn biết nhiều hơn." }
+  ],
+  "concept": [
+    "Năm 1948, Claude Shannon đề xuất đo thông tin bằng **mức bất ngờ**. Một tin có xác suất p mang −log₂ p bit: tin chắc chắn mang 0 bit, tin một phần hai mang 1 bit, tin một phần tám mang 3 bit. **Entropy** là mức bất ngờ trung bình của cả nguồn tin, mỗi tin tính theo tần suất nó xuất hiện.",
+    "Entropy lớn nhất khi mọi khả năng đều như nhau, và bằng 0 khi chỉ có một khả năng. Đồng xu cân đối có entropy 1 bit, xúc xắc sáu mặt khoảng 2,58 bit. Đồng xu bị chỉnh để ra ngửa 90% chỉ còn khoảng 0,47 bit.",
+    "Con số này có ý nghĩa rất thực tế. Entropy là số bit trung bình ít nhất để ghi lại mỗi tin mà không mất gì, cũng gần bằng số câu hỏi có/không trung bình ít nhất để biết nguồn vừa nói gì. Và nếu bạn dự đoán bằng một tỉ lệ sai, mức bất ngờ trung bình bạn gặp **luôn cao hơn** entropy."
+  ],
+  "people": "Claude Shannon",
+  "guard": [
+    { "t": "Mật khẩu dài mà dễ đoán", "d": "Ngày sinh, số điện thoại, tên người yêu có ít khả năng thật sự. Ghép vài từ ngẫu nhiên không liên quan nhau, hoặc dùng trình quản lý mật khẩu." },
+    { "t": "Nói chắc 100%", "d": "Dự đoán chắc chắn mà sai thì cái giá rất đắt. Khi chưa rõ, chia niềm tin cho các khả năng theo đúng tần suất chúng xảy ra." },
+    { "t": "Nguồn lúc nào cũng nói một câu", "d": "Người lúc nào cũng khen, cảnh báo lúc nào cũng nhấp nháy: tin từ họ gần như không còn mang thông tin. Đừng dựa vào nguồn như vậy để ra quyết định." }
+  ],
+  "use": [
+    { "t": "Báo cáo phần bất ngờ", "d": "Khi báo cáo, bỏ phần ai cũng đoán được và nói phần lệch khỏi dự kiến. Đó mới là phần mang thông tin." },
+    { "t": "Khó đoán khi cần khó đoán", "d": "Đá phạt đền, ra giá, chọn giờ kiểm tra đột xuất: trộn các lựa chọn cho đều. Entropy càng cao, đối phương càng khó bắt bài." },
+    { "t": "Đo độ ổn định của một quy trình", "d": "Một quy trình tốt cho kết quả dễ đoán. Đơn hàng giao lúc sớm lúc muộn thất thường là entropy cao, đáng xem lại khâu nào gây biến động." }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Nhãn trên hộp sữa",
+      "s": "Hộp sữa nào cũng in bảng thành phần, hạn sử dụng, lượng đường. Không hãng nào thích khoe lượng đường cao, nhưng vẫn phải in.",
+      "why": "Hãng có tin xấu sẽ không tự khai. Luật buộc mọi hãng in theo cùng một mẫu, nên người mua so được và hãng không giấu được." },
+    { "t": "Báo cáo tài chính của công ty niêm yết",
+      "s": "Công ty có cổ phiếu trên sàn phải công bố báo cáo tài chính theo quý, có kiểm toán, cả khi quý đó lỗ nặng.",
+      "why": "Nếu chỉ công ty lãi mới công bố, nhà đầu tư nhỏ dễ bị lừa. Bắt buộc công bố, kèm kiểm toán và chế tài, làm con số đáng tin hơn lời tự nhận." },
+    { "t": "Xe máy cũ ngập nước",
+      "s": "Sau mùa mưa lũ, chợ xe cũ đầy tin “xe zin, không ngập”. Ai cũng ghi vậy, nên dòng chữ ấy chẳng còn nghĩa gì.",
+      "why": "Lời tự khai không bị phạt khi sai thì người gian cũng ghi được. Chỉ khi có mẫu bắt buộc và có kiểm tra, khai gian mới thành rủi ro." }
+  ],
+  "concept": [
+    "Công bố bắt buộc là khi luật hay quy định buộc bên biết nhiều phải nói ra những điều người kia cần biết, theo một mẫu chung. Nhãn thực phẩm, bản cáo bạch khi phát hành cổ phiếu, hợp đồng vay phải ghi lãi suất, cảnh báo trên bao thuốc lá đều là công bố bắt buộc.",
+    "Nó cần thiết khi công bố tự nguyện thất bại: người có **tin xấu** không bao giờ tự khai, lời tự nhận thì **không kiểm chứng được**, hoặc mỗi người khai một kiểu nên không so sánh được. Khi đó, như George Akerlof mô tả năm 1970 với chợ xe cũ, người mua nghi ngờ mọi thứ, trả giá thấp, và người bán hàng tốt bỏ đi. Ở Mỹ, sau khủng hoảng 1929, Luật Chứng khoán 1933 và 1934 buộc công ty phát hành cổ phiếu phải công bố thông tin, mở đầu cho hệ thống công bố bắt buộc trên thị trường chứng khoán hiện đại.",
+    "Nhưng công bố bắt buộc chỉ hiệu quả khi có ba thứ đi kèm: **chế tài đủ nặng** để khai gian không đáng, **kiểm tra** để chế tài có thật, và **ngắn gọn** để người ta đọc được. Omri Ben-Shahar và Carl Schneider, trong cuốn sách năm 2014 “More Than You Wanted to Know”, chỉ ra rằng nhiều bản công bố bắt buộc dài tới mức không ai đọc, nên tốn chi phí mà không bảo vệ được ai."
+  ],
+  "people": "George Akerlof, Omri Ben-Shahar, Carl Schneider",
+  "guard": [
+    { "t": "Đọc đúng mục quan trọng", "d": "Bản công bố bắt buộc thường dài. Biết trước mình cần tìm gì: lãi suất năm, phí phạt trả trước, điều khoản loại trừ bảo hiểm. Tìm thẳng mục đó." },
+    { "t": "Có công bố chưa chắc đã đúng", "d": "Luật bắt khai không có nghĩa ai cũng khai thật. Nơi kiểm tra lỏng và phạt nhẹ, khai gian vẫn có lãi. Giữ lại giấy tờ đã ký để có bằng chứng khi cần." },
+    { "t": "Coi chừng bản công bố bị pha loãng", "d": "Khi một điều bất lợi bị chôn giữa hàng chục mục vô hại, nó vẫn “đã được công bố” mà gần như vô hình. Phiếu càng dài càng cần đọc kỹ." }
+  ],
+  "use": [
+    { "t": "Đòi đúng thứ luật buộc họ đưa", "d": "Mua nhà, vay tiền, mua bảo hiểm, bạn có quyền yêu cầu bản công bố đầy đủ theo luật. Người bán ngập ngừng khi đưa là một tín hiệu." },
+    { "t": "Thiết kế quy định ngắn và có răng", "d": "Nếu bạn đặt quy tắc cho một nhóm hay một nền tảng, chọn ít mục nhưng quan trọng, kèm kiểm tra ngẫu nhiên và mức phạt rõ. Thêm mục chỉ làm người đọc lướt qua." },
+    { "t": "Dùng mẫu chung để so sánh", "d": "Lợi lớn nhất của công bố bắt buộc là mọi bên khai cùng một mẫu. Đặt các bản công bố cạnh nhau, đối chiếu từng dòng, sẽ thấy ngay bên nào đắt hơn hay rủi ro hơn." }
+  ]
+}

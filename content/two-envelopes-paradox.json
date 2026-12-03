@@ -1,0 +1,31 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Hai phong bì lì xì",
+      "s": "Bà đưa hai phong bì, một cái gấp đôi cái kia, cho bạn chọn một. Mở ra thấy 200 nghìn. Bạn nghĩ: cái kia hoặc 100 hoặc 400, đổi thì lời nhiều hơn lỗ. Nhưng chưa mở ra thì bạn cũng sẽ nghĩ y như thế.",
+      "why": "Nếu cùng một lập luận khiến bạn muốn đổi bất kể cầm phong bì nào, thì lập luận đó có vấn đề. Đây chính là nghịch lý hai phong bì." },
+    { "t": "Lời mời nhảy việc",
+      "s": "Bạn được mời sang công ty khác. Bạn nghĩ: lương bên kia có thể bằng nửa hoặc gấp đôi, đổi thì “kỳ vọng” cao hơn. Người ở công ty kia cũng nghĩ y như vậy về chỗ bạn.",
+      "why": "Khi hai người cùng tin đổi chỗ cho nhau là có lợi, ít nhất một người đang tính sai. Thường là vì không ai thật sự có cơ sở để cho rằng hai khả năng ngang nhau." },
+    { "t": "Đổi quà tất niên",
+      "s": "Trò đổi quà ở công ty: ai cũng thấy hộp quà của người bên cạnh hấp dẫn hơn và muốn đổi, dù không ai biết bên trong có gì.",
+      "why": "Không có thông tin mới mà vẫn thấy đổi là lợi thì cảm giác ấy không đến từ phép tính. Nghịch lý hai phong bì cho thấy ngay cả một “phép tính” cũng có thể sai theo cách đó." }
+  ],
+  "concept": [
+    "Có hai phong bì, một cái chứa số tiền gấp đôi cái kia. Bạn chọn một, gọi số tiền trong đó là X. Lập luận: phong bì kia có 1/2 khả năng là 2X, 1/2 khả năng là X/2, nên kỳ vọng là **1,25X, lớn hơn X**, vậy nên đổi. Nhưng lập luận này đúng cho bất kỳ phong bì nào, nên đổi rồi lại muốn đổi tiếp, mãi mãi. Rõ ràng có chỗ sai, vì hai phong bì hoàn toàn đối xứng.",
+    "Chỗ sai chính: chữ X được dùng cho hai thứ khác nhau. Trong trường hợp “kia gấp đôi”, X là số nhỏ; trong trường hợp “kia một nửa”, X là số lớn. Gọi đúng tên thì hai phong bì chứa A và 2A. Đổi thì hoặc được thêm A, hoặc mất A, với khả năng ngang nhau, nên **kỳ vọng bằng không**. Không có lợi gì khi đổi.",
+    "Khi đã mở phong bì và thấy một số cụ thể, chuyện tinh tế hơn. Giả định “1/2 lớn hơn, 1/2 nhỏ hơn” với **mọi** số tiền là không thể, vì không có cách nào chia đều xác suất cho vô số mức tiền. Muốn tính đúng phải có một niềm tin ban đầu về khoảng tiền có thể có, và khi đó con số bạn thấy mới cho biết nên đổi hay không: thấy nhiều thì nhiều khả năng bạn đang cầm phong bì lớn. Các nhà toán học vẫn còn bàn về những biến thể khó của bài này."
+  ],
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Coi “50/50” là mặc định", "d": "Không biết gì thì chưa chắc đã là 50/50. Nhiều phép tính sai bắt đầu từ việc gán xác suất ngang nhau cho những khả năng ta chưa hiểu." },
+    { "t": "Một chữ, hai nghĩa", "d": "Lỗi của nghịch lý là dùng một ký hiệu cho hai đại lượng khác nhau. Trong tranh luận đời thường, một từ như “chi phí” hay “thành công” cũng hay bị trượt nghĩa kiểu này." },
+    { "t": "Lập luận chứng minh quá nhiều", "d": "Nếu lý lẽ của bạn đúng cho cả hai phía đối xứng thì nó không giúp chọn phía nào. Dấu hiệu này đáng để dừng lại và soát lại." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Hỏi “nếu ở phía bên kia thì sao”", "d": "Đặt mình vào vị trí đối xứng và chạy lại lập luận. Nếu kết luận vẫn y nguyên, lập luận chưa dùng tới thông tin thật nào." },
+    { "t": "Dùng điều mình biết về bối cảnh", "d": "Bà thường lì xì bao nhiêu? Mức lương ngành đó thường thế nào? Thông tin nền như vậy mới là thứ giúp quyết định đổi hay giữ." },
+    { "t": "Bớt ảo tưởng cỏ nhà bên", "d": "Khi thấy thứ của người khác hấp dẫn hơn mà không có lý do cụ thể, nhớ rằng họ có thể đang nghĩ y hệt về thứ của bạn." }
+  ]
+}

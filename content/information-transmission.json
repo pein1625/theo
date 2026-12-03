@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Gọi điện khi sóng chập chờn",
+      "s": "Bạn nói “Ba giờ chiều mình tới”, đầu dây bên kia chỉ nghe được “… giờ chiều … tới”. Bạn nhắc lại, rồi nói thêm “ba giờ, tức là sau giờ nghỉ trưa”.",
+      "why": "Nhắc lại và nói thêm là thêm phần dư. Kênh càng nhiễu càng cần nhiều phần dư để tin đến nơi nguyên vẹn." },
+    { "t": "Chuyển khoản theo số đọc qua điện thoại",
+      "s": "Người ta đọc số tài khoản theo từng cụm rồi bảo người nghe đọc lại. Khi nhập xong, ứng dụng ngân hàng còn hiện tên chủ tài khoản để bạn đối chiếu.",
+      "why": "Đọc lại và hiện tên là cách kiểm tra lỗi. Tên người nhận là phần dư giúp phát hiện ngay khi có một chữ số bị nghe nhầm." },
+    { "t": "Mã QR bị rách góc",
+      "s": "Mã QR dán trên xe bán hàng bị trầy mất một góc, điện thoại vẫn quét ra đúng số tài khoản.",
+      "why": "Mã QR chứa sẵn phần dư được tính toán kỹ, đủ để dựng lại phần bị hỏng. Đó là mã sửa lỗi: cùng ý với việc nhắc lại, nhưng tốn ít chỗ hơn nhiều." }
+  ],
+  "concept": [
+    "Kênh truyền nào cũng có nhiễu: sóng điện thoại, đường cáp, tiếng nói trong quán ồn. Cách chống nhiễu là thêm **phần dư có tính toán** để bên nhận phát hiện và sửa lỗi. Cách đơn giản nhất là gửi mỗi bit ba lần rồi lấy theo số đông, nhưng như vậy tốn gấp ba thời gian.",
+    "Năm 1948, Claude Shannon chứng minh một điều bất ngờ: mỗi kênh có một **dung lượng**. Gửi chậm hơn dung lượng thì luôn có cách mã hoá để lỗi nhỏ tuỳ ý, không cần lặp lại mãi. Gửi nhanh hơn dung lượng thì không cách nào tránh hết lỗi. Kênh càng nhiễu, dung lượng càng thấp.",
+    "Năm 1950, Richard Hamming công bố mã sửa lỗi mang tên ông: cứ 4 bit dữ liệu thêm 3 bit kiểm tra, đủ để tìm và sửa một bit sai bất kỳ trong khối 7 bit. Mã QR, đĩa CD, ổ cứng, sóng điện thoại ngày nay dùng những mã sửa lỗi tinh vi hơn, nhưng cùng một ý. Trong kinh tế học, Christopher Sims mượn ý dung lượng kênh để mô tả **sự chú ý có hạn** của con người: không ai tiếp nhận được mọi tin, nên phải chọn nghe cái gì."
+  ],
+  "people": "Claude Shannon, Richard Hamming",
+  "guard": [
+    { "t": "Đọc số qua kênh ồn mà không đọc lại", "d": "Số tài khoản, mã đơn hàng, địa chỉ giao hàng đọc qua điện thoại ồn mà không đọc lại là cách nhanh nhất để chuyển nhầm tiền, giao nhầm nhà." },
+    { "t": "Thêm phần dư sai chỗ", "d": "Nhắc đi nhắc lại cả bài làm người nghe mệt mà chỗ quan trọng vẫn có thể lọt. Lặp lại đúng phần dễ sai: con số, tên riêng, giờ hẹn." },
+    { "t": "Vượt dung lượng của người nghe", "d": "Nhồi quá nhiều ý vào một cuộc họp hay một tin nhắn, người nhận sẽ bỏ sót dù bạn nói rõ đến đâu. Chia nhỏ hoặc gửi kèm văn bản." }
+  ],
+  "use": [
+    { "t": "Ghi kèm tổng kiểm tra", "d": "Gửi danh sách số tiền, ghi thêm dòng tổng cộng. Bên nhận cộng lại, lệch là biết có số bị chép sai." },
+    { "t": "Đọc theo cụm và bảo đọc lại", "d": "Đọc số điện thoại hay mã đơn theo từng cụm ba bốn chữ số và yêu cầu người nghe nhắc lại. Lỗi bị bắt ngay ở cụm sai." },
+    { "t": "Đánh vần bằng từ khó nhầm", "d": "Đánh vần qua điện thoại, nói “bê bò, đê đỏ” thay vì chỉ “bê, đê”. Mỗi chữ cái có thêm phần dư nên khó nghe nhầm hơn." }
+  ]
+}

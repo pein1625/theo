@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Gói cước mười năm",
+      "s": "Bạn dùng cùng một gói cước điện thoại từ thời sinh viên. Biết có gói rẻ hơn mà nhiều dữ liệu hơn, nhưng mãi chưa đổi.",
+      "why": "Giữ nguyên không cần làm gì, còn đổi thì phải so sánh, ra cửa hàng, lo đổi rồi hối hận. Chừng ấy đủ để ta ở lại với cái cũ." },
+    { "t": "Gọi món quen",
+      "s": "Đến quán phở quen, bạn gọi đúng tô tái nạm như mọi lần, dù thực đơn có món mới bạn tò mò từ lâu.",
+      "why": "Cái quen thuộc là lựa chọn an toàn: biết chắc ngon. Món mới có thể ngon hơn, nhưng cũng có thể dở, và ta sợ cái dở hơn là thích cái ngon." },
+    { "t": "Mặc định khi đăng ký",
+      "s": "Ứng dụng tự đánh dấu sẵn ô “nhận email khuyến mãi”. Phần lớn người dùng để nguyên, rồi than hộp thư đầy quảng cáo.",
+      "why": "Lựa chọn mặc định là hiện trạng có sẵn. Người thiết kế biết rõ ta lười bỏ dấu, nên họ đặt sẵn cái họ muốn." }
+  ],
+  "concept": [
+    "Thiên kiến hiện trạng là xu hướng **thích để mọi thứ như cũ**, kể cả khi thay đổi có lợi hơn. Tên gọi đến từ nghiên cứu năm 1988 của William Samuelson và Richard Zeckhauser: khi một phương án được giới thiệu là “đang dùng”, người ta chọn nó nhiều hơn hẳn so với khi cùng phương án đó được đưa ra như một lựa chọn mới.",
+    "Nhiều lực cùng đẩy ta về phía cũ. **Ác cảm mất mát**: cái có thể mất khi thay đổi nặng ký hơn cái có thể được. **Chi phí chuyển đổi**: phải tìm hiểu, làm thủ tục, học lại. **Sợ hối hận**: nếu đổi rồi tệ đi, ta trách mình nhiều hơn là nếu cứ giữ nguyên rồi tệ đi.",
+    "Sức mạnh của mặc định thể hiện rõ nhất ở hiến tạng. Eric Johnson và Daniel Goldstein (2003) so sánh các nước châu Âu và thấy tỷ lệ đồng ý hiến tạng **cao vượt trội ở nước mặc định là đồng ý** (ai không muốn thì phải đăng ký từ chối) so với nước mặc định là không. Người dân không khác nhau nhiều về quan điểm, chỉ khác nhau ở ô đã được đánh dấu sẵn."
+  ],
+  "people": "William Samuelson, Richard Zeckhauser, Daniel Kahneman, Richard Thaler",
+  "guard": [
+    { "t": "Hỏi “nếu bắt đầu từ đầu, mình có chọn cái này không?”", "d": "Câu hỏi này gỡ bỏ ưu thế của cái đang có và đặt mọi phương án ngang nhau." },
+    { "t": "Lên lịch rà soát định kỳ", "d": "Mỗi năm một lần xem lại bảo hiểm, ngân hàng, gói cước, các gói đăng ký. Không rà thì hiện trạng sẽ quyết thay bạn." },
+    { "t": "Coi “không làm gì” cũng là một lựa chọn", "d": "Giữ nguyên không phải là trung lập. Nó cũng có rủi ro và chi phí, chỉ là ít khi được tính." }
+  ],
+  "use": [
+    { "t": "Đặt mặc định có lợi cho mình", "d": "Cài chuyển khoản tiết kiệm tự động ngày nhận lương. Từ đó, giữ nguyên hiện trạng là tiết kiệm." },
+    { "t": "Khi muốn người khác đổi, làm cho việc đổi thật dễ", "d": "Bớt bước, điền sẵn thông tin, cho thử miễn phí. Giảm chi phí chuyển đổi hiệu quả hơn thuyết phục." },
+    { "t": "Đổi từng chút", "d": "Thay vì đổi hết một lần, thử món mới một bữa, thử gói mới một tháng. Thay đổi nhỏ ít kích hoạt sự phòng thủ." }
+  ]
+}

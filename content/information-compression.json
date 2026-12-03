@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Tin nhắn viết tắt",
+      "s": "“ko”, “dc”, “nc sau nhé”. Người Việt nhắn tin tự viết tắt những chữ hay gặp, vậy mà người đọc vẫn hiểu ngay.",
+      "why": "Chữ càng hay gặp càng đáng được viết ngắn. Người đọc đoán lại được phần bị bỏ vì câu chữ có nhiều phần lặp lại, dễ đoán." },
+    { "t": "File nén lúc nhỏ lúc không",
+      "s": "Nén một file Word toàn chữ thì nhỏ đi rất nhiều. Nén một thư mục ảnh JPG hay video thì gần như không nhỏ đi chút nào.",
+      "why": "Văn bản còn nhiều phần lặp để bỏ đi. Ảnh JPG và video đã được nén sẵn, phần còn lại gần như không đoán được, nên không còn gì để bớt." },
+    { "t": "Mã Morse",
+      "s": "Trong mã Morse, chữ E chỉ là một dấu chấm, còn chữ Q là bốn ký hiệu dài ngắn.",
+      "why": "E là chữ gặp nhiều nhất trong tiếng Anh nên được mã ngắn nhất, chữ hiếm thì mã dài. Mã ngắn cho thứ hay gặp là ý tưởng cốt lõi của nén." }
+  ],
+  "concept": [
+    "Nén là nói cùng một điều bằng ít ký hiệu hơn, dựa vào **phần lặp lại và phần dễ đoán** trong tin. Có hai cách chính: thay một chuỗi đã gặp bằng một tham chiếu ngắn, kiểu “như trên”, và cho ký hiệu hay gặp mã ngắn, ký hiệu hiếm mã dài.",
+    "Năm 1948, Claude Shannon chứng minh giới hạn của nén không mất dữ liệu: tính trung bình, không thể dùng ít bit hơn **entropy** của nguồn. Năm 1952, David Huffman tìm ra cách dựng bộ mã ngắn nhất cho từng ký hiệu: ghép hai ký hiệu hiếm nhất thành một nhóm, lặp lại tới khi chỉ còn một. Cuối thập niên 1970, Abraham Lempel và Jacob Ziv đưa ra cách nén bằng tham chiếu tới chuỗi đã gặp. ZIP và PNG dùng kết hợp cả hai ý tưởng.",
+    "Mã Huffman có một tính chất quan trọng: **không mã nào là phần đầu của mã khác**, nên chuỗi bit dính liền vẫn chỉ đọc ra được một cách. Còn nén mất dữ liệu như JPG, MP3 đi xa hơn: bỏ luôn những chi tiết mắt và tai khó nhận ra, và phần đã bỏ thì không lấy lại được."
+  ],
+  "people": "Claude Shannon, David Huffman, Abraham Lempel, Jacob Ziv",
+  "guard": [
+    { "t": "Viết tắt khi người nhận không có bảng mã", "d": "Nén chỉ an toàn khi hai bên cùng hiểu cách viết tắt. Gửi kiểu viết tắt riêng cho người lớn tuổi hay đối tác mới rất dễ thành hiểu sai." },
+    { "t": "Nén thứ đã được nén", "d": "ZIP một thư mục ảnh JPG hay video chỉ tốn thời gian mà gần như không bớt dung lượng. Muốn nhẹ hơn thì phải giảm chất lượng, tức là chấp nhận mất." },
+    { "t": "Nén mất dữ liệu nhiều lần", "d": "Mỗi lần ảnh bị nén lại khi gửi qua ứng dụng nhắn tin hay mạng xã hội là mất thêm chi tiết. Giữ bản gốc cho ảnh quan trọng." }
+  ],
+  "use": [
+    { "t": "Tên ngắn cho việc lặp lại", "d": "Trong nhóm làm việc, đặt tên ngắn cho những việc làm hằng ngày. Việc ít gặp thì viết đầy đủ để khỏi nhầm." },
+    { "t": "Bỏ phần người đọc tự đoán được", "d": "Viết báo cáo, bỏ những gì người đọc đã biết hoặc tự suy ra được, giữ phần mới. Chữ ít đi mà ý không mất." },
+    { "t": "Chọn đúng kiểu nén", "d": "Ảnh chụp màn hình có chữ thì lưu PNG cho nét, ảnh phong cảnh thì JPG cho nhẹ. Mỗi kiểu nén hợp với một kiểu dữ liệu." }
+  ]
+}

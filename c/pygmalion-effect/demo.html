@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiệu ứng Pygmalion · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root { --gold: #ffcf8a; --leaf: #8fc46a; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #0b0a09; }
+  .hero-copy { position: absolute; z-index: 2; left: 7vw; top: 24vh; max-width: min(640px, 86vw); pointer-events: none;
+    text-shadow: 0 2px 24px #0b0a09, 0 0 40px #0b0a09; }
+  .hero .st-title { margin-bottom: 4px; }
+  .en { font-family: var(--serif); font-style: italic; color: #e9c9a2; font-size: clamp(18px, 2vw, 24px); margin-bottom: 26px; }
+  .hook { font-family: var(--serif); font-size: clamp(20px, 2.3vw, 28px); line-height: 1.4; color: #f3e6da; max-width: 520px; margin: 0; text-wrap: pretty; }
+  .hero .st-sub { margin-top: 22px; }
+  .scroll-hint { position: absolute; z-index: 2; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px; white-space: nowrap;
+    letter-spacing: .22em; text-transform: uppercase; color: var(--muted); animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+  .garden { position: relative; height: 100vh; min-height: 620px; overflow: hidden; touch-action: pan-y; background: #0a0908; }
+  .brief { position: absolute; z-index: 2; left: 50%; top: 64px; transform: translateX(-50%); width: min(680px, 88vw); text-align: center;
+    pointer-events: none; transition: opacity .6s, transform .6s; }
+  .brief p { font-family: var(--serif); font-size: clamp(18px, 2vw, 24px); line-height: 1.45; margin: 8px 0 10px; color: #f0e4d4; text-wrap: balance; }
+  .brief b { color: var(--gold); font-weight: 500; }
+  .brief.off { opacity: 0; transform: translate(-50%, -12px); }
+  .reveal { position: absolute; z-index: 3; left: 50%; top: 56px; transform: translate(-50%, 12px); width: min(720px, 90vw); text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.on { opacity: 1; transform: translateX(-50%); pointer-events: auto; }
+  .reveal h3 { font: 500 clamp(26px, 3.4vw, 42px)/1.15 var(--serif); margin: 8px 0 10px; color: #fff; text-wrap: balance; }
+  .reveal p { margin: 0 auto; max-width: 560px; color: #dccfbd; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+  .reveal button { margin-top: 14px; border: 1px solid rgba(255,207,138,.6); background: rgba(20,16,12,.6); color: var(--gold);
+    font: 14px var(--sans); padding: 9px 16px; border-radius: 99px; cursor: pointer; }
+  .reveal button:hover { background: rgba(255,207,138,.12); }
+
+  .explain { max-width: 1080px; margin: 0 auto; padding: 16vh 7vw 8vh; display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; }
+  .explain h2, .life h2 { font: 500 clamp(30px, 3.6vw, 46px)/1.1 var(--serif); margin: 10px 0 0; }
+  .explain p { font-size: 17px; line-height: 1.7; color: #d9cebf; margin: 0 0 18px; }
+  .explain em { font-style: normal; color: var(--accent); }
+  .note { border-left: 2px solid var(--gold); padding: 4px 0 4px 18px; }
+  .note p { margin: 0; color: #e6d6bf; }
+  .myth { margin-top: 26px; font-family: var(--serif); font-style: italic; color: #bfae96; font-size: 17px; line-height: 1.6; }
+  .life { max-width: 1080px; margin: 0 auto; padding: 6vh 7vw 10vh; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .cards div { padding: 24px 22px; border-radius: 16px; background: #15110f; border: 1px solid #241d19; }
+  .cards b { display: block; font: 500 21px/1.25 var(--serif); margin-bottom: 8px; color: #f3e8da; }
+  .cards p { margin: 0; color: #b8ab9b; font-size: 15px; line-height: 1.6; }
+  .outro { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 10vh 24px 16vh; }
+  .outro p { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 44px); max-width: 820px; line-height: 1.3; margin: 0 auto 22px; }
+  .tip { display: inline-block; max-width: 640px; font-size: 16px; line-height: 1.6; color: #d9cebf; padding: 16px 22px;
+    border-radius: 14px; background: #15110f; border: 1px solid #2a221d; }
+  .tip b { color: var(--accent); font-weight: 600; }
+
+  @media (max-width: 860px) {
+    .hero-copy { left: 24px; right: 24px; top: 16vh; }
+    .brief { top: 52px; }
+    .brief p { font-size: 17px; }
+    .reveal { top: 50px; }
+    .reveal p { font-size: 14.5px; }
+    .explain { grid-template-columns: 1fr; gap: 10px; padding-top: 12vh; }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <canvas id="heroCv"></canvas>
+  <div class="hero-copy">
+    <div class="st-field">Tâm lý</div>
+    <h1 class="st-title" data-split>Hiệu ứng Pygmalion</h1>
+    <div class="en">Pygmalion Effect</div>
+    <p class="hook" data-split>Người khác tin ta sẽ thành người thế nào, ta dễ lớn lên thành đúng như thế.</p>
+    <div class="st-sub">Rọi ánh nhìn vào cái cây. Nó sẽ vươn về phía bạn.</div>
+  </div>
+  <div class="scroll-hint">Cuộn xuống ↓</div>
+</section>
+
+<section class="garden" id="garden">
+  <canvas id="cv"></canvas>
+  <div class="brief" id="brief">
+    <div class="st-field">Thử làm thầy giáo</div>
+    <p id="briefText"></p>
+    <div class="st-sub" id="briefHint">Di chuột hoặc chạm vào một em để rọi ánh nhìn của bạn</div>
+  </div>
+  <div class="reveal" id="reveal" aria-live="polite">
+    <div class="st-field" id="revK">Lật hồ sơ</div>
+    <h3 id="revH"></h3>
+    <p id="revP"></p>
+    <button type="button" id="revB">Giờ hãy nhìn sang em còn lại</button>
+  </div>
+</section>
+
+<section class="explain">
+  <div>
+    <div class="st-field">Vì sao</div>
+    <h2 data-split>Kỳ vọng biến thành cách đối xử.</h2>
+  </div>
+  <div data-reveal>
+    <p>Ta không chỉ nghĩ khác về người mình kỳ vọng. Ta đối xử khác mà không nhận ra: ấm áp hơn, chờ họ trả lời lâu hơn, giao việc khó hơn, góp ý kỹ hơn. Họ nhận được nhiều hơn, nên tiến bộ hơn. Lời tiên đoán tự biến thành sự thật.</p>
+    <p>Năm 1968, <em>Rosenthal và Jacobson</em> báo với giáo viên một trường tiểu học rằng bài kiểm tra cho thấy vài em sắp "nở muộn" về trí tuệ. Thật ra tên các em được chọn ngẫu nhiên. Tám tháng sau, nhóm này tăng điểm IQ nhiều hơn các bạn, rõ nhất ở lớp một và lớp hai.</p>
+    <div class="note"><p>Nói cho công bằng: kết quả này bị tranh luận nhiều năm. Các nghiên cứu sau cho thấy hiệu ứng có thật, nhưng thường nhỏ hơn con số ban đầu.</p></div>
+    <p class="myth">Tên gọi lấy từ thần thoại Hy Lạp: nhà điêu khắc Pygmalion đem lòng yêu bức tượng Galatea do chính tay mình tạc, và nữ thần Aphrodite cho bức tượng sống dậy.</p>
+  </div>
+</section>
+
+<section class="life">
+  <div class="st-field">Trong đời sống</div>
+  <h2 data-split>Ai cũng đang được ai đó rọi đèn, hoặc bỏ quên.</h2>
+  <div class="cards" data-reveal>
+    <div><b>Cái mác từ lớp một</b><p>Một em bị gọi là "đứa chậm" từ nhỏ, ít được hỏi bài, ít được khen. Vài năm sau, em chậm thật.</p></div>
+    <div><b>Người được sếp tin</b><p>Ai được giao dự án khó thì học nhanh, lên tay nhanh. Người chỉ nhận việc vặt thì cứ dậm chân tại chỗ.</p></div>
+    <div><b>"Con làm được mà"</b><p>Bố mẹ tin thật lòng trước kỳ thi, con bớt run và dám làm câu khó. Câu nói ấy không phép màu, nhưng nó đổi cách con ngồi vào bàn.</p></div>
+  </div>
+</section>
+
+<section class="outro">
+  <div>
+    <p data-split>Niềm tin của bạn về một người là thứ ánh sáng họ lớn lên trong đó.</p>
+    <div class="tip" data-reveal><b>Mẹo:</b> muốn ai đó tiến bộ, đừng chỉ nói "tôi tin bạn". Hãy cho thấy bằng việc làm: giao việc khó hơn, chờ họ trả lời lâu hơn, nhận xét cụ thể hơn.</div>
+  </div>
+</section>
+
+<script type="module">
+import { setupCanvas, local, mouse, clamp, lerp, loopWhileVisible, reducedMotion } from '../../assets/base.js';
+
+/* ---------- Procedural growing tree ---------- */
+function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function genTree(seed, maxDepth = 7) {
+  const R = rng(seed), nodes = [];
+  const grow = (parent, depth, ang, len, start) => {
+    const n = { parent, depth, ang, len, start, leaf: depth >= 2 && R() < .85, leaf2: depth >= 3 && R() < .5,
+      la: .5 + R() * .7, side: R() < .5 ? -1 : 1, tip: depth === maxDepth, ph: R() * 6.28, hue: R() };
+    nodes.push(n);
+    if (depth < maxDepth) {
+      const k = depth === 0 ? 1 : depth === 1 ? 2 : (R() < .3 ? 3 : 2);
+      for (let i = 0; i < k; i++) {
+        const spread = .32 + R() * .3;
+        const a = k === 1 ? (R() - .5) * .25 : (i / (k - 1) - .5) * 2 * spread + (R() - .5) * .3;
+        grow(n, depth + 1, a, len * (depth === 0 ? .82 : .72 + R() * .12), start + .075 + R() * .035);
+      }
+    }
+    return n;
+  };
+  grow(null, 0, 0, 1, 0);
+  return nodes;
+}
+// E: energy 0..1, wilt: wilting 0..1. Compute the coordinates, then draw.
+function layoutTree(nodes, x, y, scale, E, wilt, t, lean) {
+  for (const n of nodes) {
+    n.f = clamp((E - n.start) / .16, 0, 1);
+    const p = n.parent;
+    const base = p ? p.A : lean * .5;
+    const sway = reducedMotion ? 0 : Math.sin(t * 1.1 + n.ph) * .025 * n.depth * (1 + wilt);
+    const droop = p ? Math.sign(base + n.ang || 1) * wilt * .1 * n.depth : 0;
+    n.A = (base + n.ang * (1 - wilt * .25)) * (1 - .07 * n.depth * (1 - wilt)) + sway + droop + (p ? lean * .06 : 0);
+    n.x0 = p ? p.x1 : x; n.y0 = p ? p.y1 : y;
+    const L = n.len * scale * n.f * (1 - wilt * .12);
+    n.x1 = n.x0 + Math.sin(n.A) * L; n.y1 = n.y0 - Math.cos(n.A) * L;
+  }
+}
+function drawTree(c, nodes, scale, E, wilt, glow, style) {
+  const maxD = 7;
+  c.lineCap = 'round';
+  for (let d = 0; d <= maxD; d++) {
+    c.beginPath(); let any = false;
+    for (const n of nodes) if (n.depth === d && n.f > 0) {
+      any = true; c.moveTo(n.x0, n.y0);
+      const mx = (n.x0 + n.x1) / 2 + Math.cos(n.A) * n.len * scale * .06, my = (n.y0 + n.y1) / 2 + Math.sin(n.A) * n.len * scale * .06;
+      c.quadraticCurveTo(mx, my, n.x1, n.y1);
+    }
+    if (!any) continue;
+    const k = d / maxD;
+    c.lineWidth = Math.max(.7, scale * (style === 'gold' ? .035 : .075) * Math.pow(.68, d));
+    c.strokeStyle = style === 'gold' ? `rgba(255,${200 + 30 * k | 0},${140 + 60 * k | 0},${.55 + .3 * (1 - k)})`
+      : `rgb(${lerp(92, lerp(120, 140, wilt), k) | 0},${lerp(64, lerp(150, 120, wilt), k) | 0},${lerp(44, lerp(80, 70, wilt), k) | 0})`;
+    c.stroke();
+  }
+  // leaves
+  const lw = scale * .2;
+  for (const n of nodes) {
+    if (!n.leaf || n.f < .4) continue;
+    const g = clamp((E - n.start - .06) / .2, 0, 1) * (1 - wilt * .35);
+    if (g <= 0) continue;
+    for (let j = 0; j < (n.leaf2 ? 2 : 1); j++) {
+      const side = j ? -n.side : n.side, at = j ? .45 : .8;
+      const px = lerp(n.x0, n.x1, at), py = lerp(n.y0, n.y1, at);
+      const a = n.A + side * (n.la + wilt * .9);
+      const L = lw * g * (.75 + n.hue * .5);
+      c.save(); c.translate(px, py); c.rotate(a);
+      c.beginPath(); c.moveTo(0, 0);
+      c.quadraticCurveTo(L * .45, -L * .5, 0, -L); c.quadraticCurveTo(-L * .45, -L * .5, 0, 0);
+      if (style === 'gold') { c.strokeStyle = 'rgba(255,214,150,.55)'; c.lineWidth = .8; c.stroke(); }
+      else {
+        const h = lerp(88 + n.hue * 34, 40, wilt), s = lerp(36, 26, wilt), l = lerp(30 + n.hue * 12, 27, wilt) + glow * 8;
+        c.fillStyle = `hsl(${h},${s}%,${l}%)`; c.fill();
+      }
+      c.restore();
+    }
+  }
+  // hoa
+  const bloom = clamp((E - .8) / .2, 0, 1);
+  if (bloom > 0) for (const n of nodes) {
+    if (!n.tip || n.f < 1) continue;
+    const r = scale * .085 * bloom * (.7 + n.hue * .6);
+    c.save(); c.translate(n.x1, n.y1); c.rotate(n.ph);
+    if (style === 'gold') {
+      c.beginPath(); c.arc(0, 0, r * .9, 0, 7); c.strokeStyle = 'rgba(255,220,160,.7)'; c.lineWidth = .8; c.stroke();
+    } else {
+      c.fillStyle = `hsl(${345 + n.hue * 25},${70}%,${80 - n.hue * 8}%)`;
+      for (let i = 0; i < 5; i++) { c.rotate(Math.PI * 2 / 5); c.beginPath(); c.ellipse(0, -r * .55, r * .38, r * .58, 0, 0, 7); c.fill(); }
+      c.beginPath(); c.arc(0, 0, r * .26, 0, 7); c.fillStyle = '#ffd27a'; c.fill();
+    }
+    c.restore();
+  }
+}
+function ghostTree(c, nodes, scale, alpha) {
+  c.save(); c.setLineDash([3, 5]); c.lineCap = 'round';
+  c.strokeStyle = `rgba(255,214,150,${alpha})`;
+  c.beginPath();
+  for (const n of nodes) { c.moveTo(n.x0, n.y0); c.lineTo(n.x1, n.y1); }
+  c.lineWidth = 1; c.stroke();
+  c.setLineDash([]);
+  c.fillStyle = `rgba(255,214,150,${alpha * .8})`;
+  c.beginPath();
+  for (const n of nodes) if (n.tip) { c.moveTo(n.x1 + scale * .04, n.y1); c.arc(n.x1, n.y1, scale * .04, 0, 7); }
+  c.fill();
+  c.restore();
+}
+function lightPool(c, x, y, r, a) {
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(255,214,150,${.28 * a})`); g.addColorStop(.4, `rgba(255,170,90,${.1 * a})`); g.addColorStop(1, 'rgba(255,150,80,0)');
+  c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function beam(c, x, y, w, h, a) {
+  const sx = lerp(w * .5, x, .35), top = -20, spread = Math.min(w, h) * .16;
+  const g = c.createLinearGradient(sx, top, x, y);
+  g.addColorStop(0, 'rgba(255,210,150,0)'); g.addColorStop(1, `rgba(255,200,130,${.017 * a})`);
+  c.fillStyle = g;
+  for (const k of [1.3, 1.15, 1, .86, .72, .58, .45, .32]) {
+    c.beginPath(); c.moveTo(sx - 10 * k, top); c.lineTo(sx + 10 * k, top);
+    c.arc(x, y, spread * k, 0, Math.PI); c.closePath(); c.fill();
+  }
+}
+
+/* ---------- Intro ---------- */
+const hero = document.getElementById('hero');
+const H = setupCanvas(document.getElementById('heroCv'));
+const heroTree = genTree(20260512, 8);
+let heroE = .42, hl = { x: innerWidth * .7, y: innerHeight * .4 };
+const motes = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), v: .2 + Math.random() * .8, p: Math.random() * 6 }));
+loopWhileVisible(hero, (dt, t) => {
+  const c = H.ctx, w = H.w, h = H.h, m = local(H);
+  const inside = mouse.moved && m.y > 0 && m.y < h;
+  hl.x += ((inside ? m.x : w * .72 + Math.cos(t * .3) * w * .1) - hl.x) * .05;
+  hl.y += ((inside ? m.y : h * .38 + Math.sin(t * .4) * h * .1) - hl.y) * .05;
+  const narrow = w < 700, bx = narrow ? w * .6 : w * .7, by = h * 1.01, sc = Math.min(h * .17, w * (narrow ? .2 : .11));
+  const d = Math.hypot(hl.x - bx, hl.y - (by - sc * 2.4));
+  const L = Math.exp(-Math.pow(d / (sc * 2.6), 2));
+  heroE = Math.min(1, heroE + dt * (.006 + .07 * L));
+  c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
+  beam(c, hl.x, hl.y, w, h, 1);
+  lightPool(c, hl.x, hl.y, Math.min(w, h) * .42, 1);
+  layoutTree(heroTree, bx, by, sc, heroE, 0, t, (hl.x - bx) / w * .5 * L);
+  c.save(); c.globalAlpha = narrow ? .45 : .95;
+  drawTree(c, heroTree, sc, heroE, 0, L, 'gold');
+  c.restore();
+  c.globalCompositeOperation = 'lighter';
+  c.fillStyle = 'rgba(255,214,150,.5)';
+  for (const p of motes) {
+    p.y -= dt * .012 * p.v; if (p.y < 0) p.y = 1;
+    const x = p.x * w + Math.sin(t * .5 + p.p) * 12, y = p.y * h;
+    const near = Math.exp(-Math.pow(Math.hypot(x - hl.x, y - hl.y) / (Math.min(w, h) * .3), 2));
+    const r = .6 + near * 1.6;
+    c.globalAlpha = .15 + near * .85;
+    c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+});
+
+/* ---------- Garden ---------- */
+const garden = document.getElementById('garden');
+const G = setupCanvas(document.getElementById('cv'));
+const SEED = 7741;
+const NAMES = ['An', 'Bình'];
+const star = Math.random() < .5 ? 0 : 1;
+const plants = NAMES.map((name, i) => ({ name, i, nodes: genTree(SEED, 7), E: .1, wilt: 0, L: 0, glow: 0, shown: 0 }));
+document.getElementById('briefText').innerHTML =
+  `Đầu năm học, nhà trường gửi bạn kết quả một bài kiểm tra: em <b>${NAMES[star]}</b> là “nhân tài nở muộn”. Em ${NAMES[1 - star]} thì bình thường.`;
+const brief = document.getElementById('brief'), reveal = document.getElementById('reveal');
+const revH = document.getElementById('revH'), revP = document.getElementById('revP'), revB = document.getElementById('revB'), revK = document.getElementById('revK');
+let light = { x: 0, y: 0, tx: null, ty: null, a: 0 }, phase = 'grow', phaseT = 0, ghostA = 0, eqA = 0, favored = -1;
+const sparks = [];
+
+garden.addEventListener('pointerdown', e => { const r = garden.getBoundingClientRect(); light.tx = e.clientX - r.left; light.ty = e.clientY - r.top; });
+garden.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  const r = garden.getBoundingClientRect(); light.tx = e.clientX - r.left; light.ty = e.clientY - r.top;
+});
+revB.addEventListener('click', () => {
+  reveal.classList.remove('on');
+  phase = 'second'; phaseT = 0;
+  setTimeout(() => { brief.classList.remove('off');
+    document.getElementById('briefText').innerHTML = `Giờ hãy rọi ánh nhìn vào em <b>${plants[1 - favored].name}</b>.`;
+    document.getElementById('briefHint').textContent = 'Cùng một hạt giống. Chỉ khác ánh nhìn.'; }, 300);
+});
+
+function geom(w, h) {
+  const narrow = w < 700;
+  const ground = h * (narrow ? .8 : .79);
+  const sc = Math.min(h * .1, w * (narrow ? .12 : .07));
+  return { ground, sc, xs: [w * (narrow ? .27 : .32), w * (narrow ? .73 : .68)], potW: Math.min(130, w * .26), potH: Math.min(96, h * .11) };
+}
+function pot(c, x, y, pw, ph, name, isStar, t) {
+  const top = y - ph * .12;
+  c.save();
+  const g = c.createLinearGradient(x - pw / 2, 0, x + pw / 2, 0);
+  g.addColorStop(0, '#7a3c22'); g.addColorStop(.45, '#b8613a'); g.addColorStop(1, '#6a321c');
+  c.fillStyle = g;
+  c.beginPath(); c.moveTo(x - pw * .42, top + ph * .2); c.lineTo(x + pw * .42, top + ph * .2);
+  c.lineTo(x + pw * .32, top + ph); c.lineTo(x - pw * .32, top + ph); c.closePath(); c.fill();
+  c.fillStyle = '#c56d43'; c.fillRect(x - pw / 2, top, pw, ph * .22);
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(x - pw / 2, top + ph * .2, pw, 3);
+  c.beginPath(); c.ellipse(x, top + 2, pw * .46, ph * .07, 0, 0, 7); c.fillStyle = '#2a1a12'; c.fill();
+  c.font = `500 ${Math.round(ph * .26)}px ${'"Palatino","Palatino Linotype",Georgia,serif'}`;
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = 'rgba(255,240,220,.88)';
+  c.fillText(name, x, top + ph * .6);
+  if (isStar) {
+    const ty = top + ph + 26;
+    c.font = '600 11px -apple-system,"Segoe UI",Roboto,sans-serif';
+    const label = '★ NHÂN TÀI NỞ MUỘN', tw = c.measureText(label).width + 18;
+    c.fillStyle = 'rgba(255,207,138,.14)'; c.strokeStyle = 'rgba(255,207,138,.6)';
+    c.beginPath(); c.roundRect(x - tw / 2, ty - 11, tw, 22, 11); c.fill(); c.stroke();
+    c.fillStyle = '#ffcf8a'; c.fillText(label, x, ty + 1);
+  }
+  c.restore();
+}
+
+loopWhileVisible(garden, (dt, t) => {
+  const c = G.ctx, w = G.w, h = G.h, g = geom(w, h);
+  phaseT += dt;
+  if (light.tx === null) { light.tx = w * .5; light.ty = h * .42; }
+  light.x = lerp(light.x || w * .5, light.tx, .12); light.y = lerp(light.y || h * .4, light.ty, .12);
+  light.a = lerp(light.a, 1, .05);
+
+  // energy
+  const R = Math.max(110, g.sc * 2.6);
+  for (const p of plants) {
+    const px = g.xs[p.i], py = g.ground - g.sc * 2.2;
+    const d = Math.hypot(light.x - px, light.y - py);
+    p.L = lerp(p.L, Math.exp(-Math.pow(d / R, 2)), .2);
+    const rate = (phase === 'reveal' ? 0 : .11) * p.L * (reducedMotion ? 1.5 : 1);
+    p.E = Math.min(1, p.E + rate * dt + (p.E < .26 ? .012 * dt : 0));
+    p.wilt = clamp(p.wilt + (p.L < .08 && p.E < .9 ? .03 : -.25) * dt, 0, .85);
+    p.glow = lerp(p.glow, p.L, .1);
+    if (p.L > .3 && phase !== 'reveal' && Math.random() < p.L * .5) sparks.push({ x: light.x + (Math.random() - .5) * 60, y: light.y + (Math.random() - .5) * 40, tx: px + (Math.random() - .5) * g.sc * 2, ty: py - Math.random() * g.sc * 2, k: 0 });
+  }
+  if (phase === 'grow') {
+    const hi = plants[0].E > plants[1].E ? 0 : 1;
+    if (plants[hi].E >= 1) {
+      favored = hi; phase = 'reveal'; phaseT = 0;
+      brief.classList.add('off');
+      const other = plants[1 - hi];
+      revK.textContent = 'Lật hồ sơ';
+      revH.textContent = 'Tên “nhân tài” được bốc thăm ngẫu nhiên.';
+      revP.textContent = other.E > .85
+        ? `Bạn đã rọi sáng cho cả hai, nên cả hai cùng nở hoa. Hai hạt giống vốn y hệt nhau.`
+        : hi === star
+          ? `${plants[hi].name} và ${other.name} mọc từ cùng một hạt giống. ${plants[hi].name} nở hoa chỉ vì bạn tin, và nhìn em nhiều hơn. Đường nét mờ kia là cây mà ${other.name} lẽ ra đã thành.`
+          : `Bạn đã chọn tin ${plants[hi].name}, và em nở hoa. Hai em mọc từ cùng một hạt giống. Đường nét mờ kia là cây mà ${other.name} lẽ ra đã thành.`;
+      revB.style.display = other.E > .85 ? 'none' : '';
+      setTimeout(() => reveal.classList.add('on'), 500);
+    }
+  } else if (phase === 'second') {
+    const other = plants[1 - favored];
+    if (other.E >= 1) {
+      phase = 'done'; brief.classList.add('off');
+      revK.textContent = 'Cùng một hạt giống';
+      revH.textContent = 'Em nào được nhìn bằng niềm tin cũng nở hoa.';
+      revP.textContent = 'Khác biệt chưa bao giờ nằm ở hạt giống. Nó nằm ở ánh nhìn của người đứng cạnh.';
+      revB.style.display = 'none';
+      reveal.classList.add('on');
+    }
+  }
+  ghostA = lerp(ghostA, phase === 'reveal' ? .45 : 0, .03);
+  eqA = lerp(eqA, phase === 'reveal' || phase === 'done' ? 1 : 0, .04);
+
+  // background
+  const bg = c.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#0a0908'); bg.addColorStop(.75, '#120e0b'); bg.addColorStop(1, '#1a130e');
+  c.fillStyle = bg; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#1d1510'; c.fillRect(0, g.ground + g.potH * .88, w, h);
+  beam(c, light.x, light.y, w, h, light.a);
+  lightPool(c, light.x, light.y, R * 1.9, light.a);
+
+  for (const p of plants) {
+    const x = g.xs[p.i];
+    const lean = (light.x - x) / w * 2 * p.L;
+    layoutTree(p.nodes, x, g.ground, g.sc, p.E, p.wilt, t, lean);
+    if (ghostA > .01 && p.i === 1 - favored) {
+      layoutTree(p.nodes, x, g.ground, g.sc, 1, 0, t, 0);
+      ghostTree(c, p.nodes, g.sc, ghostA);
+      layoutTree(p.nodes, x, g.ground, g.sc, p.E, p.wilt, t, lean);
+    }
+    if (p.glow > .05) lightPool(c, x, g.ground - g.sc * 2, g.sc * 3.2, p.glow * .8);
+    drawTree(c, p.nodes, g.sc, p.E, p.wilt, p.glow, 'leaf');
+    pot(c, x, g.ground + g.potH * .1, g.potW, g.potH, p.name, p.i === star, t);
+  }
+  // identical seeds
+  if (eqA > .02) {
+    c.save(); c.globalAlpha = eqA;
+    const y = g.ground + g.potH * 1.1 + 62;
+    c.font = '600 11px -apple-system,"Segoe UI",Roboto,sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(255,214,150,.85)';
+    c.fillText('HẠT GIỐNG #' + SEED, g.xs[0], y); c.fillText('HẠT GIỐNG #' + SEED, g.xs[1], y);
+    c.font = `500 26px "Palatino",Georgia,serif`; c.fillText('=', w / 2, y + 4);
+    c.restore();
+  }
+  // light rays flying into the tree
+  c.globalCompositeOperation = 'lighter';
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i]; s.k += dt * 1.1;
+    const e = s.k * s.k, x = lerp(s.x, s.tx, e), y = lerp(s.y, s.ty, e);
+    c.fillStyle = `rgba(255,220,160,${(1 - s.k) * .9})`;
+    c.beginPath(); c.arc(x, y, 1.6, 0, 7); c.fill();
+    if (s.k >= 1) sparks.splice(i, 1);
+  }
+  if (sparks.length > 160) sparks.splice(0, sparks.length - 160);
+  c.globalCompositeOperation = 'source-over';
+});
+</script>
+</body>
+</html>

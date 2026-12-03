@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đi Tìm Phòng Trọ · Lý thuyết tìm kiếm · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root { --glass: rgba(20, 14, 24, .78); --line: rgba(255, 238, 225, .14); --gold: #ffd166; --gone: #8d8296; --ok: #9be36a; }
+  .stage { position: relative; height: 100vh; height: 100dvh; min-height: 600px; overflow: hidden; user-select: none; -webkit-user-select: none; background: #241a33; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .glass { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 10px 40px rgba(0,0,0,.28); }
+  .top { position: absolute; z-index: 3; top: 12px; left: 132px; right: 14px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; pointer-events: none; }
+  .stat { border-radius: 14px; padding: 6px 14px 7px; min-width: 92px; }
+  .stat small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #bfb0c4; }
+  .stat b { font-family: var(--serif); font-weight: 500; font-size: 22px; font-variant-numeric: tabular-nums; color: #fff7ea; }
+  .stat.brand { margin-right: auto; display: flex; align-items: center; font-family: var(--serif); font-size: 19px; color: #fff7ea; }
+  .scale { position: absolute; z-index: 3; top: 92px; right: 14px; width: min(420px, calc(100% - 28px)); border-radius: 16px; padding: 10px 16px 12px; pointer-events: none; }
+  .scale .hd { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #bfb0c4; }
+  .track { position: relative; height: 34px; margin: 6px 4px 0; }
+  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: linear-gradient(90deg, #9be36a, #ffd166 50%, #ff8a7a); border-radius: 2px; opacity: .7; }
+  .track .tk { position: absolute; top: 22px; transform: translateX(-50%); font-size: 10.5px; color: #a596ab; font-variant-numeric: tabular-nums; }
+  .track .dot { position: absolute; top: 11px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--gone); border: 2px solid #241a33; transition: left .4s; }
+  .track .dot.now { background: #fff7ea; box-shadow: 0 0 0 3px rgba(255,247,234,.25); }
+  .track .dot.mine { background: var(--ok); box-shadow: 0 0 0 3px rgba(155,227,106,.3); }
+  .track .rs { position: absolute; top: 0; bottom: 8px; width: 0; border-left: 2px dashed var(--gold); transition: left .6s, opacity .6s; }
+  .track .rs span { position: absolute; top: -2px; left: 6px; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--gold); }
+  .track .rs.hide { opacity: 0; }
+  .toast { position: absolute; z-index: 4; left: 50%; top: 30%; transform: translateX(-50%); width: min(520px, calc(100% - 28px)); pointer-events: none; text-align: center; }
+  .toast div { display: inline-block; border-radius: 14px; padding: 10px 18px; font-size: 15.5px; line-height: 1.45; color: #fff4e0; animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-8px) scale(.97); } }
+  .panel { position: absolute; z-index: 5; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100% - 20px)); max-height: 54%; overflow-y: auto; border-radius: 20px; padding: 16px 18px 14px; scrollbar-width: thin; }
+  .say { font-size: 16px; line-height: 1.55; color: #efe6d8; }
+  .say b { color: #fff7ea; font-weight: 600; } .say .gold { color: var(--gold); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { flex: 1 1 200px; text-align: left; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; background: rgba(255,255,255,.06); color: #fff7ea; font: 600 14.5px/1.3 var(--sans); transition: background .2s, border-color .2s, transform .15s; }
+  .btn small { display: block; font-weight: 400; font-size: 12.5px; color: #c7b8c9; margin-top: 2px; }
+  .btn:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.1); }
+  .btn:active { transform: scale(.98); }
+  .btn.go { flex: 0 1 auto; background: #fff3dc; color: #1c140b; border-color: transparent; text-align: center; padding: 11px 20px; }
+  .btn.take { border-color: rgba(155,227,106,.55); }
+  .cmp { margin-top: 10px; display: grid; gap: 3px; font-size: 13.5px; color: #ddd0dc; font-variant-numeric: tabular-nums; }
+  .cmp div { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 8px; padding: 4px 8px; border-radius: 8px; }
+  .cmp div:first-child { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #9d8fa2; }
+  .cmp div.best { background: rgba(255,209,102,.12); color: #fff3d0; }
+  .cmp div.me { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+  .intro { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 70px 18px 24px; background: radial-gradient(ellipse at 50% 40%, rgba(24,14,30,.6), rgba(12,8,14,.93)); transition: opacity .6s, visibility .6s; overflow-y: auto; }
+  .intro.hide { opacity: 0; visibility: hidden; }
+  .stage:has(.intro:not(.hide)) :is(.top, .scale, .panel) { opacity: 0; }
+  .intro .in { max-width: 720px; text-align: center; }
+  .intro .st-title { font-size: clamp(46px, 8vw, 104px); margin: 10px 0 6px; }
+  .intro .hook { font-family: var(--serif); font-size: clamp(18px, 2.1vw, 23px); line-height: 1.45; color: #f3e8d6; margin: 18px auto 26px; max-width: 38ch; }
+  .intro .btn.go { font-size: 16px; padding: 14px 26px; }
+
+  .learn { max-width: 1000px; margin: 0 auto; padding: 12vh 20px 4vh; }
+  .learn h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.15; margin: 10px 0 20px; max-width: 26ch; }
+  .learn h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 44px 0 10px; }
+  .learn p { color: #d8cdbd; max-width: 64ch; }
+  .yours { border-radius: 16px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); font-size: 15px; color: #ddd2c2; }
+  .lab { border-radius: 18px; padding: 16px; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.025); }
+  .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-bottom: 10px; }
+  .ctl label { font-size: 13px; color: #bfb0c4; display: block; }
+  .ctl label b { color: #fff7ea; font-size: 16px; font-variant-numeric: tabular-nums; margin-left: 6px; }
+  .ctl input { width: 100%; accent-color: var(--gold); height: 28px; }
+  .chart { position: relative; height: 340px; }
+  .chart canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+  .labout { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-top: 10px; font-size: 14px; color: #c9bccb; }
+  .labout b { color: var(--gold); font-size: 18px; font-family: var(--serif); font-weight: 500; }
+  .labout .btn { flex: 0 0 auto; }
+  .lcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 52px; }
+  .lcard { border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,.08); background: linear-gradient(180deg, rgba(255,209,102,.06), rgba(255,209,102,0)); }
+  .lcard .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .lcard p { margin: 0; font-size: 15.5px; line-height: 1.6; }
+  .outro { text-align: center; padding: 12vh 24px 10vh; }
+  .outro p { font-family: var(--serif); font-size: clamp(24px, 3.2vw, 38px); max-width: 820px; line-height: 1.3; margin: 0 auto 26px; }
+  .outro a { color: var(--accent); text-decoration: none; border: 1px solid rgba(255,255,255,.16); padding: 12px 20px; border-radius: 999px; }
+  [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].st-in { opacity: 1; transform: none; }
+
+  @media (max-width: 700px) {
+    .top { left: 10px; right: 10px; top: 50px; gap: 6px; }
+    .stat { padding: 4px 10px 5px; min-width: 0; flex: 1; }
+    .stat.brand { display: none; }
+    .stat b { font-size: 18px; } .stat small { font-size: 9.5px; letter-spacing: .08em; }
+    .scale { top: 112px; left: 10px; right: 10px; width: auto; padding: 8px 12px 8px; }
+    .toast { top: 29%; } .toast div { font-size: 14px; padding: 8px 14px; }
+    .panel { padding: 12px 12px 10px; max-height: 48%; border-radius: 16px; }
+    .say { font-size: 14.5px; }
+    .btn { flex-basis: 150px; font-size: 13.5px; padding: 9px 11px; } .btn small { font-size: 11.5px; }
+    .cmp { font-size: 12.5px; } .cmp div { padding: 3px 4px; gap: 4px; }
+    .ctl { grid-template-columns: 1fr; }
+    .chart { height: 280px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .toast div { animation: none; }
+    .track .dot, .track .rs { transition: none; }
+  }
+</style>
+</head>
+<body style="--h: 96">
+<section class="stage" id="stage">
+  <canvas id="cv"></canvas>
+  <div class="top">
+    <div class="stat brand glass">Đi Tìm Phòng Trọ</div>
+    <div class="stat glass"><small>Vòng</small><b id="sRound">1/2</b></div>
+    <div class="stat glass"><small>Đã xem</small><b id="sSeen">0</b></div>
+    <div class="stat glass"><small>Tiền đi xem</small><b id="sCost">0k</b></div>
+  </div>
+  <div class="scale glass" id="scale"><div class="hd"><span>Giá các phòng đã xem</span><span>/tháng</span></div><div class="track" id="track"></div></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <div class="panel glass" id="panel"><div class="say" id="say"></div><div class="acts" id="acts"></div></div>
+  <div class="intro" id="intro">
+    <div class="in">
+      <div class="st-field">Kinh tế học thông tin · Lý thuyết tìm kiếm</div>
+      <h1 class="st-title">Đi Tìm Phòng Trọ</h1>
+      <div class="st-sub">Search Theory · bài toán dừng</div>
+      <p class="hook">Con hẻm có 24 nhà cho thuê. Phòng nào cũng na ná nhau, chỉ khác giá, từ 2 đến 4 triệu một tháng. Ghé xem nhà nào cũng tốn tiền, và phòng đã bỏ qua sẽ có người khác thuê ngay. Bạn dừng ở đâu?</p>
+      <button class="btn go" id="start">Vào hẻm →</button>
+    </div>
+  </div>
+</section>
+
+<section class="learn">
+  <div class="st-field" data-reveal>Bạn vừa thấy gì</div>
+  <h2 data-split>Câu hỏi không phải phòng nào rẻ nhất, mà là khi nào thì dừng.</h2>
+  <div class="yours" id="mine" data-reveal>Chơi hai vòng tìm phòng ở trên, kết quả của bạn sẽ hiện ở đây.</div>
+
+  <h3 data-reveal>Phòng thí nghiệm: mức đặt trước</h3>
+  <p data-reveal>Mỗi chấm là tổng chi trung bình khi bạn giữ một mức đặt trước cố định, chạy trên hàng nghìn con hẻm ngẫu nhiên. Kéo hai thanh trượt để xem điểm thấp nhất dịch đi đâu.</p>
+  <div class="lab" data-reveal>
+    <div class="ctl">
+      <label>Mỗi lần đi xem tốn <b id="lc">150k</b><input type="range" id="rc" min="20" max="800" step="10" value="150"></label>
+      <label>Ở trong phòng <b id="lt">6 tháng</b><input type="range" id="rt" min="3" max="36" step="1" value="6"></label>
+    </div>
+    <div class="chart"><canvas id="ch"></canvas></div>
+    <div class="labout"><span>Mức đặt trước tốt nhất: <b id="lr">—</b></span><span>Trung bình xem <b id="ln">—</b> phòng</span><span>Đã chạy <b id="lruns">0</b> hẻm mỗi mức</span><button class="btn go" id="lrun">▶ Chạy lại mô phỏng</button></div>
+  </div>
+
+  <div class="lcards">
+    <div class="lcard" data-reveal><div class="k">Mức đặt trước</div><p>Quy tắc tốt nhất rất gọn: rẻ hơn mức này thì chốt ngay, đắt hơn thì đi tiếp. Mức đó nằm ở chỗ công xem thêm một phòng bằng đúng khoản bạn mong bớt được nhờ lần xem ấy.</p></div>
+    <div class="lcard" data-reveal><div class="k">Tìm đắt thì bớt kén</div><p>Khi mỗi lần xem tốn 500k thay vì 150k, mức đặt trước nới lên. Người khôn không kén như cũ, vì mỗi lần kén thêm giờ đắt hơn.</p></div>
+    <div class="lcard" data-reveal><div class="k">Ở lâu thì kén hơn</div><p>Ký hai năm thì mỗi trăm nghìn chênh lệch nhân lên hai mươi bốn tháng. Thứ dùng càng lâu càng đáng tìm kỹ.</p></div>
+    <div class="lcard" data-reveal><div class="k">Đủ tốt thì dừng</div><p>Kén quá hay chốt quá sớm đều đắt. Herbert Simon gọi lối chọn đủ tốt thì dừng là thoả mãn, và đó thường là cách khôn nhất khi không thể xem hết mọi thứ.</p></div>
+  </div>
+</section>
+
+<section class="outro">
+  <p data-split>Đặt mức đủ tốt trước khi đi tìm, gặp là chốt.</p>
+  <a href="index.html">Đọc bài Lý thuyết tìm kiếm →</a>
+</section>
+
+<script type="module">
+import { setupCanvas, clamp, lerp, loopWhileVisible, reducedMotion, SERIF } from '../../assets/base.js';
+
+const $ = id => document.getElementById(id);
+const tr = n => `${(n / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 2 })}tr`;
+const money = n => Math.abs(n) >= 1000 ? tr(Math.round(n)) : `${Math.round(n)}k`;
+const wait = s => new Promise(r => setTimeout(r, reducedMotion ? Math.min(120, s * 1000) : s * 1000));
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// Room price (thousand VND/month): 41 evenly spaced levels from 2000 to 4000.
+const LO = 2000, HI = 4000, STEP = 50, K = (HI - LO) / STEP + 1, HOUSES = 24, FALLBACK = 4200;
+const drawRent = rand => LO + STEP * Math.floor(rand() * K);
+// Expected total cost when keeping reservation level r (infinitely long alley): T months of rent + viewing cost.
+const expTotal = (r, c, T) => { const k = (r - LO) / STEP; return T * (LO + STEP * k / 2) + c * K / (k + 1); };
+function bestR(c, T) { let b = LO, v = Infinity; for (let r = LO; r <= HI; r += STEP) { const x = expTotal(r, c, T); if (x < v - 1e-9) { v = x; b = r; } } return b; }
+
+const ROUNDS = [
+  { c: 150, T: 6, name: 'Hẻm gần trường', intro: 'Bạn cần phòng cho học kỳ tới, hợp đồng <b>6 tháng</b>. Mỗi lần ghé xem tốn <b>150k</b>: tiền xe ôm và một buổi chiều bỏ ca làm thêm.' },
+  { c: 500, T: 6, name: 'Đang đi làm xa', intro: 'Năm sau bạn đi làm ở khu công nghiệp. Vẫn hợp đồng <b>6 tháng</b>, nhưng mỗi lần về xem phòng mất nửa ngày công: <b>500k</b>.' },
+];
+const STRATS = [
+  { name: 'Chốt phòng đầu tiên', ok: () => true },
+  { name: 'Mức đặt trước', ok: (r, i, prev, R) => r <= R, star: 1 },
+  { name: 'Kén: chỉ nhận ≤ 2,1tr', ok: r => r <= 2100 },
+  { name: 'Dò 5 phòng, rồi chốt phòng rẻ hơn cả 5', ok: (r, i, prev) => i >= 5 && r < Math.min(...prev.slice(0, 5)) },
+];
+function runStrat(rents, s, c, T, R) {
+  for (let i = 0; i < rents.length; i++) if (s.ok(rents[i], i, rents.slice(0, i), R)) return { n: i + 1, rent: rents[i], total: T * rents[i] + (i + 1) * c };
+  return { n: rents.length, rent: FALLBACK, total: T * FALLBACK + rents.length * c };
+}
+
+// ---------- Scene ----------
+const cv = $('cv');
+let C = setupCanvas(cv, c => { C = c; });
+let houses = [], cur = -1, camX = 0, walker = 0, walking = 0, panelMax = 0, gyNow = 0;
+function makeHouses(rand) {
+  houses = Array.from({ length: HOUSES }, (_, i) => ({ rent: drawRent(rand), hue: [18, 36, 200, 160, 340, 48, 270][Math.floor(rand() * 7)], floors: 3 + Math.floor(rand() * 3), win: rand(), state: 'unseen' }));
+}
+function groundY(dt) {
+  panelMax = Math.max(panelMax, $('panel').offsetHeight);
+  const t = Math.max(C.h * .5, Math.min(C.h * .74, C.h - panelMax - 34));
+  gyNow = gyNow && !reducedMotion ? lerp(gyNow, t, Math.min(1, dt * 3)) : t; return gyNow;
+}
+function tag(ctx, x, y, text, bg, fg, size) {
+  ctx.font = `600 ${size}px ${SERIF}`; const w = ctx.measureText(text).width + size * 1.1, h = size * 1.6;
+  ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + 1);
+}
+function draw(dt, t) {
+  const { ctx, w, h } = C, sc = clamp(Math.min(w / 1100, h / 800), .62, 1.1), gy = groundY(dt);
+  const HW = 150 * sc, GAP = 14 * sc, hx = i => 60 * sc + i * (HW + GAP);
+  const target = cur < 0 ? hx(0) - w * .35 : hx(cur) + HW / 2 - w / 2;
+  const k = reducedMotion ? 1 : Math.min(1, dt * 2.2);
+  camX = lerp(camX, target, k);
+  const wTarget = cur < 0 ? hx(0) - 40 * sc : hx(cur) + HW / 2 - 34 * sc;
+  walking = Math.abs(wTarget - walker) > 2 ? 1 : 0; walker = lerp(walker, wTarget, k * .9);
+  const sky = ctx.createLinearGradient(0, 0, 0, gy);
+  sky.addColorStop(0, '#2b2148'); sky.addColorStop(.6, '#7a4a6b'); sky.addColorStop(1, '#e98a5b');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, w, gy);
+  // Distant high-rises, drifting more slowly.
+  ctx.fillStyle = 'rgba(40,26,58,.75)';
+  for (let i = -2; i < 40; i++) { const x = i * 90 * sc - (camX * .35) % (90 * sc), bh = (60 + ((i * 53) % 7) * 22) * sc; ctx.fillRect(x, gy - 200 * sc - bh, 70 * sc, bh + 200 * sc); }
+  // Boarding houses.
+  for (let i = 0; i < houses.length; i++) {
+    const H = houses[i], x = hx(i) - camX; if (x > w + 20 || x + HW < -20) continue;
+    const fh = 54 * sc, top = gy - H.floors * fh - 10 * sc;
+    const dim = H.state === 'gone' ? .45 : 1;
+    ctx.fillStyle = `hsl(${H.hue} ${H.state === 'gone' ? 12 : 42}% ${H.state === 'gone' ? 30 : 46}%)`; ctx.fillRect(x, top, HW, gy - top);
+    ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(x, top, HW, 6 * sc);
+    for (let f = 1; f < H.floors; f++) {
+      const y = top + (f - 1) * fh + 14 * sc;
+      for (let j = 0; j < 2; j++) {
+        const lit = ((H.win * 97 + f * 13 + j * 7) % 10) > 3.5;
+        ctx.fillStyle = lit ? `rgba(255,214,140,${.9 * dim})` : 'rgba(20,16,30,.65)';
+        ctx.fillRect(x + 22 * sc + j * 60 * sc, y, 46 * sc, 28 * sc);
+      }
+      ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(x + 8 * sc, y + 34 * sc, HW - 16 * sc, 3 * sc);
+    }
+    const dy = gy - fh + 4 * sc;
+    ctx.fillStyle = 'rgba(25,20,30,.85)'; ctx.fillRect(x + 18 * sc, dy + 14 * sc, HW - 36 * sc, fh - 18 * sc);
+    ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let y = dy + 20 * sc; y < gy - 4; y += 5 * sc) { ctx.moveTo(x + 18 * sc, y); ctx.lineTo(x + HW - 18 * sc, y); } ctx.stroke();
+    ctx.fillStyle = H.state === 'gone' ? '#55505a' : '#2f6fb8'; ctx.fillRect(x + 14 * sc, dy - 8 * sc, HW - 28 * sc, 18 * sc);
+    ctx.fillStyle = '#fff'; ctx.font = `700 ${10 * sc}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(`PHÒNG TRỌ · SỐ ${i + 1}`, x + HW / 2, dy + 1 * sc);
+    if (H.state === 'seen' || H.state === 'mine') tag(ctx, x + HW / 2, top - 22 * sc, `${tr(H.rent)}/tháng`, H.state === 'mine' ? '#9be36a' : '#fff3dc', '#1c140b', 17 * sc);
+    if (H.state === 'gone') {
+      ctx.save(); ctx.translate(x + HW / 2, top + (gy - top) * .45); ctx.rotate(-.22);
+      ctx.strokeStyle = '#ff6b5e'; ctx.lineWidth = 3 * sc; ctx.strokeRect(-58 * sc, -16 * sc, 116 * sc, 32 * sc);
+      ctx.fillStyle = '#ff6b5e'; ctx.font = `800 ${11 * sc}px system-ui, sans-serif`; ctx.fillText('ĐÃ CÓ NGƯỜI THUÊ', 0, 0); ctx.restore();
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = `600 ${12 * sc}px ${SERIF}`; ctx.fillText(tr(H.rent), x + HW / 2, top - 14 * sc);
+    }
+  }
+  // Utility poles and power lines.
+  ctx.strokeStyle = 'rgba(20,14,22,.85)'; ctx.lineWidth = 1.4;
+  const PG = 3 * (HW + GAP), p0 = -((camX % PG) + PG) % PG;
+  for (let x = p0 - PG; x < w + PG; x += PG) {
+    ctx.fillStyle = '#1b1420'; ctx.fillRect(x - 3 * sc, gy - 330 * sc, 6 * sc, 330 * sc);
+    for (let j = 0; j < 4; j++) { ctx.beginPath(); ctx.moveTo(x, gy - (320 - j * 9) * sc); ctx.quadraticCurveTo(x + PG / 2, gy - (270 - j * 14) * sc, x + PG, gy - (320 - j * 9) * sc); ctx.stroke(); }
+  }
+  // Sidewalk.
+  ctx.fillStyle = '#3a2f3c'; ctx.fillRect(0, gy, w, h - gy);
+  ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(0, gy, w, 3);
+  // The person looking for a room.
+  const px = walker - camX, bob = walking && !reducedMotion ? Math.abs(Math.sin(t * 9)) * 4 * sc : 0, py = gy - 4 * sc - bob;
+  ctx.fillStyle = '#ffb38a'; ctx.beginPath(); ctx.arc(px, py - 62 * sc, 9 * sc, 0, 7); ctx.fill();
+  ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.roundRect(px - 10 * sc, py - 52 * sc, 20 * sc, 30 * sc, 7 * sc); ctx.fill();
+  ctx.fillStyle = '#4fd6c0'; ctx.beginPath(); ctx.roundRect(px - 18 * sc, py - 50 * sc, 9 * sc, 22 * sc, 3 * sc); ctx.fill();
+  ctx.strokeStyle = '#2a2233'; ctx.lineWidth = 5 * sc; ctx.lineCap = 'round';
+  const sw = walking && !reducedMotion ? Math.sin(t * 9) * 6 * sc : 0;
+  ctx.beginPath(); ctx.moveTo(px - 4 * sc, py - 22 * sc); ctx.lineTo(px - 4 * sc + sw, py); ctx.moveTo(px + 4 * sc, py - 22 * sc); ctx.lineTo(px + 4 * sc - sw, py); ctx.stroke();
+  ctx.lineCap = 'butt';
+}
+loopWhileVisible($('stage'), draw);
+
+// ---------- Price scale ----------
+const pos = r => `${clamp((r - LO) / (HI - LO), 0, 1) * 100}%`;
+function scale(R) {
+  const seen = houses.filter(x => x.state !== 'unseen');
+  $('track').innerHTML = [2000, 2500, 3000, 3500, 4000].map(v => `<span class="tk" style="left:${pos(v)}">${tr(v)}</span>`).join('') +
+    seen.map((x, i) => `<span class="dot ${x.state === 'seen' ? 'now' : x.state}" style="left:${pos(x.rent)}"></span>`).join('') +
+    `<span class="rs ${R ? '' : 'hide'}" style="left:${pos(R || LO)}"><span>mức đặt trước ${R ? tr(R) : ''}</span></span>`;
+}
+
+// ---------- Dialogue ----------
+const say = html => { $('say').innerHTML = html; };
+function ask(btns) {
+  const box = $('acts'); box.innerHTML = '';
+  return new Promise(res => btns.forEach(b => {
+    const el = document.createElement('button'); el.className = 'btn ' + (b.cls || ''); el.innerHTML = b.label + (b.sub ? `<small>${b.sub}</small>` : '');
+    el.addEventListener('click', () => { box.innerHTML = ''; res(b.value); }); box.appendChild(el);
+  }));
+}
+let toastT;
+function toast(html, s = 3.4) { clearTimeout(toastT); $('toast').innerHTML = `<div class="glass">${html}</div>`; toastT = setTimeout(() => { $('toast').innerHTML = ''; }, s * 1000); }
+
+const played = [];
+async function round(ri) {
+  const R0 = ROUNDS[ri], { c, T } = R0, R = bestR(c, T);
+  makeHouses(rng((Date.now() + ri * 7919) & 0xffffff)); cur = -1; walker = 0; camX = 0;
+  let spent = 0, seen = 0, warned = false;
+  const hud = () => { $('sRound').textContent = `${ri + 1}/${ROUNDS.length}`; $('sSeen').textContent = seen; $('sCost').textContent = money(spent); };
+  hud(); scale(0);
+  say(`<b>Vòng ${ri + 1} · ${R0.name}.</b> ${R0.intro} Đi hết hẻm mà chưa chốt thì phải lấy phòng dịch vụ cuối hẻm giá ${tr(FALLBACK)}.`);
+  await ask([{ label: `🚶 Xem phòng số 1 · −${c}k`, value: 1, cls: 'go' }]);
+  let pick = null;
+  for (let i = 0; i < HOUSES; i++) {
+    if (i > 0) { houses[i - 1].state = 'gone'; if (!warned) { warned = true; toast('Phòng vừa bỏ qua đã có người cọc. Không quay lại được.'); } }
+    cur = i; seen++; spent += c; hud();
+    await wait(.7);
+    houses[i].state = 'seen'; scale(0);
+    const r = houses[i].rent, best = Math.min(...houses.slice(0, i + 1).map(x => x.rent));
+    if (i === HOUSES - 1) {
+      say(`Nhà cuối hẻm: <b>${tr(r)}</b>/tháng. Bỏ qua thì chỉ còn phòng dịch vụ ${tr(FALLBACK)}.`);
+      const v = await ask([{ label: `✍️ Thuê phòng này · ${tr(r)}`, value: 1, cls: 'take' }, { label: `🏢 Lấy phòng dịch vụ · ${tr(FALLBACK)}`, value: 0 }]);
+      pick = v ? r : FALLBACK; if (v) houses[i].state = 'mine'; else houses[i].state = 'gone';
+      break;
+    }
+    say(`Phòng số ${i + 1}: <b>${tr(r)}</b>/tháng${i ? `, rẻ nhất từng thấy là ${tr(best)}` : ''}. Thuê thì ${T} tháng là ${tr(T * r)}, cộng ${money(spent)} tiền đi xem.`);
+    const v = await ask([{ label: `✍️ Thuê phòng này`, sub: `tổng ${tr(T * r + spent)}`, value: 1, cls: 'take' }, { label: `🚶 Xem phòng số ${i + 2}`, sub: `thêm ${c}k`, value: 0 }]);
+    if (v) { pick = r; houses[i].state = 'mine'; break; }
+  }
+  scale(0); hud();
+  const total = T * pick + spent, rents = houses.map(x => x.rent);
+  await wait(.5);
+  toast(`🔑 Nhận phòng ${tr(pick)}/tháng. Tổng ${T} tháng: <b>${tr(total)}</b>`);
+  await wait(.9);
+  scale(R);
+  const res = STRATS.map(s => runStrat(rents, s, c, T, R));
+  const all = [{ name: 'Bạn', n: seen, rent: pick, total, me: 1 }, ...res.map((x, i) => ({ ...x, name: STRATS[i].star ? `Mức đặt trước ${tr(R)}` : STRATS[i].name }))];
+  const low = Math.min(...all.map(x => x.total));
+  played.push({ ri, c, T, R, pick, seen, total, ruleTotal: res[1].total });
+  say(`Với ${c}k mỗi lần xem và ${T} tháng ở, mức đặt trước tốt nhất là <b class="gold">${tr(R)}</b>: rẻ hơn thì chốt, đắt hơn thì đi tiếp. Ở mức này, xem thêm một phòng tốn ${c}k, và trung bình giúp bớt được ngần ấy tiền thuê. Cùng con hẻm này:
+    <div class="cmp"><div><span>Cách chọn</span><span>Xem · thuê</span><span>Tổng chi</span></div>${all.map(x => `<div class="${x.total === low ? 'best' : ''} ${x.me ? 'me' : ''}"><span>${x.name}</span><span>${x.n} · ${tr(x.rent)}</span><span>${tr(x.total)}</span></div>`).join('')}</div>${res[1].total > low ? '<p style="margin:8px 0 0;font-size:13.5px;color:#bfb0c4">Con hẻm này may cho cách khác. Chạy hàng nghìn con hẻm thì mức đặt trước thắng, xem phòng thí nghiệm ở cuối trang.</p>' : ''}`);
+  await ask([{ label: ri + 1 < ROUNDS.length ? `Vòng ${ri + 2} →` : 'Xem phòng thí nghiệm ↓', value: 1, cls: 'go' }]);
+}
+
+async function game() {
+  played.length = 0; panelMax = 0;
+  for (let i = 0; i < ROUNDS.length; i++) await round(i);
+  summary();
+  document.querySelector('.learn').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  say(`Vòng 1 mức đặt trước là ${tr(played[0].R)}, vòng 2 nới lên ${tr(played[1].R)}. Tìm đắt hơn thì nên bớt kén.`);
+  await ask([{ label: '↺ Tìm lại từ đầu', value: 1, cls: 'go' }]);
+  return game();
+}
+function summary() {
+  $('mine').innerHTML = played.map(p => `<p style="margin:0 0 8px"><b>Vòng ${p.ri + 1}</b> (${p.c}k mỗi lần xem): bạn xem ${p.seen} phòng, thuê ${tr(p.pick)}, tổng ${tr(p.total)}. Giữ mức đặt trước ${tr(p.R)} trên đúng con hẻm ấy: ${tr(p.ruleTotal)}.</p>`).join('') +
+    `<p style="margin:0">Thử kéo thanh trượt dưới đây về ${played[1].c}k để thấy vì sao vòng 2 nên dễ dãi hơn.</p>`;
+}
+
+// ---------- Laboratory ----------
+const ch = $('ch');
+let CH = setupCanvas(ch, o => { CH = o; drawLab(); });
+const GRID = []; for (let r = LO; r <= HI; r += STEP) GRID.push(r);
+let labC = 150, labT = 6, sums = GRID.map(() => 0), runs = 0, labRand = rng(99), labOn = false;
+function resetLab() { sums = GRID.map(() => 0); runs = 0; }
+function simStep(n) {
+  for (let j = 0; j < n; j++) {
+    GRID.forEach((r, gi) => { let v = 0, x; do { x = drawRent(labRand); v++; } while (x > r && v < 400); sums[gi] += labT * x + v * labC; });
+    runs++;
+  }
+}
+function drawLab() {
+  const { ctx, w, h } = CH; if (!w) return;
+  ctx.clearRect(0, 0, w, h);
+  const L = 54, Rm = 14, Tp = 16, B = 34, R = bestR(labC, labT);
+  const ys = GRID.map(r => expTotal(r, labC, labT)), y0 = Math.min(...ys), y1 = Math.min(Math.max(...ys), y0 * 1.6);
+  const X = r => L + (r - LO) / (HI - LO) * (w - L - Rm), Y = v => Tp + (1 - (v - y0 * .96) / (y1 - y0 * .96)) * (h - Tp - B);
+  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.fillStyle = '#9d8fa2'; ctx.font = '11px system-ui, sans-serif'; ctx.lineWidth = 1;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  for (const r of [2000, 2500, 3000, 3500, 4000]) { ctx.beginPath(); ctx.moveTo(X(r), Tp); ctx.lineTo(X(r), h - B); ctx.stroke(); ctx.fillText(tr(r), X(r), h - B + 8); }
+  ctx.fillText('mức đặt trước (giá cao nhất bạn chịu thuê)', (L + w - Rm) / 2, h - 13);
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let i = 0; i <= 3; i++) { const v = y0 * .96 + (y1 - y0 * .96) * i / 3; ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(w - Rm, Y(v)); ctx.stroke(); ctx.fillText(tr(Math.round(v / 100) * 100), L - 6, Y(v)); }
+  ctx.save(); ctx.beginPath(); ctx.rect(L, Tp - 4, w - L - Rm, h - Tp - B + 8); ctx.clip();
+  ctx.strokeStyle = 'rgba(255,209,102,.55)'; ctx.lineWidth = 2; ctx.beginPath();
+  GRID.forEach((r, i) => { if (r === LO) return; const p = [X(r), Y(ys[i])]; i === 1 ? ctx.moveTo(...p) : ctx.lineTo(...p); }); ctx.stroke();
+  if (runs) { ctx.fillStyle = '#fff3dc'; GRID.forEach((r, i) => { const v = sums[i] / runs; ctx.beginPath(); ctx.arc(X(r), Y(v), 3.2, 0, 7); ctx.fill(); }); }
+  ctx.restore();
+  const bx = X(R), by = Y(expTotal(R, labC, labT));
+  ctx.strokeStyle = '#ffd166'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, h - B); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(bx, by, 6, 0, 7); ctx.fill();
+  ctx.font = `600 14px ${SERIF}`; const lt = `thấp nhất ở ${tr(R)}`, lw = ctx.measureText(lt).width + 14, lx = clamp(bx - lw / 2, L, w - Rm - lw), ly = by - 40;
+  ctx.fillStyle = 'rgba(20,16,22,.85)'; ctx.beginPath(); ctx.roundRect(lx, ly, lw, 24, 12); ctx.fill();
+  ctx.fillStyle = '#ffd166'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lt, lx + lw / 2, ly + 13);
+  ctx.fillStyle = '#c9bccb'; ctx.font = '11.5px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillText('chấm: mô phỏng · đường: công thức', L + 6, Tp);
+  $('lruns').textContent = runs.toLocaleString('vi-VN');
+  $('lr').textContent = tr(R); $('ln').textContent = (K / ((R - LO) / STEP + 1)).toLocaleString('vi-VN', { maximumFractionDigits: 1 });
+}
+function runLab() {
+  resetLab(); labRand = rng(Math.floor(Math.random() * 1e9));
+  if (labOn) return; labOn = true;
+  const tick = () => { simStep(reducedMotion ? 2000 : 40); drawLab(); if (runs < 2000) requestAnimationFrame(tick); else labOn = false; };
+  tick();
+}
+function syncLab() { labC = +$('rc').value; labT = +$('rt').value; $('lc').textContent = `${labC}k`; $('lt').textContent = `${labT} tháng`; runLab(); }
+$('rc').addEventListener('input', syncLab); $('rt').addEventListener('input', syncLab);
+$('lrun').addEventListener('click', runLab);
+new IntersectionObserver(es => { if (es[0].isIntersecting && !runs && !labOn) runLab(); }, { threshold: .3 }).observe(ch);
+drawLab();
+
+makeHouses(rng(7)); scale(0);
+say('Chọn <b>Vào hẻm</b> để bắt đầu.');
+$('start').addEventListener('click', () => { $('intro').classList.add('hide'); game(); });
+</script>
+</body>
+</html>

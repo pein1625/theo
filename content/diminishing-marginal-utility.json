@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Buffet lẩu",
+      "s": "Đĩa bò đầu tiên ngon tuyệt. Tới đĩa thứ năm, bạn gắp cho đỡ phí tiền chứ không còn thấy thích.",
+      "why": "Mỗi đĩa thêm vào mang lại ít niềm vui hơn đĩa trước, vì cơn đói đã được thoả mãn dần. Tới một lúc, đĩa thêm còn làm bạn khó chịu." },
+    { "t": "Chiếc áo thứ mười",
+      "s": "Chiếc áo khoác đầu tiên giúp bạn qua mùa đông. Chiếc thứ mười treo trong tủ, một năm mặc được hai lần.",
+      "why": "Nhu cầu giữ ấm đã được đáp ứng từ chiếc đầu. Mỗi chiếc sau chỉ thêm chút lựa chọn, nên giá trị với bạn giảm dần dù giá tiền vẫn vậy." },
+    { "t": "Tăng lương lần đầu và lần thứ năm",
+      "s": "Lương từ 7 lên 10 triệu, bạn thấy đời dễ thở hẳn. Từ 40 lên 43 triệu, bạn gần như không cảm thấy khác biệt.",
+      "why": "Cùng 3 triệu, nhưng lần đầu nó trả cho những nhu cầu thiết yếu, lần sau chỉ cho những thứ thêm. Đồng tiền thêm vào có giá trị nhỏ dần với người đã có nhiều." }
+  ],
+  "concept": [
+    "Lợi ích cận biên là phần lợi ích, niềm vui hay sự hữu dụng mà bạn nhận thêm từ **một** đơn vị nữa của một thứ. Quy luật giảm dần nói rằng khi bạn đã có càng nhiều thứ đó, mỗi đơn vị thêm vào càng mang lại ít hơn.",
+    "Ý tưởng này giúp giải câu đố mà Adam Smith từng nêu: vì sao nước cần cho sự sống lại rẻ, còn kim cương ít dùng lại đắt? Câu trả lời là ta có rất nhiều nước, nên một lít nước thêm đáng giá ít; kim cương hiếm, nên một viên thêm đáng giá nhiều. Những năm 1870, các nhà kinh tế Jevons, Menger và Walras gần như cùng lúc đưa cách nhìn “cận biên” vào trung tâm kinh tế học.",
+    "Quy luật này giải thích vì sao ta thích đa dạng, vì sao đồ ăn ngon nhất khi đói, và vì sao cùng một khoản tiền giúp người nghèo nhiều hơn hẳn người giàu."
+  ],
+  "guard": [
+    { "t": "Đừng mua thêm thứ đã đủ", "d": "Trước khi mua thêm một đôi giày hay một món đồ công nghệ, hỏi: món này thêm được bao nhiêu so với cái đã có? Thường là ít hơn bạn tưởng." },
+    { "t": "Đừng ăn cho “bõ tiền”", "d": "Ở buffet, mỗi đĩa ăn thêm khi đã no không làm bạn lời mà chỉ làm bạn mệt. Tiền vé đã trả rồi, không lấy lại bằng cách ăn quá sức." },
+    { "t": "Coi chừng cái bẫy tăng chuẩn", "d": "Khi thu nhập tăng, ta dễ nâng mức sống để tìm lại cảm giác vui như lần đầu. Chi tiêu leo theo mà niềm vui thì không tăng tương xứng." }
+  ],
+  "use": [
+    { "t": "Đa dạng hoá niềm vui", "d": "Thay vì dồn hết vào một thứ, chia ra nhiều thứ khác nhau: một bữa ngon, một chuyến đi ngắn, một khoá học. Mỗi thứ đều đang ở phần “đơn vị đầu tiên” giá trị nhất." },
+    { "t": "Dừng đúng lúc", "d": "Học hay làm liên tục, giờ thứ tư hiệu quả kém hẳn giờ đầu. Nghỉ giải lao hay chuyển việc khác khi thấy năng suất chững lại." },
+    { "t": "Cho đi chỗ giá trị lớn nhất", "d": "Một triệu với bạn có thể là bữa ăn ngoài, nhưng với một sinh viên khó khăn là tiền học thêm cả tháng. Giúp đúng chỗ thì cùng số tiền làm được nhiều hơn." }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Vì sao cả lớp chọn mãi không xong chỗ đi chơi?",
+      "s": "Lớp bỏ phiếu chọn giữa Đà Lạt, Vũng Tàu và Phan Thiết. So từng cặp thì đa số thích Đà Lạt hơn Vũng Tàu, thích Vũng Tàu hơn Phan Thiết, nhưng lại thích Phan Thiết hơn Đà Lạt.",
+      "why": "Mỗi người đều có thứ tự rõ ràng, nhưng gộp lại thì ý muốn của tập thể chạy vòng tròn. Đây là nghịch lý Condorcet: đa số có thể không có lựa chọn nào “thắng” được tất cả." },
+    { "t": "Vì sao phe đông hơn lại thua?",
+      "s": "Bình chọn logo mới: 60% thích phong cách tối giản, 40% thích phong cách cổ điển. Nhưng có hai mẫu tối giản gần giống nhau, chia nhau phiếu 32% và 28%, và mẫu cổ điển thắng với 40%.",
+      "why": "Với cách đếm “ai nhiều phiếu nhất thì thắng”, hai lựa chọn giống nhau giành phiếu của nhau. Kết quả không chỉ phụ thuộc vào ý muốn của mọi người mà còn vào luật đếm phiếu." },
+    { "t": "Vì sao thứ tự biểu quyết lại quan trọng?",
+      "s": "Cuộc họp phải chọn một trong ba phương án. Người chủ trì cho bỏ phiếu loại từng cặp. Đổi thứ tự cặp nào bỏ phiếu trước, phương án được chọn cuối cùng cũng đổi.",
+      "why": "Khi ý muốn tập thể chạy vòng tròn, ai nắm quyền sắp chương trình nghị sự có thể quyết định kết quả mà không cần đổi phiếu của ai." }
+  ],
+  "concept": [
+    "Lý thuyết lựa chọn xã hội nghiên cứu cách gộp ý muốn của nhiều người thành một quyết định chung: bầu cử, bình chọn, chia ngân sách, chọn nơi tổ chức. Câu hỏi cốt lõi là có cách gộp nào vừa công bằng, vừa nhất quán, vừa phản ánh đúng ý mọi người hay không.",
+    "Từ thế kỷ 18, hai nhà khoa học Pháp đã tranh luận về việc này. Jean-Charles de Borda đề xuất cho điểm theo thứ hạng (hạng nhất được nhiều điểm nhất). Hầu tước Condorcet đề xuất so từng cặp, và năm 1785 phát hiện ra **nghịch lý Condorcet**: đa số có thể thích A hơn B, B hơn C và C hơn A cùng lúc.",
+    "Năm 1951, Kenneth Arrow chứng minh **định lý bất khả**: với từ ba lựa chọn trở lên, không có luật bỏ phiếu xếp hạng nào cùng lúc thoả mãn vài đòi hỏi công bằng rất cơ bản, trừ khi một người quyết định thay tất cả. Arrow nhận Nobel năm 1972. Sau đó định lý Gibbard–Satterthwaite cho thấy mọi luật như vậy đều có lúc khiến người ta có lợi khi bỏ phiếu không thật lòng. Amartya Sen (Nobel 1998) chỉ ra cách thoát phần nào: dùng thêm thông tin về mức độ thích, về phúc lợi của từng người, chứ không chỉ thứ tự."
+  ],
+  "people": "Jean-Charles de Borda, Marquis de Condorcet, Kenneth Arrow, Amartya Sen",
+  "guard": [
+    { "t": "Luật đếm phiếu không trung lập", "d": "Cùng một kết quả bỏ phiếu, đếm kiểu khác có thể ra người thắng khác. Khi thấy kết quả lạ, hãy hỏi nó đến từ ý mọi người hay từ luật đếm." },
+    { "t": "Coi chừng người sắp thứ tự", "d": "Ai quyết định bỏ phiếu cái gì trước, gộp phương án nào với nhau, thường có ảnh hưởng không kém người bỏ phiếu. Thống nhất luật trước khi biết kết quả." },
+    { "t": "Đa số không phải lúc nào cũng là ý chung", "d": "Thắng 51% không có nghĩa là 49% còn lại không quan trọng. Với quyết định ảnh hưởng mạnh tới một nhóm nhỏ, cần nghe mức độ được mất, không chỉ đếm đầu người." }
+  ],
+  "use": [
+    { "t": "Cho xếp hạng thay vì chọn một", "d": "Khi bình chọn trong nhóm có từ ba phương án, cho mọi người xếp hạng hoặc chấm điểm từng phương án. Bạn sẽ thấy phương án nào được nhiều người chấp nhận nhất, không chỉ phương án có nhiều fan nhất." },
+    { "t": "Gộp các phương án giống nhau trước", "d": "Hai lựa chọn na ná nhau sẽ chia phiếu của nhau. Hỏi trước theo nhóm lớn (tối giản hay cổ điển), rồi mới chọn mẫu cụ thể." },
+    { "t": "Chốt luật chơi trước khi bàn", "d": "Trước buổi họp quyết định, thống nhất cách biểu quyết và thứ tự xem xét. Khi luật có trước, ai thua cũng dễ chấp nhận kết quả hơn." }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Buổi tối “miễn phí”",
+      "s": "Tối thứ Bảy bạn nằm lướt video ba tiếng. Không tốn đồng nào, nhưng cuối tuần trôi qua mà việc định làm vẫn y nguyên.",
+      "why": "Ba tiếng đó có giá: buổi đá bóng với bạn, vài chương sách, hay một bữa tối nấu cho cả nhà. Giá thật của việc lướt mạng là thứ tốt nhất bạn đã không làm." },
+    { "t": "Tự chạy đi mua đồ cho rẻ",
+      "s": "Để tiết kiệm 30k phí giao hàng, bạn tự chạy xe qua bên kia thành phố, mất gần hai tiếng đi về.",
+      "why": "Nếu hai tiếng đó bạn có thể làm việc kiếm được 200k, hoặc đơn giản là nghỉ ngơi, thì tiết kiệm 30k thật ra là lỗ." },
+    { "t": "Đi học thạc sĩ toàn thời gian",
+      "s": "Học phí hai năm khoảng 150 triệu. Bạn tính vậy là xong, quên mất trong hai năm đó bạn nghỉ một công việc lương 15 triệu mỗi tháng.",
+      "why": "Chi phí thật gồm cả khoản lương bỏ lỡ, khoảng 360 triệu. Tổng cộng hơn 500 triệu, hơn gấp ba con số trên hoá đơn." }
+  ],
+  "concept": [
+    "Chi phí cơ hội là giá trị của phương án tốt nhất mà bạn phải bỏ qua khi chọn một thứ. Tiền, thời gian, sức lực đều có hạn, nên chọn cái này luôn có nghĩa là không chọn cái khác. Khoản bị bỏ lại không hiện trên hoá đơn, nhưng nó là một phần của cái giá.",
+    "Nhà kinh tế người Pháp Frédéric Bastiat từ giữa thế kỷ 19 đã cảnh báo về “cái thấy và cái không thấy”: người ta thấy tiền được chi ra và việc được làm, nhưng không thấy những việc lẽ ra đã được làm với cùng số tiền đó. Thuật ngữ chi phí cơ hội sau đó được nhà kinh tế Áo Friedrich von Wieser đặt tên.",
+    "Lưu ý: chi phí cơ hội chỉ tính **một** phương án, là phương án tốt nhất bị bỏ, không cộng tất cả những thứ khác bạn có thể đã làm. Và nó là chi phí của tương lai, khác với tiền đã tiêu không lấy lại được."
+  ],
+  "guard": [
+    { "t": "Định giá thời gian của mình", "d": "Ước xem một giờ của bạn đáng bao nhiêu, rồi dùng con số đó khi quyết định tự làm hay thuê. Chờ hai tiếng để được giảm 20k thường không đáng." },
+    { "t": "Coi chừng chữ “miễn phí”", "d": "Khoá học miễn phí, hội thảo miễn phí vẫn lấy của bạn thời gian và sự chú ý. Hỏi: nếu không đi, mình sẽ làm gì với buổi chiều đó?" },
+    { "t": "Tiền để không cũng có giá", "d": "Để 100 triệu nằm im trong tài khoản thanh toán gần như không lãi nghĩa là bỏ lỡ tiền lãi gửi tiết kiệm. Tiền nhàn rỗi cũng đang tốn chi phí cơ hội." }
+  ],
+  "use": [
+    { "t": "Luôn hỏi “thay vào đó thì sao?”", "d": "Trước khi mua chiếc điện thoại 25 triệu, đặt cạnh nó một phương án khác: chuyến du lịch cả nhà, hay quỹ dự phòng ba tháng. So hai thứ cụ thể thì dễ chọn hơn." },
+    { "t": "Nói không để nói có", "d": "Mỗi lời nhận thêm việc là lấy đi thời gian của việc quan trọng hơn. Từ chối những việc ít giá trị là cách giữ chỗ cho việc đáng làm." },
+    { "t": "Tính hết khi đổi việc", "d": "So hai lời mời làm việc, cộng cả thời gian đi lại, cơ hội học hỏi, giờ làm thêm. Lương cao hơn 2 triệu mà mất thêm 2 tiếng mỗi ngày trên đường có khi là thiệt." }
+  ]
+}

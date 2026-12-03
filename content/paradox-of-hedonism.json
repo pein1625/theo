@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Chuyến du lịch phải thật vui",
+      "s": "Bạn lên kế hoạch kỹ cho chuyến Đà Lạt, tự nhủ lần này phải thật vui. Suốt chuyến bạn cứ tự hỏi: mình đã vui chưa, có đáng tiền không? Về nhà lại thấy hơi hụt hẫng.",
+      "why": "Càng theo dõi niềm vui sát sao, ta càng rời khỏi trải nghiệm để quan sát mình. Niềm vui đến nhiều hơn khi sự chú ý đặt vào cảnh, vào người đi cùng." },
+    { "t": "Bữa nhậu cuối tuần",
+      "s": "Một anh bạn tối nào cũng tìm cuộc vui: nhậu, karaoke, game. Dần dần những thứ đó không còn vui như trước, và anh thấy trống rỗng hơn.",
+      "why": "Lấy khoái lạc làm mục tiêu trực tiếp thì phải tăng liều mãi. Cảm giác bị quen dần, còn những nguồn vui bền hơn như công việc, các mối quan hệ thì bị bỏ quên." },
+    { "t": "Người làm vườn",
+      "s": "Bà hàng xóm chẳng bao giờ nói về hạnh phúc. Bà dậy sớm tưới rau, chăm cháu, sang nhà người ốm. Ai gặp cũng thấy bà vui.",
+      "why": "Bà theo đuổi những việc có ý nghĩa với bà, và niềm vui đến như phần thưởng phụ. Đây là lời giải mà nghịch lý gợi ra." }
+  ],
+  "concept": [
+    "Nghịch lý khoái lạc nói rằng **ai lấy niềm vui làm mục tiêu trực tiếp thì thường khó có được nó**. Henry Sidgwick, triết gia người Anh thế kỷ 19, gọi đây là “nghịch lý cơ bản của chủ nghĩa khoái lạc”: động lực muốn có khoái lạc, nếu quá mạnh, sẽ tự cản đường chính nó.",
+    "John Stuart Mill kể trong tự truyện về giai đoạn khủng hoảng tinh thần của mình và rút ra: hạnh phúc chỉ đạt được khi không coi nó là mục đích trực tiếp. Ông viết đại ý: hãy tự hỏi mình có hạnh phúc không, và bạn sẽ thôi hạnh phúc. Thế kỷ 20, Viktor Frankl nói tương tự: hạnh phúc không theo đuổi được, nó phải **“xảy đến”** như hệ quả của việc dấn thân vào điều gì đó lớn hơn bản thân.",
+    "Hướng giải là gián tiếp: theo đuổi những thứ có giá trị tự thân, như một công việc mình tin, một mối quan hệ, một kỹ năng, và để niềm vui đến như sản phẩm phụ. Giải thích tâm lý thường được nêu là việc **tự theo dõi cảm xúc** liên tục kéo ta ra khỏi trải nghiệm, và cảm giác khoái lạc nhanh bị quen dần, nên đuổi theo nó giống chạy trên máy chạy bộ."
+  ],
+  "people": "Henry Sidgwick, John Stuart Mill, Viktor Frankl",
+  "guard": [
+    { "t": "Ngừng chấm điểm niềm vui", "d": "Trong bữa ăn, chuyến đi, buổi hẹn, bớt hỏi “có vui không, có đáng không”. Câu hỏi đó lấy bạn ra khỏi chính khoảnh khắc đang sống." },
+    { "t": "Coi chừng vòng tăng liều", "d": "Thấy cùng một thú vui mà ngày càng phải nhiều hơn mới đủ, đó là dấu hiệu nó đã thành thói quen, không còn là niềm vui." },
+    { "t": "Đừng hiểu thành “sống khổ mới tốt”", "d": "Nghịch lý không bảo niềm vui là xấu. Nó chỉ nói đường đến niềm vui thường là đường vòng, qua những việc đáng làm." }
+  ],
+  "use": [
+    { "t": "Chọn việc có ý nghĩa với bạn", "d": "Học một nghề thủ công, chăm một khu vườn, giúp một người cụ thể. Niềm vui đến khi bạn mải mê, không phải khi bạn canh nó." },
+    { "t": "Đầu tư vào quan hệ", "d": "Gọi điện cho bạn cũ, ăn cơm với bố mẹ. Những mối quan hệ gần gũi thường mang lại niềm vui bền hơn mọi món mua sắm." },
+    { "t": "Để mình mải mê", "d": "Tìm những việc vừa sức nhưng đủ khó để quên giờ giấc. Trạng thái mải mê ấy thường là lúc ta vui mà không biết mình đang vui." }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Oẳn tù tì",
+      "s": "Chơi oẳn tù tì với em, bạn ra búa ba lần liền. Lần thứ tư em ra bao, và bạn thua.",
+      "why": "Trong trò chơi mà bị đoán là thua, bất kỳ thói quen nào cũng là điểm yếu. Cách chơi không thể bị bắt bài là ra mỗi thứ một phần ba, hoàn toàn ngẫu nhiên." },
+    { "t": "Giao bóng tennis",
+      "s": "Một tay vợt mạnh nhất khi giao bóng ra góc ngoài. Nhưng nếu lần nào cũng giao ra đó, đối thủ sẽ đứng sẵn chờ.",
+      "why": "Đòn mạnh nhất chỉ mạnh khi đối thủ không biết trước. Pha trộn với góc kém hơn giữ cho đối thủ phải đoán, và chính điều đó làm đòn mạnh hiệu quả." },
+    { "t": "Bluff khi đánh bài",
+      "s": "Người chơi bài giỏi thỉnh thoảng tố mạnh khi bài xấu. Nếu chỉ tố khi bài đẹp, người khác sẽ bỏ bài mỗi lần họ tố.",
+      "why": "Thỉnh thoảng làm điều “sai” lại giúp các nước đi đúng có giá trị. Đối phương không biết bạn đang có bài thật hay không." }
+  ],
+  "concept": [
+    "Chiến lược thuần là luôn chọn một nước đi cố định. **Chiến lược hỗn hợp** là chọn giữa các nước đi theo một tỷ lệ nhất định, mỗi lần bốc ngẫu nhiên, ví dụ giao bóng góc trái 60 phần trăm số lần, góc phải 40 phần trăm. Mục đích không phải để chơi lung tung, mà để **không bị đoán** và không bị khai thác.",
+    "Nhiều trò chơi không có cân bằng nếu ai cũng chơi cố định, như **trò chơi đồng xu** hay oẳn tù tì. John Nash chứng minh năm 1950 rằng khi cho phép chiến lược hỗn hợp, mọi trò chơi có hữu hạn người chơi và nước đi đều có ít nhất một **cân bằng Nash**. Cách tìm tỷ lệ đúng có một mẹo hay: chọn tỷ lệ sao cho **đối phương thấy mọi nước đi của họ đều tốt như nhau**. Khi đó họ không có cách nào bắt bài bạn.",
+    "Người thật thường kém trong việc tự tạo ngẫu nhiên, nhưng dân chuyên nghiệp có thể chơi rất gần lý thuyết. Năm 2001, Mark Walker và John Wooders xem các trận chung kết Wimbledon và thấy các tay vợt hàng đầu chia hướng giao bóng gần với tỷ lệ tối ưu, dù họ vẫn đổi hướng hơi đều đặn hơn so với ngẫu nhiên thật."
+  ],
+  "people": "John Nash, Mark Walker, John Wooders",
+  "guard": [
+    { "t": "Đừng dùng mãi đòn tủ", "d": "Khi đối phương biết bạn có một đòn mạnh nhất, họ sẽ chuẩn bị riêng cho nó. Đòn tủ cần được che bằng những đòn khác." },
+    { "t": "Đừng đổi quá đều", "d": "Trái, phải, trái, phải nghe như ngẫu nhiên nhưng lại là một quy luật dễ đoán. Ngẫu nhiên thật có lúc lặp lại cùng một lựa chọn vài lần." },
+    { "t": "Đừng hỗn hợp khi đã có chiến lược ưu thế", "d": "Nếu một lựa chọn luôn tốt hơn bất kể đối phương làm gì, cứ chọn nó. Pha trộn chỉ có ích khi bị đoán là bị thiệt." }
+  ],
+  "use": [
+    { "t": "Bốc thăm thật khi cần khó đoán", "d": "Tung xúc xắc, dùng ứng dụng chọn ngẫu nhiên để quyết lịch kiểm tra, thứ tự tung chiêu hay ngày khuyến mãi. Bộ não của bạn không ngẫu nhiên được như thế." },
+    { "t": "Giữ tỷ lệ, đừng giữ thứ tự", "d": "Quyết trước mình làm mỗi cách bao nhiêu phần, rồi để may rủi sắp thứ tự. Tỷ lệ phục vụ chiến lược, may rủi giữ bí mật." },
+    { "t": "Thỉnh thoảng làm điều bất ngờ", "d": "Khi thương lượng hay thi đấu, một lần làm khác thói quen khiến đối phương không dám chắc về bạn. Sự không chắc ấy có giá trị." }
+  ]
+}

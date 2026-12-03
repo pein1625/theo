@@ -1,0 +1,30 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Ai cũng đông bạn hơn mình",
+      "s": "Lướt Facebook, bạn thấy hầu hết bạn bè mình có nhiều bạn hơn mình, đi chơi nhiều hơn mình. Bạn tự hỏi phải chăng mình kém giao tiếp.",
+      "why": "Gần như ai cũng thấy vậy, và đó là toán học chứ không phải lỗi của bạn. Người đông bạn xuất hiện trong danh sách bạn bè của rất nhiều người, nên họ được tính nhiều lần." },
+    { "t": "Lớp học “toàn người giỏi”",
+      "s": "Vào nhóm học thêm, bạn thấy những người bạn quen đều học giỏi hơn, chăm hơn mình. Bạn bắt đầu thấy mình tụt lại.",
+      "why": "Người nổi bật thường quen nhiều người, nên dễ có mặt trong vòng bạn bè của bạn. Mẫu so sánh của bạn đã bị lệch về phía người nổi bật ngay từ đầu." },
+    { "t": "Ai biết tin trước",
+      "s": "Muốn biết sớm tin đồn ở công ty, nghe ngóng một người ngẫu nhiên thì chậm. Hỏi bạn của một người ngẫu nhiên thì thường nhanh hơn.",
+      "why": "Bạn của một người ngẫu nhiên trung bình quen nhiều người hơn, nên ở gần trung tâm mạng lưới hơn. Đây là cách dùng nghịch lý tình bạn để phát hiện sớm." }
+  ],
+  "concept": [
+    "Năm 1991, nhà xã hội học Scott Feld công bố bài báo có tựa “Vì sao bạn bè của bạn có nhiều bạn hơn bạn”. Ông chỉ ra rằng trong hầu hết mạng lưới xã hội, **số bạn trung bình của bạn bè một người lớn hơn số bạn trung bình của một người**. Không phải vì ai đó kém, mà vì cách ta lấy mẫu.",
+    "Lý do: người có nhiều bạn xuất hiện trong danh sách bạn bè của nhiều người, người ít bạn chỉ xuất hiện trong vài danh sách. Khi bạn nhìn sang bạn bè mình, bạn đang nhìn vào một mẫu **bị lệch về phía người đông bạn**. Chỉ cần số bạn không đều nhau giữa mọi người, điều này gần như chắc chắn xảy ra. Hiện tượng tương tự được ghi nhận với nhiều đặc điểm khác có liên quan đến độ “kết nối”, như mức độ hoạt động hay số bài đăng.",
+    "Nghịch lý đã được dùng thực tế. Trong dịch tễ, theo dõi bạn bè của những người chọn ngẫu nhiên giúp phát hiện dịch cúm sớm hơn theo dõi chính những người đó, vì nhóm bạn ở gần trung tâm mạng lưới. Ý tưởng tiêm chủng cho “bạn của người ngẫu nhiên” cũng dựa trên lý lẽ này để chạm tới những người lây nhiều nhất."
+  ],
+  "people": "Scott Feld",
+  "guard": [
+    { "t": "Đừng so mình với bạn bè trên mạng", "d": "Những gì bạn thấy là mẫu đã lệch: người đông bạn, hay đăng bài, sống sôi nổi hiện lên nhiều nhất. Cảm giác “mình kém” phần lớn là ảo giác thống kê." },
+    { "t": "Cẩn thận khi khảo sát qua người quen", "d": "Hỏi bạn bè rồi suy ra cả xã hội sẽ thổi phồng những thứ gắn với sự kết nối, như số mối quan hệ hay mức độ năng động." },
+    { "t": "Nhận ra trung bình khác số đông", "d": "Bạn bè của bạn có nhiều bạn hơn bạn “trung bình”, nhưng phần lớn từng người bạn vẫn có thể không hơn bạn. Một vài người rất đông bạn kéo trung bình lên." }
+  ],
+  "use": [
+    { "t": "Tìm người ở trung tâm", "d": "Muốn lan toả một thông tin, hãy nhờ những người được nhiều người khác nhắc tới. Họ chạm tới đám đông nhanh hơn một người bất kỳ." },
+    { "t": "Hỏi bạn của bạn", "d": "Cần tìm việc, tìm thợ, tìm thông tin, hỏi qua bạn của bạn thường hiệu quả hơn. Mạng lưới của họ rộng hơn mạng lưới trung bình." },
+    { "t": "Bình tĩnh với cảm giác lạc lõng", "d": "Khi thấy mọi người quanh mình đều vui hơn, đông bạn hơn, nhớ rằng gần như ai cũng thấy vậy. Đó là đặc điểm của mạng lưới, không phải bản án cho bạn." }
+  ]
+}

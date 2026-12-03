@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Treo thưởng đuôi chuột",
+      "s": "Năm 1902, chính quyền Pháp ở Hà Nội trả tiền cho mỗi đuôi chuột nộp lên để diệt chuột. Ít lâu sau, người ta thấy chuột cụt đuôi chạy khắp phố.",
+      "why": "Bậc một: có thưởng thì dân sẽ bắt chuột. Bậc hai: dân chỉ cần nộp đuôi, nên cắt đuôi rồi thả chuột ra cho chúng sinh sản tiếp. Có người còn nuôi chuột để lấy đuôi." },
+    { "t": "Cho con điện thoại để con ngồi yên",
+      "s": "Đưa con chiếc điện thoại, bữa cơm lập tức yên tĩnh. Vài tháng sau, không có điện thoại thì con không chịu ăn.",
+      "why": "Hệ quả trước mắt là con ngoan. Hệ quả tiếp theo là một thói quen hình thành, và lần sau cái giá để con ngồi yên cao hơn." },
+    { "t": "Giảm giá mạnh để kéo khách",
+      "s": "Quán trà sữa mới mở đồng giá 15k cả tháng, quán lúc nào cũng đông. Tới khi trả về giá 35k, khách vắng hẳn.",
+      "why": "Bậc một: rẻ thì đông khách. Bậc hai: khách đã quen giá 15k làm mốc, và nhiều người tới vì rẻ chứ không vì ngon. Hết rẻ là hết lý do quay lại." }
+  ],
+  "concept": [
+    "Tư duy bậc một hỏi: việc này sẽ dẫn tới gì? Tư duy bậc hai hỏi thêm: **rồi sau đó thì sao?** Nó nhìn tới hệ quả của hệ quả, những gì xảy ra sau vài tuần, vài năm, và cách người khác phản ứng lại với quyết định của bạn.",
+    "Nhà đầu tư Howard Marks phổ biến cách gọi “tư duy bậc hai” trong sách của ông: ai cũng thấy công ty tốt thì giá cổ phiếu đã phản ánh điều đó rồi, nên câu hỏi thật là “người khác đang nghĩ gì, và họ có sai không?”. Chuyện treo thưởng đuôi chuột ở Hà Nội thời Pháp thuộc là ví dụ kinh điển về việc chỉ nghĩ bậc một.",
+    "Cái khó là hệ quả bậc một thường tốt và tới ngay, còn hệ quả bậc hai thường xấu và tới chậm. Thứ có lợi trước mắt dễ có hại về sau, và ngược lại: tập thể dục mệt hôm nay, khoẻ mười năm sau."
+  ],
+  "guard": [
+    { "t": "Coi chừng giải pháp nhanh", "d": "Khi một cách xử lý có vẻ quá dễ, hỏi: nó có tạo ra vấn đề mới không? Vay nóng để trả nợ cũ giải quyết hôm nay nhưng làm tháng sau nặng hơn." },
+    { "t": "Nghĩ tới cách người ta lách luật", "d": "Mỗi khi đặt chỉ tiêu, như KPI số cuộc gọi, hãy hỏi người ta sẽ làm gì để đạt con số mà không đạt mục tiêu thật." },
+    { "t": "Nhìn tới phản ứng của số đông", "d": "Một điều tốt cho bạn có thể khác hẳn khi ai cũng làm theo. Mua nhà ở khu “sắp lên” thì nhiều người cũng đã tính vậy, và giá đã phản ánh rồi." }
+  ],
+  "use": [
+    { "t": "Hỏi ba mốc thời gian", "d": "Trước quyết định lớn, hỏi: 10 phút sau mình thấy sao, 10 tháng sau, 10 năm sau? Câu trả lời ở ba mốc thường khác nhau." },
+    { "t": "Chấp nhận cái khó trước mắt", "d": "Chọn những việc bậc một hơi khổ nhưng bậc hai tốt: học thêm một kỹ năng, nấu cơm ở nhà, đi bộ thay vì đi xe cho quãng ngắn." },
+    { "t": "Vẽ chuỗi “rồi sao nữa”", "d": "Viết quyết định ra giấy, nối mũi tên tới hệ quả tiếp theo, ít nhất hai ba bậc. Chuỗi đó thường lộ ra rủi ro mà bạn chưa thấy." }
+  ]
+}

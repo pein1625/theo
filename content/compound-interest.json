@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Hai người bạn cùng tiết kiệm",
+      "s": "An bắt đầu để dành 2 triệu mỗi tháng từ năm 25 tuổi, Bình đợi tới 35 mới bắt đầu, cũng 2 triệu. Cả hai cùng đầu tư với lãi 8% mỗi năm tới 60 tuổi.",
+      "why": "An bỏ vào 840 triệu, Bình 600 triệu. Nhưng tới 60 tuổi, An có khoảng 4,6 tỷ còn Bình chừng 1,9 tỷ. Mười năm đầu chênh lệch không nhiều tiền gốc, nhưng chênh mười năm cho lãi sinh lãi." },
+    { "t": "Nợ thẻ tín dụng để đó",
+      "s": "Bạn quẹt thẻ 20 triệu mua điện thoại, mỗi tháng chỉ trả mức tối thiểu. Một năm sau, dư nợ gần như không giảm.",
+      "why": "Lãi thẻ thường rất cao, và lãi chưa trả được cộng vào nợ để tính lãi tiếp. Lãi kép chạy theo chiều ngược lại: lần này nó làm việc cho ngân hàng." },
+    { "t": "Đọc mỗi ngày mười trang sách",
+      "s": "Mười trang mỗi ngày nghe chẳng đáng là bao. Vài năm sau, bạn đã đọc hàng chục cuốn và hiểu một lĩnh vực sâu hơn hẳn đồng nghiệp.",
+      "why": "Kiến thức cũng tích luỹ theo kiểu lãi kép: cái biết hôm nay giúp hiểu nhanh hơn cái mới ngày mai. Chậm lúc đầu, rồi tăng tốc." }
+  ],
+  "concept": [
+    "Với lãi đơn, chỉ tiền gốc sinh lãi. Với lãi kép, tiền lãi được nhập vào gốc và kỳ sau cũng sinh lãi. 100 triệu lãi 8% mỗi năm: năm đầu được 8 triệu, năm sau được 8,64 triệu vì đã tính trên 108 triệu, và cứ thế lớn dần. Đường tăng trưởng nhìn phẳng trong nhiều năm đầu, rồi dốc đứng về sau.",
+    "Cách nhẩm nhanh là **quy tắc 72**: lấy 72 chia cho lãi suất phần trăm mỗi năm để biết sau bao lâu tiền tăng gấp đôi. Lãi 8% thì khoảng 9 năm gấp đôi; 100 triệu thành khoảng 200 triệu sau 9 năm, 400 triệu sau 18 năm, 800 triệu sau 27 năm và khoảng 1,6 tỷ sau 36 năm. Bốn lần gấp đôi cuối cùng lớn hơn tất cả những lần trước cộng lại.",
+    "Vì thế yếu tố mạnh nhất trong lãi kép là **thời gian**, không phải số tiền. Và nó không chỉ đúng với tiền: nợ, thói quen, kỹ năng, các mối quan hệ đều có thể tích luỹ theo kiểu này, theo chiều tốt hoặc xấu."
+  ],
+  "guard": [
+    { "t": "Trả hết dư nợ thẻ mỗi tháng", "d": "Nếu lãi khoảng 24% một năm, theo quy tắc 72 khoản nợ để nguyên sẽ gần gấp đôi chỉ sau 3 năm. Trả đủ trước hạn để không bao giờ bị tính lãi." },
+    { "t": "Coi chừng phí nhỏ mỗi năm", "d": "Một khoản phí quản lý 1-2% mỗi năm nghe nhỏ, nhưng qua 20-30 năm nó cũng nhân lên và ăn mất một phần lớn số tiền cuối cùng. So phí trước khi chọn quỹ hay sản phẩm đầu tư." },
+    { "t": "Cảnh giác với lời hứa lãi cao bất thường", "d": "Ai hứa lãi 5% mỗi tháng thường dùng sức hút của lãi kép để lừa. Lãi càng cao bất thường thì rủi ro mất gốc càng lớn." }
+  ],
+  "use": [
+    { "t": "Bắt đầu ngay, dù ít", "d": "Để dành 500 nghìn mỗi tháng từ hôm nay tốt hơn đợi tới khi để được 5 triệu. Thời gian quan trọng hơn số tiền ban đầu." },
+    { "t": "Để lãi tự quay vòng", "d": "Khi gửi tiết kiệm, chọn tái tục cả gốc lẫn lãi thay vì rút lãi ra tiêu. Đó là điều kiện để lãi kép thật sự xảy ra." },
+    { "t": "Tích luỹ những thứ ngoài tiền", "d": "Mỗi ngày tập 20 phút, học 10 từ mới, gửi một lời hỏi thăm. Kết quả hôm nay gần như không thấy, nhưng sau vài năm sẽ là khác biệt lớn." }
+  ]
+}

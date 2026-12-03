@@ -1,0 +1,28 @@
+{
+  "kind": "questions",
+  "items": [
+    { "t": "Chữ vấp lúc thuyết trình",
+      "s": "Bạn còn nhớ lần vấp một chữ khi thuyết trình và cả tối nằm nghĩ lại không? Còn bạn có nhớ đồng nghiệp nào vấp chữ trong buổi họp tuần trước không?",
+      "why": "Chuyện của mình to nhất trong đầu mình, nhưng người khác đang bận với chuyện của họ. Đồng nghiệp có lẽ đã quên trước giờ ăn trưa." },
+    { "t": "Cái mụn trước buổi hẹn",
+      "s": "Có bao giờ bạn cúi mặt cả buổi hẹn vì một cái mụn trên trán? Lúc đó người đối diện đang nghĩ gì?",
+      "why": "Nhiều khả năng họ đang lo mình có nói gì ngớ ngẩn không. Ai cũng đứng dưới ánh đèn của riêng mình." },
+    { "t": "Hát lệch tông ở karaoke",
+      "s": "Hát lệch tông, bạn đỏ mặt và tưởng cả phòng đang cười thầm. Thật ra lúc đó họ đang làm gì?",
+      "why": "Phần lớn đang lướt tìm bài tiếp theo hoặc lo bài mình sắp hát. Cảm giác bị nhìn chằm chằm đến từ đầu bạn, không phải từ cả phòng." }
+  ],
+  "concept": [
+    "Bạn sống trong đầu mình cả ngày, nên vết bẩn trên áo hay câu nói hớ là thứ to nhất trong thế giới của bạn. Não lấy cảm giác đó làm thước đo cho người khác, rồi quên trừ hao một điều: ai cũng đang bận làm nhân vật chính của đời họ. Kết quả là ta tưởng mọi người để ý mình nhiều hơn thực tế, cả lúc mình xấu hổ lẫn lúc mình nổi bật.",
+    "Năm 2000, Gilovich, Medvec và Savitsky cho sinh viên mặc áo in hình ca sĩ Barry Manilow, một lựa chọn khá “quê” với tuổi đó, rồi bước vào một phòng đầy bạn học. Người mặc áo đoán khoảng một nửa số người trong phòng sẽ để ý chiếc áo. Thực tế chưa đến một phần tư."
+  ],
+  "guard": [
+    { "t": "Hỏi “một tuần nữa ai còn nhớ?”", "d": "Lần tới thấy ngượng, tự hỏi câu này. Nếu câu trả lời là không ai, cứ bước tiếp và đừng tốn thêm một buổi tối để nghĩ lại." },
+    { "t": "Đừng để nỗi ngại quyết thay mình", "d": "Ngại hỏi trong lớp, ngại tập gym vì sợ bị nhìn, ngại phát biểu trong họp. Phần lớn những người bạn sợ đang không nhìn bạn." },
+    { "t": "Nhớ rằng thành tích cũng ít ai để ý", "d": "Chiếc điện thoại 30 triệu hay đôi giày mới không được chú ý nhiều như bạn nghĩ. Đừng chi tiền chỉ để gây ấn tượng với khán giả vốn không nhìn." }
+  ],
+  "use": [
+    { "t": "Thử những việc mình vẫn ngại", "d": "Biết rằng ít ai để ý, bạn có thể mạnh dạn hơn: hát ở buổi liên hoan, mặc kiểu đồ mình thích, hỏi một câu mà mình sợ là ngớ ngẩn." },
+    { "t": "Trấn an người khác đúng chỗ", "d": "Khi bạn bè lo lắng vì một lỗi nhỏ trước đám đông, kể rằng chính bạn còn không nhận ra. Câu đó giúp họ nhẹ lòng hơn mọi lời khuyên." },
+    { "t": "Muốn được nhớ thì phải lặp lại", "d": "Nếu bạn muốn người khác thật sự để ý một điều, như một ý quan trọng trong bài thuyết trình, hãy nói lại nhiều lần. Một lần thường bị lướt qua." }
+  ]
+}

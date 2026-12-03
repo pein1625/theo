@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truyền thông tin · Sổ tay</title>
+<meta name="description" content="Gửi tin qua một kênh có nhiễu mà vẫn đến nơi nguyên vẹn.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body style="--h: 96">
+<main class="st-art">
+  <header>
+    <div class="st-field">Kinh tế</div>
+    <h1 class="st-title" data-split>Truyền thông tin</h1>
+    <p class="st-sub">Information Transmission</p>
+    <p class="st-draft">Bản nháp · chưa review</p>
+    <p class="st-lead" data-split>Gửi tin qua một kênh có nhiễu mà vẫn đến nơi nguyên vẹn.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Gọi điện khi sóng chập chờn</b><p>Bạn nói “Ba giờ chiều mình tới”, đầu dây bên kia chỉ nghe được “… giờ chiều … tới”. Bạn nhắc lại, rồi nói thêm “ba giờ, tức là sau giờ nghỉ trưa”.</p></li>
+      <li data-reveal><span class="n">02</span><b>Chuyển khoản theo số đọc qua điện thoại</b><p>Người ta đọc số tài khoản theo từng cụm rồi bảo người nghe đọc lại. Khi nhập xong, ứng dụng ngân hàng còn hiện tên chủ tài khoản để bạn đối chiếu.</p></li>
+      <li data-reveal><span class="n">03</span><b>Mã QR bị rách góc</b><p>Mã QR dán trên xe bán hàng bị trầy mất một góc, điện thoại vẫn quét ra đúng số tài khoản.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Kênh truyền nào cũng có nhiễu: sóng điện thoại, đường cáp, tiếng nói trong quán ồn. Cách chống nhiễu là thêm <strong>phần dư có tính toán</strong> để bên nhận phát hiện và sửa lỗi. Cách đơn giản nhất là gửi mỗi bit ba lần rồi lấy theo số đông, nhưng như vậy tốn gấp ba thời gian.</p>
+    <p>Năm 1948, Claude Shannon chứng minh một điều bất ngờ: mỗi kênh có một <strong>dung lượng</strong>. Gửi chậm hơn dung lượng thì luôn có cách mã hoá để lỗi nhỏ tuỳ ý, không cần lặp lại mãi. Gửi nhanh hơn dung lượng thì không cách nào tránh hết lỗi. Kênh càng nhiễu, dung lượng càng thấp.</p>
+    <p>Năm 1950, Richard Hamming công bố mã sửa lỗi mang tên ông: cứ 4 bit dữ liệu thêm 3 bit kiểm tra, đủ để tìm và sửa một bit sai bất kỳ trong khối 7 bit. Mã QR, đĩa CD, ổ cứng, sóng điện thoại ngày nay dùng những mã sửa lỗi tinh vi hơn, nhưng cùng một ý. Trong kinh tế học, Christopher Sims mượn ý dung lượng kênh để mô tả <strong>sự chú ý có hạn</strong> của con người: không ai tiếp nhận được mọi tin, nên phải chọn nghe cái gì.</p>
+    <p class="st-people"><b>Gương mặt tiêu biểu</b> Claude Shannon, Richard Hamming</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Gọi điện khi sóng chập chờn</b><p>Nhắc lại và nói thêm là thêm phần dư. Kênh càng nhiễu càng cần nhiều phần dư để tin đến nơi nguyên vẹn.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Chuyển khoản theo số đọc qua điện thoại</b><p>Đọc lại và hiện tên là cách kiểm tra lỗi. Tên người nhận là phần dư giúp phát hiện ngay khi có một chữ số bị nghe nhầm.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Mã QR bị rách góc</b><p>Mã QR chứa sẵn phần dư được tính toán kỹ, đủ để dựng lại phần bị hỏng. Đó là mã sửa lỗi: cùng ý với việc nhắc lại, nhưng tốn ít chỗ hơn nhiều.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Đọc số qua kênh ồn mà không đọc lại</b><span>Số tài khoản, mã đơn hàng, địa chỉ giao hàng đọc qua điện thoại ồn mà không đọc lại là cách nhanh nhất để chuyển nhầm tiền, giao nhầm nhà.</span></li>
+    <li data-reveal><b>Thêm phần dư sai chỗ</b><span>Nhắc đi nhắc lại cả bài làm người nghe mệt mà chỗ quan trọng vẫn có thể lọt. Lặp lại đúng phần dễ sai: con số, tên riêng, giờ hẹn.</span></li>
+    <li data-reveal><b>Vượt dung lượng của người nghe</b><span>Nhồi quá nhiều ý vào một cuộc họp hay một tin nhắn, người nhận sẽ bỏ sót dù bạn nói rõ đến đâu. Chia nhỏ hoặc gửi kèm văn bản.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Ghi kèm tổng kiểm tra</b><span>Gửi danh sách số tiền, ghi thêm dòng tổng cộng. Bên nhận cộng lại, lệch là biết có số bị chép sai.</span></li>
+    <li data-reveal><b>Đọc theo cụm và bảo đọc lại</b><span>Đọc số điện thoại hay mã đơn theo từng cụm ba bốn chữ số và yêu cầu người nghe nhắc lại. Lỗi bị bắt ngay ở cụm sai.</span></li>
+    <li data-reveal><b>Đánh vần bằng từ khó nhầm</b><span>Đánh vần qua điện thoại, nói “bê bò, đê đỏ” thay vì chỉ “bê, đê”. Mỗi chữ cái có thêm phần dư nên khó nghe nhầm hơn.</span></li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="../../assets/base.js"></script>
+</body>
+</html>

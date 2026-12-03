@@ -1,0 +1,29 @@
+{
+  "kind": "situations",
+  "items": [
+    { "t": "Cái mác từ lớp một",
+      "s": "Một em bị cô giáo gọi là “đứa chậm” từ lớp một, ít được gọi lên bảng, ít được khen. Lên lớp năm, em chậm thật và chính em cũng tin vậy.",
+      "why": "Kỳ vọng thấp biến thành cách đối xử: ít cơ hội, ít góp ý, ít kiên nhẫn. Em nhận ít hơn nên tiến bộ ít hơn, và lời dự đoán tự thành sự thật." },
+    { "t": "Người được sếp tin",
+      "s": "Hai nhân viên vào công ty cùng lúc. Người được sếp giao dự án khó ngay từ đầu lên tay rất nhanh, người chỉ nhận việc vặt thì hai năm vẫn dậm chân tại chỗ.",
+      "why": "Sếp tin ai thì giao việc khó hơn, góp ý kỹ hơn, cho cơ hội sửa sai nhiều hơn. Khoảng cách năng lực ban đầu có thể rất nhỏ, nhưng cách đối xử khác nhau làm nó lớn dần." },
+    { "t": "“Con làm được mà”",
+      "s": "Đêm trước kỳ thi vào lớp 10, bố mẹ nói thật lòng rằng tin con làm được. Hôm sau con bớt run và dám làm cả câu khó.",
+      "why": "Câu nói không có phép màu, nhưng nó đổi cách con nhìn bản thân và cách con ngồi vào bàn thi. Niềm tin của người khác trở thành niềm tin của chính mình." }
+  ],
+  "concept": [
+    "Hiệu ứng Pygmalion là khi kỳ vọng của người khác về ta khiến ta dần trở thành đúng như thế. Lý do nằm ở cách đối xử: với người mình kỳ vọng cao, ta ấm áp hơn, chờ họ trả lời lâu hơn, giao việc khó hơn, góp ý kỹ hơn. Họ nhận được nhiều hơn nên tiến bộ hơn. Kỳ vọng thấp thì vận hành theo chiều ngược lại.",
+    "Năm 1968, Rosenthal và Jacobson báo với giáo viên một trường tiểu học rằng bài kiểm tra cho thấy vài em sắp “nở muộn” về trí tuệ. Thật ra tên các em được chọn ngẫu nhiên. Tám tháng sau, nhóm này tăng điểm IQ nhiều hơn các bạn, rõ nhất ở lớp một và lớp hai. Kết quả bị tranh luận nhiều năm; các nghiên cứu sau cho thấy hiệu ứng có thật nhưng thường nhỏ hơn con số ban đầu.",
+    "Tên gọi lấy từ thần thoại Hy Lạp: nhà điêu khắc Pygmalion đem lòng yêu bức tượng do chính tay mình tạc, và nữ thần Aphrodite cho bức tượng sống dậy."
+  ],
+  "guard": [
+    { "t": "Coi chừng cái mác dán sớm", "d": "“Đứa này lười”, “nhân viên này không có tố chất” là những nhận xét tự nuôi lớn chính nó. Trước khi dán mác, hỏi bạn đã cho người đó cơ hội thật chưa." },
+    { "t": "Chia cơ hội công bằng", "d": "Nếu bạn là giáo viên hay quản lý, thử đếm xem tuần này mình hỏi ý kiến, giao việc khó cho những ai. Danh sách thường lệch về vài người quen mặt." },
+    { "t": "Đừng để kỳ vọng thấp của người khác định nghĩa bạn", "d": "Khi bị xem nhẹ, tìm môi trường hoặc người hướng dẫn tin vào bạn. Đổi chỗ đứng đôi khi hiệu quả hơn cố gắng một mình." }
+  ],
+  "use": [
+    { "t": "Thể hiện niềm tin bằng việc làm", "d": "Muốn ai đó tiến bộ, đừng chỉ nói “anh tin em”. Giao việc khó hơn một chút, chờ họ trả lời lâu hơn, nhận xét cụ thể hơn." },
+    { "t": "Khen nỗ lực, không khen nhãn", "d": "Với con cái, nói “con đã kiên trì làm lại ba lần” thay vì “con thông minh”. Kỳ vọng vào sự cố gắng thì đứa trẻ có thể tự đáp ứng được." },
+    { "t": "Chọn người xung quanh tin vào bạn", "d": "Dành thời gian với bạn bè, đồng nghiệp đặt kỳ vọng cao một cách tử tế. Bạn sẽ được kéo lên theo mà không cần ép mình quá nhiều." }
+  ]
+}

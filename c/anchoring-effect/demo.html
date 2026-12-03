@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiệu ứng mỏ neo · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #04121c; }
+  .hero-copy { position: absolute; z-index: 2; left: 6vw; top: 13vh; max-width: 520px; pointer-events: none; text-shadow: 0 2px 30px rgba(0,10,20,.7); }
+  .hero-copy .en { font-family: var(--serif); font-style: italic; font-size: 20px; color: #cfe6e8; margin: -6px 0 22px; }
+  .hook { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: #eef6f4; margin: 0; max-width: 470px; }
+  .cue { position: absolute; z-index: 2; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px;
+    letter-spacing: .22em; text-transform: uppercase; color: rgba(225,245,245,.75); white-space: nowrap; }
+  .cue::after { content: ''; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: linear-gradient(#bfeef0, transparent);
+    animation: drip 2s ease-in-out infinite; transform-origin: top; }
+  @keyframes drip { 0% { transform: scaleY(0); opacity: 1 } 70% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(1); opacity: 0 } }
+
+  .sea { position: relative; height: 100vh; min-height: 620px; overflow: hidden; background: #04121c; touch-action: pan-y;
+    user-select: none; -webkit-user-select: none; }
+  .grab { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 0; touch-action: none; display: none; cursor: grab; }
+  .sea.est .grab { display: block; }
+  .panel { position: absolute; z-index: 3; left: 50%; top: 0; transform: translateX(-50%); width: min(92vw, 760px); text-align: center;
+    padding-top: 7vh; transition: opacity .45s; }
+  .panel.out { opacity: 0; }
+  .panel h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 3vw, 38px); line-height: 1.15; margin: 6px 0 8px; }
+  .panel h2 b { color: var(--accent); font-weight: 500; }
+  .panel p { margin: 0 auto 16px; color: #dfeceb; font-size: 15.5px; max-width: 600px; }
+  .panel p b { color: #fff; font-weight: 600; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { font: 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); background: rgba(0,0,0,.35);
+    border: 1px solid rgba(255,138,76,.7); padding: 11px 20px; border-radius: 30px; transition: background .3s, opacity .3s; }
+  .btn:hover { background: rgba(255,138,76,.2); }
+  .btn.hot { background: var(--accent); color: #1a110b; border-color: var(--accent); }
+  .btn.ghost { border-color: rgba(255,255,255,.3); }
+  .legend { position: absolute; z-index: 3; left: 50%; bottom: 2.5vh; transform: translateX(-50%); width: min(94vw, 900px); display: flex;
+    gap: 22px; justify-content: center; flex-wrap: wrap; font-size: 12.5px; color: #d4e6e6; opacity: 0; transition: opacity .8s .9s; pointer-events: none; }
+  .sea.rev .legend { opacity: 1; }
+  .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 7px; }
+
+  .prose { max-width: 760px; margin: 0 auto; padding: 16vh 24px 4vh; }
+  .prose h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; margin: 10px 0 26px; }
+  .prose p { font-size: 18px; color: #d9cdbd; margin: 0 0 18px; }
+  .prose p strong { color: var(--ink); font-weight: 600; }
+  .note { border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; color: var(--muted) !important; font-size: 15px !important; }
+  .cards { max-width: 1080px; margin: 0 auto; padding: 6vh 24px 8vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { border: 1px solid rgba(239,230,216,.12); border-radius: 18px; padding: 26px 24px 28px; background: linear-gradient(160deg, rgba(255,138,76,.06), rgba(255,255,255,.01));
+    opacity: 0; transform: translateY(30px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .card.st-in { opacity: 1; transform: none; }
+  .card:nth-child(2) { transition-delay: .12s; } .card:nth-child(3) { transition-delay: .24s; }
+  .card .n { font-family: var(--serif); font-size: 44px; color: var(--accent); line-height: 1; }
+  .card h4 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 14px 0 8px; }
+  .card p { margin: 0; color: #cbbfaf; font-size: 15.5px; }
+  .outro { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 12vh 24px; }
+  .outro .q { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 50px); max-width: 860px; line-height: 1.25; margin: 0 auto 28px; }
+  .outro .tip { max-width: 560px; margin: 0 auto; color: #cbbfaf; font-size: 16px; }
+  .outro .tip b { color: var(--accent); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 8px; }
+  @media (max-width: 760px) {
+    .cards { grid-template-columns: 1fr; }
+    .hero-copy { left: 24px; right: 24px; top: 11vh; }
+    .panel { padding-top: 6.5vh; }
+    .panel p { font-size: 14px; margin-bottom: 12px; }
+    .btn { padding: 10px 15px; font-size: 11px; letter-spacing: .14em; }
+    .legend { gap: 6px 14px; font-size: 11px; }
+    .panel .wide { display: none; }
+    .panel h2 { font-size: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { opacity: 1; transform: none; } .cue::after { animation: none; } }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <canvas id="hw"></canvas>
+  <canvas id="h2"></canvas>
+  <div class="hero-copy">
+    <div class="st-field">Tâm lý</div>
+    <h1 class="st-title" data-split>Hiệu ứng mỏ neo</h1>
+    <p class="en">Anchoring Effect</p>
+    <p class="hook" data-split>Một con số vô nghĩa vừa được thả xuống. Bạn biết nó vô nghĩa. Vậy mà mọi phán đoán sau đó vẫn bị nó níu lại.</p>
+  </div>
+  <div class="cue">Cuộn xuống để lặn</div>
+</section>
+
+<section class="sea" id="sea">
+  <canvas id="sw"></canvas>
+  <canvas id="s2"></canvas>
+  <div class="grab" id="grab"></div>
+  <div class="panel" id="panel"></div>
+  <div class="legend" id="legend">
+    <span><i style="background:#ff8a4c"></i>Dây neo của bạn</span>
+    <span><i style="background:#9fd0d6"></i>Trung vị trong thí nghiệm 1974</span>
+    <span><i style="background:#ffe08a"></i>Đáp án hôm nay</span>
+  </div>
+</section>
+
+<section class="prose">
+  <div class="st-field">Vì sao lại thế</div>
+  <h3 data-split>Con số đầu tiên thành điểm xuất phát, và ta dừng chỉnh quá sớm.</h3>
+  <p data-split>Khi phải đoán một con số mà không chắc, não không tính lại từ đầu. Nó bám vào con số gần nhất vừa nghe, rồi chỉnh dần lên hoặc xuống. Vấn đề là ta thường dừng chỉnh quá sớm, nên câu trả lời vẫn nằm gần mỏ neo.</p>
+  <p data-split>Trong thí nghiệm của <strong>Tversky và Kahneman (1974)</strong>, người tham gia thấy một vòng quay dừng ở 10 hoặc 65, rồi đoán tỷ lệ nước châu Phi trong Liên Hợp Quốc. Nhóm thấy số 10 đoán trung vị 25%. Nhóm thấy số 65 đoán 45%. Ai cũng thấy con số đến từ vòng quay, vậy mà nó vẫn kéo câu trả lời về phía mình.</p>
+  <p class="note" data-split>Đáp án hôm nay: 54 trên 193 nước thành viên, khoảng 28%. Năm 1974 Liên Hợp Quốc còn ít thành viên hơn, nên điều đáng nhìn là khoảng cách giữa hai nhóm, không phải ai đoán trúng.</p>
+</section>
+
+<section class="cards">
+  <div class="card" data-reveal><div class="n">01</div><h4>Giá gốc gạch ngang</h4><p>“Giá gốc 890k, nay còn 450k.” Có khi chưa ai từng trả 890k, nhưng con số đó làm 450k trông rẻ hẳn.</p></div>
+  <div class="card" data-reveal><div class="n">02</div><h4>Ai ra giá trước</h4><p>Lúc deal lương, bên nào nói con số đầu tiên thì cả cuộc thương lượng xoay quanh con số ấy.</p></div>
+  <div class="card" data-reveal><div class="n">03</div><h4>Món đắt nhất trong menu</h4><p>Quán đặt một món hai triệu ở đầu menu. Gần như không ai gọi, nhưng món 400k bên dưới bỗng thấy hợp lý.</p></div>
+</section>
+
+<section class="outro">
+  <div>
+    <p class="q" data-split>Con số đầu tiên không cần đúng. Nó chỉ cần đến trước.</p>
+    <p class="tip" data-reveal><b>Mẹo</b>Trước khi nghe giá hay nghe đề nghị, tự viết ra con số của mình. Khi đàm phán, nếu được, hãy là người nói con số đầu tiên.</p>
+  </div>
+</section>
+
+<script type="module">
+import { setupCanvas, loopWhileVisible, clamp, lerp, mouse, reducedMotion, SERIF } from '../../assets/base.js';
+import { createWater } from './water.js';
+import { drawAnchor, drawBuoy, drawWheel, makeRope, strokeRope, drawChain, makeMotes, drawMotes, drawBubbles } from './scene.js';
+
+const $ = id => document.getElementById(id);
+const easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 4);
+const easeIn = t => clamp(t, 0, 1) ** 2;
+
+// ---------- hero: anchor swinging on its chain ----------
+const hero = $('hero');
+const hW = createWater($('hw'));
+const H2 = setupCanvas($('h2'), () => resetChain());
+let chain = [], hMotes = [], hBub = [], aRot = 0;
+function resetChain() {
+  const { w, h } = H2, narrow = w < 760, cx = w * (narrow ? .66 : .7), ringY = h * (narrow ? .56 : .46), n = 16;
+  chain = Array.from({ length: n }, (_, i) => { const y = -30 + (ringY + 30) * i / (n - 1); return { x: cx, y, px: cx, py: y }; });
+  chain.len = (ringY + 30) / (n - 1); chain.cx = cx;
+  hMotes = makeMotes(narrow ? 70 : 140, w, h);
+}
+resetChain();
+loopWhileVisible(hero, (dt, t) => {
+  const { ctx: c, w, h } = H2, narrow = w < 760, s = Math.min(w, h) * (narrow ? .42 : .34);
+  hW && hW.render(t, -.2, .93, .2);
+  c.clearRect(0, 0, w, h);
+  drawMotes(c, hMotes, w, h, t, dt);
+  const r = hero.getBoundingClientRect(), mx = mouse.x - r.left, my = mouse.y - r.top;
+  const cur = reducedMotion ? 0 : Math.sin(t * .4) * 26 + Math.sin(t * 1.1) * 8;
+  for (let i = 1; i < chain.length; i++) {
+    const q = chain[i], heavy = i === chain.length - 1 ? 3 : 1;
+    const vx = (q.x - q.px) * .985, vy = (q.y - q.py) * .985;
+    q.px = q.x; q.py = q.y;
+    q.x += vx + cur * dt * dt * i / chain.length; q.y += vy + 260 * heavy * dt * dt;
+    const dx = q.x - mx, dy = q.y - my, d = Math.hypot(dx, dy);
+    if (d < 110 && d > 1 && !reducedMotion) { q.x += dx / d * (110 - d) * .08; q.y += dy / d * (110 - d) * .04; }
+  }
+  chain[0].x = chain.cx; chain[0].y = -30; chain[0].px = chain.cx; chain[0].py = -30;
+  for (let k = 0; k < 12; k++) for (let i = 0; i < chain.length - 1; i++) {
+    const a = chain[i], b = chain[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-4, f = (d - chain.len) / d;
+    if (i === 0) { b.x -= dx * f; b.y -= dy * f; } else { a.x += dx * f * .5; a.y += dy * f * .5; b.x -= dx * f * .5; b.y -= dy * f * .5; }
+  }
+  const e = chain[chain.length - 1], p = chain[chain.length - 2];
+  aRot = lerp(aRot, -Math.atan2(e.x - p.x, e.y - p.y), Math.min(1, dt * 6));
+  drawChain(c, chain, Math.max(5, s * .05));
+  drawAnchor(c, e.x, e.y, s, aRot, '65', 0);
+  if (!reducedMotion && Math.random() < dt * 1.6) hBub.push({ x: e.x + (Math.random() - .5) * s * .6, y: e.y + s * (.3 + Math.random() * .6), vy: -10, r: 1.5 + Math.random() * 3.5, ph: Math.random() * 6 });
+  drawBubbles(c, hBub, dt, 0);
+});
+
+// ---------- sea: wheel, anchor, buoy ----------
+const sea = $('sea'), panel = $('panel'), grab = $('grab');
+const sW = createWater($('sw'));
+const S2 = setupCanvas($('s2'), () => layout());
+const NUMS = Array.from({ length: 20 }, (_, i) => String(i * 5));
+let G = {}, Lx = {}, sMotes = [], sBub = [], rope = makeRope(26), ghosts = [makeRope(20), makeRope(20)];
+
+function layout() {
+  const { w, h } = S2, narrow = w < 760;
+  Lx = { w, h, narrow, surf: h * (narrow ? .38 : .33), bed: h * .87, x0: Math.max(30, w * .08), x1: w - Math.max(30, w * .08),
+    s: Math.min(w * (narrow ? .2 : .1), h * .15), wr: Math.min(w * (narrow ? .36 : .2), h * .2) };
+  Lx.wy = (Lx.surf + Lx.bed) / 2 + 10;
+  grab.style.top = (Lx.surf - 90) + 'px'; grab.style.height = '220px';
+  sMotes = makeMotes(narrow ? 60 : 120, w, h);
+}
+layout();
+const X = v => lerp(Lx.x0, Lx.x1, v / 100), V = x => clamp((x - Lx.x0) / (Lx.x1 - Lx.x0) * 100, 0, 100);
+const anchorPos = v => ({ x: X(v), y: Lx.bed - Lx.s * 1.0 + Lx.s * .1 });
+
+function setPanel(html) {
+  panel.classList.add('out');
+  clearTimeout(setPanel.t);
+  setPanel.t = setTimeout(() => { panel.innerHTML = html; panel.classList.remove('out'); bindPanel(); }, reducedMotion ? 0 : 380);
+}
+function bindPanel() {
+  panel.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => act(b.dataset.act)));
+}
+function start(force) {
+  const A = force || (Math.random() < .5 ? 10 : 65);
+  G = { st: 'wheel', A, ang: 0, spin0: 0, spin1: 0, t0: 0, hi: -1, drop0: 0, wheelA: 1, ax: 0, ay: 0, arot: 0, aScale: 0,
+    bx: X(A), bvx: 0, bTarget: X(A), buoyIn: 0, drag: false, moved: false, revT: 0, glow: 0, answer: null, other: A === 10 ? 65 : 10 };
+  sea.classList.remove('est', 'rev');
+  setPanel(`<div class="st-field">Bước 1 · Một con số ngẫu nhiên</div>
+    <h2>Quay vòng quay</h2>
+    <p>Con số nó dừng lại hoàn toàn ngẫu nhiên, chẳng liên quan gì tới câu hỏi phía sau.</p>
+    <div class="btns"><button class="btn hot" data-act="spin">Quay</button></div>`);
+}
+function act(a) {
+  const now = performance.now() / 1000;
+  if (a === 'spin' && G.st === 'wheel') {
+    const step = Math.PI * 2 / NUMS.length, idx = G.A / 5;
+    G.st = 'spinning'; G.t0 = now; G.spin0 = G.ang; G.spin1 = -idx * step - Math.PI * 2 * 5;
+    panel.classList.add('out');
+  }
+  if (a === 'lo' || a === 'hi') {
+    G.st = 'estimate'; G.t0 = now; sea.classList.add('est');
+    setPanel(`<div class="st-field">Bước 3 · Ước lượng</div>
+      <h2>Vậy chính xác là bao nhiêu phần trăm?</h2>
+      <p>Kéo phao dọc mặt nước tới con số bạn đoán, rồi bấm Chốt.</p>
+      <div class="btns"><button class="btn" data-act="lock" id="lock">Chốt</button></div>`);
+  }
+  if (a === 'lock' && G.st === 'estimate') {
+    G.st = 'reveal'; G.t0 = now; G.drag = false; G.answer = Math.round(V(G.bTarget)); G.bTarget = X(G.answer); sea.classList.remove('est'); sea.classList.add('rev');
+    const E = G.answer, A = G.A;
+    const line = Math.abs(E - 28) <= 4 ? `Gần trúng đáp án. Nhưng nhìn sợi dây: bạn vẫn bắt đầu từ số ${A}, rồi chỉnh dần tới đây.`
+      : (A === 65 ? E >= 40 : E <= 20) ? 'Phao của bạn dừng khá gần mỏ neo, giống phần lớn người tham gia thí nghiệm gốc.'
+      : 'Bạn đã kéo phao đi khá xa, nhưng sợi dây vẫn nối nó với con số ngẫu nhiên kia suốt từ đầu.';
+    setPanel(`<div class="st-field">Dây neo hiện ra</div>
+      <h2>Bạn đoán <b>${E}%</b>, xuất phát từ mỏ neo <b>${A}</b>.</h2>
+      <p>${line} <span class="wide">Hai phao xám là trung vị của hai nhóm trong thí nghiệm của Tversky và Kahneman (1974).</span> Đáp án hôm nay: khoảng <b>28%</b><span class="wide">, tức 54 trên 193 nước</span>.</p>
+      <div class="btns"><button class="btn ghost" data-act="again">Làm lại với số khác</button></div>`);
+  }
+  if (a === 'again') start(G.other);
+}
+start();
+addEventListener('resize', () => { const v = V(G.bx); layout(); G.bx = G.bTarget = X(v); });
+
+let dragX = 0;
+grab.addEventListener('pointerdown', e => {
+  if (G.st !== 'estimate') return;
+  grab.setPointerCapture(e.pointerId); G.drag = true; dragX = e.clientX - sea.getBoundingClientRect().left; grab.style.cursor = 'grabbing';
+});
+grab.addEventListener('pointermove', e => { if (G.drag) { dragX = e.clientX - sea.getBoundingClientRect().left; G.moved = true; } });
+const endDrag = () => { if (!G.drag) return; G.drag = false; grab.style.cursor = ''; G.bTarget = G.bx + (anchorPos(G.A).x - G.bx) * .05; hot(); };
+grab.addEventListener('pointerup', endDrag); grab.addEventListener('pointercancel', endDrag);
+const hot = () => { const b = $('lock'); if (b && G.moved) b.classList.add('hot'); };
+addEventListener('keydown', e => {
+  if (G.st !== 'estimate' || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const r = sea.getBoundingClientRect(); if (r.top > innerHeight * .5 || r.bottom < innerHeight * .5) return;
+  e.preventDefault(); G.bTarget = X(clamp(Math.round(V(G.bTarget)) + (e.key === 'ArrowLeft' ? -1 : 1), 0, 100)); G.moved = true; hot();
+});
+
+function label(c, x, y, text, color, size = 15, align = 'center') {
+  c.font = `500 ${size}px ${SERIF}`; c.textAlign = align; c.textBaseline = 'alphabetic';
+  c.lineWidth = 4; c.strokeStyle = 'rgba(2,14,22,.7)'; c.strokeText(text, x, y); c.fillStyle = color; c.fillText(text, x, y);
+}
+
+loopWhileVisible(sea, (dt, t) => {
+  const { ctx: c, w, h } = S2, L = Lx, now = performance.now() / 1000;
+  const surfF = L.surf / h, bedF = L.bed / h;
+  sW && sW.render(t, surfF, bedF, G.glow);
+  c.clearRect(0, 0, w, h);
+  drawMotes(c, sMotes, w, h, t, dt, L.surf + 4);
+
+  // ruler on the water surface
+  c.strokeStyle = 'rgba(220,245,245,.45)'; c.fillStyle = 'rgba(225,245,245,.7)'; c.lineWidth = 1;
+  c.font = `${L.narrow ? 10 : 11}px ${getComputedStyle(document.body).fontFamily}`; c.textAlign = 'center';
+  for (let v = 0; v <= 100; v += 5) {
+    const x = X(v), big = v % 10 === 0;
+    if (L.narrow && v % 20 && big) { c.beginPath(); c.moveTo(x, L.surf + 8); c.lineTo(x, L.surf + 15); c.stroke(); continue; }
+    c.beginPath(); c.moveTo(x, L.surf + 8); c.lineTo(x, L.surf + (big ? 17 : 12)); c.stroke();
+    if (big) c.fillText(v + '%', x, L.surf + 30);
+  }
+
+  const step = Math.PI * 2 / NUMS.length, ap = anchorPos(G.A), tags = [];
+  // wheel
+  if (G.st === 'spinning') {
+    const k = reducedMotion ? 1 : (now - G.t0) / 3.6;
+    G.ang = lerp(G.spin0, G.spin1, easeOut(k));
+    if (k >= 1) { G.ang = G.spin1; G.hi = G.A / 5; G.st = 'landed'; G.t0 = now; }
+  }
+  if (G.st === 'landed' && now - G.t0 > (reducedMotion ? .2 : .9)) { G.st = 'drop'; G.t0 = now; }
+  if (G.st === 'drop') {
+    const k = reducedMotion ? 1 : (now - G.t0) / 1.9;
+    G.wheelA = 1 - clamp(k * 2, 0, 1);
+    G.aScale = clamp(k * 4, 0, 1);
+    const f = easeIn(k);
+    G.ax = lerp(w / 2, ap.x, easeOut(k)); G.ay = lerp(L.wy - L.s * .4, ap.y, f);
+    G.arot = Math.sin(k * 9) * .35 * (1 - k);
+    if (!reducedMotion && Math.random() < .6) sBub.push({ x: G.ax + (Math.random() - .5) * L.s * .5, y: G.ay + L.s * Math.random(), vy: -20, r: 1.5 + Math.random() * 3, ph: Math.random() * 6 });
+    if (k >= 1) {
+      G.st = 'ask'; G.ax = ap.x; G.ay = ap.y; G.arot = 0;
+      for (let i = 0; i < 26 && !reducedMotion; i++) sBub.push({ x: ap.x + (Math.random() - .5) * L.s * 1.2, y: L.bed - Math.random() * 10, vy: -30 - Math.random() * 40, r: 1 + Math.random() * 4, ph: Math.random() * 6 });
+      setPanel(`<div class="st-field">Bước 2 · Câu hỏi</div>
+        <h2>Trong các nước thành viên Liên Hợp Quốc, nước châu Phi chiếm bao nhiêu phần trăm?</h2>
+        <p>Trước hết: cao hơn hay thấp hơn <b>${G.A}%</b>?</p>
+        <div class="btns"><button class="btn" data-act="lo">Thấp hơn ${G.A}%</button><button class="btn" data-act="hi">Cao hơn ${G.A}%</button></div>`);
+    }
+  }
+  if (G.wheelA > 0) drawWheel(c, w / 2, L.wy, L.wr, G.ang, NUMS, G.hi, G.wheelA);
+
+  // ghost (1974 experiment) in the reveal screen
+  const rk = G.st === 'reveal' ? clamp((now - G.t0) / 1.4, 0, 1) : 0;
+  G.glow = lerp(G.glow, rk, Math.min(1, dt * 3));
+  if (rk > 0) {
+    const ga = easeOut(clamp((now - G.t0 - .9) / 1.2, 0, 1));
+    [[10, 25], [65, 45]].forEach(([a, m], i) => {
+      const p = anchorPos(a), bx = X(m), by = L.surf + Math.sin(t * 1.4 + i) * 2;
+      if (a !== G.A) drawAnchor(c, p.x, p.y, L.s * .8, 0, String(a), 0, .45 * ga);
+      ghosts[i].step(p.x, p.y, bx, by + L.s * .12, Math.hypot(bx - p.x, by - p.y) * 1.04, dt, 30);
+      if (ga > 0) {
+        c.save(); c.globalAlpha = ga; c.setLineDash([5, 6]);
+        strokeRope(c, ghosts[i].p, 1.6, 'rgba(159,208,214,.8)'); c.restore();
+        c.globalAlpha = ga; drawBuoy(c, bx, by, L.s * .38, 0, 1); c.globalAlpha = 1;
+        tags.push({ x: bx, text: `${L.narrow ? 'số ' + a + ' → ' : 'Nhóm thấy số ' + a + ': '}${m}%`, color: `rgba(190,230,235,${ga})`, size: L.narrow ? 12 : 14 });
+      }
+    });
+    const tx = X(28), ta = easeOut(clamp((now - G.t0 - 1.6) / 1, 0, 1));
+    if (ta > 0) {
+      c.save(); c.globalAlpha = ta; c.strokeStyle = 'rgba(255,224,138,.85)'; c.lineWidth = 1.5; c.setLineDash([2, 5]);
+      c.beginPath(); c.moveTo(tx, L.surf + 4); c.lineTo(tx, L.bed + 8); c.stroke(); c.restore();
+      label(c, tx, L.bed + 30, 'Đáp án: 28%', `rgba(255,224,138,${ta})`, L.narrow ? 13 : 15);
+    }
+  }
+
+  // anchor
+  if (['drop', 'ask', 'estimate', 'reveal'].includes(G.st)) {
+    if (G.st !== 'drop') { G.ax = ap.x; G.ay = ap.y; }
+    drawAnchor(c, G.ax, G.ay, L.s * G.aScale, G.arot, String(G.A), G.glow);
+  }
+
+  // buoy + invisible mooring rope
+  if (G.st === 'estimate' || G.st === 'reveal') {
+    G.buoyIn = Math.min(1, G.buoyIn + dt * 1.5);
+    if (G.drag) G.bTarget = clamp(dragX, L.x0, L.x1) + (ap.x - clamp(dragX, L.x0, L.x1)) * .05;
+    const kk = G.drag ? 40 : 18;
+    G.bvx += ((G.bTarget - G.bx) * kk - G.bvx * (G.drag ? 9 : 7)) * dt;
+    G.bx = clamp(G.bx + G.bvx * dt, L.x0, L.x1);
+    const by = L.surf - (1 - easeOut(G.buoyIn)) * 60 + Math.sin(t * 1.6) * 2.5;
+    const tilt = clamp(-G.bvx * .0015, -.35, .35) + Math.sin(t * 1.3) * .04;
+    const ropeTop = { x: G.bx, y: by + L.s * .14 };
+    if (G.st === 'estimate' && G.buoyIn < .05) rope.reset(ap.x, ap.y, ropeTop.x, ropeTop.y);
+    rope.step(ap.x, ap.y, ropeTop.x, ropeTop.y, Math.hypot(ropeTop.x - ap.x, ropeTop.y - ap.y) * 1.05, dt, 30);
+    if (G.st === 'reveal') {
+      const up = easeOut(clamp((now - G.t0) / 1.2, 0, 1));
+      c.save(); c.shadowColor = 'rgba(255,140,70,.9)'; c.shadowBlur = 16;
+      strokeRope(c, rope.p, 3, '#ff8a4c', up); c.restore();
+      strokeRope(c, rope.p, 1.2, '#ffe2c4', up);
+    }
+    drawBuoy(c, G.bx, by, L.s * .5, tilt);
+    const v = G.st === 'reveal' ? G.answer : Math.round(V(G.bx));
+    tags.unshift({ x: G.bx, text: v + '%', color: '#fff4e6', size: L.narrow ? 20 : 24 });
+    if (G.st === 'estimate' && !G.moved) {
+      const a = .5 + .5 * Math.sin(t * 4);
+      c.fillStyle = `rgba(255,240,225,${.45 + .4 * a})`; c.font = `${L.narrow ? 18 : 20}px ${SERIF}`; c.textAlign = 'center';
+      c.fillText('‹', G.bx - L.s * .55 - a * 6, by + 6); c.fillText('›', G.bx + L.s * .55 + a * 6, by + 6);
+    }
+  }
+  drawBubbles(c, sBub, dt, L.surf);
+  const rows = [];
+  for (const g of tags) {
+    c.font = `500 ${g.size}px ${SERIF}`;
+    const hw = c.measureText(g.text).width / 2 + 8, x = clamp(g.x, hw, w - hw);
+    let r = 0;
+    while ((rows[r] || []).some(([a, b]) => x + hw > a && x - hw < b)) r++;
+    (rows[r] = rows[r] || []).push([x - hw, x + hw]);
+    label(c, x, L.surf + 64 + r * (L.narrow ? 22 : 26), g.text, g.color, g.size);
+  }
+});
+</script>
+</body>
+</html>
