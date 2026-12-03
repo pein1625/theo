@@ -4,471 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiệu ứng tiếp xúc đơn thuần · Sổ tay</title>
+<meta name="description" content="Gặp càng nhiều lần, ta càng thấy thích.">
 <link rel="stylesheet" href="../../assets/base.css">
-<style>
-  canvas.gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .hero { position: relative; height: 100vh; height: 100svh; min-height: 580px; overflow: hidden; }
-  .hero .copy { position: absolute; z-index: 2; left: 7vw; right: 24px; bottom: 14vh; max-width: 640px; pointer-events: none; }
-  .hero .st-title { text-shadow: 0 6px 50px #000, 0 0 20px #000; }
-  .hook { font-family: var(--serif); font-size: clamp(20px, 2vw, 26px); line-height: 1.45; color: #e4d8c6; margin: 20px 0 0;
-    max-width: 520px; text-shadow: 0 2px 20px #000; }
-  .hint { position: absolute; z-index: 2; right: 5vw; bottom: 6vh; font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
-    color: var(--muted); pointer-events: none; }
-  .hint b { color: var(--accent); font-weight: 500; }
-
-  .lab { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: #070605; }
-  .lab-top { position: absolute; z-index: 3; left: 0; right: 0; top: 9vh; text-align: center; padding: 0 24px; pointer-events: none; }
-  .lab-top h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3vw, 42px); line-height: 1.2; margin: 10px 0 6px;
-    transition: opacity .6s; }
-  .lab-top p { margin: 0 auto; max-width: 520px; color: #cfc3b2; font-size: 15px; transition: opacity .6s; }
-  .lab-top .counter { font-variant-numeric: tabular-nums; }
-  .btn { font: inherit; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #1a0f08; background: var(--accent);
-    border: 0; border-radius: 99px; padding: 14px 28px; pointer-events: auto; box-shadow: 0 0 40px rgba(255,138,76,.35);
-    transition: transform .25s, box-shadow .25s; }
-  .btn:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(255,138,76,.55); }
-  .btn.ghost { background: none; color: var(--ink); border: 1px solid rgba(239,230,216,.3); box-shadow: none; }
-  .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .center { position: absolute; z-index: 3; left: 50%; top: 62%; transform: translate(-50%, 0); text-align: center; transition: opacity .5s; }
-  .progress { position: absolute; z-index: 3; left: 50%; bottom: 9vh; width: min(320px, 70vw); height: 2px; transform: translateX(-50%);
-    background: rgba(239,230,216,.12); opacity: 0; transition: opacity .5s; }
-  .progress i { display: block; height: 100%; width: 0; background: var(--accent); }
-  .cellbtn { position: absolute; z-index: 3; padding: 0; background: none; border: 1px solid rgba(239,230,216,.07); border-radius: 18px;
-    opacity: 0; pointer-events: none; transition: opacity .6s, border-color .3s, box-shadow .3s; }
-  .lab.choose .cellbtn, .lab.reveal .cellbtn { opacity: 1; pointer-events: auto; }
-  .lab.reveal .cellbtn { pointer-events: none; }
-  .cellbtn:hover { border-color: rgba(239,230,216,.35); }
-  .cellbtn.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 40px rgba(255,138,76,.3); }
-  .cellbtn .cnt { position: absolute; left: 0; right: 0; bottom: -30px; font-family: var(--serif); font-size: 18px; color: var(--ink);
-    opacity: 0; transform: translateY(-6px); transition: opacity .6s, transform .6s; transition-delay: var(--d); }
-  .cellbtn .cnt small { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; color: var(--muted); }
-  .cellbtn .you { position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-size: 10px; letter-spacing: .2em;
-    text-transform: uppercase; color: #1a0f08; background: var(--accent); border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
-  .lab.reveal .cnt { opacity: 1; transform: none; }
-  .result { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); width: min(640px, calc(100% - 40px)); text-align: center;
-    opacity: 0; pointer-events: none; transition: opacity 1s .8s; }
-  .lab.reveal .result { opacity: 1; pointer-events: auto; }
-  .result p { font-family: var(--serif); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; margin: 0 0 16px; }
-  .result p b { color: var(--accent); font-weight: 500; }
-
-  .prose { max-width: 760px; margin: 0 auto; padding: 18vh 24px 6vh; }
-  .prose h2, .life h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.15; margin: 10px 0 26px; }
-  .prose p { font-size: 19px; line-height: 1.7; color: #d8cdbd; margin: 0 0 20px; }
-  .prose p b { color: var(--ink); font-weight: 600; }
-  .life { max-width: 1100px; margin: 0 auto; padding: 10vh 24px; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { padding: 26px 24px 24px; border-radius: 16px; background: linear-gradient(160deg, #16120f, #0d0b0a); border: 1px solid rgba(239,230,216,.08); }
-  .card .n { font-family: var(--serif); font-size: 15px; color: var(--accent); margin-bottom: 14px; letter-spacing: .08em; }
-  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 0 0 8px; }
-  .card p { margin: 0; color: #bfb3a2; font-size: 15px; }
-  .outro { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 12vh 24px; }
-  .outro .big { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 42px); line-height: 1.3; max-width: 820px; margin: 0 auto 30px; }
-  .tip { display: inline-block; max-width: 580px; padding: 16px 22px; border-radius: 14px; border: 1px solid rgba(255,138,76,.3); color: #e4d8c6; font-size: 16px; }
-  .tip b { color: var(--accent); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; display: block; margin-bottom: 4px; }
-  [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1); }
-  [data-reveal].st-in { opacity: 1; transform: none; }
-  @media (max-width: 760px) {
-    .hero .copy { left: 22px; bottom: 12vh; }
-    .hint { left: 22px; right: auto; bottom: 5vh; }
-    .lab-top { top: 64px; }
-    .lab-top p { font-size: 14px; }
-    .cards { grid-template-columns: 1fr; }
-    .prose p { font-size: 17px; }
-    .cellbtn .cnt { font-size: 15px; bottom: -26px; }
-  }
-  @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
-</style>
 </head>
-<body>
-<section class="hero" id="hero">
-  <canvas class="gl" id="heroGl"></canvas>
-  <div class="copy">
+<body style="--h: 22">
+<main class="st-art">
+  <header>
     <div class="st-field">Tâm lý</div>
     <h1 class="st-title" data-split>Hiệu ứng tiếp xúc đơn thuần</h1>
-    <div class="st-sub">Mere Exposure Effect · gặp càng nhiều lần, ta càng thấy thích</div>
-    <p class="hook">Bài hát nghe lần đầu thấy lạ tai. Đến lần thứ mười, bạn ngân nga theo lúc nào không hay.</p>
-  </div>
-  <div class="hint" id="hint"><b>●</b> Rê chuột qua các ký tự: chỗ nào được nhìn nhiều sẽ ấm lên</div>
-</section>
+    <p class="st-sub">Mere Exposure Effect</p>
+    <p class="st-lead" data-split>Gặp càng nhiều lần, ta càng thấy thích.</p>
+  </header>
 
-<section class="lab" id="lab">
-  <canvas class="gl" id="labGl"></canvas>
-  <div class="lab-top">
-    <div class="st-field" id="labField">Thí nghiệm 15 giây</div>
-    <h2 id="labTitle">Chỉ cần nhìn. Không cần nhớ gì cả.</h2>
-    <p id="labText">Một loạt ký tự cổ sẽ lướt qua rất nhanh. Đừng cố đếm hay ghi nhớ, cứ thả lỏng mắt mà nhìn.</p>
-  </div>
-  <div class="center" id="startBox"><button class="btn" id="go" type="button">Bắt đầu</button></div>
-  <div class="progress" id="progress"><i></i></div>
-  <div id="cells"></div>
-  <div class="result" id="result"><p id="resultTxt"></p><button class="btn ghost" id="again" type="button">Thử với bộ ký tự mới</button></div>
-</section>
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Bài hit trên mạng</b><p>Lần đầu lướt qua, bạn thấy bài hát bình thường. Một tuần sau, nghe ở quán cà phê, ở video nào cũng có, bạn bắt đầu ngân nga theo.</p></li>
+      <li data-reveal><span class="n">02</span><b>Quảng cáo giữa trận bóng</b><p>Bạn chẳng để ý mấy đoạn quảng cáo giữa giờ. Nhưng ra siêu thị, tay bạn với đúng chai nước mắm đã chiếu đi chiếu lại suốt mùa giải.</p></li>
+      <li data-reveal><span class="n">03</span><b>Người gặp ở thang máy</b><p>Bạn chưa nói chuyện với anh ấy bao giờ, chỉ chạm mặt mỗi sáng ở thang máy. Đến khi làm chung dự án, bạn đã thấy có thiện cảm sẵn.</p></li>
+    </ol>
+  </section>
 
-<section class="prose">
-  <div class="st-field">Vì sao lại thế</div>
-  <h2 data-split>Quen mắt, não tưởng là thích.</h2>
-  <p data-reveal><b>Robert Zajonc (1968)</b> cho người tham gia xem những chữ Hán giả và những từ vô nghĩa, mỗi thứ lặp lại số lần khác nhau. Sau đó họ đoán nghĩa của chúng. Thứ nào gặp nhiều hơn thì được đoán là mang nghĩa tốt đẹp hơn, dù tất cả đều vô nghĩa.</p>
-  <p data-reveal>Thứ đã gặp thì não xử lý trơn tru hơn, và nó nhầm cảm giác trơn tru ấy thành cảm giác ưa thích. Theo lẽ sinh tồn, cái gì đã gặp nhiều lần mà chưa làm hại mình thì có lẽ an toàn.</p>
-  <p data-reveal>Lạ hơn nữa: <b>Kunst-Wilson và Zajonc (1980)</b> chiếu các hình khối nhanh đến mức người xem không nhận ra mình đã thấy chúng. Họ không đoán được hình nào đã xuất hiện, nhưng vẫn thích những hình ấy hơn.</p>
-</section>
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Thứ đã gặp nhiều lần thì não xử lý trơn tru hơn, và nó nhầm cảm giác trơn tru ấy thành sự ưa thích. Theo lẽ sinh tồn, cái gì đã gặp nhiều lần mà chưa làm hại mình thì có lẽ an toàn. Quen thuộc không có nghĩa là tốt hơn, nó chỉ dễ chịu hơn.</p>
+    <p>Robert Zajonc (1968) cho người tham gia xem những chữ Hán giả và những từ vô nghĩa, mỗi thứ lặp lại số lần khác nhau, rồi nhờ họ đoán nghĩa. Thứ nào gặp nhiều hơn thì được đoán là mang nghĩa tốt đẹp hơn, dù tất cả đều vô nghĩa. Lạ hơn nữa, Kunst-Wilson và Zajonc (1980) chiếu các hình khối nhanh đến mức người xem không nhận ra mình đã thấy chúng. Họ không đoán được hình nào đã xuất hiện, nhưng vẫn thích những hình ấy hơn.</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Bài hit trên mạng</b><p>Bài hát không hay lên. Nó chỉ quen tai hơn, và não nhầm cảm giác quen thuộc thành cảm giác thích.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Quảng cáo giữa trận bóng</b><p>Không cần chú ý, chỉ cần thấy nhiều lần. Đứng trước kệ hàng, cái tên quen mắt cho cảm giác an toàn hơn các cái tên lạ.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Người gặp ở thang máy</b><p>Mỗi lần gặp mà không có chuyện gì xấu xảy ra là một lần não ghi nhận “người này an toàn”. Thiện cảm tích dần từ những lần gặp như thế.</p></div></li>
+    </ol>
+  </section>
 
-<section class="life">
-  <div class="st-field">Trong đời sống</div>
-  <h2 data-split>Nó làm việc mỗi ngày, rất lặng lẽ.</h2>
-  <div class="cards">
-    <div class="card" data-reveal><div class="n">01</div><h3>Bài hit trên mạng</h3><p>Lần đầu lướt qua thấy bình thường. Một tuần sau, nghe ở quán cà phê, ở video nào cũng có, bạn bắt đầu hát theo.</p></div>
-    <div class="card" data-reveal><div class="n">02</div><h3>Quảng cáo giữa trận bóng</h3><p>Bạn chẳng để ý nó. Nhưng ra siêu thị, tay bạn với đúng chai nước mắm đã chiếu đi chiếu lại suốt mùa giải.</p></div>
-    <div class="card" data-reveal><div class="n">03</div><h3>Người gặp ở thang máy</h3><p>Chưa nói chuyện bao giờ, chỉ chạm mặt mỗi sáng. Đến khi làm chung dự án, bạn đã thấy có thiện cảm sẵn.</p></div>
-  </div>
-</section>
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Hỏi “thích thật hay chỉ quen?”</b><span>Trước khi chọn món, nhãn hàng hay ứng viên quen thuộc, hỏi mình thích nó vì chất lượng hay chỉ vì đã thấy nó nhiều lần.</span></li>
+    <li data-reveal><b>Coi chừng tin tức được lặp lại</b><span>Một tin đồn nghe ba lần ở ba nơi bắt đầu nghe có vẻ đúng. Lặp lại nhiều không phải là bằng chứng, hãy tìm nguồn gốc của nó.</span></li>
+    <li data-reveal><b>So sánh trước khi mua theo thói quen</b><span>Gói cước điện thoại, bảo hiểm, ngân hàng quen dùng nhiều năm chưa chắc còn tốt nhất. Mỗi năm dành nửa tiếng so với vài lựa chọn khác.</span></li>
+    </ul>
+  </section>
 
-<section class="outro">
-  <div>
-    <p class="big" data-split>Quen thuộc không có nghĩa là tốt hơn. Nó chỉ dễ chịu hơn.</p>
-    <div class="tip" data-reveal><b>Mẹo</b>Trước khi chọn món “quen”, hỏi mình một câu: mình thích nó thật, hay chỉ vì đã thấy nó nhiều lần? Còn nếu muốn được người khác quý, hãy xuất hiện đều đặn, nhẹ nhàng, thay vì một lần thật ồn ào.</div>
-  </div>
-</section>
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Xuất hiện đều đặn và nhẹ nhàng</b><span>Muốn được đồng nghiệp hay khách hàng quý, chào hỏi ngắn mỗi ngày hiệu quả hơn một lần gây ấn tượng thật ồn ào.</span></li>
+    <li data-reveal><b>Cho món mới thêm vài lần thử</b><span>Trẻ con thường chê món lạ ở lần đầu. Dọn món đó lên nhẹ nhàng vài lần, không ép, nhiều bé sẽ dần chịu ăn. Với người lớn và món ăn mới cũng vậy.</span></li>
+    <li data-reveal><b>Lặp lại thông điệp của mình</b><span>Khi bán hàng online hay muốn cả nhà nhớ một quy tắc, nhắc lại cùng một ý theo cùng một cách, đều đặn. Quen dần thì người ta dễ chấp nhận hơn.</span></li>
+    </ul>
+  </section>
 
-<script type="module">
-import * as THREE from '../../assets/vendor/three.module.js';
-import { loopWhileVisible, clamp, lerp, reducedMotion, mouse, cursorHover } from '../../assets/base.js';
-
-if (matchMedia('(pointer: coarse)').matches) document.getElementById('hint').innerHTML = '<b>●</b> Lướt ngón tay qua các ký tự: chỗ nào được nhìn nhiều sẽ ấm lên';
-
-// ---------- glyph atlas: 16 made-up ideograms, 4x4 cells of 256px ----------
-const CELL = 256, atlas = document.createElement('canvas');
-atlas.width = atlas.height = CELL * 4;
-function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function brush(x, pts, w0, w1, bulge = 0) {
-  // quadratic path through 3 points, width tapering w0 -> w1 with a slight swell
-  const [a, b, c] = pts;
-  const len = Math.hypot(b[0] - a[0], b[1] - a[1]) + Math.hypot(c[0] - b[0], c[1] - b[1]);
-  const n = Math.max(8, len / 1.2);
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, u = 1 - t;
-    const px = u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], py = u * u * a[1] + 2 * u * t * b[1] + t * t * c[1];
-    const w = lerp(w0, w1, t) * (1 + bulge * Math.sin(t * Math.PI));
-    x.beginPath(); x.arc(px, py, Math.max(.6, w / 2), 0, 7); x.fill();
-  }
-}
-function drawGlyph(x, ox, oy, r) {
-  const W = CELL * .062;
-  // layout: whole, left|right radical, or top/bottom
-  const mode = r() < .45 ? 'lr' : r() < .6 ? 'tb' : 'one';
-  const boxes = mode === 'lr' ? [[0, 0, .36, 1], [.44, 0, 1, 1]] : mode === 'tb' ? [[.1, 0, .9, .38], [0, .46, 1, 1]] : [[0, 0, 1, 1]];
-  const L = ox + CELL * .22, T = oy + CELL * .22, Z = CELL * .56;
-  for (const [bx0, by0, bx1, by1] of boxes) {
-    const P = (gx, gy) => [L + (bx0 + (bx1 - bx0) * gx) * Z, T + (by0 + (by1 - by0) * gy) * Z];
-    const n = boxes.length > 1 ? 3 + (r() * 3 | 0) : 5 + (r() * 4 | 0);
-    const used = new Set();
-    if (r() < .3) { // enclosure
-      brush(x, [P(0, .05), P(0, .5), P(.02, 1)], W * .9, W * .8);
-      brush(x, [P(0, .05), P(.5, .02), P(1, .05)], W * .85, W);
-      brush(x, [P(1, .05), P(1.02, .5), P(.9, 1)], W, W * .5);
-    }
-    for (let k = 0; k < n; k++) {
-      let type = ['h', 'h', 'v', 'pie', 'na', 'dot', 'hook'][r() * 7 | 0];
-      const q = v => Math.round(v * 4) / 4;
-      if (type === 'h') {
-        const y = q(.1 + r() * .8); if (used.has('h' + y)) continue; used.add('h' + y);
-        const x0 = r() * .25, x1 = .7 + r() * .3;
-        brush(x, [P(x0, y + .02), P((x0 + x1) / 2, y), P(x1, y - .02)], W * .7, W * 1.05, .1);
-      } else if (type === 'v') {
-        const xx = q(.15 + r() * .7); if (used.has('v' + xx)) continue; used.add('v' + xx);
-        const y0 = r() * .2, y1 = .75 + r() * .25;
-        brush(x, [P(xx, y0), P(xx + .01, (y0 + y1) / 2), P(xx, y1)], W * 1.05, W * .75);
-        if (r() < .4) brush(x, [P(xx, y1), P(xx - .06, y1 - .02), P(xx - .14, y1 - .1)], W * .75, W * .2);
-      } else if (type === 'pie') {
-        const sx = .35 + r() * .5, sy = r() * .4;
-        brush(x, [P(sx, sy), P(sx - .05, sy + .3), P(sx - .35, sy + .55)], W * 1.1, W * .15);
-      } else if (type === 'na') {
-        const sx = .1 + r() * .4, sy = r() * .45;
-        brush(x, [P(sx, sy), P(sx + .2, sy + .25), P(sx + .55, sy + .5)], W * .35, W * 1.3, .2);
-      } else if (type === 'dot') {
-        const sx = .15 + r() * .7, sy = r() * .9;
-        brush(x, [P(sx, sy), P(sx + .04, sy + .05), P(sx + .08, sy + .1)], W * .5, W * 1.25);
-      } else {
-        const sx = .2 + r() * .5, sy = .2 + r() * .4;
-        brush(x, [P(sx, sy), P(sx + .35, sy - .05), P(sx + .3, sy + .45)], W * .9, W * .3, .15);
-      }
-    }
-  }
-}
-let seed = (Math.random() * 1e9) | 0;
-function buildAtlas() {
-  const x = atlas.getContext('2d');
-  x.clearRect(0, 0, atlas.width, atlas.height);
-  x.fillStyle = '#fff';
-  const r = rng(seed);
-  for (let i = 0; i < 16; i++) drawGlyph(x, (i % 4) * CELL, (i / 4 | 0) * CELL, r);
-}
-buildAtlas();
-
-const VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
-const COMMON = `
-uniform sampler2D uAtlas; uniform vec2 uRes; uniform float uDpr; uniform float uTime;
-float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * noise(p); p = p * 2.03 + 17.1; a *= .5; } return s; }
-vec3 heat(float w){
-  vec3 cool = vec3(.56, .62, .74), amber = vec3(1., .47, .16), hot = vec3(1., .86, .6);
-  return w < .55 ? mix(cool, amber, w / .55) : mix(amber, hot, (w - .55) / .45);
-}
-vec2 screen(){ return vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr; }
-// ink + two glow levels of one glyph; d in [-.5,.5]
-vec3 glyph(float g, vec2 d, float wob, float t){
-  vec2 w = vec2(noise(d * 5. + t * .4 + g), noise(d * 5. - t * .4 + g * 2.)) - .5;
-  vec2 uv = d + .5 + w * wob;
-  float m = smoothstep(0., .08, uv.x) * smoothstep(1., .92, uv.x) * smoothstep(0., .08, uv.y) * smoothstep(1., .92, uv.y);
-  vec2 a = (vec2(mod(g, 4.), floor(g / 4.)) + clamp(uv, .01, .99)) / 4.;
-  float grain = .8 + .2 * noise(d * 42. + g * 9.);
-  return vec3(texture2D(uAtlas, a).a * grain, texture2D(uAtlas, a, 1.8).a, texture2D(uAtlas, a, 3.4).a) * m;
-}`;
-
-function makeGL(canvas, frag, uniforms) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: COMMON + frag, uniforms: {
-    uAtlas: { value: atlasTex }, uRes: { value: new THREE.Vector2() }, uDpr: { value: renderer.getPixelRatio() }, uTime: { value: 0 }, ...uniforms } });
-  const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
-  const o = { renderer, mat, w: 1, h: 1, render: () => renderer.render(scene, cam) };
-  const fit = () => {
-    const r = canvas.parentElement.getBoundingClientRect();
-    o.w = r.width; o.h = r.height;
-    renderer.setSize(r.width, r.height, false);
-    mat.uniforms.uRes.value.set(r.width, r.height);
-    o.onResize && o.onResize();
-  };
-  new ResizeObserver(fit).observe(canvas.parentElement);
-  fit();
-  return o;
-}
-const atlasTex = new THREE.CanvasTexture(atlas);
-atlasTex.flipY = false;
-atlasTex.generateMipmaps = true;
-atlasTex.minFilter = THREE.LinearMipmapLinearFilter;
-atlasTex.anisotropy = 4;
-
-// ---------- hero: a wall of glyphs that warms where your eyes (cursor) linger ----------
-const N = 64, expData = new Uint8Array(N * N * 4), exp = new Float32Array(N * N);
-const expTex = new THREE.DataTexture(expData, N, N, THREE.RGBAFormat);
-expTex.magFilter = expTex.minFilter = THREE.NearestFilter;
-expTex.needsUpdate = true;
-const hero = document.getElementById('hero');
-const H = makeGL(document.getElementById('heroGl'), `
-uniform sampler2D uExp; uniform vec2 uOff; uniform float uTile; uniform vec2 uGaze;
-void main(){
-  vec2 p = screen();
-  vec2 wp = p + uOff;
-  vec2 cell = floor(wp / uTile);
-  vec2 d = fract(wp / uTile) - .5;
-  float g = 8. + floor(hash(cell) * 8.); // never the lab's glyphs (0..7)
-  float e = texture2D(uExp, (mod(cell, 64.) + .5) / 64.).r;
-  vec3 s = glyph(g, d * 1.25, .01 + e * .02, uTime);
-  float base = .07 + .08 * hash(cell + 3.1);
-  vec3 h = heat(e);
-  vec3 col = vec3(.03, .027, .026);
-  col += h * s.x * (base + e * .95);
-  col += h * (s.y * .6 + s.z * 1.4) * e * 1.2;
-  float gd = length(p - uGaze);
-  col += vec3(1., .55, .25) * .05 * exp(-gd * gd / 9000.);
-  vec2 v = p / uRes - vec2(.25, .8);
-  col *= mix(.25, 1., smoothstep(.05, .55, length(v * vec2(1.2, 1.))));
-  vec2 vv = p / uRes - .5;
-  col *= 1. - dot(vv, vv) * .8;
-  gl_FragColor = vec4(col, 1.);
-}`, { uExp: { value: expTex }, uOff: { value: new THREE.Vector2() }, uTile: { value: 96 }, uGaze: { value: new THREE.Vector2(-999, -999) } });
-H.onResize = () => { H.mat.uniforms.uTile.value = H.w < 760 ? 70 : 96; };
-H.onResize();
-let lastMove = 0, gaze = { x: -999, y: -999 }, mx0 = mouse.x, my0 = mouse.y;
-loopWhileVisible(hero, (dt, t) => {
-  const u = H.mat.uniforms, tile = u.uTile.value;
-  u.uTime.value = t;
-  if (!reducedMotion) u.uOff.value.set(t * 6, -t * 11);
-  const r = hero.getBoundingClientRect();
-  if (mouse.x !== mx0 || mouse.y !== my0) { lastMove = t; mx0 = mouse.x; my0 = mouse.y; }
-  let gx, gy;
-  if (t - lastMove < 2.5) { gx = mouse.x - r.left; gy = mouse.y - r.top; }
-  else { gx = H.w * (.62 + .25 * Math.sin(t * .37)); gy = H.h * (.4 + .25 * Math.sin(t * .53 + 1)); } // idle eye wandering
-  gaze.x = lerp(gaze.x < -900 ? gx : gaze.x, gx, .2); gaze.y = lerp(gaze.y < -900 ? gy : gaze.y, gy, .2);
-  u.uGaze.value.set(gaze.x, gaze.y);
-  const wx = (gaze.x + u.uOff.value.x) / tile, wy = (gaze.y + u.uOff.value.y) / tile;
-  for (let j = Math.floor(wy) - 2; j <= Math.floor(wy) + 2; j++) for (let i = Math.floor(wx) - 2; i <= Math.floor(wx) + 2; i++) {
-    const dd = Math.hypot(i + .5 - wx, j + .5 - wy);
-    if (dd > 1.8) continue;
-    const k = ((j % N) + N) % N * N + ((i % N) + N) % N;
-    exp[k] = Math.min(1, exp[k] + dt * .5 * (1 - dd / 1.8));
-  }
-  for (let k = 0; k < N * N; k++) expData[k * 4] = exp[k] * 255;
-  expTex.needsUpdate = true;
-  H.render();
-});
-
-// ---------- the lab ----------
-const lab = document.getElementById('lab');
-const L = makeGL(document.getElementById('labGl'), `
-uniform vec4 uCell[8]; uniform vec4 uInfo[8]; uniform float uSmoke; uniform float uHeat;
-void main(){
-  vec2 p = screen();
-  vec2 q = p / uRes.y;
-  float t = uTime;
-  float n = fbm(q * 1.7 + vec2(t * .02, -t * .015) + 1.4 * fbm(q * 2.4 - vec2(0., t * .035)));
-  vec3 col = mix(vec3(.026, .024, .028), vec3(.085, .066, .062), smoothstep(.3, .85, n) * uSmoke);
-  col += vec3(.3, .13, .04) * uHeat * smoothstep(.45, .9, n) * .3;
-  for (int i = 0; i < 8; i++) {
-    vec4 c = uCell[i];
-    if (c.w < .002) continue;
-    vec4 inf = uInfo[i];
-    vec2 d = (p - c.xy) / c.z;
-    if (abs(d.x) > .5 || abs(d.y) > .5) continue;
-    float warm = inf.y;
-    d.x += sin(d.y * 26. + t * 5.) * .006 * warm;
-    vec3 s = glyph(inf.x, d, .006 + warm * .018, t);
-    float edge = smoothstep(.5, .4, max(abs(d.x), abs(d.y)));
-    vec3 h = heat(warm);
-    vec3 g = h * s.x * (.8 + .35 * inf.w + .25 * inf.z);
-    g += h * (s.y * .7 + s.z * 1.6) * (.16 + warm * 1.5 + inf.z * .3 + inf.w * .9);
-    vec2 ep = vec2(d.x * 9., d.y * 9. + t * 1.3 + inf.x * 7.), ei = floor(ep), ef = fract(ep) - .5;
-    vec2 eo = vec2(hash(ei + 1.3), hash(ei + 2.7)) - .5;
-    float ember = smoothstep(.1, 0., length(ef - eo * .6)) * step(.8, hash(ei)) * smoothstep(.35, -.45, d.y) * warm * warm * 1.6;
-    col += (g + h * ember) * c.w * edge;
-  }
-  vec2 v = p / uRes - .5;
-  col *= 1. - dot(v, v) * .9;
-  gl_FragColor = vec4(col, 1.);
-}`, {
-  uCell: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
-  uInfo: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) },
-  uSmoke: { value: 1 }, uHeat: { value: 0 } });
-
-const COUNTS = [0, 1, 2, 3, 4, 6, 9, 12];
-const FLASH = 420;
-const cellsEl = document.getElementById('cells'), startBox = document.getElementById('startBox');
-const labField = document.getElementById('labField'), labTitle = document.getElementById('labTitle'), labText = document.getElementById('labText');
-const progress = document.getElementById('progress'), bar = progress.firstElementChild, resultEl = document.getElementById('result'), resultTxt = document.getElementById('resultTxt');
-let runStart = 0, state, count, order, seq, runT, picked, warm, hover, kick, alphaC, revealT;
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-
-function newRound() {
-  state = 'intro'; picked = -1; runT = 0; revealT = 0;
-  const c = shuffle(COUNTS.slice());
-  count = c; // count[g] for atlas slot g (0..7)
-  order = shuffle([0, 1, 2, 3, 4, 5, 6, 7]);
-  // sequence with no immediate repeats
-  for (let tries = 0; tries < 50; tries++) {
-    seq = shuffle(count.flatMap((n, g) => Array(n).fill(g)));
-    if (seq.every((g, i) => i === 0 || g !== seq[i - 1])) break;
-  }
-  warm = new Float32Array(8); hover = new Float32Array(8); kick = new Float32Array(8); alphaC = new Float32Array(8);
-  lab.classList.remove('choose', 'reveal');
-  cellsEl.innerHTML = order.map((g, i) => `<button class="cellbtn" type="button" data-g="${g}" aria-label="Ký tự ${i + 1}"><span class="cnt" style="--d:${.15 * count[g]}s"></span></button>`).join('');
-  cellsEl.querySelectorAll('.cellbtn').forEach(b => {
-    const g = +b.dataset.g;
-    b.addEventListener('pointerenter', () => { if (state === 'choose') hover[g] = 1; });
-    b.addEventListener('pointerleave', () => { hover[g] = 0; });
-    b.addEventListener('click', () => choose(g, b));
-  });
-  setText('Thí nghiệm 15 giây', 'Chỉ cần nhìn. Không cần nhớ gì cả.', 'Một loạt ký tự cổ sẽ lướt qua rất nhanh. Đừng cố đếm hay ghi nhớ, cứ thả lỏng mắt mà nhìn.');
-  startBox.style.opacity = 1; startBox.style.pointerEvents = 'auto';
-  bar.style.width = '0';
-  layout();
-}
-function setText(f, h, p) { labField.textContent = f; labTitle.textContent = h; labText.textContent = p; }
-let grid = [];
-function layout() {
-  const w = L.w, h = L.h, mob = w < 760;
-  const cols = mob ? 3 : 4, rows = mob ? 3 : 2;
-  const s = mob ? Math.min((w - 56) / 3.3, (h - 400) / 3.7) : Math.min(165, w * .11, (h - 450) / 2.45);
-  const gap = s * (mob ? .28 : .3);
-  const top = mob ? 190 : Math.max(230, h * .27);
-  grid = order.map((g, i) => {
-    const row = i / cols | 0, inRow = row === rows - 1 ? 8 - cols * (rows - 1) : cols;
-    const rowW = inRow * s + (inRow - 1) * gap, col = i % cols;
-    return { g, x: (w - rowW) / 2 + col * (s + gap) + s / 2, y: top + row * (s + gap * 1.5) + s / 2, s };
-  });
-  cellsEl.querySelectorAll('.cellbtn').forEach((b, i) => {
-    const c = grid[i];
-    Object.assign(b.style, { left: c.x - c.s / 2 + 'px', top: c.y - c.s / 2 + 'px', width: c.s + 'px', height: c.s + 'px' });
-  });
-  const last = grid[grid.length - 1];
-  resultEl.style.top = last.y + last.s / 2 + (mob ? 40 : 52) + 'px';
-}
-L.onResize = () => grid.length && layout();
-
-document.getElementById('go').addEventListener('click', () => {
-  state = 'run'; runStart = performance.now();
-  startBox.style.opacity = 0; startBox.style.pointerEvents = 'none';
-  setText('Đang chiếu', '', '');
-  progress.style.opacity = 1;
-});
-document.getElementById('again').addEventListener('click', () => { seed = (Math.random() * 1e9) | 0; buildAtlas(); atlasTex.needsUpdate = true; newRound(); });
-
-function choose(g, btn) {
-  if (state !== 'choose') return;
-  state = 'reveal'; picked = g; revealT = 0;
-  btn.classList.add('picked');
-  btn.insertAdjacentHTML('beforeend', '<span class="you">Bạn chọn</span>');
-  cellsEl.querySelectorAll('.cellbtn').forEach(b => {
-    const n = count[+b.dataset.g];
-    b.querySelector('.cnt').innerHTML = n ? `${n} <small>lần</small>` : `<small>chưa từng hiện</small>`;
-  });
-  lab.classList.add('reveal');
-  const n = count[g], rank = COUNTS.slice().reverse().indexOf(n) + 1;
-  setText('Hé lộ', 'Mỗi ký tự đã lướt qua mắt bạn bao nhiêu lần?', 'Càng xuất hiện nhiều, ký tự càng ấm.');
-  resultTxt.innerHTML = rank <= 3
-    ? `Bạn chọn ký tự đã hiện <b>${n} lần</b>, thuộc nhóm xuất hiện nhiều nhất. Bạn không hề đếm. Nhưng một phần trong bạn đã đếm hộ.`
-    : n === 0
-      ? `Bạn chọn ký tự <b>chưa từng xuất hiện</b>. Hiệu ứng là một xu hướng khi gộp nhiều người, không phải luật cho từng lần chọn. Thử lại vài lần xem kết quả nghiêng về đâu.`
-      : `Bạn chọn ký tự đã hiện <b>${n} lần</b>. Hiệu ứng là một xu hướng khi gộp nhiều người, không phải luật cho từng lần chọn. Thử lại vài lần xem kết quả nghiêng về đâu.`;
-}
-
-newRound();
-loopWhileVisible(lab, (dt, t) => {
-  const u = L.mat.uniforms, w = L.w, h = L.h, cell = u.uCell.value, info = u.uInfo.value;
-  u.uTime.value = t;
-  u.uSmoke.value = lerp(u.uSmoke.value, state === 'run' ? .55 : 1, dt * 2);
-  u.uHeat.value = lerp(u.uHeat.value, state === 'reveal' ? 1 : 0, dt * .8);
-  for (let i = 0; i < 8; i++) cell[i].w = 0;
-  if (state === 'intro') {
-    // a ghost glyph turning over slowly, as a teaser
-    const k = Math.floor(t / 2.2) % 16, ph = (t / 2.2) % 1;
-    const s = Math.min(w, h) * .28;
-    cell[0].set(w / 2, h * .5, s, Math.sin(ph * Math.PI) * .32);
-    info[0].set(8 + (k % 8), 0, 0, 0);
-  } else if (state === 'run') {
-    const now = t * 1000 - runStart;
-    const i = Math.floor(now / FLASH), ph = (now % FLASH) / FLASH;
-    if (i >= seq.length) {
-      state = 'choose'; lab.classList.add('choose'); progress.style.opacity = 0;
-      setText('Câu hỏi duy nhất', 'Ký tự nào trông dễ chịu nhất?', 'Chọn theo cảm giác, đừng nghĩ lâu.');
-    } else {
-      const g = seq[i];
-      const a = ph < .08 ? ph / .08 : ph > .72 ? Math.max(0, 1 - (ph - .72) / .2) : 1;
-      const s = Math.min(w, h) * (w < 760 ? .62 : .4) * (1.05 - .05 * Math.min(1, ph * 3));
-      cell[0].set(w / 2, h * .52, s, a);
-      info[0].set(g, 0, 0, Math.max(0, 1 - ph * 4));
-      bar.style.width = (i + ph) / seq.length * 100 + '%';
-      labField.textContent = `Đang chiếu · ${i + 1}/${seq.length}`;
-    }
-  }
-  if (state === 'choose' || state === 'reveal') {
-    if (state === 'reveal') revealT += dt;
-    grid.forEach((c, i) => {
-      const g = c.g;
-      alphaC[g] = Math.min(1, alphaC[g] + dt * 1.5);
-      const target = state === 'reveal' ? count[g] / 12 : 0;
-      // cooler ones settle first, the most-seen ones climb last and highest
-      const start = .3 + count[g] * .15;
-      if (revealT > start) warm[g] = lerp(warm[g], target, Math.min(1, dt * 2.2));
-      kick[g] = state === 'reveal' && revealT > start && revealT < start + .1 ? 1 : kick[g] * Math.pow(.05, dt);
-      const hv = state === 'choose' ? hover[g] : (g === picked ? .6 : 0);
-      cell[i].set(c.x, c.y, c.s * (1 + .04 * hv), alphaC[g]);
-      info[i].set(g, reducedMotion ? target : warm[g], hv, kick[g]);
-    });
-  }
-  L.render();
-});
-</script>
+  <a class="st-demo" href="minh-hoa.html">Xem minh hoạ tương tác →</a>
+</main>
+<script type="module" src="../../assets/base.js"></script>
 </body>
 </html>

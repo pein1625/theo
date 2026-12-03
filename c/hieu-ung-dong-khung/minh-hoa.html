@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiệu ứng đóng khung · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root { --warm: #ffb35c; --cold: #8db8ff; }
+  body { overflow-x: hidden; }
+  em { font-style: normal; }
+
+  /* ---------- Mở màn: cốc nước ---------- */
+  .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; touch-action: pan-y; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero .copy { position: absolute; z-index: 2; left: 7vw; top: 50%; transform: translateY(-55%); max-width: 520px;
+    pointer-events: none; }
+  .st-title { margin-bottom: 6px; }
+  .en { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 18px; margin-bottom: 28px; }
+  .hook { font-family: var(--serif); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; margin: 0 0 10px; }
+  .hook em { display: inline-block; transition: color .6s, filter .35s, opacity .35s; }
+  .hook em.swap { filter: blur(6px); opacity: 0; }
+  .hero .st-sub { margin-top: 22px; }
+  .lbl { position: absolute; z-index: 2; pointer-events: none; font-family: var(--serif); font-size: clamp(18px, 1.8vw, 24px);
+    white-space: nowrap; transition: opacity .6s, transform .6s; display: flex; align-items: center; gap: 12px; }
+  .lbl i { display: block; width: 46px; height: 1px; background: currentColor; opacity: .6; }
+  .lbl.full { color: var(--warm); } .lbl.empty { color: var(--cold); }
+  .lbl.dim { opacity: .22; }
+  .scroll-cue { position: absolute; z-index: 2; bottom: 26px; left: 50%; transform: translateX(-50%); font-size: 11px;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  .scroll-cue::after { content: ''; display: block; width: 1px; height: 34px; margin: 10px auto 0;
+    background: linear-gradient(var(--muted), transparent); animation: cue 2s infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- Trải nghiệm: khung tranh xoay ---------- */
+  .stage { position: relative; min-height: 100vh; overflow: hidden; display: grid; place-items: center; padding: 70px 20px 60px; }
+  .stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .stage .inner { position: relative; z-index: 2; width: 100%; max-width: 1080px; display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-areas: "head frame" "ctrl frame";
+    column-gap: 56px; align-items: center; }
+  .head { grid-area: head; align-self: end; } .ctrl { grid-area: ctrl; align-self: start; } .frame-wrap { grid-area: frame; }
+  .prompt .st-field { margin-bottom: 14px; }
+  .prompt h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3vw, 40px); line-height: 1.18; margin: 0 0 14px; }
+  .prompt p { color: #d8cdbd; margin: 0 0 22px; }
+  .ask { transition: opacity .5s; }
+  .ask.off { opacity: 0; pointer-events: none; }
+  .ask label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .verdict { font-family: var(--serif); font-size: 24px; margin-bottom: 8px; min-height: 1.3em; transition: color .4s; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; margin: 0; touch-action: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px;
+    background: linear-gradient(90deg, #5d6b82, #b9a07a 50%, var(--warm)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; margin-top: -11px;
+    background: var(--ink); box-shadow: 0 0 0 6px rgba(239,230,216,.14), 0 4px 18px rgba(0,0,0,.6); }
+  input[type=range]::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #5d6b82, #b9a07a 50%, var(--warm)); }
+  input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--ink); }
+  .ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin: 4px 0 22px; }
+  .btn { font: 600 13px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #140d07; background: var(--ink);
+    border: 0; border-radius: 999px; padding: 16px 28px; transition: transform .25s, background .4s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(239,230,216,.35); }
+
+  .frame-wrap { perspective: 1500px; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .frame { position: relative; width: min(500px, 84vw); aspect-ratio: 5 / 6; transform-style: preserve-3d; will-change: transform; }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 4px; padding: 26px;
+    box-shadow: 0 40px 90px rgba(0,0,0,.65); }
+  .face.front { background:
+      linear-gradient(135deg, #6b4512, #f6d48a 18%, #a8732a 34%, #ffe7a6 52%, #8a5a1c 70%, #e9bf6a 86%, #5a3a10); }
+  .face.back { transform: rotateY(180deg); background:
+      linear-gradient(135deg, #2b3340, #c9d4e4 18%, #5e6a7c 34%, #eef3fb 52%, #4b5566 70%, #aab6c8 86%, #222a35); }
+  .face::before { content: ''; position: absolute; inset: 12px; border-radius: 2px;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.35), inset 0 0 0 5px rgba(255,255,255,.18), inset 0 0 0 8px rgba(0,0,0,.25); pointer-events: none; }
+  .canvas-mat { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 1px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.6), inset 0 6px 22px rgba(0,0,0,.7); }
+  .front .canvas-mat { background: radial-gradient(120% 90% at 50% 20%, #3a2414, #120b07); }
+  .back .canvas-mat { background: radial-gradient(120% 90% at 50% 20%, #18212f, #07090d); }
+  .canvas-mat canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .says { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 22px 20px;
+    background: linear-gradient(transparent, rgba(0,0,0,.82) 45%); }
+  .big { font-family: var(--serif); font-size: clamp(64px, 11vw, 112px); line-height: .9; letter-spacing: -.02em; }
+  .front .big { color: #ffd193; text-shadow: 0 0 40px rgba(255,160,70,.45); }
+  .back .big { color: #d9e6ff; text-shadow: 0 0 40px rgba(120,170,255,.4); }
+  .says p { margin: 8px 0 0; font-family: var(--serif); font-size: clamp(16px, 1.7vw, 19px); line-height: 1.35; color: #efe6d8; }
+  .plaque { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font-size: 10px; letter-spacing: .28em;
+    text-transform: uppercase; padding: 6px 12px; border-radius: 2px; color: #1a1206; white-space: nowrap; }
+  .front .plaque { background: linear-gradient(#ffe2a0, #b98738); }
+  .back .plaque { background: linear-gradient(#eef3fb, #8d9ab0); color: #10151d; }
+  .edge { position: absolute; background: linear-gradient(90deg, #3c2a12, #9a7a4a 50%, #2a3440); }
+  .edge.l, .edge.r { top: 0; bottom: 0; width: 22px; } .edge.t, .edge.b { left: 0; right: 0; height: 22px; }
+  .edge.l { left: -11px; transform: rotateY(-90deg); } .edge.r { right: -11px; transform: rotateY(90deg); }
+  .edge.t { top: -11px; transform: rotateX(90deg); } .edge.b { bottom: -11px; transform: rotateX(-90deg); }
+  .drag-hint { position: absolute; bottom: -44px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--muted); opacity: 0; transition: opacity .6s; }
+  .drag-hint.on { opacity: 1; }
+
+  .result { display: none; }
+  .result.on { display: block; animation: rise .9s cubic-bezier(.2,.7,.2,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 20px; }
+  .score { padding: 14px 16px; border-radius: 6px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .score small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .score b { font-family: var(--serif); font-weight: 500; font-size: 20px; }
+  .score.g b { color: var(--warm); } .score.l b { color: var(--cold); }
+  .meter { height: 3px; margin-top: 10px; background: rgba(255,255,255,.1); border-radius: 3px; overflow: hidden; }
+  .meter i { display: block; height: 100%; width: 0; transition: width 1.2s cubic-bezier(.2,.7,.2,1) .3s; }
+  .g .meter i { background: var(--warm); } .l .meter i { background: var(--cold); }
+
+  /* ---------- Giải thích ---------- */
+  .why { max-width: 1040px; margin: 0 auto; padding: 16vh 24px 8vh; }
+  .why h2, .life h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 52px); line-height: 1.1; margin: 10px 0 26px; }
+  .why .lead { font-family: var(--serif); font-size: clamp(19px, 2vw, 24px); line-height: 1.5; max-width: 760px; color: #e6dccd; }
+  .why .lead p { margin: 0 0 18px; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin: 44px 0 10px; }
+  .mini { position: relative; padding: 14px; border-radius: 3px; }
+  .mini.g { background: linear-gradient(135deg, #6b4512, #f6d48a 25%, #a8732a 50%, #ffe7a6 75%, #6b4512); }
+  .mini.l { background: linear-gradient(135deg, #2b3340, #c9d4e4 25%, #5e6a7c 50%, #eef3fb 75%, #2b3340); }
+  .mini .in { background: #0d0a08; padding: 18px 18px 20px; border-radius: 1px; box-shadow: inset 0 4px 18px rgba(0,0,0,.8); }
+  .mini.l .in { background: #080a0e; }
+  .mini canvas { width: 100%; aspect-ratio: 30 / 20; display: block; margin: 4px 0 14px; }
+  .mini h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(18px, 2vw, 23px); line-height: 1.3; }
+  .mini.g h3 em { color: var(--warm); } .mini.l h3 em { color: #ff8f86; }
+  .pct { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
+  .pct b { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 5vw, 60px); line-height: 1; font-variant-numeric: tabular-nums; }
+  .mini.g .pct b { color: var(--warm); } .mini.l .pct b { color: var(--cold); }
+  .pct span { color: var(--muted); font-size: 14px; }
+  .cap { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  /* ---------- Đời sống ---------- */
+  .life { max-width: 1040px; margin: 0 auto; padding: 8vh 24px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { perspective: 1000px; height: 250px; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; }
+  .card .flip { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.1,.2,1); }
+  .card.on .flip { transform: rotateY(180deg); }
+  .card .side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: 24px 22px;
+    border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card .side.a { background: linear-gradient(160deg, rgba(255,179,92,.16), rgba(255,179,92,.03)); box-shadow: inset 0 0 0 1px rgba(255,179,92,.35); }
+  .card .side.b { transform: rotateY(180deg); background: linear-gradient(160deg, rgba(141,184,255,.16), rgba(141,184,255,.03));
+    box-shadow: inset 0 0 0 1px rgba(141,184,255,.35); }
+  .card q { quotes: none; font-family: var(--serif); font-size: 26px; line-height: 1.2; }
+  .side.a q { color: #ffd193; } .side.b q { color: #d9e6ff; }
+  .card p { margin: 0; font-size: 15px; color: #cfc4b4; }
+  .card small { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+  .outro { min-height: 64vh; display: grid; place-items: center; text-align: center; padding: 12vh 24px; }
+  .outro .line { font-family: var(--serif); font-size: clamp(28px, 4vw, 54px); line-height: 1.2; max-width: 860px; margin: 0 auto 30px; }
+  .outro .line em { color: var(--warm); }
+  .tip { max-width: 620px; margin: 0 auto; color: #d8cdbd; }
+  .tip b { color: var(--accent); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; font-size: 12px; display: block; margin-bottom: 8px; }
+
+  @media (max-width: 860px) {
+    .stage .inner { grid-template-columns: 1fr; grid-template-areas: "head" "frame" "ctrl"; row-gap: 22px; }
+    .frame { width: min(360px, 74vw); }
+    .drag-hint { bottom: -30px; }
+    .stage { padding-top: 64px; }
+    .cards { grid-template-columns: 1fr; }
+    .card { height: 200px; }
+  }
+  @media (max-width: 700px) {
+    .hero .copy { left: 24px; right: 24px; top: 13vh; transform: none; }
+    .en { margin-bottom: 16px; }
+    .hero .st-sub { margin-top: 12px; }
+    .lbl i { display: none; }
+    .duo { grid-template-columns: 1fr; }
+    .scroll-cue { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <canvas id="hcv"></canvas>
+  <div class="copy">
+    <div class="st-field">Tâm lý</div>
+    <h1 class="st-title" data-split>Hiệu ứng đóng khung</h1>
+    <div class="en">Framing Effect</div>
+    <p class="hook">Cốc nước này đang <em id="hw">nửa đầy</em>.</p>
+    <p class="hook" style="color:var(--muted);font-size:clamp(17px,1.6vw,21px)">Cùng một cốc nước. Chỉ khác chỗ bạn nhìn.</p>
+    <div class="st-sub" id="hhint">Rê chuột lên trên hay dưới mặt nước · kéo ngang để nghiêng cốc</div>
+  </div>
+  <div class="lbl empty" id="lblE"><i></i>nửa vơi</div>
+  <div class="lbl full" id="lblF"><i></i>nửa đầy</div>
+  <div class="scroll-cue">Cuộn xuống</div>
+</section>
+
+<section class="stage" id="stage">
+  <canvas id="scv"></canvas>
+  <div class="inner">
+    <div class="prompt head">
+      <div class="st-field" id="pField">Thử đặt mình vào chỗ bệnh nhân</div>
+      <h2 id="pTitle">Bạn cần mổ. Bác sĩ ngồi xuống, nhìn bạn và nói:</h2>
+    </div>
+    <div class="prompt ctrl">
+      <div class="ask" id="ask">
+        <label for="rng">Bạn có đồng ý mổ không?</label>
+        <div class="verdict" id="verdict">Phân vân</div>
+        <input type="range" id="rng" min="0" max="10" step="1" value="5" data-hover>
+        <div class="ends"><span>Chắc chắn không</span><span>Chắc chắn có</span></div>
+        <button class="btn" id="lock">Chốt quyết định</button>
+      </div>
+      <div class="result" id="result">
+        <div class="scores">
+          <div class="score g"><small>Bác sĩ A · sống 90%</small><b id="sA">–</b><div class="meter"><i id="mA"></i></div></div>
+          <div class="score l"><small>Bác sĩ B · tử vong 10%</small><b id="sB">–</b><div class="meter"><i id="mB"></i></div></div>
+        </div>
+        <p id="msg"></p>
+        <button class="btn ghost" id="again">Làm lại</button>
+      </div>
+    </div>
+    <div class="frame-wrap" id="fwrap" data-hover>
+      <div class="frame" id="frame">
+        <div class="edge l"></div><div class="edge r"></div><div class="edge t"></div><div class="edge b"></div>
+        <div class="face front">
+          <div class="canvas-mat"><canvas id="fc"></canvas>
+            <div class="plaque">Bác sĩ A</div>
+            <div class="says"><div class="big">90%</div><p>“Sau một tháng, 90% người mổ vẫn sống.”</p></div>
+          </div>
+        </div>
+        <div class="face back">
+          <div class="canvas-mat"><canvas id="bc"></canvas>
+            <div class="plaque">Bác sĩ B</div>
+            <div class="says"><div class="big">10%</div><p>“Trong tháng đầu, 10% người mổ tử vong.”</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="drag-hint" id="dhint">← Kéo để xoay khung →</div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="st-field">Vì sao lại thế</div>
+  <h2 data-split>Não không đọc con số. Não đọc cảm giác đi kèm.</h2>
+  <div class="lead">
+    <p data-split>“Sống” gợi ra hình ảnh người khỏi bệnh. “Tử vong” gợi ra một đám tang. Cùng một sự thật, nhưng chữ đi trước đã chọn sẵn cảm xúc, và cảm xúc kéo quyết định theo.</p>
+    <p data-split>Năm 1981, Tversky và Kahneman hỏi người ta về một dịch bệnh giả định đe doạ 600 người. Hai phương án dưới đây giống hệt nhau, chỉ khác cách nói:</p>
+  </div>
+  <div class="duo">
+    <div class="mini g"><div class="in">
+      <h3>Phương án A: <em>cứu được 200 người</em>.</h3>
+      <canvas id="mg"></canvas>
+      <div class="pct"><b data-to="72">0%</b><span>người được hỏi chọn A</span></div>
+    </div></div>
+    <div class="mini l"><div class="in">
+      <h3>Phương án C: <em>400 người sẽ chết</em>.</h3>
+      <canvas id="ml"></canvas>
+      <div class="pct"><b data-to="22">0%</b><span>người được hỏi chọn C</span></div>
+    </div></div>
+  </div>
+  <p class="cap">Phương án còn lại ở cả hai lần là một canh bạc: 1/3 cơ hội cứu cả 600, 2/3 không cứu được ai. Nghe chữ “chết”, 78% quay sang đánh cược.
+    McNeil và cộng sự (1982) lặp lại điều này với ca mổ ung thư phổi: cả bác sĩ cũng chọn mổ ít hơn khi nghe “tử vong” thay vì “sống sót”.</p>
+</section>
+
+<section class="life">
+  <div class="st-field">Trong đời sống · chạm để lật khung</div>
+  <h2 data-split>Bạn gặp nó mỗi ngày.</h2>
+  <div class="cards">
+    <button class="card" data-hover><div class="flip">
+      <div class="side a"><small>Quầy thịt</small><q>Thịt bò nạc 80%</q><p>Nghe là thấy muốn mua.</p></div>
+      <div class="side b"><small>Quầy thịt</small><q>Thịt bò 20% mỡ</q><p>Cùng một miếng thịt. Người ta chấm nó kém ngon hơn.</p></div>
+    </div></button>
+    <button class="card" data-hover><div class="flip">
+      <div class="side a"><small>Quán cà phê</small><q>Giảm 3% khi trả tiền mặt</q><p>Nghe như một món quà.</p></div>
+      <div class="side b"><small>Quán cà phê</small><q>Phụ thu 3% khi quẹt thẻ</q><p>Cùng một bảng giá. Câu này nghe như bị phạt.</p></div>
+    </div></button>
+    <button class="card" data-hover><div class="flip">
+      <div class="side a"><small>Bài kiểm tra</small><q>“Con làm đúng 8 câu.”</q><p>Bố mẹ khen.</p></div>
+      <div class="side b"><small>Bài kiểm tra</small><q>“Con sai mất 2 câu.”</q><p>Cùng một bài. Bố mẹ nhăn mặt.</p></div>
+    </div></button>
+  </div>
+</section>
+
+<section class="outro">
+  <div>
+    <p class="line" data-split>Sự thật không đổi. Chỉ cái khung đổi, và cái khung lặng lẽ chọn thay ta.</p>
+    <div class="tip" data-reveal><b>Mẹo</b>Nghe một con số, hãy tự lật nó lại: “90% sống” nghĩa là “10% mất”. Nếu lựa chọn của bạn đổi khi lật khung, hãy chậm lại. Quyết định đó đang do cách nói dẫn dắt, chưa phải do bạn.</div>
+  </div>
+</section>
+
+<script type="module">
+import { setupCanvas, local, mouse, clamp, lerp, ease, loopWhileVisible, reducedMotion, SERIF } from '../../assets/base.js';
+
+const W = [255, 179, 92], C = [141, 184, 255];
+const mix = (a, b, t, al = 1) => `rgba(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')},${al})`;
+const fine = matchMedia('(pointer: fine)').matches;
+
+/* =================== Mở màn: cốc nước =================== */
+const hero = document.getElementById('hero');
+const hw = document.getElementById('hw'), lblE = document.getElementById('lblE'), lblF = document.getElementById('lblF');
+let G = null;
+const HC = setupCanvas(document.getElementById('hcv'), () => { G = null; });
+if (!fine) document.getElementById('hhint').textContent = 'Chạm trên hay dưới mặt nước · vuốt ngang để nghiêng cốc';
+
+function geom() {
+  const w = HC.w, h = HC.h, mob = w < 700;
+  const gh = mob ? Math.min(h * .36, w * .78) : Math.min(h * .6, 470);
+  G = { gh, top: gh * .7, bot: gh * .54, t: gh * .03, b: gh * .1,
+    gx: mob ? w * .5 : w * .7, gy: mob ? h * .93 : h * .83 };
+  G.inner = [[-G.bot / 2 + G.t, -G.b], [G.bot / 2 - G.t, -G.b], [G.top / 2 - G.t, -gh], [-G.top / 2 + G.t, -gh]];
+  G.outer = [[-G.bot / 2, 0], [G.bot / 2, 0], [G.top / 2, -gh], [-G.top / 2, -gh]];
+  G.area = polyArea(G.inner);
+  const lx = G.gx - (G.top / 2 + 18);
+  const midE = G.gy - gh * .78, midF = G.gy - gh * .3;
+  for (const [el, y] of [[lblE, midE], [lblF, midF]]) {
+    el.style.top = (y - 14) + 'px';
+    if (!mob) { el.style.left = 'auto'; el.style.right = (HC.w - lx) + 'px'; el.style.flexDirection = 'row-reverse'; }
+    else { el.style.right = 'auto'; el.style.left = (G.gx - el.offsetWidth / 2) + 'px'; }
+  }
+}
+function polyArea(p) { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return Math.abs(a) / 2; }
+function clipBelow(p, L) {
+  const out = [];
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i], b = p[(i + 1) % p.length], ia = a[1] >= L, ib = b[1] >= L;
+    if (ia) out.push(a);
+    if (ia !== ib) { const t = (L - a[1]) / (b[1] - a[1]); out.push([a[0] + (b[0] - a[0]) * t, L]); }
+  }
+  return out;
+}
+const N = 56, hgt = new Float32Array(N), vel = new Float32Array(N);
+let th = 0, thv = 0, thT = 0, slope = 0, slopeV = 0, warm = 1, warmT = 1, lastFrame = 'full';
+let drag = null, prevM = { x: 0, y: 0 }, lastMove = -9, bubbles = [];
+for (let i = 0; i < 26; i++) bubbles.push({ u: Math.random(), v: Math.random(), r: .6 + Math.random() * 1.8, s: .3 + Math.random() * .7 });
+
+hero.addEventListener('pointerdown', e => {
+  drag = { x: e.clientX, th0: thT, moved: false };
+  hero.setPointerCapture?.(e.pointerId);
+});
+hero.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 6) drag.moved = true;
+  const lim = HC.w < 700 ? .38 : .62;
+  thT = clamp(drag.th0 + dx * .0045, -lim, lim);
+});
+const endDrag = () => {
+  if (drag && !drag.moved && !fine) { manual = performance.now() / 1000; warmT = warmT > .5 ? 0 : 1; }
+  drag = null; thT = 0;
+};
+hero.addEventListener('pointerup', endDrag); hero.addEventListener('pointercancel', endDrag);
+let manual = -99;
+
+function setFrame(full) {
+  const f = full ? 'full' : 'empty';
+  if (f === lastFrame) return;
+  lastFrame = f;
+  hw.classList.add('swap');
+  setTimeout(() => { hw.textContent = full ? 'nửa đầy' : 'nửa vơi'; hw.style.color = full ? 'var(--warm)' : 'var(--cold)'; hw.classList.remove('swap'); }, 220);
+  lblF.classList.toggle('dim', !full); lblE.classList.toggle('dim', full);
+}
+hw.style.color = 'var(--warm)'; lblE.classList.add('dim');
+
+let pivot = 0;
+const tf = (p, ox, oy, c, s) => { const x = p[0] - pivot; return [ox + pivot + x * c - p[1] * s, oy + x * s + p[1] * c]; };
+function pathPoly(c, pts) { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); }
+
+loopWhileVisible(hero, (dt, t) => {
+  if (!G) geom();
+  const c = HC.ctx, w = HC.w, h = HC.h;
+  const sub = reducedMotion ? 0 : 2;
+  // nghiêng cốc + sóng sánh
+  const acc = (thT - th) * 70 - thv * 10;
+  thv += acc * dt; th += thv * dt;
+  const sAcc = -slope * 46 - slopeV * 1.6 + acc * .55;
+  slopeV += sAcc * dt; slope = clamp(slope + slopeV * dt, -.5, .5);
+  for (let s = 0; s < sub; s++) {
+    for (let i = 0; i < N; i++) {
+      const l = hgt[i - 1] ?? hgt[i], r = hgt[i + 1] ?? hgt[i];
+      vel[i] += ((l + r - 2 * hgt[i]) * 520 - hgt[i] * 14) * dt / sub;
+      vel[i] *= .994;
+    }
+    for (let i = 0; i < N; i++) hgt[i] = clamp(hgt[i] + vel[i] * dt / sub, -G.gh * .07, G.gh * .07);
+  }
+  const cs = Math.cos(th), sn = Math.sin(th);
+  pivot = Math.sign(th) * G.bot / 2;
+  const inner = G.inner.map(p => tf(p, G.gx, G.gy, cs, sn)), outer = G.outer.map(p => tf(p, G.gx, G.gy, cs, sn));
+  let lo = Math.min(...inner.map(p => p[1])), hi = Math.max(...inner.map(p => p[1]));
+  for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; polyArea(clipBelow(inner, m)) > G.area / 2 ? lo = m : hi = m; }
+  const L = (lo + hi) / 2, seg = clipBelow(inner, L).filter(p => Math.abs(p[1] - L) < .01);
+  const xl = Math.min(...seg.map(p => p[0])), xr = Math.max(...seg.map(p => p[0])), xc = (xl + xr) / 2;
+  const sy = x => {
+    const u = clamp((x - xl) / (xr - xl), 0, 1) * (N - 1), i = Math.floor(u), f = u - i;
+    const amb = reducedMotion ? 0 : Math.sin(x * .03 + t * 1.6) * 1.2 + Math.sin(x * .071 - t * 2.3) * .7;
+    return L + lerp(hgt[i], hgt[Math.min(N - 1, i + 1)], f) + slope * (x - xc) + amb;
+  };
+  // chuột chạm mặt nước
+  const m = local(HC);
+  if (m.x !== prevM.x || m.y !== prevM.y) lastMove = t;
+  if (!reducedMotion && m.x > xl && m.x < xr) {
+    const d = m.y - sy(m.x);
+    if (Math.abs(d) < 46) {
+      const u = (m.x - xl) / (xr - xl) * (N - 1), imp = (m.y - prevM.y) * 9 + Math.abs(m.x - prevM.x) * 2.2;
+      for (let i = Math.max(0, Math.floor(u) - 3); i <= Math.min(N - 1, Math.ceil(u) + 3); i++) vel[i] += imp * Math.exp(-((i - u) ** 2) / 3);
+    }
+  }
+  prevM = { x: m.x, y: m.y };
+  if (t - manual > 4) {
+    if (fine && t - lastMove < 6 && m.y > 0 && m.y < h) warmT = m.y > L ? 1 : 0;
+    else if (!fine || t - lastMove >= 6) warmT = Math.sin(t * .9) > 0 ? 1 : 0;
+  }
+  warm += (warmT - warm) * Math.min(1, dt * 3.2);
+  setFrame(warmT > .5);
+
+  // nền: phòng tối + quầng sáng
+  c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
+  const lg = c.createRadialGradient(G.gx, G.gy - G.gh * .8, 0, G.gx, G.gy - G.gh * .5, Math.max(w, h) * .62);
+  lg.addColorStop(0, mix(C, W, warm, .28)); lg.addColorStop(.45, mix(C, W, warm, .07)); lg.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = lg; c.fillRect(0, 0, w, h);
+  // mặt bàn
+  const tg = c.createLinearGradient(0, G.gy, 0, h);
+  tg.addColorStop(0, mix(C, W, warm, .1)); tg.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = tg; c.fillRect(0, G.gy, w, h - G.gy);
+  const hl = c.createLinearGradient(0, 0, w, 0);
+  hl.addColorStop(0, 'rgba(255,255,255,0)'); hl.addColorStop(.5, mix(C, W, warm, .35)); hl.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = hl; c.fillRect(0, G.gy, w, 1);
+  // vệt sáng hắt xuống bàn
+  c.save(); c.translate(G.gx + Math.sin(th) * G.gh * .2, G.gy + 12); c.scale(1, .16);
+  const cg = c.createRadialGradient(0, 0, 0, 0, 0, G.gh * .62);
+  cg.addColorStop(0, mix(C, W, warm, .55)); cg.addColorStop(.5, mix(C, W, warm, .12)); cg.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = cg; c.beginPath(); c.arc(0, 0, G.gh * .62, 0, 7); c.fill(); c.restore();
+
+  // nước
+  c.save(); pathPoly(c, inner); c.clip();
+  const x0 = xl - 60, x1 = xr + 60, bottomY = Math.max(...inner.map(p => p[1])) + 40;
+  c.beginPath(); c.moveTo(x0, sy(xl));
+  for (let x = xl; x <= xr; x += 3) c.lineTo(x, sy(x));
+  c.lineTo(x1, sy(xr)); c.lineTo(x1, bottomY); c.lineTo(x0, bottomY); c.closePath();
+  const wg = c.createLinearGradient(0, L - 10, 0, bottomY);
+  wg.addColorStop(0, mix(C, W, warm, .42)); wg.addColorStop(.3, mix(C, W, warm, .17)); wg.addColorStop(1, mix(C, W, warm, .07));
+  c.fillStyle = wg; c.fill();
+  c.globalCompositeOperation = 'lighter';
+  const ig = c.createRadialGradient(xc, L + (bottomY - L) * .35, 0, xc, L + (bottomY - L) * .35, (xr - xl) * .7);
+  ig.addColorStop(0, mix([90, 140, 255], [255, 150, 60], warm, .35)); ig.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = ig; c.fill();
+  c.globalCompositeOperation = 'source-over';
+  // tia sáng trong nước
+  if (!reducedMotion) {
+    c.globalCompositeOperation = 'lighter'; c.strokeStyle = mix(C, W, warm, .07); c.lineWidth = 7;
+    for (let k = 0; k < 5; k++) {
+      const bx = xl + (xr - xl) * ((k + .5) / 5) + Math.sin(t * .7 + k * 2) * 12;
+      c.beginPath(); c.moveTo(bx, L); c.lineTo(bx + 24 + Math.sin(t + k) * 10, bottomY); c.stroke();
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+  // bọt khí
+  c.fillStyle = 'rgba(255,255,255,.4)';
+  for (const b of bubbles) {
+    if (!reducedMotion) b.v -= b.s * dt * .16;
+    if (b.v < 0) { b.v = 1; b.u = Math.random(); }
+    const bx = lerp(xl + 8, xr - 8, b.u) + Math.sin(t * 2 + b.u * 20) * 2, by = lerp(L + 8, bottomY - 52, b.v);
+    if (by > sy(bx) + 4) { c.beginPath(); c.arc(bx, by, b.r, 0, 7); c.fill(); }
+  }
+  // mặt nước nhìn hơi từ trên xuống: dải elip
+  const eh = (xr - xl) * .07;
+  c.beginPath();
+  for (let x = xl; x <= xr; x += 3) c.lineTo(x, sy(x));
+  for (let x = xr; x >= xl; x -= 3) { const k = (x - xc) / ((xr - xl) / 2); c.lineTo(x, sy(x) - eh * Math.sqrt(Math.max(0, 1 - k * k))); }
+  c.closePath();
+  c.fillStyle = mix([200, 225, 255], [255, 225, 170], warm, .3); c.fill();
+  c.beginPath(); for (let x = xl; x <= xr; x += 3) c.lineTo(x, sy(x));
+  c.strokeStyle = mix([230, 240, 255], [255, 236, 200], warm, .95); c.lineWidth = 1.6; c.stroke();
+  c.restore();
+
+  // thành cốc
+  c.save();
+  pathPoly(c, outer); c.fillStyle = 'rgba(255,255,255,.035)'; c.fill();
+  const wall = (a, b, d, e) => { c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.lineTo(...d); c.lineTo(...e); c.closePath(); };
+  c.fillStyle = 'rgba(235,240,255,.13)';
+  wall(outer[0], outer[3], inner[3], inner[0]); c.fill();
+  wall(outer[1], outer[2], inner[2], inner[1]); c.fill();
+  wall(outer[0], outer[1], inner[1], inner[0]); c.fillStyle = 'rgba(235,240,255,.18)'; c.fill();
+  c.lineWidth = 1.2; c.strokeStyle = 'rgba(255,255,255,.55)'; pathPoly(c, outer); c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 1; pathPoly(c, inner); c.stroke();
+  // vệt phản quang dọc
+  const hA = tf([-G.top / 2 + G.t * 3.2, -G.gh * .94], G.gx, G.gy, cs, sn), hB = tf([-G.bot / 2 + G.t * 3, -G.b * 1.6], G.gx, G.gy, cs, sn);
+  const hg = c.createLinearGradient(hA[0], hA[1], hB[0], hB[1]);
+  hg.addColorStop(0, 'rgba(255,255,255,0)'); hg.addColorStop(.3, 'rgba(255,255,255,.55)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+  c.strokeStyle = hg; c.lineWidth = 3; c.beginPath(); c.moveTo(...hA); c.lineTo(...hB); c.stroke();
+  const rA = tf([G.top / 2 - G.t * 2.6, -G.gh * .9], G.gx, G.gy, cs, sn), rB = tf([G.bot / 2 - G.t * 2.4, -G.b * 2], G.gx, G.gy, cs, sn);
+  c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 6; c.beginPath(); c.moveTo(...rA); c.lineTo(...rB); c.stroke();
+  // miệng cốc
+  const mc = tf([0, -G.gh], G.gx, G.gy, cs, sn);
+  c.translate(mc[0], mc[1]); c.rotate(th); c.beginPath(); c.ellipse(0, 0, G.top / 2, G.top * .06, 0, 0, 7);
+  c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.2; c.stroke();
+  c.restore();
+});
+
+/* =================== Trải nghiệm: khung xoay =================== */
+const stage = document.getElementById('stage'), frame = document.getElementById('frame'), fwrap = document.getElementById('fwrap');
+const SC = setupCanvas(document.getElementById('scv'));
+const FC = setupCanvas(document.getElementById('fc')), BC = setupCanvas(document.getElementById('bc'));
+const rng = document.getElementById('rng'), verdict = document.getElementById('verdict'), ask = document.getElementById('ask');
+const pField = document.getElementById('pField'), pTitle = document.getElementById('pTitle'), result = document.getElementById('result');
+const WORDS = ['Chắc chắn không', 'Chắc chắn không', 'Chắc chắn không', 'Nghiêng về không', 'Nghiêng về không', 'Phân vân',
+  'Nghiêng về mổ', 'Nghiêng về mổ', 'Chắc chắn mổ', 'Chắc chắn mổ', 'Chắc chắn mổ'];
+const showVerdict = () => { const v = +rng.value; verdict.textContent = WORDS[v]; verdict.style.color = mix([141, 184, 255], W, v / 10); };
+rng.addEventListener('input', showVerdict); showVerdict();
+
+// 100 người, cố định 10 người không qua khỏi
+const people = Array.from({ length: 100 }, (_, i) => ({ i, ph: Math.random() * 6.28 }));
+const lostIdx = new Set(); while (lostIdx.size < 10) lostIdx.add(Math.random() * 100 | 0);
+function drawPeople(P, front, t) {
+  const c = P.ctx, w = P.w, h = P.h;
+  c.clearRect(0, 0, w, h);
+  const cols = 10, top = h * .14, cw = w * .84 / cols, rh = (h * .52) / 10, left = w * .08;
+  const r = Math.min(cw, rh) * .2;
+  for (const p of people) {
+    const lost = lostIdx.has(p.i), col = p.i % cols, row = p.i / cols | 0;
+    const x = left + cw * (col + .5), y = top + rh * (row + .5) + (reducedMotion ? 0 : Math.sin(t * 1.5 + p.ph) * .8);
+    let fill, glow = 0;
+    if (front) { fill = lost ? 'rgba(120,90,60,.22)' : 'rgba(255,196,120,.95)'; glow = lost ? 0 : 1; }
+    else { fill = lost ? 'rgba(255,120,110,.95)' : 'rgba(120,140,170,.25)'; glow = lost ? 1 : 0; }
+    if (glow) { c.fillStyle = front ? 'rgba(255,150,60,.12)' : 'rgba(255,90,90,.16)'; c.beginPath(); c.arc(x, y + r * .6, r * 3, 0, 7); c.fill(); }
+    c.fillStyle = fill;
+    c.beginPath(); c.arc(x, y - r * .7, r * .78, 0, 7); c.fill();
+    c.beginPath(); c.ellipse(x, y + r * 1.1, r * 1.05, r * 1.15, 0, Math.PI, 0); c.fill();
+  }
+}
+
+let rot = 0, rotT = 0, rotV = 0, tiltX = 0, tiltY = 0, phase = 0, scoreA = 5, scoreB = 5, fdrag = null;
+const dust = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: .2 + Math.random() * .8, r: .5 + Math.random() * 1.6 }));
+
+document.getElementById('lock').addEventListener('click', () => {
+  if (phase === 0) {
+    scoreA = +rng.value; phase = 1; rotT = 180;
+    ask.classList.add('off');
+    setTimeout(() => {
+      pField.textContent = 'Cùng ca bệnh ấy, một bác sĩ khác';
+      pTitle.textContent = 'Bạn đi hỏi thêm ý kiến. Bác sĩ thứ hai nói:';
+      rng.value = 5; showVerdict(); ask.classList.remove('off');
+    }, reducedMotion ? 0 : 1100);
+  } else if (phase === 1) {
+    scoreB = +rng.value; phase = 2;
+    ask.style.display = 'none';
+    pField.textContent = 'Lật khung lại mà xem';
+    pTitle.textContent = 'Hai bác sĩ nói cùng một điều.';
+    reveal();
+  }
+});
+function reveal() {
+  document.getElementById('sA').textContent = WORDS[scoreA];
+  document.getElementById('sB').textContent = WORDS[scoreB];
+  result.classList.add('on');
+  requestAnimationFrame(() => {
+    document.getElementById('mA').style.width = scoreA * 10 + '%';
+    document.getElementById('mB').style.width = scoreB * 10 + '%';
+  });
+  const d = scoreA - scoreB;
+  document.getElementById('msg').innerHTML =
+    d > 0 ? `90 người sống <b>chính là</b> 10 người mất trong số 100. Vậy mà chữ “tử vong” đã kéo bạn lùi ${d} nấc. Đó là cái khung, không phải sự thật.`
+    : d === 0 ? `Bạn giữ nguyên lựa chọn. Giỏi đấy, phần đông thì không. Nhưng thử nhớ lại: lúc đọc chữ “tử vong”, tim bạn có thắt lại một nhịp không?`
+    : `Bạn còn yên tâm hơn ở câu thứ hai, có lẽ vì đã đoán ra mánh. Trong thí nghiệm thật, người ta chỉ nghe một trong hai câu, và câu “tử vong” khiến số người chọn mổ tụt hẳn.`;
+  rotT = 0;
+  setTimeout(() => document.getElementById('dhint').classList.add('on'), 900);
+}
+document.getElementById('again').addEventListener('click', () => {
+  phase = 0; rotT = 0; rng.value = 5; showVerdict();
+  result.classList.remove('on'); ask.style.display = ''; ask.classList.remove('off');
+  document.getElementById('dhint').classList.remove('on');
+  pField.textContent = 'Thử đặt mình vào chỗ bệnh nhân';
+  pTitle.textContent = 'Bạn cần mổ. Bác sĩ ngồi xuống, nhìn bạn và nói:';
+  document.getElementById('mA').style.width = document.getElementById('mB').style.width = 0;
+});
+fwrap.addEventListener('pointerdown', e => {
+  if (phase !== 2) return;
+  fdrag = { x: e.clientX, r0: rotT, last: e.clientX, v: 0 };
+  fwrap.setPointerCapture(e.pointerId);
+});
+fwrap.addEventListener('pointermove', e => {
+  if (!fdrag) return;
+  rotT = fdrag.r0 + (e.clientX - fdrag.x) * .55; fdrag.v = e.clientX - fdrag.last; fdrag.last = e.clientX;
+});
+const fend = () => {
+  if (!fdrag) return;
+  rotT = Math.round((rotT + fdrag.v * 6) / 180) * 180; fdrag = null;
+};
+fwrap.addEventListener('pointerup', fend); fwrap.addEventListener('pointercancel', fend);
+
+loopWhileVisible(stage, (dt, t) => {
+  if (reducedMotion && !fdrag) rot = rotT;
+  else if (fdrag) { rot += (rotT - rot) * Math.min(1, dt * 18); rotV = 0; }
+  else { const a = (rotT - rot) * 38 - rotV * 9; rotV += a * dt; rot += rotV * dt; }
+  const m = local(stage), r = stage.getBoundingClientRect();
+  if (fine && !reducedMotion) {
+    tiltX += (clamp((m.y / r.height - .5) * -10, -8, 8) - tiltX) * .06;
+    tiltY += (clamp((m.x / r.width - .5) * 14, -10, 10) - tiltY) * .06;
+  } else if (!reducedMotion) { tiltX = Math.sin(t * .5) * 3; tiltY = Math.sin(t * .37) * 5; }
+  frame.style.transform = `rotateX(${tiltX}deg) rotateY(${rot + tiltY}deg)`;
+  const ang = ((rot + tiltY) % 360 + 360) % 360, k = (Math.cos(ang * Math.PI / 180) + 1) / 2;
+
+  const c = SC.ctx, w = SC.w, h = SC.h;
+  c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
+  const fr = frame.getBoundingClientRect(), fx = fr.left + fr.width / 2 - r.left, fy = fr.top + fr.height / 2 - r.top;
+  // nón đèn từ trên xuống
+  const bw = frame.offsetWidth * .9;
+  const cone = c.createRadialGradient(fx, -h * .1, 0, fx, -h * .1, h * 1.15);
+  cone.addColorStop(0, mix(C, W, k, .22)); cone.addColorStop(.6, mix(C, W, k, .07)); cone.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = cone;
+  for (let q = 0; q < 4; q++) {
+    const sp = bw * (.55 + q * .22);
+    c.globalAlpha = .34; c.beginPath(); c.moveTo(fx - 30 - q * 14, 0); c.lineTo(fx + 30 + q * 14, 0); c.lineTo(fx + sp, h); c.lineTo(fx - sp, h); c.closePath(); c.fill();
+  }
+  c.globalAlpha = 1;
+  const g = c.createRadialGradient(fx, fy, 0, fx, fy, Math.max(w, h) * .55);
+  g.addColorStop(0, mix(C, W, k, .26)); g.addColorStop(.5, mix(C, W, k, .06)); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.fillStyle = mix(C, W, k, .5);
+  for (const d of dust) {
+    if (!reducedMotion) { d.y -= d.s * dt * .02; d.x += Math.sin(t * .3 + d.s * 9) * dt * .004; if (d.y < 0) d.y = 1; }
+    const x = fx + (d.x - .5) * bw * 1.6 * (d.y + .1), y = d.y * h;
+    c.globalAlpha = .25 + .5 * Math.sin(t + d.s * 20) ** 2; c.beginPath(); c.arc(x, y, d.r, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+  drawPeople(FC, true, t); drawPeople(BC, false, t);
+});
+
+/* =================== Giải thích: 600 người =================== */
+function dots(cv, n, warmSide) {
+  const P = setupCanvas(cv);
+  let p = 0, started = false;
+  new IntersectionObserver(es => { if (es[0].isIntersecting) started = true; }, { threshold: .4 }).observe(cv);
+  const order = Array.from({ length: 600 }, (_, i) => i).sort(() => Math.random() - .5);
+  const rank = new Int16Array(600); order.forEach((v, k) => rank[v] = k);
+  const num = cv.parentElement.querySelector('.pct b'), to = +num.dataset.to;
+  loopWhileVisible(cv, dt => {
+    if (started) p = reducedMotion ? 1 : Math.min(1, p + dt / 2.4);
+    const c = P.ctx, w = P.w, h = P.h, cols = 30, rows = 20, cw = w / cols, rh = h / rows, e = ease(p);
+    c.clearRect(0, 0, w, h);
+    for (let i = 0; i < 600; i++) {
+      const x = (i % cols + .5) * cw, y = ((i / cols | 0) + .5) * rh, on = rank[i] < n * e;
+      c.fillStyle = on ? (warmSide ? '#ffb35c' : '#ff7d73') : 'rgba(239,230,216,.13)';
+      c.beginPath(); c.arc(x, y, Math.min(cw, rh) * (on ? .32 : .22), 0, 7); c.fill();
+    }
+    num.textContent = Math.round(to * e) + '%';
+  });
+}
+dots(document.getElementById('mg'), 200, true);
+dots(document.getElementById('ml'), 400, false);
+
+document.querySelectorAll('.card').forEach(b => b.addEventListener('click', () => b.classList.toggle('on')));
+</script>
+</body>
+</html>

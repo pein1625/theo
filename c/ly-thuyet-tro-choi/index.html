@@ -7,16 +7,54 @@
 <meta name="description" content="Khi kết quả của bạn phụ thuộc vào lựa chọn của người khác, hãy nghĩ xem họ sẽ nghĩ gì.">
 <link rel="stylesheet" href="../../assets/base.css">
 </head>
-<body>
-<main class="st-simple">
-  <div class="st-field">Tư duy</div>
-  <h1 class="st-title" data-split>Lý thuyết trò chơi</h1>
-  <p class="st-sub">Game Theory</p>
-  <p class="st-lead" data-split>Khi kết quả của bạn phụ thuộc vào lựa chọn của người khác, hãy nghĩ xem họ sẽ nghĩ gì.</p>
-  <p>Lý thuyết trò chơi là một nhánh toán học nghiên cứu các tình huống chiến lược: nhiều bên cùng ra quyết định, và cái được của mỗi bên phụ thuộc vào lựa chọn của tất cả. Nó được dùng trong kinh tế, chính trị, sinh học tiến hoá và cả những cuộc mặc cả hằng ngày.</p>
-  <h2>Ví dụ đời thường</h2>
-  <p>Hai quán cà phê cạnh nhau cân nhắc có giảm giá hay không: mỗi quán phải đoán quán kia sẽ làm gì trước khi quyết định.</p>
-  <p class="st-note">Trang này mới là bản tóm tắt. Phần diễn giải bằng hình ảnh và tương tác sẽ được bổ sung sau.</p>
+<body style="--h: 232">
+<main class="st-art">
+  <header>
+    <div class="st-field">Tư duy</div>
+    <h1 class="st-title" data-split>Lý thuyết trò chơi</h1>
+    <p class="st-sub">Game Theory</p>
+    <p class="st-lead" data-split>Khi kết quả của bạn phụ thuộc vào lựa chọn của người khác, hãy nghĩ xem họ sẽ nghĩ gì.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Hai quán cà phê cạnh nhau</b><p>Quán A tính giảm ly bạc xỉu từ 35k xuống 29k. Chủ quán chưa làm ngay mà ngồi đoán: nếu mình giảm, quán B bên cạnh có giảm theo không?</p></li>
+      <li data-reveal><span class="n">02</span><b>Mặc cả ở chợ</b><p>Chị bán hàng nói đôi giày 400k. Bạn trả 250k, chị bảo “thôi 350k”, bạn giả vờ quay đi, chị gọi lại “320k lấy đi em”.</p></li>
+      <li data-reveal><span class="n">03</span><b>Chọn giờ chạy xe về quê</b><p>Nghỉ lễ 30/4, bạn định đi sớm 5 giờ sáng cho vắng. Tới nơi thì cao tốc kẹt cứng, vì ai cũng nghĩ y như bạn.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Lý thuyết trò chơi nghiên cứu những tình huống có nhiều bên cùng ra quyết định, và cái được mất của mỗi bên phụ thuộc vào lựa chọn của tất cả. “Trò chơi” ở đây là bất kỳ cuộc tương tác nào như vậy: mặc cả, đấu thầu, cạnh tranh giá, bầu cử, thậm chí chuyện ai rửa bát trong nhà.</p>
+    <p>Nền móng của ngành là cuốn sách năm 1944 của nhà toán học John von Neumann và nhà kinh tế Oskar Morgenstern. Vài năm sau, John Nash đưa ra khái niệm cân bằng mang tên ông, và năm 1994 ông nhận giải Nobel kinh tế cùng John Harsanyi và Reinhard Selten.</p>
+    <p>Ý cốt lõi rất đời thường: trước khi chọn, hãy hỏi người kia muốn gì, họ có những lựa chọn nào, và họ đoán bạn sẽ làm gì. Những bài toán kinh điển như <strong>song đề tù nhân</strong> hay <strong>trò chơi tổng bằng không</strong> đều là các dạng riêng của câu hỏi này.</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Hai quán cà phê cạnh nhau</b><p>Lời lãi của quán A không chỉ do quán A quyết định. Nếu B giảm theo, cả hai mất lãi mà khách vẫn chia đôi. Đây đúng là một “trò chơi”: kết quả của mỗi bên phụ thuộc vào nước đi của bên kia.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Mặc cả ở chợ</b><p>Cả hai đều đang đoán người kia sẵn sàng đi tới đâu. Quay đi là một tín hiệu: bạn cho chị thấy mình có lựa chọn khác, và chị phải tính lại.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Chọn giờ chạy xe về quê</b><p>Đường vắng hay kẹt là kết quả chung của lựa chọn của hàng nghìn người. Không tính tới việc người khác cũng đang tính, bạn sẽ chọn sai.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Đừng nghĩ đối phương đứng yên</b><span>Khi tính một nước đi như giảm giá hay đòi tăng lương, luôn hỏi thêm: người kia sẽ đáp lại thế nào, và sau đó mình còn lợi không.</span></li>
+    <li data-reveal><b>Coi chừng cuộc đua không ai thắng</b><span>Giảm giá liên tục, khuyến mãi chồng khuyến mãi thường chỉ làm cả hai bên kiệt sức. Nếu thấy mình đang đáp trả theo phản xạ, hãy dừng lại và tính lại.</span></li>
+    <li data-reveal><b>Nhớ rằng trò chơi lặp lại</b><span>Với người bạn sẽ còn gặp, như đồng nghiệp, hàng xóm hay mối hàng quen, chơi gian một lần có thể mất uy tín cả chục lần sau.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Đặt mình vào chỗ người kia</b><span>Trước buổi đàm phán, viết ra ba điều đối phương cần và phương án dự phòng của họ. Bạn sẽ biết đâu là điểm họ dễ nhượng bộ.</span></li>
+    <li data-reveal><b>Thay đổi luật chơi</b><span>Khi đang bất lợi, đừng chỉ tìm nước đi tốt hơn mà tìm cách đổi trò chơi: thêm một lựa chọn khác, kéo thêm người vào, hoặc chuyển từ cạnh tranh sang hợp tác.</span></li>
+    <li data-reveal><b>Cam kết rõ ràng để được tin</b><span>Một lời hứa có cái giá đi kèm, như đặt cọc hay công khai mục tiêu, khiến người khác tin bạn sẽ làm thật và điều chỉnh theo bạn.</span></li>
+    </ul>
+  </section>
 </main>
 <script type="module" src="../../assets/base.js"></script>
 </body>

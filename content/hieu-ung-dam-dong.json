@@ -1,0 +1,28 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Hàng trà sữa dài",
+      "s": "Đi ngang một quán trà sữa có hàng dài ba chục người, bạn đứng vào trước rồi mới hỏi quán này bán món gì.",
+      "why": "Khi không chắc, ta mượn lựa chọn của người khác làm thông tin: đông thế chắc là ngon. Nhưng người đứng cuối hàng cũng chỉ đang nhìn những người đứng trước." },
+    { "t": "Mã cổ phiếu trong nhóm chat",
+      "s": "Cả nhóm chat bàn tán một mã cổ phiếu, ai cũng khoe lãi. Bạn bỏ vào 30 triệu, vì sợ lỡ chuyến tàu hơn là vì hiểu nó.",
+      "why": "Càng nhiều người mua, cảm giác “mình sai được sao” càng mạnh. Đám đông cho bạn biết người khác đang làm gì, không cho biết điều đó có đúng không." },
+    { "t": "Bài nghìn lượt thích",
+      "s": "Hai bài viết cùng nội dung, một bài nghìn lượt thích, một bài chục lượt. Bạn thấy bài thứ nhất đáng tin hơn hẳn.",
+      "why": "Lượt thích là dấu hiệu nhiều người đã gật đầu, và não coi đó là bằng chứng. Nội dung thì vẫn y hệt nhau." }
+  ],
+  "concept": [
+    "Khi không đủ thông tin để tự đánh giá, ta nhìn xem người khác chọn gì rồi làm theo. Cách này thường có ích: quán đông thường ngon thật. Vấn đề là người thứ một trăm cũng chỉ nhìn chín mươi chín người trước, không ai nếm lại tô phở. Nếu vài người đứng đầu tình cờ chọn sai, cả con phố có thể sai theo. Thêm vào đó là nỗi ngại đứng một mình và sợ bị bỏ lại.",
+    "Năm 1951, Solomon Asch cho người tham gia so độ dài các đoạn thẳng, một câu hỏi dễ đến mức trả lời một mình gần như không ai sai. Nhưng khi cả nhóm, thật ra là người đóng vai, đồng thanh nói một đáp án sai, khoảng ba phần tư người tham gia đã làm theo nhóm ít nhất một lần."
+  ],
+  "guard": [
+    { "t": "Hỏi “nếu không ai làm thì sao?”", "d": "Trước khi theo, hỏi mình có chọn thế này không nếu không ai làm. Nếu câu trả lời là không, lý do duy nhất của bạn đang là đám đông." },
+    { "t": "Tìm lý do thật đằng sau con số", "d": "Quán đông vì ngon hay vì đang chạy khuyến mãi? Cổ phiếu tăng vì công ty làm ăn tốt hay vì đang có người kéo giá? Hỏi một câu “vì sao” trước khi xuống tiền." },
+    { "t": "Ghi ý mình ra trước khi nghe nhóm", "d": "Trong họp hay bình chọn, viết ý kiến của mình ra giấy trước khi nghe mọi người nói. Bạn sẽ khó bị cuốn theo người phát biểu đầu tiên." }
+  ],
+  "use": [
+    { "t": "Cho thấy nhiều người đã làm", "d": "Muốn mọi người phân loại rác hay đóng quỹ lớp đúng hạn, nói “đã có 30 bạn nộp rồi” hiệu quả hơn nhắc nhở chung chung." },
+    { "t": "Chọn môi trường để được kéo theo", "d": "Muốn tập chạy, tham gia một nhóm chạy bộ. Muốn tiết kiệm, chơi với người biết tiết kiệm. Đám đông tốt kéo bạn đi mà không tốn nhiều ý chí." },
+    { "t": "Người đầu tiên quan trọng nhất", "d": "Khi muốn khởi xướng điều gì trong nhóm, hãy rủ được hai ba người tham gia trước. Có vài người đi đầu, những người còn lại theo dễ hơn nhiều." }
+  ]
+}

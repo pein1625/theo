@@ -1,0 +1,29 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Nạc 80% hay mỡ 20%?",
+      "s": "Ở quầy thịt siêu thị có hai khay thịt bò xay cùng giá. Một khay ghi “nạc 80%”, khay kia ghi “20% mỡ”. Bạn sẽ cầm khay nào?",
+      "why": "Hai nhãn nói cùng một miếng thịt. Nhưng chữ “nạc” gợi cảm giác lành mạnh, chữ “mỡ” gợi cảm giác béo ngậy, nên đa số chọn khay đầu và còn chấm nó ngon hơn." },
+    { "t": "Giảm giá hay phụ thu?",
+      "s": "Quán cà phê A ghi “giảm 3% khi trả tiền mặt”, quán B ghi “phụ thu 3% khi quẹt thẻ”. Bảng giá thực ra giống hệt. Quán nào khiến bạn thấy dễ chịu hơn?",
+      "why": "Khung “giảm” nghe như được tặng quà, khung “phụ thu” nghe như bị phạt. Ta ghét mất mát hơn thích được lợi, nên cách nói thứ hai khó chịu hơn hẳn." },
+    { "t": "Đúng 8 câu hay sai 2 câu?",
+      "s": "Con đi học về khoe “con làm đúng 8 câu”, hoặc thú nhận “con sai mất 2 câu”. Phản ứng đầu tiên của bạn có giống nhau không?",
+      "why": "Cùng một bài kiểm tra 10 câu. Câu đầu hướng sự chú ý vào thành quả, câu sau hướng vào lỗi sai, và cảm xúc của bố mẹ đi theo hướng đó." }
+  ],
+  "concept": [
+    "Hiệu ứng đóng khung là khi cùng một thông tin, cách trình bày khác nhau dẫn đến quyết định khác nhau. Não không xử lý con số trần trụi mà phản ứng với cảm giác đi kèm. “Sống” gợi hình ảnh người khỏi bệnh, “tử vong” gợi một đám tang. Chữ đi trước đã chọn sẵn cảm xúc, và cảm xúc kéo quyết định theo.",
+    "Năm 1981, Tversky và Kahneman hỏi người tham gia về một dịch bệnh giả định đe doạ 600 người. Khi phương án chắc chắn được nói là “cứu được 200 người”, 72% chọn nó. Khi cùng phương án ấy được nói là “400 người sẽ chết”, 78% quay sang chọn canh bạc “1/3 cơ hội cứu cả 600”. Đứng trước được, ta thích chắc ăn; đứng trước mất, ta liều.",
+    "McNeil và cộng sự (1982) lặp lại điều này với lựa chọn mổ ung thư phổi: kể cả bác sĩ cũng ít chọn mổ hơn khi số liệu được nói bằng tỷ lệ tử vong thay vì tỷ lệ sống sót."
+  ],
+  "guard": [
+    { "t": "Tự lật khung", "d": "Nghe “90% khách hài lòng” thì tự nói lại “10% không hài lòng”. Nếu lựa chọn của bạn đổi khi lật khung, quyết định đó đang do cách nói dẫn dắt." },
+    { "t": "Quy về cùng một đơn vị", "d": "“Chỉ 3 nghìn mỗi ngày” và “hơn 1 triệu mỗi năm” là cùng một gói dịch vụ. Đổi mọi lời mời chào về tổng số tiền thật bạn sẽ trả." },
+    { "t": "Hỏi con số tuyệt đối", "d": "“Giảm 50% nguy cơ” có thể là từ 2 người xuống 1 người trên 1.000. Khi đọc tin sức khoẻ hay quảng cáo, hỏi tỷ lệ đó tính trên bao nhiêu người." }
+  ],
+  "use": [
+    { "t": "Nói điều tích cực trước", "d": "Góp ý cho đồng nghiệp, mở đầu bằng “phần này đã chạy ổn 90%, còn hai chỗ cần sửa”. Người nghe tiếp nhận dễ hơn so với “còn hai lỗi”." },
+    { "t": "Đóng khung mất mát để giữ kỷ luật", "d": "Thay vì nghĩ “tiết kiệm được 2 triệu nếu bỏ trà sữa”, hãy nghĩ “mỗi tháng mất 2 triệu vào trà sữa”. Nỗi sợ mất thúc đẩy mạnh hơn mong được." },
+    { "t": "Trình bày lựa chọn cho rõ ràng", "d": "Khi giải thích cho bố mẹ về một ca mổ hay một khoản vay, nói cả hai khung: bao nhiêu phần trăm thành công và bao nhiêu phần trăm rủi ro, để họ tự quyết." }
+  ]
+}

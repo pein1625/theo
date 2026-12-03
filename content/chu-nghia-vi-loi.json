@@ -1,0 +1,32 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Bữa tiệc hay quyên góp",
+      "s": "Bạn định chi 5 triệu cho bữa tiệc sinh nhật. Cùng số tiền ấy có thể mua sách vở cho mấy em nhỏ vùng cao cả năm. Bạn sẽ chọn thế nào?",
+      "why": "Vị lợi bảo hãy so tổng hạnh phúc của hai lựa chọn, mỗi người tính ngang nhau dù xa hay gần. Peter Singer dùng đúng lập luận này để kêu gọi người khá giả cho đi nhiều hơn." },
+    { "t": "Con đường mở rộng",
+      "s": "Thành phố muốn mở rộng một con đường giúp hàng chục nghìn người đi làm nhanh hơn, nhưng vài chục hộ phải dời nhà. Nên làm không?",
+      "why": "Phép tính vị lợi sẽ cộng lợi ích của số đông, trừ thiệt hại của số ít. Nhưng nó cũng đòi phải tính thật kỹ nỗi đau của những hộ bị dời, không được làm tròn thành con số nhỏ." },
+    { "t": "Lời nói dối vô hại",
+      "s": "Bà nội hỏi món canh bà nấu có ngon không. Thật ra nó hơi mặn. Bạn có nói dối không?",
+      "why": "Với vị lợi, nói dối không sai tự thân; điều quan trọng là hậu quả. Nếu lời khen làm bà vui mà không gây hại gì, nó có thể là lựa chọn đúng. Đây cũng là chỗ các trường phái khác phản đối mạnh nhất." }
+  ],
+  "concept": [
+    "Chủ nghĩa vị lợi đánh giá một hành động bằng hậu quả của nó. Việc đúng là việc đem lại **nhiều hạnh phúc nhất cho nhiều người nhất**, cộng lợi ích và trừ thiệt hại cho tất cả những ai bị ảnh hưởng, trong đó mỗi người được tính ngang nhau, không ai được tính nặng hơn chỉ vì là người thân hay người có quyền.",
+    "Jeremy Bentham ở Anh cuối thế kỷ 18 muốn biến đạo đức thành phép tính về khoái lạc và đau khổ, dùng nó để cải cách luật pháp và nhà tù. John Stuart Mill bổ sung rằng có những niềm vui cao hơn những niềm vui khác, và gắn vị lợi với tự do cá nhân. Ngày nay Peter Singer áp dụng nó vào chuyện từ thiện, đói nghèo và quyền của động vật.",
+    "Phê phán lớn nhất là vị lợi có thể biện minh cho việc hy sinh một người vô tội nếu tổng lợi ích lớn hơn. Đạo đức học bổn phận của Kant và đạo đức học đức hạnh đưa ra những câu trả lời khác."
+  ],
+  "people": "Jeremy Bentham, John Stuart Mill, Peter Singer",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Số đông đè lên số ít", "d": "“Vì lợi ích chung” dễ thành cớ bỏ qua quyền của nhóm yếu thế. Khi thấy một quyết định có lợi cho nhiều người, hỏi thêm: ai đang trả giá, và họ có được hỏi ý không?" },
+    { "t": "Tưởng mình đo được hạnh phúc", "d": "Hậu quả thường khó đoán và hạnh phúc khó quy ra số. Phép tính quá tự tin dễ chỉ là cảm tính khoác áo số liệu." },
+    { "t": "Biện minh cho thủ đoạn", "d": "“Kết quả tốt là được” có thể dẫn đến nói dối, lách luật hay lợi dụng người khác. Hãy tính cả hậu quả lâu dài: niềm tin đã mất thì rất khó lấy lại." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Liệt kê tất cả người bị ảnh hưởng", "d": "Trước quyết định lớn như chuyển nhà hay đổi việc, viết ra từng người chịu tác động và họ được, mất gì. Nhiều khi bạn sẽ thấy một người mình quên tính." },
+    { "t": "Cho đi chỗ hiệu quả nhất", "d": "Khi làm từ thiện, tìm hiểu xem số tiền ấy giúp được bao nhiêu người, theo cách nào. Cùng một khoản tiền, nơi này có thể giúp gấp nhiều lần nơi khác." },
+    { "t": "Ưu tiên việc giảm khổ", "d": "Khi không rõ nên làm gì, chọn việc làm bớt một nỗi khổ cụ thể trước, như sửa cái bậc thang bà hay vấp, trước khi mua thứ chỉ làm vui thêm một chút." }
+  ]
+}

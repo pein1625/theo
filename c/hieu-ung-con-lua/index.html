@@ -4,431 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiệu ứng con lừa · Sổ tay</title>
+<meta name="description" content="Đứng giữa hai lựa chọn ngang nhau, chần chừ quá lâu còn tệ hơn chọn sai.">
 <link rel="stylesheet" href="../../assets/base.css">
-<style>
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; }
-  .hero::after, .play::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
-    background: radial-gradient(ellipse 75% 70% at 50% 55%, transparent 45%, rgba(0,0,0,.5) 100%); }
-  .hero-copy { position: absolute; z-index: 2; left: 6vw; top: 13vh; max-width: 520px; pointer-events: none;
-    text-shadow: 0 2px 30px rgba(0,0,0,.55); }
-  .hero-copy .en { font-family: var(--serif); font-style: italic; font-size: 20px; color: #f3d9bd; margin: -6px 0 22px; }
-  .hook { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: #fbeee0; margin: 0; max-width: 470px; }
-  .cue { position: absolute; z-index: 2; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px;
-    letter-spacing: .22em; text-transform: uppercase; color: rgba(255,240,225,.75); white-space: nowrap; }
-  .cue::after { content: ''; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: linear-gradient(#ffcf9f, transparent);
-    animation: drip 2s ease-in-out infinite; transform-origin: top; }
-  @keyframes drip { 0% { transform: scaleY(0); opacity: 1 } 70% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(1); opacity: 0 } }
-
-  .play { position: relative; height: 100vh; min-height: 600px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-  .play-intro { position: absolute; z-index: 3; top: 9vh; left: 50%; transform: translateX(-50%); text-align: center; width: min(92vw, 640px);
-    pointer-events: none; text-shadow: 0 2px 20px rgba(0,0,0,.6); }
-  .play-intro h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3.2vw, 40px); margin: 6px 0 6px; line-height: 1.15; }
-  .play-intro p { margin: 0; color: #f0e2d2; font-size: 15px; }
-  .hud { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; font-size: 11px; letter-spacing: .2em;
-    text-transform: uppercase; color: rgba(255,240,225,.8); }
-  .bar { width: min(260px, 46vw); height: 6px; border-radius: 6px; background: rgba(255,255,255,.16); overflow: hidden; }
-  .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff5a3c, var(--accent) 40%, #ffd08a);
-    transform-origin: left; border-radius: 6px; }
-  .timer { font-variant-numeric: tabular-nums; min-width: 6.5em; text-align: left; }
-  .need { position: absolute; z-index: 3; text-align: center; pointer-events: none; transform: translate(-50%, -100%);
-    font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,244,230,.85); text-shadow: 0 1px 10px #000;
-    transition: opacity .6s; white-space: nowrap; }
-  .need b { display: block; font-family: var(--serif); font-size: 19px; letter-spacing: 0; text-transform: none; font-weight: 500; color: #fff; }
-  .need .pull { display: block; margin: 8px auto 0; height: 2px; width: 70px; background: rgba(255,255,255,.18); position: relative; overflow: hidden; }
-  .need .pull i { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); }
-  .need.l .pull i { transform-origin: right; } .need.r .pull i { transform-origin: left; }
-  .thought { position: absolute; z-index: 4; pointer-events: none; transform: translate(-50%, -100%); padding: 9px 15px; border-radius: 18px;
-    background: rgba(255,248,238,.94); color: #2a211b; font-family: var(--serif); font-size: 17px; white-space: nowrap;
-    box-shadow: 0 8px 30px rgba(0,0,0,.35); transition: opacity .35s; }
-  .thought::after { content: ''; position: absolute; left: 50%; bottom: -12px; width: 9px; height: 9px; border-radius: 50%;
-    background: rgba(255,248,238,.94); transform: translateX(-50%); box-shadow: 8px 10px 0 -2px rgba(255,248,238,.9); }
-  .hint { position: absolute; z-index: 3; bottom: 4.5vh; left: 50%; transform: translateX(-50%); width: min(92vw, 560px); text-align: center;
-    font-size: 13px; color: rgba(255,240,225,.78); pointer-events: none; text-shadow: 0 1px 12px #000; transition: opacity .5s; }
-  .hint .coarse { display: none; }
-  @media (pointer: coarse) { .hint .fine { display: none; } .hint .coarse { display: inline; } }
-  .hint kbd { font: inherit; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; padding: 0 5px; }
-  .verdict { position: absolute; z-index: 5; inset: 0; display: grid; place-items: center; text-align: center; padding: 0 6vw;
-    pointer-events: none; opacity: 0; transition: opacity 1.2s; }
-  .verdict.on { opacity: 1; }
-  .verdict .box { max-width: 760px; transform: translateY(-14vh); }
-  .verdict .big { font-family: var(--serif); font-size: clamp(28px, 4vw, 52px); line-height: 1.15; color: #fff; margin: 0 0 14px;
-    text-shadow: 0 4px 40px rgba(0,0,0,.8); }
-  .verdict .big em { font-style: normal; color: var(--accent); }
-  .verdict .small { color: #f3e6d6; font-size: 16px; margin: 0 auto 20px; max-width: 520px; text-shadow: 0 2px 14px #000; }
-  .verdict button { pointer-events: auto; font: 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink);
-    background: rgba(0,0,0,.35); border: 1px solid rgba(255,138,76,.7); padding: 11px 20px; border-radius: 30px; }
-  .verdict button:hover { background: rgba(255,138,76,.18); }
-  .play-intro { transition: opacity .8s; }
-  .play.done .hint, .play.done .need, .play.done .thought, .play.done .play-intro { opacity: 0; }
-
-  .prose { max-width: 760px; margin: 0 auto; padding: 16vh 24px 4vh; }
-  .prose h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; margin: 10px 0 26px; }
-  .prose p { font-size: 18px; color: #d9cdbd; margin: 0 0 18px; }
-  .prose p strong { color: var(--ink); font-weight: 600; }
-  .note { border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; color: var(--muted) !important; font-size: 15px !important; }
-  .cards { max-width: 1080px; margin: 0 auto; padding: 6vh 24px 8vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { border: 1px solid rgba(239,230,216,.12); border-radius: 18px; padding: 26px 24px 28px; background: linear-gradient(160deg, rgba(255,138,76,.06), rgba(255,255,255,.01));
-    opacity: 0; transform: translateY(30px); transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1); }
-  .card.st-in { opacity: 1; transform: none; }
-  .card:nth-child(2) { transition-delay: .12s; } .card:nth-child(3) { transition-delay: .24s; }
-  .card .n { font-family: var(--serif); font-size: 44px; color: var(--accent); line-height: 1; }
-  .card h4 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 14px 0 8px; }
-  .card p { margin: 0; color: #cbbfaf; font-size: 15.5px; }
-  .outro { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 12vh 24px; }
-  .outro .q { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 50px); max-width: 860px; line-height: 1.25; margin: 0 auto 28px; }
-  .outro .tip { max-width: 560px; margin: 0 auto; color: #cbbfaf; font-size: 16px; }
-  .outro .tip b { color: var(--accent); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 8px; }
-  @media (max-width: 760px) {
-    .cards { grid-template-columns: 1fr; }
-    .hero-copy { left: 24px; right: 24px; top: 11vh; }
-    .need b { font-size: 16px; }
-    .thought { font-size: 15px; }
-    .play-intro { top: 7vh; }
-  }
-  @media (prefers-reduced-motion: reduce) { .card { opacity: 1; transform: none; } .cue::after { animation: none; } }
-</style>
 </head>
-<body>
-<section class="hero" id="hero">
-  <canvas id="heroCv"></canvas>
-  <div class="hero-copy">
+<body style="--h: 22">
+<main class="st-art">
+  <header>
     <div class="st-field">Tâm lý</div>
     <h1 class="st-title" data-split>Hiệu ứng con lừa</h1>
-    <div class="en">Buridan’s Ass</div>
-    <p class="hook" data-split>Một con lừa vừa đói vừa khát, đứng giữa đống cỏ và xô nước cách đều nhau. Nó nhìn bên này, rồi nhìn bên kia… và chết đúng ở chỗ đứng.</p>
-  </div>
-  <div class="cue">Cuộn xuống · đứng vào chỗ con lừa</div>
-</section>
+    <p class="st-sub">Buridan's Ass</p>
+    <p class="st-lead" data-split>Đứng giữa hai lựa chọn ngang nhau, chần chừ quá lâu còn tệ hơn chọn sai.</p>
+  </header>
 
-<section class="play" id="play" data-hover>
-  <canvas id="cv"></canvas>
-  <div class="play-intro">
-    <div class="st-field">Đến lượt bạn</div>
-    <h2>Bạn là con lừa. Chọn đi.</h2>
-    <p>Đói ngang khát. Cỏ và nước cách đều. Mặt trời đang lặn.</p>
-    <div class="hud"><span>Sức sống</span><span class="bar"><i id="life"></i></span><span class="timer" id="timer">0,0 giây</span></div>
-  </div>
-  <div class="need l" id="needL">Đói<b>Đống cỏ</b><span class="pull"><i id="pullL"></i></span></div>
-  <div class="need r" id="needR">Khát<b>Xô nước</b><span class="pull"><i id="pullR"></i></span></div>
-  <div class="thought" id="thought">Ừm…</div>
-  <div class="hint" id="hint"><span class="fine">Rê chuột để lừa ngoái nhìn. <strong>Bấm hẳn về một bên</strong> hoặc kéo dây thừng để chọn · <kbd>←</kbd> <kbd>→</kbd></span><span class="coarse"><strong>Chạm hẳn về một bên</strong> hoặc kéo dây thừng để chọn.</span></div>
-  <div class="verdict" id="verdict"><div class="box">
-    <p class="big" id="vBig"></p>
-    <p class="small" id="vSmall"></p>
-    <button type="button" id="again">Làm lại</button>
-  </div></div>
-</section>
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Bún bò hay phở</b><p>Bảy giờ tối, bạn mở app giao đồ ăn, so từng quán, từng đánh giá 4,6 với 4,7 suốt nửa tiếng. Cuối cùng đói quá, bạn úp gói mì.</p></li>
+      <li data-reveal><span class="n">02</span><b>Hai lời mời việc</b><p>Hai công ty cùng trả khoảng 18 triệu, sếp bên nào cũng dễ chịu. Bạn xin “thêm vài ngày suy nghĩ”, đến khi một bên báo đã tuyển người khác.</p></li>
+      <li data-reveal><span class="n">03</span><b>Vision hay Lead</b><p>Bạn đọc review cả tháng, xem đi xem lại hai mẫu xe, hai màu sơn. Đợt giảm giá 2 triệu qua mất, bạn vẫn đi xe ôm.</p></li>
+    </ol>
+  </section>
 
-<section class="prose">
-  <div class="st-field">Vì sao lại thế</div>
-  <h3 data-split>Hai lựa chọn càng ngang nhau, não càng khó dứt.</h3>
-  <p data-split>Khi một bên hơn hẳn, ta chọn trong tích tắc. Khi hai bên gần như bằng nhau, não cứ đòi thêm lý do để phân định, nên càng nghĩ càng chưa xong.</p>
-  <p data-split>Nghịch lý nằm ở đây: chính vì hai bên ngang nhau, chọn bên nào cũng chẳng thiệt bao nhiêu. Thứ thật sự mất là thời gian đứng giữa, cộng thêm nỗi sợ chọn rồi hối tiếc.</p>
-  <p class="note" data-split>Câu chuyện mang tên triết gia Jean Buridan (thế kỷ 14), dù ý tưởng đã có từ thời Aristotle. Không con lừa thật nào chết như vậy, nhưng con người thì hay đứng như vậy.</p>
-</section>
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Khi một lựa chọn hơn hẳn, ta quyết trong tích tắc. Khi hai lựa chọn gần như ngang nhau, não lại cứ đòi thêm lý do để phân định, nên càng nghĩ càng chưa xong. Nghịch lý nằm ở đây: chính vì hai bên ngang nhau nên chọn bên nào cũng không thiệt bao nhiêu. Thứ mất thật là thời gian đứng giữa, cộng với nỗi sợ chọn rồi hối tiếc.</p>
+    <p>Hình ảnh quen thuộc là một con lừa vừa đói vừa khát, đứng giữa đống cỏ và xô nước cách đều nhau, không chọn được bên nào nên chết ngay tại chỗ. Câu chuyện mang tên triết gia Jean Buridan (thế kỷ 14), dù ý tưởng đã có từ thời Aristotle và con lừa nhiều khả năng do người phê phán Buridan dựng ra để chế giễu lập luận của ông. Không con lừa thật nào chết như vậy, nhưng con người thì hay đứng như vậy.</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Bún bò hay phở</b><p>Hai món ngon ngang nhau nên chọn bên nào cũng chẳng thiệt gì. Thứ bạn mất thật là nửa tiếng đứng giữa và bữa tối đáng lẽ đã có.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Hai lời mời việc</b><p>Khi hai bên gần bằng nhau, não cứ đòi thêm lý do để phân định. Trong lúc bạn cân, thế giới không đứng chờ, và lựa chọn tự biến mất.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Vision hay Lead</b><p>Chênh lệch giữa hai xe nhỏ hơn nhiều so với cái giá của việc không có xe. Chần chừ biến một quyết định dễ thành một khoản lỗ.</p></div></li>
+    </ol>
+  </section>
 
-<section class="cards">
-  <div class="card" data-reveal><div class="n">01</div><h4>Bún bò hay phở?</h4><p>Lướt app giao đồ ăn nửa tiếng, so từng quán, từng đánh giá. Cuối cùng đói quá, úp gói mì.</p></div>
-  <div class="card" data-reveal><div class="n">02</div><h4>Hai lời mời việc</h4><p>Lương na ná, sếp đều dễ chịu. Xin “thêm vài ngày suy nghĩ”, đến khi một bên đã tuyển người khác.</p></div>
-  <div class="card" data-reveal><div class="n">03</div><h4>Vision hay Lead?</h4><p>Đọc review cả tháng, xem đi xem lại hai màu. Đợt khuyến mãi qua, vẫn đi xe ôm.</p></div>
-</section>
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Đặt hạn chót cho việc chọn</b><span>Quyết định nhỏ cho năm phút, quyết định lớn cho một ngày cụ thể. Hết giờ thì chọn phương án đang nhỉnh hơn, dù chỉ nhỉnh một chút.</span></li>
+    <li data-reveal><b>Tính giá của việc chờ</b><span>Hỏi “mỗi ngày chưa chọn mình mất gì?”: một đợt giảm giá, một lời mời việc, một buổi tối. Thấy rõ cái giá đó thì sự chần chừ hết trông vô hại.</span></li>
+    <li data-reveal><b>Nhận ra lúc hai bên đã ngang nhau</b><span>Nếu bạn đã so ba lần mà vẫn không thấy bên nào hơn rõ, đó là tín hiệu thôi phân tích. Thêm thông tin lúc này hiếm khi đổi kết quả.</span></li>
+    </ul>
+  </section>
 
-<section class="outro">
-  <div>
-    <p class="q" data-split>Khi hai lựa chọn ngang nhau, chọn bên nào không quan trọng bằng chọn kịp.</p>
-    <p class="tip" data-reveal><b>Mẹo</b>Đặt hạn chót cho việc chọn, hoặc tung đồng xu. Lúc đồng xu đang rơi mà bạn thầm mong nó ra một mặt, bạn đã có câu trả lời.</p>
-  </div>
-</section>
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Tung đồng xu</b><span>Gán mỗi mặt cho một lựa chọn rồi tung. Lúc đồng xu đang rơi mà bạn thầm mong nó ra một mặt, bạn đã có câu trả lời.</span></li>
+    <li data-reveal><b>Đặt sẵn quy tắc mặc định</b><span>Ăn trưa thì chọn quán gần nhất, mua đồ thì chọn món nhiều đánh giá nhất. Quy tắc có sẵn cắt bớt hàng chục lần phân vân mỗi tuần.</span></li>
+    <li data-reveal><b>Giúp người khác dứt khoát</b><span>Khi đưa lựa chọn cho khách hàng hay người nhà, kèm một gợi ý rõ ràng (“nếu là mình thì mình lấy cái này”). Người nghe sẽ quyết nhanh và nhẹ đầu hơn.</span></li>
+    </ul>
+  </section>
 
-<script type="module">
-import { setupCanvas, loopWhileVisible, clamp, lerp, mouse, reducedMotion } from '../../assets/base.js';
-import { createScene } from './scene.js';
-
-const $ = id => document.getElementById(id);
-const newDonkey = () => ({ x: 0, yaw: 0, yawV: 0, headDown: 0, lie: 0, walk: 0, phase: 0, blink: 0, ear: [0, 0], gaunt: 0, munch: false, dead: false });
-
-/* ---------- Hero: con lừa ngoái trái, ngoái phải, không dứt ---------- */
-const hero = $('hero');
-const heroScene = createScene(5);
-const HA = setupCanvas($('heroCv'), o => heroScene.layout(o.w, o.h, true));
-heroScene.layout(HA.w, HA.h, true);
-const hd = newDonkey();
-let hmx = 0, nextBlink = 2;
-loopWhileVisible(hero, (dt, t) => {
-  const L = heroScene.L;
-  hmx += (clamp(mouse.x / innerWidth - .5, -.5, .5) - hmx) * .04;
-  const swing = reducedMotion ? .7 : Math.tanh(Math.sin(t * .75) * 3.2) * .95;
-  hd.yaw += (swing - hd.yaw) * .08;
-  hd.x = L.cx;
-  hd.ear[0] = Math.sin(t * 3.1) * .04 + (Math.sin(t * .9) > .96 ? .25 : 0);
-  hd.ear[1] = Math.sin(t * 2.7) * .04;
-  blinkStep(hd, dt, t);
-  heroScene.draw(HA.ctx, { t, dt, decay: .08, sun: .1 + .05 * Math.sin(t * .1), mx: hmx, donkey: hd, hay: 1, water: 1, ripple: 0, wave: null });
-});
-function blinkStep(d, dt, t) {
-  if (t > nextBlink) { d.blink = 1; nextBlink = t + 2 + Math.random() * 3.5; }
-  d.blink = Math.max(0, d.blink - dt * 7);
-}
-
-/* ---------- Trò chơi ---------- */
-const play = $('play');
-const scene = createScene(11);
-const A = setupCanvas($('cv'), o => { scene.layout(o.w, o.h, false); placeLabels(); });
-scene.layout(A.w, A.h, false);
-const G = {};
-let lastThought = '';
-function setThought(s) { if (s !== lastThought) { lastThought = s; $('thought').textContent = s; } }
-function reset() {
-  Object.assign(G, { mode: 'wait', lastSide: 0, life: 1, waited: 0, decay: 0, sun: 0, wave: null, flips: 0, side: 0, hay: 1, water: 1, ripple: 0,
-    eating: false, d: newDonkey(), ox: 0, oxV: 0, rope: null, lastMove: -9, stage: 0, stageT: 0, choice: 0, mx: 0, thoughtT: 0 });
-  G.d.x = scene.L.cx;
-  play.classList.remove('done');
-  $('verdict').classList.remove('on');
-  setThought('Ừm…');
-}
-reset();
-let visible = 0;
-new IntersectionObserver(es => { visible = es[0].intersectionRatio; }, { threshold: [0, .3, .55, .8, 1] }).observe(play);
-
-function placeLabels() {
-  const L = scene.L; if (!L) return;
-  const top = L.ground - L.item * 62;
-  $('needL').style.left = L.hayX + 'px'; $('needL').style.top = top + 'px';
-  $('needR').style.left = L.bucketX + 'px'; $('needR').style.top = top + 'px';
-}
-placeLabels();
-
-
-/* pointer: rê để nhìn, bấm/kéo để chọn */
-let drag = null;
-play.addEventListener('pointerdown', e => {
-  if (G.mode !== 'deciding' && G.mode !== 'wait') return;
-  if (e.target.closest('button')) return;
-  G.mode = 'deciding';
-  const r = play.getBoundingClientRect();
-  drag = { x0: e.clientX - r.left, y0: e.clientY - r.top, x: e.clientX - r.left, y: e.clientY - r.top, id: e.pointerId, moved: 0 };
-  const m = G.d.muzzle || { x: G.d.x, y: scene.L.ground - scene.L.size * .6 };
-  const n = 18, pts = [];
-  for (let i = 0; i <= n; i++) { const p = { x: lerp(m.x, drag.x, i / n), y: lerp(m.y, drag.y, i / n) }; p.px = p.x; p.py = p.y; pts.push(p); }
-  G.rope = { pts, seg: Math.hypot(drag.x - m.x, drag.y - m.y) / n * 1.08 + 2, fade: 1, attached: true };
-});
-addEventListener('pointermove', e => {
-  if (!drag || e.pointerId !== drag.id) return;
-  const r = play.getBoundingClientRect();
-  drag.x = e.clientX - r.left; drag.y = e.clientY - r.top;
-  drag.moved = Math.max(drag.moved, Math.hypot(drag.x - drag.x0, drag.y - drag.y0));
-});
-addEventListener('pointerup', e => {
-  if (!drag || e.pointerId !== drag.id) return;
-  const L = scene.L, dx = drag.x - L.cx;
-  if (G.mode === 'deciding') {
-    if (drag.moved < 12 && Math.abs(dx) > L.w * .16) commit(Math.sign(dx));
-    else if (Math.abs(dx) > L.w * .2) commit(Math.sign(dx));
-    else if (G.rope) G.rope.attached = false;
-  }
-  drag = null;
-});
-addEventListener('pointercancel', () => { drag = null; if (G.rope) G.rope.attached = false; });
-addEventListener('keydown', e => {
-  if (visible < .5) return;
-  if ((G.mode === 'deciding' || G.mode === 'wait') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-    e.preventDefault(); commit(e.key === 'ArrowLeft' ? -1 : 1);
-  }
-});
-$('again').addEventListener('click', () => reset());
-
-function commit(side) {
-  G.mode = 'going'; G.choice = side; G.first = side; G.stage = 0;
-  if (G.rope) G.rope.attached = false;
-  setThought(side < 0 ? 'Cỏ! Đi thôi.' : 'Nước! Đi thôi.');
-}
-
-function finish(win) {
-  play.classList.add('done');
-  const s = G.waited.toFixed(1).replace('.', ',');
-  if (win) {
-    $('vBig').innerHTML = 'Chọn sai vẫn còn sửa được.<br><em>Không chọn thì hết cơ hội sửa.</em>';
-    $('vSmall').textContent = G.first < 0
-      ? `Bạn chọn cỏ sau ${s} giây. Ăn no rồi, lừa vẫn đi uống được: chọn bên nào trước cũng không mất bên kia.`
-      : `Bạn chọn nước sau ${s} giây. Uống đã rồi, lừa vẫn đi ăn được: chọn bên nào trước cũng không mất bên kia.`;
-    $('again').textContent = 'Làm lại';
-  } else {
-    $('vBig').innerHTML = 'Nó không thiếu cỏ, cũng không thiếu nước.<br><em>Nó thiếu một quyết định.</em>';
-    $('vSmall').textContent = `Sau ${s} giây đứng giữa, lừa gục xuống cạnh hai thứ nó cần. Chọn sai vẫn còn sửa được. Không chọn thì hết cơ hội sửa.`;
-    $('again').textContent = 'Cho lừa thêm một cơ hội';
-  }
-  $('verdict').classList.add('on');
-}
-
-const LINES = {
-  left: ['Cỏ thơm quá…', 'Bên này có vẻ ngon.', 'Ăn trước nhé?'],
-  right: ['…mà khát nữa.', 'Nước mát kìa.', 'Hay uống trước?'],
-  mid: ['Khoan đã…', 'Để nghĩ thêm chút.', 'Bên nào cũng được mà…', 'Nhỡ chọn sai thì sao?'],
-  tired: ['Mệt quá…', 'Chân run rồi…', 'Sắp không đứng nổi…']
-};
-
-loopWhileVisible(play, (dt, t) => {
-  const L = scene.L, d = G.d;
-  const r = play.getBoundingClientRect();
-  const lx = mouse.x - r.left, ly = mouse.y - r.top;
-  const inside = ly > 0 && ly < r.height;
-  if (mouse.moved && inside) G.lastMove = t;
-  const active = t - G.lastMove < 2.5;
-  G.mx += (clamp(lx / L.w - .5, -.5, .5) * (inside ? 1 : 0) - G.mx) * .05;
-
-  if (G.mode === 'wait' && visible > .55) G.mode = 'deciding';
-
-  let yawT = 0, oxT = 0;
-  if (G.mode === 'deciding') {
-    const px = drag ? drag.x : lx;
-    const rel = (px - L.cx) / (L.w * .28);
-    if (drag) yawT = clamp(rel, -1, 1);
-    else if (active && inside) yawT = clamp(rel * 1.2, -1, 1);
-    else yawT = reducedMotion ? 0 : Math.tanh(Math.sin(t * .8) * 3) * .85;
-    const s = Math.sign(yawT) * (Math.abs(yawT) > .35 ? 1 : 0);
-    if (s && s !== G.lastSide) { if (G.lastSide) G.flips++; G.lastSide = s; }
-    const center = (active || drag) ? clamp(1 - Math.abs(px - L.cx) / (L.w * .13), 0, 1) : .3;
-    if (visible > .5) {
-      G.life -= dt / 26 * (1 + 1.6 * center);
-      G.waited += dt;
-    }
-    G.decay = 1 - G.life;
-    G.sun = G.decay;
-    d.gaunt = clamp((G.decay - .35) / .65, 0, 1);
-    if (drag) {
-      oxT = clamp((drag.x - L.cx) / L.w, -.3, .3) * L.w * .22;
-      d.walk = lerp(d.walk, clamp(Math.abs(drag.x - L.cx) / (L.w * .2), 0, 1) * .7, .1);
-      d.phase += dt * 10 * d.walk;
-      if (Math.abs(drag.x - L.cx) > L.w * .3) commit(Math.sign(drag.x - L.cx));
-    } else d.walk = lerp(d.walk, 0, .1);
-    // độc thoại
-    G.thoughtT -= dt;
-    if (G.thoughtT <= 0) {
-      G.thoughtT = 1.6;
-      const pool = G.life < .3 ? LINES.tired : Math.abs(d.yaw) < .35 ? LINES.mid : d.yaw < 0 ? LINES.left : LINES.right;
-      setThought(pool[Math.random() * pool.length | 0]);
-    }
-    if (G.life <= 0) { G.mode = 'dying'; G.stageT = 0; setThought('…'); }
-  }
-
-  if (G.mode === 'going') {
-    const reach = L.item * 44 + L.size * .2;
-    const tx = G.choice < 0 ? L.hayX + reach : L.bucketX - reach;
-    const dx = tx - d.x;
-    yawT = Math.sign(dx || G.choice) * (Math.abs(dx) > 4 ? 1 : .9);
-    d.walk = lerp(d.walk, Math.abs(dx) > 4 ? 1 : 0, .15);
-    d.phase += dt * 11 * d.walk;
-    d.x += clamp(dx, -L.w * .22 * dt, L.w * .22 * dt);
-    G.ox = d.x - L.cx; G.oxV = 0;
-    G.life = Math.max(G.life, .05);
-    if (Math.abs(dx) < 3) { G.mode = G.stage === 0 ? 'eat' : 'eat2'; G.stageT = 0; }
-  }
-  if (G.mode === 'eat' || G.mode === 'eat2') {
-    G.stageT += dt;
-    yawT = G.choice;
-    d.headDown = lerp(d.headDown, 1, .08);
-    d.munch = d.headDown > .7;
-    G.eating = G.choice < 0 && d.munch;
-    G.ripple = G.choice > 0 && d.munch ? 1 : Math.max(0, G.ripple - dt);
-    if (d.munch) { if (G.choice < 0) G.hay = Math.max(.45, G.hay - dt * .12); else G.water = Math.max(.5, G.water - dt * .1); }
-    if (G.mode === 'eat' && G.stageT > .9 && !G.wave) {
-      const p = G.choice < 0 ? { x: L.hayX, y: L.ground - L.item * 20 } : { x: L.bucketX, y: L.ground - L.item * 38 };
-      G.wave = { x: p.x, y: p.y, r: 0, d0: G.decay };
-      if (!reducedMotion) scene.burst(p.x, p.y);
-      setThought(G.choice < 0 ? 'Ngon quá!' : 'Đã khát!');
-    }
-    if (G.mode === 'eat' && G.stageT > 3.2) {
-      d.headDown = 0; d.munch = false; G.eating = false;
-      G.mode = 'going'; G.stage = 1; G.choice = -G.choice;
-      finish(true);
-    }
-    if (G.mode === 'eat2' && G.stageT > 3) { G.mode = 'content'; d.munch = false; G.eating = false; }
-  }
-  if (G.mode === 'going' || G.mode === 'content') d.headDown = lerp(d.headDown, 0, .1);
-  if (G.mode === 'content') { yawT = Math.sin(t * .5) * .5; G.ripple = Math.max(0, G.ripple - dt); }
-  if (G.wave) {
-    G.wave.r += Math.hypot(L.w, L.h) * dt * (reducedMotion ? 5 : .55);
-    G.life = lerp(G.life, 1, .03);
-    d.gaunt = lerp(d.gaunt, 0, .04);
-    if (G.wave.r > Math.hypot(L.w, L.h) * 1.3) { G.wave = null; G.decay = 0; G.sun = Math.min(G.sun, .4); }
-  }
-  if (G.mode === 'dying') {
-    G.stageT += dt;
-    G.decay = 1; G.sun = lerp(G.sun, 1.05, .05);
-    d.lie = Math.min(1, d.lie + dt * .6);
-    d.headDown = lerp(d.headDown, .7, .05);
-    d.dead = d.lie > .6;
-    yawT = d.yaw * .98;
-    if (G.stageT > 1.8) { G.mode = 'dead'; finish(false); }
-  }
-
-  // lò xo cho đầu và thân: có quán tính, hơi vọt quá rồi về
-  const k = 60, damp = 9;
-  d.yawV += ((yawT - d.yaw) * k - d.yawV * damp) * dt; d.yaw += d.yawV * dt;
-  if (G.mode === 'deciding') {
-    G.oxV += ((oxT - G.ox) * 40 - G.oxV * 7) * dt; G.ox += G.oxV * dt;
-    d.x = L.cx + G.ox;
-  }
-  d.ear[0] = Math.sin(t * 2.6) * .05 + (G.mode === 'deciding' ? -d.yaw * .15 : 0);
-  d.ear[1] = Math.sin(t * 3.1 + 1) * .05 + (G.mode === 'deciding' ? -d.yaw * .15 : 0);
-  if (!d.dead) blinkStep(d, dt, t);
-
-  scene.draw(A.ctx, { t, dt, decay: G.wave ? G.wave.d0 : G.decay, sun: G.sun, mx: G.mx, donkey: d, hay: G.hay, water: G.water,
-    ripple: G.ripple, wave: G.wave, eating: G.eating });
-  drawRope(A.ctx, dt);
-
-  // HUD
-  $('life').style.transform = `scaleX(${clamp(G.life, 0, 1)})`;
-  $('timer').textContent = G.waited.toFixed(1).replace('.', ',') + ' giây';
-  const pullL = G.mode === 'deciding' ? clamp(-d.yaw, 0, 1) : 0, pullR = G.mode === 'deciding' ? clamp(d.yaw, 0, 1) : 0;
-  $('pullL').style.transform = `scaleX(${pullL})`; $('pullR').style.transform = `scaleX(${pullR})`;
-  const th = $('thought'), m = d.muzzle;
-  if (m) {
-    th.style.left = clamp(d.x + d.yaw * L.size * .25, 90, L.w - 90) + 'px';
-    th.style.top = (L.ground - L.size * (1.38 - d.headDown * .4 - d.lie * .3)) + 'px';
-  }
-  th.style.opacity = !play.classList.contains('done') && (G.mode === 'deciding' || G.mode === 'going' || G.mode === 'eat' || G.mode === 'dying') ? 1 : 0;
-  $('hint').style.opacity = G.mode === 'deciding' || G.mode === 'wait' ? 1 : 0;
-});
-
-function drawRope(c, dt) {
-  const R = G.rope; if (!R) return;
-  const pts = R.pts, m = G.d.muzzle;
-  if (!R.attached) { R.fade -= dt * 1.6; if (R.fade <= 0) { G.rope = null; return; } }
-  for (let i = 0; i < pts.length; i++) {
-    const p = pts[i];
-    const vx = (p.x - p.px) * .97, vy = (p.y - p.py) * .97;
-    p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 900 * dt * dt;
-  }
-  for (let it = 0; it < 10; it++) {
-    if (m) { pts[0].x = m.x; pts[0].y = m.y; }
-    if (R.attached && drag) { const e = pts[pts.length - 1]; e.x = drag.x; e.y = drag.y; }
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i], b = pts[i + 1];
-      const dx = b.x - a.x, dy = b.y - a.y, dd = Math.hypot(dx, dy) || 1, diff = (dd - R.seg) / dd;
-      if (diff < 0 && !R.attached) continue;
-      const wa = i === 0 ? 0 : .5, wb = (i + 1 === pts.length - 1 && R.attached && drag) ? 0 : .5;
-      const s = wa + wb || 1;
-      a.x += dx * diff * wa / s; a.y += dy * diff * wa / s;
-      b.x -= dx * diff * wb / s; b.y -= dy * diff * wb / s;
-    }
-  }
-  const taut = R.attached && drag ? clamp(Math.hypot(drag.x - pts[0].x, drag.y - pts[0].y) / (R.seg * (pts.length - 1)) - .9, 0, 1) : 0;
-  c.save(); c.globalAlpha = clamp(R.fade, 0, 1); c.lineCap = 'round'; c.lineJoin = 'round';
-  for (const [col, wdt, off] of [['rgba(0,0,0,.35)', 4.5, 2], [`rgb(${200 + taut * 55},${160 - taut * 40},${110 - taut * 50})`, 2.6, 0]]) {
-    c.beginPath(); c.moveTo(pts[0].x, pts[0].y + off);
-    for (let i = 1; i < pts.length - 1; i++) {
-      const mxp = (pts[i].x + pts[i + 1].x) / 2, myp = (pts[i].y + pts[i + 1].y) / 2;
-      c.quadraticCurveTo(pts[i].x, pts[i].y + off, mxp, myp + off);
-    }
-    const e = pts[pts.length - 1]; c.lineTo(e.x, e.y + off);
-    c.strokeStyle = col; c.lineWidth = wdt; c.stroke();
-  }
-  const e = pts[pts.length - 1];
-  c.beginPath(); c.arc(e.x, e.y, 5, 0, Math.PI * 2); c.fillStyle = '#ffcf9f'; c.fill();
-  c.restore();
-}
-</script>
+  <a class="st-demo" href="minh-hoa.html">Xem minh hoạ tương tác →</a>
+</main>
+<script type="module" src="../../assets/base.js"></script>
 </body>
 </html>

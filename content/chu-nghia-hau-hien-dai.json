@@ -1,0 +1,32 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Bản tin nào cũng có lý",
+      "s": "Cùng một vụ việc, ba tờ báo và năm hội nhóm Facebook kể theo năm cách. Bạn không biết nên tin ai.",
+      "why": "Hậu hiện đại mô tả đúng cảm giác này: không còn một câu chuyện chung được mọi người chấp nhận, chỉ còn nhiều câu chuyện nhỏ cạnh tranh nhau." },
+    { "t": "Quán cà phê để chụp ảnh",
+      "s": "Quán được dựng chỉ để lên hình. Khách đến, chụp, đăng, rồi về; đồ uống gần như không ai nhớ vị.",
+      "why": "Baudrillard gọi đây là **siêu thực**: hình ảnh về sự vật trở nên thật hơn và quan trọng hơn chính sự vật. Bức ảnh đăng lên mới là trải nghiệm chính." },
+    { "t": "Con đường ổn định cũ",
+      "s": "Ông bà tin học giỏi, vào biên chế là đời yên ổn. Đến lượt bạn, con đường ấy không còn chắc chắn như vậy.",
+      "why": "Lyotard nói về sự hoài nghi với các **đại tự sự**, những câu chuyện lớn hứa dẫn mọi người tới cùng một đích tốt đẹp. Khi chúng mất sức thuyết phục, mỗi người phải tự ghép câu chuyện cho đời mình." }
+  ],
+  "concept": [
+    "Chủ nghĩa hậu hiện đại là một trào lưu rộng trong triết học, nghệ thuật, kiến trúc từ nửa sau thế kỷ 20. Điểm chung là hoài nghi những câu chuyện lớn tự nhận giải thích được tất cả: tiến bộ không ngừng, lý trí phổ quát, một chân lý duy nhất cho mọi người.",
+    "Jean-François Lyotard trong “Hoàn cảnh hậu hiện đại” (1979) định nghĩa hậu hiện đại là sự bất tín với các đại tự sự. Jean Baudrillard viết về một xã hội mà quảng cáo, truyền hình, hình ảnh tạo ra thực tại riêng, trong đó bản sao không còn cần bản gốc. Richard Rorty ở Mỹ cho rằng nên bỏ tham vọng tìm nền tảng tuyệt đối cho tri thức, và coi chân lý gắn với cộng đồng cùng cách nói của nó.",
+    "Hậu hiện đại đề cao sự đa dạng, cái cục bộ, sự pha trộn phong cách. Người phê phán cho rằng nó dễ trượt sang **tương đối luận**, khi mọi quan điểm đều ngang nhau và không còn chỗ đứng để phân biệt đúng sai. Nhiều người cũng thấy nhãn “hậu hiện đại” bị dùng quá rộng, đến mức khó biết nó còn nghĩa gì."
+  ],
+  "people": "Jean-François Lyotard, Jean Baudrillard, Richard Rorty, Fredric Jameson",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Mọi thứ đều tương đối", "d": "Có nhiều góc nhìn không có nghĩa là không có sự thật. Giá xăng hôm nay hay số người bị thương trong một vụ tai nạn không tùy quan điểm." },
+    { "t": "Mỉa mai tất cả", "d": "Châm biếm mọi thứ giúp ta khó bị lừa, nhưng cũng khiến ta không dám tin hay gắn bó với điều gì." },
+    { "t": "Lạc trong hình ảnh", "d": "Sống để chụp và đăng dễ làm trải nghiệm thật mờ đi. Thỉnh thoảng đi đâu đó mà không chụp tấm nào." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Đọc nhiều phía rồi tự kết luận", "d": "Với tin nóng, đọc ít nhất hai nguồn có quan điểm khác nhau. Tìm phần dữ kiện chung trước, rồi mới xét phần diễn giải." },
+    { "t": "Tự viết câu chuyện của mình", "d": "Khi khuôn mẫu cũ không còn hợp, đừng hoảng. Đó cũng là cơ hội chọn con đường hợp với mình thay vì đi theo kịch bản có sẵn." },
+    { "t": "Nhận ra thứ được dàn dựng", "d": "Xem một quảng cáo hay video “đời thường” của người nổi tiếng, hỏi nó được dựng ra để bạn cảm thấy gì và mua gì." }
+  ]
+}

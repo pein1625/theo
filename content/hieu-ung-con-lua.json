@@ -1,0 +1,28 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Bún bò hay phở",
+      "s": "Bảy giờ tối, bạn mở app giao đồ ăn, so từng quán, từng đánh giá 4,6 với 4,7 suốt nửa tiếng. Cuối cùng đói quá, bạn úp gói mì.",
+      "why": "Hai món ngon ngang nhau nên chọn bên nào cũng chẳng thiệt gì. Thứ bạn mất thật là nửa tiếng đứng giữa và bữa tối đáng lẽ đã có." },
+    { "t": "Hai lời mời việc",
+      "s": "Hai công ty cùng trả khoảng 18 triệu, sếp bên nào cũng dễ chịu. Bạn xin “thêm vài ngày suy nghĩ”, đến khi một bên báo đã tuyển người khác.",
+      "why": "Khi hai bên gần bằng nhau, não cứ đòi thêm lý do để phân định. Trong lúc bạn cân, thế giới không đứng chờ, và lựa chọn tự biến mất." },
+    { "t": "Vision hay Lead",
+      "s": "Bạn đọc review cả tháng, xem đi xem lại hai mẫu xe, hai màu sơn. Đợt giảm giá 2 triệu qua mất, bạn vẫn đi xe ôm.",
+      "why": "Chênh lệch giữa hai xe nhỏ hơn nhiều so với cái giá của việc không có xe. Chần chừ biến một quyết định dễ thành một khoản lỗ." }
+  ],
+  "concept": [
+    "Khi một lựa chọn hơn hẳn, ta quyết trong tích tắc. Khi hai lựa chọn gần như ngang nhau, não lại cứ đòi thêm lý do để phân định, nên càng nghĩ càng chưa xong. Nghịch lý nằm ở đây: chính vì hai bên ngang nhau nên chọn bên nào cũng không thiệt bao nhiêu. Thứ mất thật là thời gian đứng giữa, cộng với nỗi sợ chọn rồi hối tiếc.",
+    "Hình ảnh quen thuộc là một con lừa vừa đói vừa khát, đứng giữa đống cỏ và xô nước cách đều nhau, không chọn được bên nào nên chết ngay tại chỗ. Câu chuyện mang tên triết gia Jean Buridan (thế kỷ 14), dù ý tưởng đã có từ thời Aristotle và con lừa nhiều khả năng do người phê phán Buridan dựng ra để chế giễu lập luận của ông. Không con lừa thật nào chết như vậy, nhưng con người thì hay đứng như vậy."
+  ],
+  "guard": [
+    { "t": "Đặt hạn chót cho việc chọn", "d": "Quyết định nhỏ cho năm phút, quyết định lớn cho một ngày cụ thể. Hết giờ thì chọn phương án đang nhỉnh hơn, dù chỉ nhỉnh một chút." },
+    { "t": "Tính giá của việc chờ", "d": "Hỏi “mỗi ngày chưa chọn mình mất gì?”: một đợt giảm giá, một lời mời việc, một buổi tối. Thấy rõ cái giá đó thì sự chần chừ hết trông vô hại." },
+    { "t": "Nhận ra lúc hai bên đã ngang nhau", "d": "Nếu bạn đã so ba lần mà vẫn không thấy bên nào hơn rõ, đó là tín hiệu thôi phân tích. Thêm thông tin lúc này hiếm khi đổi kết quả." }
+  ],
+  "use": [
+    { "t": "Tung đồng xu", "d": "Gán mỗi mặt cho một lựa chọn rồi tung. Lúc đồng xu đang rơi mà bạn thầm mong nó ra một mặt, bạn đã có câu trả lời." },
+    { "t": "Đặt sẵn quy tắc mặc định", "d": "Ăn trưa thì chọn quán gần nhất, mua đồ thì chọn món nhiều đánh giá nhất. Quy tắc có sẵn cắt bớt hàng chục lần phân vân mỗi tuần." },
+    { "t": "Giúp người khác dứt khoát", "d": "Khi đưa lựa chọn cho khách hàng hay người nhà, kèm một gợi ý rõ ràng (“nếu là mình thì mình lấy cái này”). Người nghe sẽ quyết nhanh và nhẹ đầu hơn." }
+  ]
+}

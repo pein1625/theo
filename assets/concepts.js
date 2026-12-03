@@ -1,4 +1,4 @@
-// Danh mục khái niệm. Thêm khái niệm mới: thêm một dòng ở đây và tạo thư mục c/{slug}/index.html.
+// Danh mục khái niệm. Thêm bài mới: thêm một dòng ở đây, viết content/{slug}.json rồi chạy node tools/build-pages.mjs {slug}.
 export const FIELDS = [
   { id: 'tam-ly', name: 'Tâm lý', hue: 22 },
   { id: 'triet-hoc', name: 'Triết học', hue: 265 },
@@ -170,4 +170,11 @@ export const LINKS = [
   ['chi-phi-co-hoi', 'nghich-ly-lua-chon'], ['cung-va-cau', 'ban-tay-vo-hinh'], ['cung-va-cau', 'loi-ich-can-bien-giam-dan'],
   ['bi-kich-tai-san-chung', 'ngoai-ung'], ['lam-phat', 'lai-kep'], ['ban-tay-vo-hinh', 'chu-nghia-tu-do'],
   ['ban-tay-vo-hinh', 'chu-nghia-marx'], ['loi-ich-can-bien-giam-dan', 'chu-nghia-vi-loi'], ['song-de-tu-nhan', 'hieu-ung-nguoi-ngoai-cuoc'],
+  ['hieu-ung-con-lua', 'chi-phi-co-hoi'], ['hieu-ung-anh-den-san-khau', 'hieu-ung-hao-quang'], ['hieu-ung-ikea', 'chu-nghia-marx'],
+  ['hieu-ung-zeigarnik', 'nguy-bien-chi-phi-chim'], ['hieu-ung-tiep-xuc-don-thuan', 'hieu-ung-hao-quang'], ['hieu-ung-cai-sung', 'hieu-ung-dau-tien'],
+  ['hieu-ung-nocebo', 'hieu-ung-pygmalion'], ['hieu-ung-dong-khung', 'chu-nghia-kien-tao'], ['hieu-ung-gan-day', 'duong-cong-quen-lang'],
+  ['con-tau-theseus', 'chu-nghia-nhi-nguyen'], ['chu-nghia-hu-vo', 'chu-nghia-hoai-nghi'], ['dao-gia', 'chu-nghia-khac-ky'],
+  ['chu-nghia-cau-truc', 'chu-nghia-kien-tao'], ['chu-nghia-hau-hien-dai', 'chu-nghia-hoai-nghi'], ['hien-tuong-hoc', 'chu-nghia-duy-tam'],
+  ['chu-nghia-nhan-van', 'chu-nghia-hien-sinh'], ['tro-choi-tong-bang-khong', 'ban-tay-vo-hinh'], ['tu-duy-dao-nguoc', 'chu-nghia-khac-ky'],
+  ['lam-phat', 'cung-va-cau'], ['lai-kep', 'chi-phi-co-hoi'], ['khau-do', 'hieu-ung-dong-khung'], ['khau-do', 'thien-kien-xac-nhan'],
 ];

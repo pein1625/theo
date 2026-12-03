@@ -1,0 +1,29 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Vé máy bay dịp Tết",
+      "s": "Chặng Hà Nội về Sài Gòn ngày thường chừng 1,5 triệu, sát Tết lên 4 triệu mà vẫn hết vé.",
+      "why": "Số ghế gần như cố định, còn người muốn về quê cùng lúc tăng vọt. Cầu vượt xa cung, nên giá bị đẩy lên tới khi chỉ còn đủ người chấp nhận trả." },
+    { "t": "Dưa hấu rẻ như cho",
+      "s": "Năm được mùa, dưa hấu ở ruộng chỉ còn vài nghìn một ký, nông dân than lỗ dù vụ đó trúng lớn.",
+      "why": "Ai cũng trồng nhiều, hàng ra cùng lúc mà sức ăn của mọi người không tăng theo. Cung vượt cầu, giá rơi xuống tới mức người bán phải bán tháo." },
+    { "t": "Khẩu trang đầu mùa dịch",
+      "s": "Đầu năm 2020, hộp khẩu trang ngày thường vài chục nghìn bỗng bị bán gấp nhiều lần, mà vẫn khó mua.",
+      "why": "Cầu tăng đột ngột trong khi nhà máy chưa kịp sản xuất thêm. Vài tháng sau, nhiều nơi chuyển sang làm khẩu trang, cung tăng và giá trở lại bình thường." }
+  ],
+  "concept": [
+    "Cung là lượng hàng người bán muốn bán ở mỗi mức giá; cầu là lượng hàng người mua muốn mua ở mỗi mức giá. Giá càng cao thì người bán càng muốn bán nhiều, còn người mua lại muốn mua ít đi. Hai lực đó kéo giá về điểm mà lượng muốn bán bằng lượng muốn mua, gọi là **giá cân bằng**.",
+    "Khi có gì đó làm cầu tăng (Tết, mốt mới, tin đồn) hay làm cung giảm (mất mùa, nhà máy đóng cửa), giá sẽ lên. Ngược lại thì giá xuống. Giá cao còn là một tín hiệu: nó báo cho người sản xuất biết nên làm thêm thứ đó, và báo cho người mua biết nên tiết kiệm hay tìm thứ thay thế.",
+    "Nhà kinh tế Anh Alfred Marshall vẽ hai đường cung và cầu cắt nhau trong sách năm 1890, và ví chúng như hai lưỡi kéo: hỏi giá do cung hay cầu quyết định cũng như hỏi lưỡi kéo trên hay dưới cắt tờ giấy."
+  ],
+  "guard": [
+    { "t": "Đừng mua lúc ai cũng mua", "d": "Đặt vé, đặt phòng cho mùa cao điểm từ sớm, hoặc lệch ngày đi một chút. Cùng một chuyến bay, đi trước Tết vài ngày có thể rẻ hơn cả triệu." },
+    { "t": "Đừng trồng theo phong trào", "d": "Khi thấy mọi người đổ xô trồng hay nuôi cùng một thứ vì giá đang cao, hãy nghĩ tới mùa sau khi tất cả cùng thu hoạch. Giá cao hôm nay thường kéo cung tăng ngày mai." },
+    { "t": "Cẩn thận với cơn sốt", "d": "Giá tăng vì đám đông đổ vào, như đất nền hay một món đồ sưu tầm, có thể rơi nhanh khi cầu rút đi. Hỏi xem ai sẽ là người mua tiếp theo, và vì sao." }
+  ],
+  "use": [
+    { "t": "Mua trái mùa", "d": "Mua áo ấm vào mùa hè, điều hoà vào mùa đông, trái cây vào lúc rộ vụ. Khi ít người cần, người bán sẵn sàng giảm giá." },
+    { "t": "Bán thứ đang thiếu", "d": "Muốn làm thêm hay chọn nghề, tìm kỹ năng nhiều nơi cần mà ít người có. Thu nhập của bạn cũng do cung và cầu định ra." },
+    { "t": "Đọc giá như một tín hiệu", "d": "Giá một thứ tăng mạnh là lời nhắc tìm thứ thay thế: thịt heo đắt thì chuyển sang gà, cá một thời gian. Bạn cũng góp phần kéo giá về." }
+  ]
+}

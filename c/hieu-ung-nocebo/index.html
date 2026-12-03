@@ -4,495 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiệu ứng nocebo · Sổ tay</title>
+<meta name="description" content="Kỳ vọng tiêu cực có thể gây ra triệu chứng tiêu cực.">
 <link rel="stylesheet" href="../../assets/base.css">
-<style>
-  :root { --red: #e0322b; --paper: #efe9de; --pink: #ff4d6d; --cyan: #3cc8ff; }
-  body { overflow-x: hidden; }
-  .st-dot, .st-ring { translate: var(--tx, 0px) var(--ty, 0px); }
-
-  /* Mở màn */
-  .hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden;
-    background: radial-gradient(ellipse at 70% 40%, #1d1012 0%, #0b0a09 65%); }
-  .cloud { position: absolute; inset: 0; pointer-events: none; }
-  .cw { position: absolute; left: 0; top: 0; white-space: nowrap; font-family: var(--serif); font-style: italic;
-    color: #f2e3dc; will-change: transform; }
-  .hero-copy { position: absolute; z-index: 2; left: 7vw; top: 24vh; max-width: min(860px, 86vw); pointer-events: none; }
-  .hero .st-title { margin-bottom: 4px; position: relative; }
-  .hero .st-title.glitch { text-shadow: 3px 0 0 rgba(255,40,80,.8), -3px 0 0 rgba(40,200,255,.8); transform: skewX(-4deg) translateX(4px); }
-  .en { font-family: var(--serif); font-style: italic; color: #e9b7a2; font-size: clamp(18px, 2vw, 24px); margin-bottom: 26px; }
-  .hook { font-family: var(--serif); font-size: clamp(20px, 2.3vw, 28px); line-height: 1.4; color: #f3e6da; max-width: 560px; margin: 0; text-wrap: pretty; }
-  .hero .st-sub { margin-top: 22px; }
-  .scroll-hint { position: absolute; z-index: 2; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px; white-space: nowrap;
-    letter-spacing: .22em; text-transform: uppercase; color: var(--muted); animation: bob 2.4s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
-
-  /* Tờ hướng dẫn */
-  .wrap { position: relative; }
-  .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #0d0b0a; }
-  .shaker { position: absolute; inset: 0; overflow: hidden; transform-origin: 50% 45%; }
-  .scroller { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
-  .paper { position: relative; width: min(640px, 92vw); margin: 0 auto; padding: 46px 52px 70px; background: var(--paper);
-    color: #2b2724; font: 15px/1.62 var(--sans); padding-bottom: 150px; transform: rotate(-.6deg); box-shadow: 0 30px 80px rgba(0,0,0,.6);
-    background-image: linear-gradient(90deg, transparent 33%, rgba(0,0,0,.05) 33.2%, rgba(255,255,255,.4) 33.5%, transparent 34%,
-      transparent 66%, rgba(0,0,0,.05) 66.2%, rgba(255,255,255,.4) 66.5%, transparent 67%); }
-  .paper h4 { font: 700 12.5px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin: 26px 0 8px; color: #1d1a18; }
-  .paper p { margin: 0 0 8px; }
-  .paper .rx { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6b6158; }
-  .paper .brand { font: 800 44px/1 var(--sans); letter-spacing: .02em; color: var(--red); margin: 18px 0 2px; }
-  .paper .brand small { font-size: 22px; color: #2b2724; font-weight: 600; margin-left: 8px; }
-  .paper .form { color: #6b6158; font-size: 13px; }
-  .paper .warn { margin: 18px 0 4px; padding: 10px 12px; border: 1.5px solid #2b2724; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-align: center; }
-  .paper .kids { text-align: center; font-size: 12px; color: #6b6158; }
-  .paper .freq { margin: 20px 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a3a2f; }
-  .paper ul { list-style: none; padding: 0; margin: 0; }
-  .sym { padding: 14px 0 16px; border-top: 1px dashed rgba(43,39,36,.22); }
-  .kw { display: inline-block; font: 600 clamp(26px, 4vw, 34px)/1.15 var(--serif); color: #2b2724; transition: color .6s; white-space: nowrap; }
-  .kw .l { display: inline-block; white-space: pre; will-change: transform; }
-  .sym.on .kw { color: #b3241c; }
-  .sym p { color: #4f4741; font-size: 14.5px; margin: 6px 0 0; }
-  .comp { margin-top: 10px; }
-  .comp b { color: #1d1a18; }
-  .null { font: 600 22px/1.3 var(--serif); color: #b3241c; }
-  .stamp { position: absolute; right: 40px; bottom: 34px; padding: 10px 18px 8px; border: 4px double #c02a20; color: #c02a20;
-    font: 800 34px/1 var(--sans); letter-spacing: .1em; transform: rotate(-14deg) scale(3); opacity: 0; mix-blend-mode: multiply;
-    border-radius: 6px; text-align: center; }
-  .stamp small { display: block; font-size: 10px; letter-spacing: .2em; margin-top: 4px; font-weight: 700; }
-  .stamp.slam { animation: slam .45s cubic-bezier(.6,0,.4,1) forwards; }
-  @keyframes slam { 0% { opacity: 0; transform: rotate(-14deg) scale(3); } 70% { opacity: .95; transform: rotate(-12deg) scale(.94); } 100% { opacity: .9; transform: rotate(-12deg) scale(1); } }
-  .ghost { position: absolute; left: 0; right: 0; top: 0; display: none; pointer-events: none; }
-  .ghost .paper { box-shadow: none; }
-
-  .vig { position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: radial-gradient(ellipse at 50% 48%, transparent 38%, rgba(60,0,6,.55) 70%, rgba(20,0,2,.95) 100%); }
-  .flash { position: absolute; inset: 0; pointer-events: none; background: #ff2a3a; opacity: 0; mix-blend-mode: overlay; }
-  .eye { position: absolute; inset: 0; pointer-events: none; }
-  .readline { position: absolute; left: 0; right: 0; top: 42vh; height: 0; border-top: 1px solid rgba(255,138,76,.35); pointer-events: none; }
-  .readline span { position: absolute; left: 22px; top: -9px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
-    color: var(--accent); background: #0d0b0a; padding: 0 8px; }
-  .meter { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); display: grid; gap: 9px; pointer-events: none; }
-  .meter .t { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; text-align: right; }
-  .meter i { display: flex; align-items: center; justify-content: flex-end; gap: 8px; font: normal 11px var(--sans); color: rgba(255,255,255,.28); transition: color .4s; }
-  .meter i::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.18); transition: background .4s, box-shadow .4s; }
-  .meter i.on { color: #ffb3a8; }
-  .meter i.on::after { background: #ff4a3d; box-shadow: 0 0 10px #ff4a3d; }
-  .meter.cured i::after { background: #5fe0cf; box-shadow: none; }
-  .meter.cured i { color: rgba(95,224,207,.6); text-decoration: line-through; }
-
-  .cure { position: absolute; left: 50%; bottom: 7vh; transform: translate(-50%, 30px); width: min(620px, 90vw); padding: 24px 28px;
-    border-radius: 16px; background: rgba(14,20,19,.94); border: 1px solid rgba(95,224,207,.4); opacity: 0; pointer-events: none;
-    transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-  .cure.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-  .cure .k { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #5fe0cf; }
-  .cure h3 { font: 500 clamp(24px, 3vw, 34px)/1.15 var(--serif); margin: 8px 0 8px; color: #fff; }
-  .cure p { margin: 0; color: #cfe3df; font-size: 15px; }
-  .cure button { margin-top: 14px; border: 1px solid rgba(95,224,207,.5); background: transparent; color: #5fe0cf; font: 13px var(--sans);
-    padding: 8px 14px; border-radius: 99px; cursor: pointer; }
-
-  /* Giải thích */
-  .explain { max-width: 1080px; margin: 0 auto; padding: 16vh 7vw 8vh; display: grid; grid-template-columns: 1fr 1.3fr; gap: 6vw; }
-  .explain h2, .life h2 { font: 500 clamp(30px, 3.6vw, 46px)/1.1 var(--serif); margin: 10px 0 0; }
-  .explain p { font-size: 17px; line-height: 1.7; color: #d9cebf; margin: 0 0 18px; }
-  .explain em { font-style: normal; color: var(--accent); }
-  .life { max-width: 1080px; margin: 0 auto; padding: 6vh 7vw 10vh; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
-  .cards div { padding: 24px 22px; border-radius: 16px; background: #15110f; border: 1px solid #241d19; }
-  .cards b { display: block; font: 500 21px/1.25 var(--serif); margin-bottom: 8px; color: #f3e8da; }
-  .cards p { margin: 0; color: #b8ab9b; font-size: 15px; line-height: 1.6; }
-  .outro { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 10vh 24px 16vh; }
-  .outro p { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 44px); max-width: 820px; line-height: 1.3; margin: 0 auto 22px; }
-  .tip { display: inline-block; max-width: 640px; font-size: 16px; line-height: 1.6; color: #d9cebf; padding: 16px 22px;
-    border-radius: 14px; background: #15110f; border: 1px solid #2a221d; }
-  .tip b { color: var(--accent); font-weight: 600; }
-
-  @media (max-width: 860px) {
-    .hero-copy { left: 24px; right: 24px; top: 20vh; }
-    .paper { padding: 30px 22px 60px; font-size: 14px; transform: rotate(-.4deg); }
-    .paper .brand { font-size: 34px; }
-    .meter { right: 8px; top: auto; bottom: 14px; transform: none; display: flex; gap: 6px; }
-    .meter .t, .meter i span { display: none; }
-    .readline span { display: none; }
-    .stamp { right: 22px; bottom: 30px; font-size: 26px; }
-    .paper { padding-bottom: 130px; }
-    .explain { grid-template-columns: 1fr; gap: 10px; padding-top: 12vh; }
-    .cards { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } }
-</style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="nausea" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.003 0.018" numOctaves="1" seed="4" result="n"/>
-    <feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>
-</svg>
-
-<section class="hero" id="hero">
-  <div class="cloud" id="cloud" aria-hidden="true"></div>
-  <div class="hero-copy">
+<body style="--h: 22">
+<main class="st-art">
+  <header>
     <div class="st-field">Tâm lý</div>
-    <h1 class="st-title" id="title" data-split>Hiệu ứng nocebo</h1>
-    <div class="en">Nocebo Effect</div>
-    <p class="hook" data-split>Chỉ cần đọc về tác dụng phụ, cơ thể đã bắt đầu đi tìm chúng.</p>
-    <div class="st-sub">Phía dưới là một tờ hướng dẫn sử dụng thuốc. Hãy đọc thật kỹ.</div>
-  </div>
-  <div class="scroll-hint">Cuộn để đọc ↓</div>
-</section>
+    <h1 class="st-title" data-split>Hiệu ứng nocebo</h1>
+    <p class="st-sub">Nocebo Effect</p>
+    <p class="st-lead" data-split>Kỳ vọng tiêu cực có thể gây ra triệu chứng tiêu cực.</p>
+  </header>
 
-<section class="wrap" id="wrap">
-  <div class="stage" id="stage">
-    <div class="shaker" id="shaker">
-      <div class="scroller" id="scroller">
-        <article class="paper" id="paper">
-          <div class="rx"><span>Rx · Thuốc bán theo đơn</span><span>SĐK: VD-0000-00</span></div>
-          <div class="brand">CALMORIN<small>250 mg</small></div>
-          <div class="form">Viên nén bao phim · Hộp 3 vỉ × 10 viên</div>
-          <div class="warn">ĐỌC KỸ HƯỚNG DẪN SỬ DỤNG TRƯỚC KHI DÙNG</div>
-          <div class="kids">Để xa tầm tay trẻ em</div>
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Hỏi “bác sĩ Google”</b><p>Hơi nhức đầu sau một ngày chạy deadline, bạn tra mạng vài trang và thấy mình có đủ dấu hiệu của bệnh nặng. Càng đọc càng thấy đau.</p></li>
+      <li data-reveal><span class="n">02</span><b>Đọc review trước khi uống</b><p>Trên nhóm Facebook có người viết “uống thuốc này mất ngủ cả đêm”. Tối đó bạn trằn trọc thật, vì cứ nằm chờ xem mình có ngủ được không.</p></li>
+      <li data-reveal><span class="n">03</span><b>Tờ hướng dẫn sử dụng</b><p>Bà đọc kỹ tờ hướng dẫn, thấy dòng “có thể gây chóng mặt, buồn nôn”. Uống xong được nửa tiếng, bà bảo người lâng lâng khó chịu.</p></li>
+    </ol>
+  </section>
 
-          <h4>1. Thành phần</h4>
-          <p class="txt">Mỗi viên nén bao phim chứa hoạt chất và tá dược vừa đủ. Thành phần chi tiết xem mục 7.</p>
-          <h4>2. Chỉ định</h4>
-          <p class="txt">Hỗ trợ giảm căng thẳng, giúp thư giãn và dễ ngủ hơn ở người lớn.</p>
-          <h4>3. Liều dùng</h4>
-          <p class="txt">Người lớn uống một viên mỗi ngày, sau bữa tối. Không tự ý tăng liều.</p>
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Nocebo là mặt tối của giả dược. Khi tin rằng một thứ sẽ gây hại, ta dễ thấy hại thật, dù thứ đó không có gì độc. Có hai cơ chế: não chú ý và gán nghĩa cho những cảm giác vốn vẫn có sẵn, và lo âu làm cơ thể thay đổi thật như tim đập nhanh, cơ căng, ngưỡng đau thấp xuống.</p>
+    <p>Trong các thử nghiệm lâm sàng, một phần đáng kể người ở nhóm uống giả dược vẫn báo cáo tác dụng phụ, thường đúng những triệu chứng họ đã đọc trong bản cam kết tham gia. Có người còn bỏ dở thử nghiệm vì chúng. Tương tự, trong các thí nghiệm về sóng điện thoại, người tin mình nhạy cảm với sóng vẫn thấy khó chịu khi thiết bị đã tắt mà họ tưởng đang bật.</p>
+    <p>Điều này không có nghĩa tác dụng phụ là tưởng tượng. Nó có nghĩa là cách ta được báo tin cũng ảnh hưởng đến cơ thể, như một liều thuốc.</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Hỏi “bác sĩ Google”</b><p>Đọc về triệu chứng khiến não săm soi cơ thể, tìm thấy đúng cảm giác đó và phóng to nó lên. Lo âu còn làm cơ căng hơn, nên cơn đau đầu nặng thêm thật.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Đọc review trước khi uống</b><p>Kỳ vọng tiêu cực biến thành triệu chứng. Chính việc canh chừng giấc ngủ làm bạn tỉnh táo, rồi bạn đổ lỗi cho viên thuốc.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Tờ hướng dẫn sử dụng</b><p>Ai cũng có lúc hơi chóng mặt, hơi nôn nao. Bình thường ta lờ chúng đi, nhưng sau khi đọc cảnh báo, những cảm giác ấy được gán cho thuốc và được để ý nhiều hơn.</p></div></li>
+    </ol>
+  </section>
 
-          <h4>4. Tác dụng không mong muốn (ADR)</h4>
-          <p class="txt">Khi dùng thuốc, bạn có thể gặp một hoặc nhiều tác dụng dưới đây. Hãy để ý cơ thể mình trong khi đọc.</p>
-          <div class="freq">Thường gặp · ADR &gt; 1/100</div>
-          <ul>
-            <li class="sym" data-fx="throb"><span class="kw">Đau đầu</span><p class="txt">Căng, nặng như có sợi dây thắt quanh trán. Có thể nhói lên theo từng nhịp mạch.</p></li>
-            <li class="sym" data-fx="spin"><span class="kw">Chóng mặt</span><p class="txt">Mọi thứ xung quanh hơi chao đảo, nhất là khi đứng dậy hoặc quay đầu nhanh.</p></li>
-            <li class="sym" data-fx="wave"><span class="kw">Buồn nôn</span><p class="txt">Nôn nao, cồn cào, giống như đang ngồi xe khách chạy đường đèo.</p></li>
-          </ul>
-          <div class="freq">Ít gặp · 1/1000 &lt; ADR &lt; 1/100</div>
-          <ul>
-            <li class="sym" data-fx="blur"><span class="kw">Nhìn mờ</span><p class="txt">Chữ nhoè đi, khó giữ nét. Có lúc thấy hai hình chồng lên nhau.</p></li>
-            <li class="sym" data-fx="tremble"><span class="kw">Run tay</span><p class="txt">Tay run nhẹ, khó giữ yên ngòi bút hay con trỏ chuột.</p></li>
-            <li class="sym" data-fx="beat"><span class="kw">Tim đập nhanh</span><p class="txt">Nghe rõ tiếng tim mình, dồn dập, hơi hồi hộp.</p></li>
-          </ul>
-          <div class="freq">Hiếm gặp · ADR &lt; 1/1000</div>
-          <ul>
-            <li class="sym" data-fx="droop"><span class="kw">Mệt mỏi, buồn ngủ</span><p class="txt">Mí mắt nặng trĩu, chỉ muốn nhắm lại một chút thôi.</p></li>
-            <li class="sym" data-fx="scramble"><span class="kw">Khó tập trung</span><p class="txt">Đọc một dòng phải đọc lại. Các chữ như tự đổi chỗ cho nhau.</p></li>
-            <li class="sym" data-fx="flicker"><span class="kw">Bồn chồn, lo âu</span><p class="txt">Thấy bất an mà không rõ vì sao. Cứ muốn kiểm tra lại cơ thể mình.</p></li>
-          </ul>
-          <p class="txt" style="margin-top:14px"><i>Thông báo cho bác sĩ những tác dụng không mong muốn gặp phải khi sử dụng thuốc.</i></p>
-          <h4>5. Thận trọng</h4>
-          <p class="txt">Không lái xe hoặc vận hành máy móc nếu thấy chóng mặt, nhìn mờ.</p>
-          <h4>6. Bảo quản</h4>
-          <p class="txt">Nơi khô, tránh ánh sáng, nhiệt độ dưới 30°C.</p>
-          <h4 id="compH">7. Thành phần chi tiết</h4>
-          <p class="null" id="nullLine">Hoạt chất: không có.</p>
-          <p class="comp txt"><b>Tá dược:</b> tinh bột ngô, đường lactose, magnesi stearat. Viên nén này được dùng làm <b>giả dược</b> trong thử nghiệm lâm sàng.</p>
-          <div class="stamp" id="stamp">GIẢ DƯỢC<small>PLACEBO · 0 mg</small></div>
-        </article>
-      </div>
-    </div>
-    <div class="flash" id="flash"></div>
-    <div class="vig" id="vig"></div>
-    <div class="eye" id="eye"></div>
-    <div class="readline"><span>Đang đọc</span></div>
-    <div class="meter" id="meter"><div class="t">Triệu chứng</div></div>
-    <div class="cure" id="cure" aria-live="polite">
-      <div class="k">Hết triệu chứng</div>
-      <h3>Viên thuốc này không chứa gì cả.</h3>
-      <p>Mọi “tác dụng phụ” vừa rồi đều đến từ việc đọc. Biết sự thật xong, màn hình cũng khỏi luôn.</p>
-      <button type="button" id="reread">Đọc lại từ đầu</button>
-    </div>
-  </div>
-</section>
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Hỏi con số thật</b><span>Khi đọc tác dụng phụ, hỏi bao nhiêu người trong 100 gặp phải, và ở nhóm uống giả dược thì bao nhiêu. Con số thật thường nhỏ hơn nỗi lo.</span></li>
+    <li data-reveal><b>Hạn chế tra triệu chứng lúc lo</b><span>Đặt giới hạn mười phút cho việc đọc trên mạng, rồi đi khám nếu thấy cần. Đọc thêm một tiếng không làm bạn chẩn đoán đúng hơn, chỉ làm bạn sợ hơn.</span></li>
+    <li data-reveal><b>Đừng ngưng thuốc chỉ vì một cảm giác</b><span>Thấy khó chịu sau khi uống thuốc thì ghi lại và hỏi bác sĩ. Tự bỏ thuốc huyết áp hay kháng sinh vì một bài review có thể nguy hiểm hơn tác dụng phụ.</span></li>
+    </ul>
+  </section>
 
-<section class="explain">
-  <div>
-    <div class="st-field">Vì sao</div>
-    <h2 data-split>Mong chờ điều xấu, cơ thể sẽ tìm ra nó.</h2>
-  </div>
-  <div data-reveal>
-    <p>Ai cũng có lúc hơi nhức đầu, hơi mỏi, hơi nôn nao. Bình thường ta lờ chúng đi. Nhưng khi vừa đọc rằng thuốc "có thể gây đau đầu", não bắt đầu săm soi cơ thể, tìm thấy đúng cảm giác đó và đổ cho viên thuốc.</p>
-    <p>Lo âu còn làm cơ thể đổi khác thật: tim đập nhanh hơn, cơ căng hơn, cơn đau rõ hơn. Đó là <em>nocebo</em>, mặt tối của giả dược.</p>
-    <p>Trong các thử nghiệm lâm sàng, một phần đáng kể người ở nhóm uống giả dược vẫn báo cáo tác dụng phụ, thường đúng những triệu chứng họ đã đọc trong bản cam kết tham gia. Có người còn bỏ dở thử nghiệm vì chúng.</p>
-  </div>
-</section>
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Báo tin cho người thân có cân nhắc</b><span>Khi đưa thuốc cho bố mẹ, nói “thuốc này đa số người dùng đều ổn, nếu có chóng mặt nhẹ thì thường hết sau vài ngày”. Cùng thông tin, nhưng không gieo sẵn nỗi sợ.</span></li>
+    <li data-reveal><b>Đổi cách tự nói với mình</b><span>Trước buổi thuyết trình, thay “mình sẽ run lắm” bằng “tim đập nhanh là cơ thể đang chuẩn bị”. Câu nói đầu tiên tạo ra triệu chứng, câu sau thì không.</span></li>
+    <li data-reveal><b>Tránh xa nguồn tin gây hoang mang</b><span>Rời những nhóm chat chuyên kể chuyện bệnh tật rùng rợn. Tâm trạng lo âu kéo dài cũng là một loại nocebo cho sức khoẻ.</span></li>
+    </ul>
+  </section>
 
-<section class="life">
-  <div class="st-field">Trong đời sống</div>
-  <h2 data-split>Ta tự gây ra triệu chứng nhiều hơn mình nghĩ.</h2>
-  <div class="cards" data-reveal>
-    <div><b>Hỏi “bác sĩ Google”</b><p>Hơi nhức đầu, tra mạng vài trang, thấy mình có đủ dấu hiệu bệnh nặng. Càng đọc càng thấy đau.</p></div>
-    <div><b>Đọc review trước khi uống</b><p>“Uống cái này mất ngủ cả đêm.” Đêm đó ta trằn trọc thật, vì cứ nằm chờ xem mình có ngủ được không.</p></div>
-    <div><b>Nghe đồn sóng điện thoại gây đau đầu</b><p>Trong thí nghiệm, người tin mình nhạy cảm với sóng vẫn thấy khó chịu khi thiết bị đã tắt mà họ tưởng đang bật.</p></div>
-  </div>
-</section>
-
-<section class="outro">
-  <div>
-    <p data-split>Lời cảnh báo cũng là một liều thuốc. Liều sai thì gây bệnh.</p>
-    <div class="tip" data-reveal><b>Mẹo:</b> khi đọc tác dụng phụ, hỏi thêm hai câu: bao nhiêu người trong 100 gặp phải, và ở nhóm uống giả dược thì bao nhiêu? Con số thật thường nhỏ hơn nỗi lo.</div>
-  </div>
-</section>
-
-<script type="module">
-import { mouse, clamp, lerp, loopWhileVisible, reducedMotion } from '../../assets/base.js';
-
-const rnd = (a, b) => a + Math.random() * (b - a);
-const bump = (x, c, w) => Math.exp(-((x - c) / w) * ((x - c) / w));
-
-/* ---------- Mở màn: đám mây triệu chứng ---------- */
-const hero = document.getElementById('hero'), cloud = document.getElementById('cloud'), title = document.getElementById('title');
-const WORDS = ['đau đầu', 'chóng mặt', 'buồn nôn', 'mệt mỏi', 'mất ngủ', 'nhìn mờ', 'run tay', 'khô miệng', 'ù tai',
-  'tim đập nhanh', 'ngứa', 'đầy bụng', 'lo âu', 'khó thở', 'tê bì', 'nổi mẩn', 'đau cơ', 'hoa mắt', 'nôn nao', 'đổ mồ hôi',
-  'khó tập trung', 'buồn ngủ', 'bồn chồn', 'chán ăn', 'nặng đầu', 'đau bụng', 'ớn lạnh', 'tức ngực'];
-const narrow = innerWidth < 700;
-const copyEl = document.querySelector('.hero-copy');
-const words = (narrow ? WORDS.filter((_, i) => i % 2 === 0) : WORDS).map(w => {
-  const el = document.createElement('span'); el.className = 'cw'; el.textContent = w;
-  const z = Math.random();
-  el.style.fontSize = ((13 + z * z * 40) * (narrow ? .7 : 1)).toFixed(1) + 'px';
-  const op = .08 + z * .34;
-  if (z < .35) el.style.filter = `blur(${(1.6 - z * 4).toFixed(1)}px)`;
-  cloud.appendChild(el);
-  return { el, w, op, x: Math.random(), y: Math.random(), z, ph: rnd(0, 6.28), vy: .006 + z * .02, g: 0, dim: 1 };
-});
-let nextGlitch = 2;
-loopWhileVisible(hero, (dt, t) => {
-  const W = hero.clientWidth, H = hero.clientHeight;
-  const r = hero.getBoundingClientRect(), mx = mouse.x - r.left, my = mouse.y - r.top;
-  const cr = copyEl.getBoundingClientRect(), cx0 = cr.left - r.left - 40, cx1 = cr.right - r.left, cy0 = cr.top - r.top - 30, cy1 = cr.bottom - r.top + 10;
-  for (const o of words) {
-    if (!reducedMotion) o.y -= o.vy * dt;
-    if (o.y < -.08) { o.y = 1.05; o.x = Math.random(); }
-    const x = o.x * W * 1.1 - W * .05 + Math.sin(t * .25 + o.ph) * 24, y = o.y * H;
-    const d = Math.hypot(mx - x - 40, my - y);
-    const near = clamp(1 - d / 190, 0, 1);
-    o.g += (near - o.g) * .2;
-    let jx = 0, jy = 0, sh = 'none';
-    if (o.g > .02 && !reducedMotion) {
-      jx = rnd(-1, 1) * 6 * o.g; jy = rnd(-1, 1) * 3 * o.g;
-      const ca = (2 + 8 * o.g).toFixed(1);
-      sh = `${ca}px 0 0 rgba(255,50,90,.85), -${ca}px 0 0 rgba(50,200,255,.85)`;
-      if (Math.random() < .08 * o.g) {
-        const a = [...o.w], i = Math.random() * (a.length - 1) | 0; [a[i], a[i + 1]] = [a[i + 1], a[i]];
-        o.el.textContent = a.join('');
-      } else if (Math.random() < .2) o.el.textContent = o.w;
-    } else if (o.el.textContent !== o.w) o.el.textContent = o.w;
-    o.el.style.transform = `translate3d(${(x + jx).toFixed(1)}px,${(y + jy).toFixed(1)}px,0) skewX(${(-o.g * 14).toFixed(1)}deg)`;
-    o.el.style.textShadow = sh;
-    const inCopy = x > cx0 - 120 && x < cx1 && y > cy0 && y < cy1;
-    o.dim += ((inCopy ? .18 : 1) - o.dim) * .08;
-    o.el.style.opacity = (Math.max(o.op * o.dim, o.g * .9)).toFixed(3);
-    o.el.style.color = o.g > .05 ? '#ffd9d2' : '';
-  }
-  if (!reducedMotion && t > nextGlitch) {
-    title.classList.add('glitch');
-    setTimeout(() => title.classList.remove('glitch'), 90 + Math.random() * 90);
-    nextGlitch = t + rnd(1.6, 4.2);
-  }
-});
-
-/* ---------- Tờ hướng dẫn ---------- */
-const wrap = document.getElementById('wrap'), stage = document.getElementById('stage'), shaker = document.getElementById('shaker');
-const scroller = document.getElementById('scroller'), paper = document.getElementById('paper');
-const vig = document.getElementById('vig'), flash = document.getElementById('flash');
-const eye = document.getElementById('eye');
-const meter = document.getElementById('meter'), cure = document.getElementById('cure'), stamp = document.getElementById('stamp');
-const disp = document.getElementById('disp'), turb = document.getElementById('turb');
-
-// Tách chữ cho các từ triệu chứng
-const syms = [...paper.querySelectorAll('.sym')].map((li, k) => {
-  const kw = li.querySelector('.kw'), text = kw.textContent;
-  kw.setAttribute('aria-label', text);
-  kw.innerHTML = [...text].map(ch => `<span class="l" aria-hidden="true">${ch}</span>`).join('');
-  const m = document.createElement('i'); m.innerHTML = `<span>${text}</span>`; meter.appendChild(m);
-  return { li, kw, text, fx: li.dataset.fx, letters: [...kw.querySelectorAll('.l')], a: 0, on: false, m, k };
-});
-// Bọc từng từ trong đoạn văn để có thể xáo chữ
-const bodyWords = [];
-paper.querySelectorAll('.txt').forEach(p => {
-  const walk = n => {
-    if (n.nodeType === 3) {
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(part => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-        const s = document.createElement('span'); s.textContent = part; frag.appendChild(s);
-        if ([...part].length > 3) bodyWords.push({ s, w: part });
-      });
-      n.replaceWith(frag);
-    } else [...n.childNodes].forEach(walk);
-  };
-  [...p.childNodes].forEach(walk);
-});
-// Bản sao để xé hình (glitch)
-const ghost = document.createElement('div'); ghost.className = 'ghost'; ghost.setAttribute('aria-hidden', 'true');
-const gp = paper.cloneNode(true); gp.removeAttribute('id'); gp.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
-ghost.appendChild(gp); scroller.appendChild(ghost);
-
-let paperH = 0, symY = [], nullY = 0, dist = 0, curY = null, cured = false, cureT = 0;
-const READ = () => innerHeight * .42;
-function measure() {
-  paperH = paper.offsetHeight;
-  symY = syms.map(s => s.li.offsetTop + s.kw.offsetHeight * .5);
-  nullY = document.getElementById('nullLine').offsetTop;
-  dist = Math.max(0, nullY - READ() + innerHeight * .2);
-  wrap.style.height = (innerHeight + dist * 1.15 + innerHeight * .9) + 'px';
-}
-measure();
-addEventListener('resize', measure);
-document.fonts && document.fonts.ready.then(measure);
-
-const scrambles = [];
-let tearUntil = 0, blinkAt = 3, lastFrame = 0;
-function setCured(v) {
-  cured = v;
-  meter.classList.toggle('cured', v);
-  stamp.classList.toggle('slam', v);
-  gp.querySelector('.stamp').classList.toggle('slam', v);
-  if (v) {
-    cureT = performance.now();
-    flash.style.transition = 'none'; flash.style.background = '#fff'; flash.style.opacity = .55;
-    requestAnimationFrame(() => { flash.style.transition = 'opacity .9s'; flash.style.opacity = 0; });
-  } else flash.style.background = '#ff2a3a';
-}
-document.getElementById('reread').addEventListener('click', () => {
-  setCured(false);
-  scrollTo({ top: wrap.offsetTop, behavior: reducedMotion ? 'auto' : 'smooth' });
-});
-
-loopWhileVisible(wrap, (dt, t) => {
-  const r = wrap.getBoundingClientRect();
-  const s = clamp(-r.top / 1.15, 0, dist);
-  const targetY = innerHeight * .16 - s;
-  curY = curY === null ? targetY : lerp(curY, targetY, reducedMotion ? 1 : .16);
-  scroller.style.transform = `translate3d(0,${curY.toFixed(1)}px,0)`;
-  const read = READ();
-
-  // kích hoạt triệu chứng
-  if (!cured && curY + nullY < read && s > 1) setCured(true);
-  cure.classList.toggle('on', cured && curY + nullY < read + innerHeight * .12);
-  let sum = 0;
-  syms.forEach((o, i) => {
-    const on = !cured && curY + symY[i] < read;
-    if (on !== o.on) { o.on = on; o.li.classList.toggle('on', on); o.m.classList.toggle('on', on); }
-    o.a = cured ? 0 : lerp(o.a, on ? 1 : 0, on ? .03 : .12);
-    sum += o.a;
-  });
-  const A = Object.fromEntries(syms.map(o => [o.fx, reducedMotion ? 0 : o.a]));
-  const G = reducedMotion ? 0 : sum / syms.length;
-
-  // chữ động trong từng triệu chứng
-  for (const o of syms) animateWord(o, t, reducedMotion ? 0 : o.a);
-
-  // triệu chứng toàn màn hình
-  const throb = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.1)), 6);
-  const lub = t * (1.5 + A.beat * .6) % 1, lubdub = bump(lub, .05, .04) + .6 * bump(lub, .22, .04);
-  vig.style.opacity = (A.throb * (.35 + .55 * throb) + G * .25).toFixed(3);
-  const rot = A.spin * (1.6 * Math.sin(t * .55) + .6 * Math.sin(t * 1.7)) + A.flicker * rnd(-.3, .3);
-  const tx = A.spin * 14 * Math.sin(t * .4) + A.tremble * rnd(-1, 1) * 1.6;
-  const ty = A.tremble * rnd(-1, 1) * 1.2;
-  const sc = 1 + A.beat * .014 * lubdub + A.throb * .006 * throb;
-  shaker.style.transform = `translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
-  const blur = A.blur * (.25 + 1.8 * Math.pow(Math.max(0, Math.sin(t * .8)), 2));
-  const wave = A.wave * (9 + 7 * Math.sin(t * 1.3)) + G * 3;
-  const bright = A.flicker && Math.random() < .07 * A.flicker ? 1 - .35 * A.flicker : 1;
-  const f = [];
-  if (wave > .4) { f.push('url(#nausea)'); disp.setAttribute('scale', wave.toFixed(1));
-    turb.setAttribute('baseFrequency', `0.003 ${(.016 + .005 * Math.sin(t * .6)).toFixed(4)}`); }
-  if (blur > .05) f.push(`blur(${blur.toFixed(2)}px)`);
-  if (bright < 1) f.push(`brightness(${bright.toFixed(2)})`);
-  shaker.style.filter = f.join(' ');
-  const gh = A.blur * (3 + 3 * Math.sin(t * 1.1)), ca = G * 2.2 + A.flicker * rnd(0, 2);
-  paper.style.textShadow = gh + ca > .2
-    ? `${gh.toFixed(1)}px ${(gh * .3).toFixed(1)}px 0 rgba(43,39,36,.28), ${ca.toFixed(1)}px 0 0 rgba(255,0,70,.35), ${(-ca).toFixed(1)}px 0 0 rgba(0,170,255,.35)`
-    : 'none';
-  flash.style.opacity = cured ? flash.style.opacity : (A.beat * .14 * lubdub).toFixed(3);
-
-  // mí mắt nặng
-  if (t > blinkAt + 1.6) blinkAt = t + rnd(2.2, 4.5);
-  const bk = clamp((t - blinkAt) / 1.6, 0, 1), blink = Math.sin(bk * Math.PI);
-  const lid = A.droop * (.12 + .7 * blink * blink);
-  eye.style.background = lid < .01 ? 'none'
-    : `radial-gradient(ellipse 85vw ${(80 - 70 * lid).toFixed(1)}vh at 50% 44%, transparent 55%, rgba(4,3,3,${(.6 + .4 * lid).toFixed(2)}) 100%)`;
-
-  // xáo chữ
-  if (A.scramble > .05 && Math.random() < A.scramble * .5 && bodyWords.length) {
-    const o = bodyWords[Math.random() * bodyWords.length | 0];
-    const sy = curY + o.s.offsetTop;
-    if (!o.busy) {
-      const a = [...o.w], i = 1 + (Math.random() * (a.length - 2) | 0);
-      [a[i], a[i - 1]] = [a[i - 1], a[i]]; o.s.textContent = a.join(''); o.busy = true;
-      scrambles.push({ o, until: t + rnd(.15, .5) });
-    }
-  }
-  for (let i = scrambles.length - 1; i >= 0; i--) if (t > scrambles[i].until || cured) {
-    scrambles[i].o.s.textContent = scrambles[i].o.w; scrambles[i].o.busy = false; scrambles.splice(i, 1);
-  }
-
-  // xé hình
-  if (!cured && G > .45 && t > tearUntil + .2 && Math.random() < (G - .45) * .25) tearUntil = t + rnd(.06, .2);
-  if (t < tearUntil && !cured) {
-    const y0 = rnd(.1, .85) * innerHeight - curY, hgt = rnd(12, 80);
-    ghost.style.display = 'block';
-    ghost.style.clipPath = `inset(${y0.toFixed(0)}px 0 ${Math.max(0, paperH - y0 - hgt).toFixed(0)}px 0)`;
-    ghost.style.transform = `translateX(${rnd(-30, 30).toFixed(0)}px)`;
-    ghost.style.filter = `hue-rotate(${rnd(90, 270) | 0}deg) saturate(3)`;
-  } else ghost.style.display = 'none';
-
-  // con trỏ run
-  const tr = A.tremble * 3.2;
-  document.body.style.setProperty('--tx', (tr ? rnd(-tr, tr) : 0).toFixed(1) + 'px');
-  document.body.style.setProperty('--ty', (tr ? rnd(-tr, tr) : 0).toFixed(1) + 'px');
-});
-
-function animateWord(o, t, a) {
-  const L = o.letters, n = L.length;
-  if (a < .003) { if (o.dirty) { L.forEach((l, i) => { l.style.transform = ''; l.style.opacity = ''; l.style.filter = ''; l.textContent = [...o.text][i]; }); o.kw.style.transform = ''; o.dirty = false; } return; }
-  o.dirty = true;
-  const chars = [...o.text];
-  switch (o.fx) {
-    case 'throb': {
-      const p = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2 * 1.1)), 4);
-      o.kw.style.transform = `scale(${1 + .1 * a * p})`;
-      L.forEach((l, i) => l.style.transform = `translateX(${((i - n / 2) * 2.2 * a * p).toFixed(1)}px)`);
-      break; }
-    case 'spin':
-      o.kw.style.transform = `rotate(${(Math.sin(t * .9) * 7 * a).toFixed(2)}deg)`;
-      L.forEach((l, i) => { const ph = t * 2.4 + i * .7;
-        l.style.transform = `translate(${(Math.cos(ph) * 5 * a).toFixed(1)}px,${(Math.sin(ph) * 5 * a).toFixed(1)}px) rotate(${(Math.sin(ph) * 28 * a).toFixed(1)}deg)`; });
-      break;
-    case 'wave':
-      L.forEach((l, i) => l.style.transform = `translateY(${(Math.sin(t * 3.2 - i * .75) * 9 * a).toFixed(1)}px) rotate(${(Math.cos(t * 3.2 - i * .75) * 10 * a).toFixed(1)}deg)`);
-      break;
-    case 'blur': {
-      const b = a * (1.2 + 1.6 * Math.max(0, Math.sin(t * 1.3)));
-      L.forEach((l, i) => { l.style.filter = `blur(${(b * (.6 + .4 * Math.sin(i + t))).toFixed(2)}px)`; });
-      o.kw.style.transform = `translateX(${(Math.sin(t * .7) * 3 * a).toFixed(1)}px)`;
-      break; }
-    case 'tremble':
-      L.forEach(l => l.style.transform = `translate(${rnd(-2.2, 2.2) * a}px,${rnd(-1.6, 1.6) * a}px) rotate(${rnd(-6, 6) * a}deg)`);
-      break;
-    case 'beat': {
-      const lub = t * 2.1 % 1, p = bump(lub, .05, .05) + .7 * bump(lub, .25, .05);
-      o.kw.style.transform = `scale(${1 + .13 * a * p})`;
-      break; }
-    case 'droop':
-      L.forEach((l, i) => { const k = i / n, s = (Math.sin(t * .7) * .5 + .5) * a;
-        l.style.transform = `translateY(${(k * k * 26 * s).toFixed(1)}px) rotate(${(k * 22 * s).toFixed(1)}deg)`;
-        l.style.opacity = (1 - k * .55 * s).toFixed(2); });
-      break;
-    case 'scramble': {
-      const pool = chars.filter(c => c.trim());
-      L.forEach((l, i) => {
-        if (!chars[i].trim()) return;
-        l.textContent = Math.random() < .12 * a ? pool[Math.random() * pool.length | 0] : (Math.random() < .3 ? chars[i] : l.textContent);
-      });
-      break; }
-    case 'flicker':
-      L.forEach(l => { l.style.opacity = Math.random() < .1 * a ? '.15' : '1';
-        l.style.transform = Math.random() < .06 * a ? `translateY(${rnd(-6, 6)}px)` : ''; });
-      break;
-  }
-}
-</script>
+  <a class="st-demo" href="minh-hoa.html">Xem minh hoạ tương tác →</a>
+</main>
+<script type="module" src="../../assets/base.js"></script>
 </body>
 </html>

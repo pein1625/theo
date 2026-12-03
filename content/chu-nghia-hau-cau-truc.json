@@ -1,0 +1,32 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Bị bắt viết tay phải",
+      "s": "Nhiều người lớn tuổi kể hồi đi học bị cô giáo bắt viết tay phải, vì thuận tay trái bị coi là tật cần sửa.",
+      "why": "Foucault chỉ ra rằng ranh giới giữa “bình thường” và “bất thường” thường do các thiết chế như trường học, bệnh viện, nhà tù vạch ra. Tri thức về cái bình thường đi kèm quyền lực để uốn nắn con người." },
+    { "t": "“Em không sao đâu”",
+      "s": "Người yêu nhắn “em không sao đâu”. Bạn đọc đi đọc lại mà vẫn không chắc là thật sự không sao hay đang giận.",
+      "why": "Derrida cho rằng nghĩa không bao giờ nằm yên hẳn trong câu chữ. Nó phụ thuộc vào ngữ cảnh, vào những điều không được nói ra, và luôn có thể đọc theo cách khác." },
+    { "t": "Văn mẫu một đáp án",
+      "s": "Đề văn phân tích một bài thơ chỉ chấm theo một cách hiểu; học sinh viết khác đi thì bị trừ điểm.",
+      "why": "Barthes trong bài “Cái chết của tác giả” (1967) cho rằng nghĩa của văn bản không bị khóa bởi ý định người viết. Người đọc cũng góp phần tạo ra nghĩa." }
+  ],
+  "concept": [
+    "Chủ nghĩa hậu cấu trúc ra đời ở Pháp cuối những năm 1960, vừa tiếp nối vừa phê phán chủ nghĩa cấu trúc. Nó đồng ý rằng nghĩa sinh ra từ hệ thống khác biệt, nhưng cho rằng hệ thống ấy không bao giờ khép kín, ổn định hay trung lập. Nghĩa luôn trượt đi theo ngữ cảnh, và cấu trúc nào cũng có kẽ hở.",
+    "Jacques Derrida đề xuất **giải cấu trúc**: đọc thật kỹ một văn bản để tìm những cặp đối lập nó dựa vào, như lý trí và cảm xúc, lời nói và chữ viết, rồi chỉ ra rằng vế được ưu tiên vẫn phụ thuộc vào vế bị xem nhẹ. Michel Foucault nghiên cứu nhà tù, nhà thương điên, tính dục để cho thấy **tri thức và quyền lực** gắn chặt với nhau. Roland Barthes, từng là nhà cấu trúc, chuyển sang đề cao vai trò người đọc. Gilles Deleuze xây dựng triết học về khác biệt và sự trở thành.",
+    "Trường phái này ảnh hưởng mạnh tới nghiên cứu văn học, giới, hậu thuộc địa. Người phê phán cho rằng văn phong của nó khó hiểu không cần thiết, và nếu nghĩa luôn trượt thì khó nói điều gì là sai."
+  ],
+  "people": "Jacques Derrida, Michel Foucault, Gilles Deleuze, Roland Barthes, Julia Kristeva",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Nghi ngờ đến mức tê liệt", "d": "“Mọi thứ đều có thể đọc khác” không có nghĩa mọi cách đọc đều hay như nhau. Một cách đọc vẫn cần lý lẽ và bằng chứng trong văn bản." },
+    { "t": "Thấy quyền lực sau mọi thứ", "d": "Không phải quy định nào cũng là âm mưu kiểm soát. Đội mũ bảo hiểm là quy tắc, nhưng nó tồn tại vì cứu được mạng người." },
+    { "t": "Dùng thuật ngữ thay cho suy nghĩ", "d": "Nói “giải cấu trúc” nghe sâu sắc nhưng dễ rỗng. Nếu không diễn đạt được bằng lời thường, có thể chính mình chưa hiểu." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Hỏi ai đặt ra định nghĩa", "d": "Nghe “con gái thì phải…” hay “người thành công là…”, hỏi định nghĩa ấy từ đâu ra và phục vụ ai." },
+    { "t": "Đọc chậm những chữ hiển nhiên", "d": "Trong hợp đồng, thông báo, quảng cáo, chú ý các cặp đối lập ngầm như “chuyên nghiệp” và “không chuyên nghiệp”. Chúng thường chứa giả định đáng soi." },
+    { "t": "Hỏi lại thay vì đoán", "d": "Vì nghĩa phụ thuộc ngữ cảnh, gặp tin nhắn mơ hồ thì hỏi thẳng người gửi thay vì tự suy diễn rồi giận." }
+  ]
+}

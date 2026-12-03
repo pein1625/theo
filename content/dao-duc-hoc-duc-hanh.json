@@ -1,0 +1,32 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Bài thuyết trình của bạn thân",
+      "s": "Bạn thân hỏi bài thuyết trình của cô ấy thế nào. Nó khá dở, và sáng mai cô ấy trình bày trước sếp.",
+      "why": "Thay vì tra quy tắc “luôn nói thật” hay tính lợi hại, đạo đức học đức hạnh hỏi: một người bạn trung thực và tử tế sẽ làm gì? Có lẽ là nói thật, nhưng chọn lời, chọn lúc và ngồi lại giúp cô ấy sửa." },
+    { "t": "Can thiệp trên xe buýt",
+      "s": "Một nhóm thanh niên trêu chọc cô gái ngồi cạnh trên xe buýt. Bạn muốn làm gì đó.",
+      "why": "Aristotle cho rằng can đảm nằm giữa hèn nhát và liều lĩnh. Lao vào đánh nhau một mình có thể là liều; lên tiếng, gọi phụ xe và người xung quanh cùng can có thể là can đảm đúng mức." },
+    { "t": "Tiệc tất niên",
+      "s": "Tiệc tất niên công ty, mọi người ép uống “trăm phần trăm”. Bạn không muốn say nhưng cũng không muốn làm mất vui.",
+      "why": "**Tiết độ** là đức hạnh nằm giữa buông thả và khắc khổ. Người tiết độ vẫn vui cùng mọi người, nhưng biết dừng mà không cần ai nhắc." }
+  ],
+  "concept": [
+    "Đạo đức học đức hạnh không bắt đầu bằng câu “nên làm gì?” mà bằng câu “nên trở thành người thế nào?”. Đạo đức ở đây là chuyện rèn tính cách: can đảm, tiết độ, công bằng, trung thực, và nhất là **khôn ngoan thực tiễn**, khả năng nhìn ra điều đúng trong một hoàn cảnh cụ thể.",
+    "Aristotle trình bày cách nghĩ này trong “Đạo đức học Nicomachus”. Theo ông, đức hạnh thường nằm giữa hai thái cực: can đảm giữa hèn nhát và liều lĩnh, hào phóng giữa keo kiệt và hoang phí. Đức hạnh hình thành qua thói quen: làm việc công bằng nhiều lần thì thành người công bằng. Sống đức hạnh dẫn tới **eudaimonia**, thường dịch là hạnh phúc nhưng gần với một đời sống nở rộ, trọn vẹn.",
+    "Năm 1958, Elizabeth Anscombe trong bài “Triết học đạo đức hiện đại” phê phán đạo đức dựa trên luật lệ và nghĩa vụ, góp phần đưa đạo đức đức hạnh trở lại. Alasdair MacIntyre trong “Sau đức hạnh” (1981) gắn đức hạnh với truyền thống và cộng đồng. Trường phái này thường được đặt cạnh nghĩa vụ luận của Kant và chủ nghĩa vị lợi; nhiều học giả cũng thấy đạo tu thân của Khổng giáo có nhiều điểm gần gũi. Điểm yếu hay bị nêu là nó ít cho chỉ dẫn rõ ràng khi gặp tình huống khó."
+  ],
+  "people": "Aristotle, Elizabeth Anscombe, Alasdair MacIntyre, Philippa Foot",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Diễn đức hạnh", "d": "Đức hạnh không phải hình ảnh. Làm từ thiện chỉ để chụp ảnh đăng lên là diễn đức hạnh chứ chưa phải có nó." },
+    { "t": "Hiểu “điểm giữa” là nửa vời", "d": "Điểm giữa của Aristotle tùy hoàn cảnh, không phải lúc nào cũng làm một nửa. Có lúc nổi giận là đúng mức, nếu giận đúng người, đúng chuyện, đúng cách." },
+    { "t": "Chờ một công thức", "d": "Trường phái này ít cho đáp án sẵn. Khi bí, hỏi thêm quy tắc nói gì và hệ quả ra sao, rồi mới quyết." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Hỏi “người mình kính trọng sẽ làm gì?”", "d": "Khi phân vân, nghĩ tới một người bạn thật sự kính trọng, ông bà, thầy cô hay một đồng nghiệp, và hình dung họ xử lý thế nào." },
+    { "t": "Rèn đức hạnh như rèn cơ", "d": "Muốn kiên nhẫn hơn, tập ở việc nhỏ: nghe người khác nói hết câu, xếp hàng không chen. Thói quen nhỏ dần thành tính cách." },
+    { "t": "Tìm điểm giữa của mình", "d": "Viết ra một tính mình hay thái quá, như chiều lòng người khác quá mức, xác định đầu bên kia là gì, rồi tìm mức vừa phải giữa hai đầu." }
+  ]
+}

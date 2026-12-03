@@ -1,0 +1,29 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Hết tập ở đoạn gay cấn",
+      "s": "Vì sao đã gần 1 giờ sáng mà bạn vẫn bấm luôn tập sau, khi tập trước dừng đúng lúc nhân vật sắp nói ra bí mật?",
+      "why": "Câu chuyện bị ngắt giữa chừng để lại một vòng lặp mở. Não cứ nhắc về nó, và cách nhanh nhất để nó im là xem tiếp." },
+    { "t": "Cái mail chưa trả lời",
+      "s": "Tối thứ Sáu nằm xem điện thoại, vì sao đầu bạn cứ quay về một tin nhắn công việc nhỏ xíu chưa trả lời?",
+      "why": "Việc nhỏ nhưng chưa đóng. Não giữ nó ở trạng thái chờ và thỉnh thoảng nhắc lại, bất kể lúc đó bạn đang muốn nghỉ." },
+    { "t": "Thanh tiến độ 87%",
+      "s": "Vì sao app học tiếng Anh, hồ sơ mạng xã hội hay trò chơi điện thoại đều thích cho bạn thấy mình “sắp xong”?",
+      "why": "Một mục tiêu còn dở khó buông hơn một mục tiêu chưa bắt đầu. Thanh tiến độ gần đầy làm việc bỏ dở trở nên khó chịu, nên bạn quay lại." }
+  ],
+  "concept": [
+    "Mỗi việc chưa xong, não giữ một vòng lặp mở để bạn không bỏ quên. Nó thỉnh thoảng nhắc lại việc đó, tiện khi đang làm, nhưng mệt khi bạn muốn nghỉ. Việc xong rồi thì não buông ra, và ta quên nhanh đến ngạc nhiên.",
+    "Chuyện kể rằng ở một quán cà phê Berlin, người phục vụ nhớ vanh vách từng đơn chưa thanh toán, nhưng khách trả tiền xong là quên sạch. Bluma Zeigarnik (1927) đưa điều đó vào phòng thí nghiệm: người ta nhớ những nhiệm vụ bị ngắt giữa chừng tốt hơn hẳn những nhiệm vụ đã làm xong.",
+    "Tin vui là không nhất thiết phải làm xong mới được yên. Masicampo và Baumeister (2011) cho thấy chỉ cần lập một kế hoạch cụ thể, làm gì và khi nào, những ý nghĩ chen ngang về việc dở đã giảm rõ rệt."
+  ],
+  "guard": [
+    { "t": "Đổ hết việc dở ra giấy trước khi ngủ", "d": "Viết ra những việc còn dở, mỗi việc kèm một thời điểm sẽ làm. Bạn không cần làm ngay, chỉ cần não biết nó đã được ghi lại." },
+    { "t": "Đừng mở quá nhiều việc cùng lúc", "d": "Mười việc làm dở là mười vòng lặp chen nhau trong đầu. Làm xong hoặc lên lịch từng việc rồi mới mở việc mới." },
+    { "t": "Cảnh giác với thứ cố tình bỏ lửng", "d": "Phim bộ, video ngắn, thanh tiến độ trong app được thiết kế để bạn không dứt ra được. Đặt trước giới hạn, như hai tập mỗi tối, trước khi bấm xem." }
+  ],
+  "use": [
+    { "t": "Bắt đầu năm phút để vượt lười", "d": "Việc chưa bắt đầu dễ bị quên, việc đã làm dở thì não tự nhắc. Ngại viết báo cáo, cứ mở file và viết năm phút, phần còn lại sẽ dễ hơn." },
+    { "t": "Dừng ở giữa một ý khi nghỉ", "d": "Kết thúc buổi làm việc khi đang biết rõ bước tiếp theo. Sáng hôm sau bạn sẽ muốn quay lại ngay, không mất công khởi động." },
+    { "t": "Để lại câu hỏi mở khi dạy hay thuyết trình", "d": "Kết buổi bằng một câu hỏi chưa có lời giải. Người nghe sẽ còn nghĩ về nó và nhớ bài lâu hơn." }
+  ]
+}

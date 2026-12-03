@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiệu ứng IKEA · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+  :root { --serif: "Palatino", "Palatino Linotype", Georgia, serif; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero { height: 100vh; position: relative; overflow: hidden; background: radial-gradient(120% 90% at 66% 60%, #1d1712 0%, #0b0a09 62%); }
+  .hero .copy { position: absolute; left: 6vw; bottom: 14vh; max-width: min(560px, 88vw); z-index: 2; pointer-events: none; text-shadow: 0 2px 26px #000; }
+  .hero .hook { font-family: var(--serif); font-size: clamp(19px, 2vw, 25px); color: #e6dccb; margin: 16px 0 22px; max-width: 28ch; line-height: 1.4; }
+
+  .bench { height: 100vh; min-height: 620px; position: relative; overflow: hidden; background: #0e0c0a; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .steps { position: absolute; z-index: 3; left: 50%; top: 4.5vh; transform: translateX(-50%); display: flex; gap: 8px; pointer-events: none; }
+  .steps i { width: 30px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); transition: background .5s; }
+  .steps i.on { background: var(--accent); }
+  .cap { position: absolute; z-index: 3; left: 50%; bottom: 4.5vh; transform: translateX(-50%); width: min(620px, 92vw); text-align: center;
+    padding: 16px 22px; border-radius: 16px; background: rgba(14,12,10,.82); border: 1px solid rgba(255,230,200,.1);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .cap .k { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .cap p { font-family: var(--serif); font-size: clamp(18px, 1.8vw, 23px); line-height: 1.4; margin: 0; text-wrap: balance; transition: opacity .35s; }
+  .cap p.fade { opacity: 0; }
+  .cap small { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; text-wrap: balance; }
+  .cap button { margin-top: 14px; border-radius: 999px; padding: 12px 22px; border: 0; background: linear-gradient(180deg, #ffb27a, #ff8a4c);
+    color: #1a0d05; font: 600 14px var(--sans); letter-spacing: .03em; cursor: pointer; }
+  .cap button.ghost { background: none; color: var(--muted); border: 1px solid rgba(255,255,255,.18); margin-left: 8px; }
+  .cap button[hidden], .price[hidden] { display: none; }
+  .price { margin: 14px 0 0; display: grid; gap: 12px; text-align: left; }
+  .price label { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13px; color: #d9cebd; }
+  .price label b { font: 600 15px var(--sans); color: #fff; font-variant-numeric: tabular-nums; }
+  .price input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 26px; margin: 0; }
+
+  [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].st-in { opacity: 1; transform: none; }
+  .prose { max-width: 680px; margin: 0 auto; padding: 16vh 24px 4vh; }
+  .prose h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 46px); line-height: 1.12; margin: 10px 0 22px; }
+  .prose p { font-size: 18px; line-height: 1.7; color: #ddd2c2; margin: 0 0 18px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 980px; margin: 0 auto; padding: 2vh 24px 8vh; }
+  .card { border: 1px solid rgba(255,220,180,.1); border-radius: 16px; padding: 22px; background: linear-gradient(180deg, rgba(220,160,90,.07), rgba(220,160,90,0)); }
+  .card .k { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .card p { margin: 0; color: #ddd2c2; font-size: 16px; line-height: 1.6; }
+  .outro { min-height: 78vh; display: grid; place-items: center; text-align: center; padding: 10vh 24px 14vh; }
+  .outro p { font-family: var(--serif); font-size: clamp(26px, 3.4vw, 44px); max-width: 820px; line-height: 1.3; margin: 0 auto 22px; }
+  .outro .tip { font-family: var(--sans); font-size: 16px; color: #d9cebd; max-width: 560px; line-height: 1.6; margin: 0 auto; }
+  .outro .tip b { color: var(--accent); font-weight: 600; }
+  @media (max-width: 720px) {
+    .cap { bottom: 2.5vh; padding: 14px 16px; }
+    .steps { top: 28px; left: auto; right: 6vw; transform: none; }
+    .steps i { width: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <canvas id="hc"></canvas>
+  <div class="copy">
+    <div class="st-field">Tâm lý</div>
+    <h1 class="st-title" data-split>Hiệu ứng IKEA</h1>
+    <div class="st-sub">IKEA Effect</div>
+    <p class="hook" data-split>Thứ ta tự tay làm ra luôn có vẻ giá trị hơn.</p>
+    <div class="st-sub" id="hhint">Đưa chuột lại gần: các mảnh tự ráp lại</div>
+  </div>
+</section>
+
+<section class="bench" id="bench">
+  <canvas id="bc"></canvas>
+  <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="cap" id="cap">
+    <div class="k" id="capK">Bước 1 / 4 · Ráp khung</div>
+    <p id="capText">Một chiếc ghế đẩu, bốn tấm gỗ, bốn con vít.</p>
+    <small id="capSmall">Kéo từng tấm gỗ vào đúng khung nét đứt.</small>
+    <div class="price" id="price" hidden>
+      <label>Ghế bạn tự lắp <b id="pSelfV">150.000đ</b><input type="range" id="pSelf" min="0" max="500" step="10" value="150" aria-label="Giá ghế bạn tự lắp"></label>
+      <label>Ghế y hệt, lắp sẵn ở xưởng <b id="pFacV">150.000đ</b><input type="range" id="pFac" min="0" max="500" step="10" value="150" aria-label="Giá ghế lắp sẵn"></label>
+    </div>
+    <button id="next" hidden>Đặt cạnh ghế lắp sẵn</button><button id="deal" hidden>Chốt giá</button><button id="again" class="ghost" hidden>Lắp lại từ đầu</button>
+  </div>
+</section>
+
+<section class="prose">
+  <div class="st-field" data-reveal>Vì sao</div>
+  <h2 data-split>Công sức bỏ vào biến thành giá trị, nhưng chỉ trong mắt người làm.</h2>
+  <p data-split>Năm 2012, Michael Norton, Daniel Mochon và Dan Ariely cho một nhóm người tự lắp hộp đựng đồ IKEA, nhóm khác nhận hộp y hệt đã lắp sẵn. Người tự lắp sẵn sàng trả nhiều hơn hẳn cho chiếc hộp của mình. Người gấp hạc giấy vụng về cũng định giá con hạc của mình gần ngang hàng tác phẩm của nghệ nhân, trong khi người ngoài thấy nó chỉ là tờ giấy nhàu.</p>
+  <p data-split>Có một điều kiện: phải làm xong. Khi người tham gia lắp dở dang, hoặc lắp xong rồi phải tháo ra, sự yêu thích ấy biến mất. Thứ ta trân trọng không phải là gỗ hay vít, mà là cảm giác "mình đã làm được".</p>
+</section>
+
+<section class="cards">
+  <div class="card" data-reveal><div class="k">Bếp nhà</div><p>Nồi canh tự nấu hơi mặn vẫn thấy ngon hơn canh ngoài hàng, và ai chê thì hơi tự ái.</p></div>
+  <div class="card" data-reveal><div class="k">Công sở</div><p>Ý tưởng mình đề xuất, đoạn code mình viết: nghe góp ý sửa là thấy tiếc, dù cách kia tốt hơn.</p></div>
+  <div class="card" data-reveal><div class="k">Ban công</div><p>Mớ rau muống tự trồng, lá sâu lỗ chỗ, vẫn quý hơn bó rau đẹp ngoài chợ.</p></div>
+</section>
+
+<section class="outro">
+  <div>
+    <p data-split>Công sức làm ta yêu thứ mình tạo ra. Nó không làm thứ đó tốt hơn trong mắt người khác.</p>
+    <div class="tip" data-reveal>Trước khi định giá thứ mình làm, hỏi: <b>"Một người không bỏ công vào sẽ trả bao nhiêu?"</b></div>
+  </div>
+</section>
+
+<script type="module">
+import { setupCanvas, local, clamp, lerp, ease, loopWhileVisible, reducedMotion, mouse, cursorHover, SERIF } from '../../assets/base.js';
+
+const coarse = matchMedia('(pointer: coarse)').matches;
+const rand = (a, b) => a + Math.random() * (b - a);
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------- the stool, in model units (floor at y = 0, up is negative) ----------
+const SPLAY = .08;
+const MODEL = [
+  { id: 'rung', L: 200, T: 22, x: 0, y: -100, a: 0, seed: 11 },
+  { id: 'legL', L: 270, T: 34, x: -112, y: -133, a: Math.PI / 2 + SPLAY, seed: 23 },
+  { id: 'legR', L: 270, T: 34, x: 112, y: -133, a: Math.PI / 2 - SPLAY, seed: 37 },
+  { id: 'seat', L: 300, T: 34, x: 0, y: -283, a: 0, seed: 5 },
+];
+const SCREWS = [
+  { part: 3, lx: -104, ly: 0 }, { part: 3, lx: 104, ly: 0 },
+  { part: 1, lx: 33, ly: 0 }, { part: 2, lx: 33, ly: 0 },
+];
+
+// procedural wood, long axis = x
+function woodTex(L, T, k, seed, tone) {
+  const r = rng(seed), D = Math.min(devicePixelRatio || 1, 2);
+  const w = Math.max(2, Math.round(L * k * D)), h = Math.max(2, Math.round(T * k * D));
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const c = cv.getContext('2d');
+  const [c0, c1, c2] = tone;
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, c0); g.addColorStop(.5, c1); g.addColorStop(1, c0);
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  // broad colour bands
+  for (let i = 0; i < 6; i++) { c.fillStyle = `rgba(${r() < .5 ? '255,220,170' : '90,45,15'},${.04 + r() * .05})`; c.fillRect(0, r() * h, w, r() * h * .4); }
+  const knots = [];
+  const nk = L > 150 && r() < .85 ? 1 + (r() < .3 ? 1 : 0) : 0;
+  for (let i = 0; i < nk; i++) knots.push({ x: (.15 + r() * .7) * w, y: (.25 + r() * .5) * h, s: (2.5 + r() * 3) * k * D });
+  const lines = Math.round(h / (1.6 * D)) + 4, amp = h * .05, f1 = 2 + r() * 3, ph = r() * 9;
+  for (let i = 0; i < lines; i++) {
+    const y0 = (i / (lines - 1)) * h * 1.1 - h * .05 + (r() - .5) * 2;
+    c.beginPath();
+    for (let x = 0; x <= w; x += 4) {
+      let y = y0 + Math.sin(x / w * f1 * Math.PI + ph + i * .07) * amp + Math.sin(x * .013 + i) * amp * .3;
+      for (const kn of knots) { const dx = (x - kn.x) / (kn.s * 5), dy = y0 - kn.y; const pull = kn.s * 2.4 * Math.exp(-dx * dx) / (1 + Math.abs(dy) / (kn.s * 1.4)); y += Math.sign(dy || 1) * pull; }
+      x ? c.lineTo(x, y) : c.moveTo(x, y);
+    }
+    c.strokeStyle = `rgba(${c2},${.06 + r() * .22})`; c.lineWidth = (.4 + r() * 1.1) * D; c.stroke();
+  }
+  for (const kn of knots) {
+    for (let j = 5; j > 0; j--) { c.strokeStyle = `rgba(${c2},${.12 + .1 * (5 - j)})`; c.lineWidth = D * .8; c.beginPath(); c.ellipse(kn.x, kn.y, kn.s * j * .55 + kn.s * .3, kn.s * j * .32 + kn.s * .2, 0, 0, 7); c.stroke(); }
+    c.fillStyle = `rgba(${c2},.55)`; c.beginPath(); c.ellipse(kn.x, kn.y, kn.s * .55, kn.s * .35, 0, 0, 7); c.fill();
+  }
+  for (let i = 0; i < w * h / 260; i++) { c.fillStyle = `rgba(${c2},${.1 + r() * .2})`; c.fillRect(r() * w, r() * h, 1.5 * D + r() * 4 * D, .6 * D); }
+  // end grain + bevel
+  const e = Math.min(h, 4 * k * D);
+  c.fillStyle = `rgba(${c2},.28)`; c.fillRect(0, 0, e, h); c.fillRect(w - e, 0, e, h);
+  c.fillStyle = 'rgba(255,240,215,.35)'; c.fillRect(0, 0, w, Math.max(1, D * 1.2));
+  c.fillStyle = 'rgba(40,18,4,.45)'; c.fillRect(0, h - Math.max(1, D * 1.4), w, Math.max(1, D * 1.4));
+  return cv;
+}
+const PINE = ['#c9935a', '#d9a56b', '96,48,16'];
+const BIRCH = ['#ddb985', '#ecd0a2', '120,72,30'];
+
+function drawPart(c, tex, L, T, k, x, y, a, shadow = .35) {
+  c.save(); c.translate(x, y); c.rotate(a);
+  if (shadow) { c.fillStyle = `rgba(0,0,0,${shadow})`; c.beginPath(); c.roundRect(-L * k / 2 + 3, -T * k / 2 + 5, L * k, T * k, 3 * k); c.fill(); }
+  c.drawImage(tex, -L * k / 2, -T * k / 2, L * k, T * k);
+  c.strokeStyle = 'rgba(30,14,4,.55)'; c.lineWidth = 1; c.strokeRect(-L * k / 2 + .5, -T * k / 2 + .5, L * k - 1, T * k - 1);
+  c.restore();
+}
+function screwHead(c, x, y, r, rot, sink = 1) {
+  const g = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+  g.addColorStop(0, '#f4f1ea'); g.addColorStop(.55, '#a9a69f'); g.addColorStop(1, '#55534f');
+  c.fillStyle = `rgba(0,0,0,${.45 * sink})`; c.beginPath(); c.arc(x + 2 * sink, y + 3 * sink, r, 0, 7); c.fill();
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 1; c.stroke();
+  c.fillStyle = '#2b2a28'; c.beginPath();
+  for (let i = 0; i < 6; i++) { const a = rot + i * Math.PI / 3; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r * .42, y + Math.sin(a) * r * .42); }
+  c.fill();
+}
+function hole(c, x, y, r) { c.fillStyle = 'rgba(25,12,3,.85)'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,220,170,.25)'; c.lineWidth = 1; c.beginPath(); c.arc(x, y + .5, r + .8, .2, Math.PI - .2); c.stroke(); }
+function allenKey(c, x, y, ang, len, w) {
+  c.save(); c.translate(x, y); c.rotate(ang);
+  c.lineCap = 'round';
+  c.strokeStyle = 'rgba(0,0,0,.45)'; c.lineWidth = w; c.beginPath(); c.moveTo(3, 5); c.lineTo(len + 3, 5); c.stroke();
+  const g = c.createLinearGradient(0, -w / 2, 0, w / 2); g.addColorStop(0, '#5d6066'); g.addColorStop(.35, '#c9ccd2'); g.addColorStop(1, '#3a3c40');
+  c.strokeStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(len, 0); c.stroke();
+  c.fillStyle = '#c9ccd2'; c.beginPath(); c.arc(0, 0, w * .62, 0, 7); c.fill();
+  c.restore();
+}
+// model -> screen for a part placed at (x, y, a)
+const partPoint = (p, lx, ly, k) => ({ x: p.x + (lx * Math.cos(p.a) - ly * Math.sin(p.a)) * k, y: p.y + (lx * Math.sin(p.a) + ly * Math.cos(p.a)) * k });
+
+// ---------- hero: exploded view that assembles near the pointer ----------
+{
+  const hero = document.getElementById('hero');
+  let H, texs = [], k = 1, base = { x: 0, y: 0 }, ex = .8, dust = [];
+  const off = [[0, 60], [-80, 20], [80, 20], [0, -85]];
+  H = setupCanvas(document.getElementById('hc'), () => {
+    const narrow = H.w < 720;
+    k = narrow ? Math.min(H.w * .6 / 300, H.h * .28 / 300) : Math.min(H.h * .46 / 300, H.w * .3 / 300);
+    base = narrow ? { x: H.w * .5, y: H.h * .5 } : { x: H.w * .66, y: H.h * .76 };
+    texs = MODEL.map(m => woodTex(m.L, m.T, k, m.seed, PINE));
+    dust = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), z: rand(.3, 1), p: rand(0, 7) }));
+  });
+  if (coarse) document.getElementById('hhint').textContent = 'Chạm vào chiếc ghế: các mảnh tự ráp lại';
+  loopWhileVisible(hero, (dt, t) => {
+    if (!texs.length) return;
+    const c = H.ctx, w = H.w, h = H.h;
+    c.clearRect(0, 0, w, h);
+    const p = local(H), cy = base.y - 150 * k;
+    let target;
+    if (reducedMotion) target = .35;
+    else if (mouse.moved && p.y > 0 && p.y < h) target = clamp((Math.hypot(p.x - base.x, p.y - cy) - 60 * k) / (Math.min(w, h) * .45), 0, 1);
+    else target = .5 + .5 * Math.sin(t * .5);
+    ex = lerp(ex, target, 1 - Math.exp(-dt * 3));
+    const e = ease(ex);
+    // lamp glow + floor
+    const lg = c.createRadialGradient(base.x, base.y - 120 * k, 0, base.x, base.y - 120 * k, 420 * k);
+    lg.addColorStop(0, 'rgba(255,190,120,.10)'); lg.addColorStop(1, 'rgba(255,190,120,0)'); c.fillStyle = lg; c.fillRect(0, 0, w, h);
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(base.x, base.y + 4, 170 * k * (1 - e * .3), 12 * k, 0, 0, 7); c.fill();
+    // dust motes
+    c.fillStyle = 'rgba(255,215,160,.5)';
+    for (const d of dust) { const x = ((d.x * w + Math.sin(t * .2 + d.p) * 30) % w + w) % w, y = ((d.y * h - t * 8 * d.z) % h + h) % h; c.globalAlpha = .15 + .35 * d.z * (.5 + .5 * Math.sin(t + d.p)); c.fillRect(x, y, 1.6 * d.z, 1.6 * d.z); }
+    c.globalAlpha = 1;
+    const parts = MODEL.map((m, i) => {
+      const fl = reducedMotion ? 0 : Math.sin(t * 1.1 + i * 1.7) * 6 * e;
+      return { x: base.x + (m.x + off[i][0] * e) * k, y: base.y + (m.y + off[i][1] * e + fl) * k, a: m.a + (i === 0 ? .18 : i === 3 ? -.06 : i === 1 ? -.12 : .12) * e };
+    });
+    // manual-style dashed guides
+    if (e > .05) {
+      c.setLineDash([5, 5]); c.strokeStyle = `rgba(240,225,200,${.35 * e})`; c.lineWidth = 1;
+      c.beginPath();
+      MODEL.forEach((m, i) => { c.moveTo(parts[i].x, parts[i].y); c.lineTo(base.x + m.x * k, base.y + m.y * k); });
+      c.stroke(); c.setLineDash([]);
+    }
+    MODEL.forEach((m, i) => drawPart(c, texs[i], m.L, m.T, k, parts[i].x, parts[i].y, parts[i].a, .3));
+    // screws float out toward the viewer
+    SCREWS.forEach((s, i) => {
+      const q = partPoint(parts[s.part], s.lx, s.ly, k);
+      if (e > .05) hole(c, q.x, q.y, 3.4 * k);
+      const sx = q.x + (i % 2 ? 1 : -1) * 46 * k * e, sy = q.y - 50 * k * e - (reducedMotion ? 0 : Math.sin(t * 1.4 + i) * 5 * e);
+      if (e > .05) { c.strokeStyle = `rgba(240,225,200,${.3 * e})`; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(q.x, q.y); c.lineTo(sx, sy); c.stroke(); c.setLineDash([]); }
+      screwHead(c, sx, sy, 7 * k * (1 + .35 * e), t * (1 - e) * 2 + i, .3 + e);
+    });
+    // allen key twirls in when assembled
+    const ka = (1 - e);
+    if (ka > .08) { c.globalAlpha = ka; const q = partPoint(parts[3], -104, 0, k); allenKey(c, q.x, q.y, -.6 + (reducedMotion ? 0 : t * 1.6), 70 * k, 6 * k); c.globalAlpha = 1; }
+  });
+}
+
+// ---------- the bench ----------
+const bench = document.getElementById('bench');
+const capK = document.getElementById('capK'), capText = document.getElementById('capText'), capSmall = document.getElementById('capSmall');
+const nextB = document.getElementById('next'), dealB = document.getElementById('deal'), againB = document.getElementById('again');
+const priceBox = document.getElementById('price'), pSelf = document.getElementById('pSelf'), pFac = document.getElementById('pFac');
+const pSelfV = document.getElementById('pSelfV'), pFacV = document.getElementById('pFacV');
+const stepDots = [...document.querySelectorAll('.steps i')];
+
+let S, k = 1, lay = {}, parts = [], screws = [], step = 0, drag = null, twist = null, shake = 0, dust = [], texY = [], texF = [];
+let crook = 0, crookT = 0, rock = 0, cmp = 0, cmpT = 0, dealt = false, doneT = 0, bg = null, hintT = 0;
+
+function layout() {
+  const w = S.w, h = S.h, narrow = w < 720;
+  lay.narrow = narrow;
+  if (narrow) {
+    k = Math.min(w * .64 / 300, h * .3 / 300);
+    lay.cx = w * .5; lay.floor = h * .47;
+  } else {
+    k = Math.min(h * .4 / 300, w / (300 * 3.6));
+    lay.cx = w * .5; lay.floor = h * .66;
+  }
+  lay.k = k;
+  // where the flat-pack lies
+  const rest = narrow
+    ? [[w * .5 + 8, lay.floor + 150 * k], [w * .5 - 6, lay.floor + 60 * k], [w * .5 + 4, lay.floor + 98 * k], [w * .5, lay.floor + 200 * k]]
+    : [[lay.cx + w * .3, lay.floor - 52 * k], [lay.cx - w * .3, lay.floor - 17 * k], [lay.cx - w * .3 + 10, lay.floor - 52 * k], [lay.cx + w * .3, lay.floor - 17 * k]];
+  lay.rest = rest.map(([x, y], i) => ({ x, y, a: [.02, -.015, .01, -.01][i] }));
+  texY = MODEL.map(m => woodTex(m.L, m.T, k, m.seed, PINE));
+  texF = MODEL.map(m => woodTex(m.L, m.T, k, m.seed + 100, BIRCH));
+  buildBg();
+}
+function buildBg() {
+  const w = S.w, h = S.h, D = Math.min(devicePixelRatio || 1, 2);
+  bg = document.createElement('canvas'); bg.width = Math.round(w * D); bg.height = Math.round(h * D);
+  const c = bg.getContext('2d'); c.scale(D, D);
+  c.fillStyle = '#0f0d0b'; c.fillRect(0, 0, w, h);
+  // wall: faint pegboard
+  c.fillStyle = 'rgba(255,230,200,.045)';
+  for (let y = 26; y < lay.floor - 10; y += 26) for (let x = 13 + (y / 26 % 2) * 13; x < w; x += 26) { c.beginPath(); c.arc(x, y, 1.4, 0, 7); c.fill(); }
+  // floor boards
+  const fg = c.createLinearGradient(0, lay.floor, 0, h); fg.addColorStop(0, '#2a2017'); fg.addColorStop(1, '#130f0c');
+  c.fillStyle = fg; c.fillRect(0, lay.floor, w, h - lay.floor);
+  c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 1;
+  for (let y = lay.floor + 14, i = 0; y < h; y += 14 + i * 3, i++) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+  c.fillStyle = 'rgba(255,220,170,.08)'; c.fillRect(0, lay.floor, w, 1.5);
+  // lamp
+  const lg = c.createRadialGradient(lay.cx, lay.floor - 160 * k, 0, lay.cx, lay.floor - 160 * k, Math.max(w, h) * .55);
+  lg.addColorStop(0, 'rgba(255,196,130,.16)'); lg.addColorStop(1, 'rgba(255,196,130,0)');
+  c.fillStyle = lg; c.fillRect(0, 0, w, h);
+}
+
+function reset() {
+  parts = MODEL.map((m, i) => ({ i, m, x: lay.rest[i].x, y: lay.rest[i].y, a: lay.rest[i].a, placed: false, err: null, lift: 0 }));
+  screws = SCREWS.map(s => ({ ...s, acc: 0, done: false, flash: 0 }));
+  step = 0; drag = twist = null; crook = crookT = rock = cmp = cmpT = 0; dealt = false; doneT = 0; hintT = 0;
+  priceBox.hidden = nextB.hidden = dealB.hidden = againB.hidden = true;
+  pSelf.value = pFac.value = 150; showPrices();
+  setStep(0, 'Bước 1 / 4 · Ráp khung', 'Một chiếc ghế đẩu, bốn tấm gỗ, bốn con vít.', 'Kéo từng tấm gỗ vào đúng khung nét đứt.');
+}
+let capKey = '';
+function setStep(n, kk, a, b = '') {
+  stepDots.forEach((d, i) => d.classList.toggle('on', i <= n));
+  if (capKey === kk + a + b) return; capKey = kk + a + b;
+  capText.classList.add('fade');
+  setTimeout(() => { capK.textContent = kk; capText.textContent = a; capSmall.textContent = b; capSmall.style.display = b ? '' : 'none'; capText.classList.remove('fade'); }, 250);
+}
+
+// target transform for model part i, for a stool at (ox, floor) with scale kk and lean
+function target(i, ox, floor, kk, lean = 0) {
+  const m = MODEL[i], px = ox - 122 * kk; // lean pivots on the left foot
+  let x = ox + m.x * kk, y = floor + m.y * kk;
+  const dx = x - px, dy = y - floor;
+  return { x: px + dx * Math.cos(lean) - dy * Math.sin(lean), y: floor + dx * Math.sin(lean) + dy * Math.cos(lean), a: m.a + lean };
+}
+
+function hitPart(x, y) {
+  for (let j = parts.length - 1; j >= 0; j--) {
+    const p = parts[order[j]];
+    if (p.placed) continue;
+    const dx = x - p.x, dy = y - p.y, lx = dx * Math.cos(-p.a) - dy * Math.sin(-p.a), ly = dx * Math.sin(-p.a) + dy * Math.cos(-p.a);
+    if (Math.abs(lx) < p.m.L * k / 2 + 8 && Math.abs(ly) < p.m.T * k / 2 + (coarse ? 16 : 9)) return p;
+  }
+  return null;
+}
+function screwPos(s) { return partPoint(parts[s.part], s.lx, s.ly, k); }
+function hitScrew(x, y) {
+  if (step !== 1) return null;
+  let best = null, bd = coarse ? 48 : 42;
+  for (const s of screws) { if (s.done) continue; const q = screwPos(s), d = Math.hypot(x - q.x, y - q.y); if (d < bd) { bd = d; best = s; } }
+  return best;
+}
+let order = [0, 1, 2, 3];
+
+function pt(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+const cv = document.getElementById('bc');
+cv.addEventListener('touchstart', e => {
+  const r = cv.getBoundingClientRect(), t = e.touches[0], x = t.clientX - r.left, y = t.clientY - r.top;
+  if ((step === 0 && hitPart(x, y)) || hitScrew(x, y)) e.preventDefault();
+}, { passive: false });
+cv.addEventListener('pointerdown', e => {
+  const p = pt(e);
+  if (step === 0) {
+    const hit = hitPart(p.x, p.y);
+    if (hit) {
+      drag = { p: hit, ox: hit.x - p.x, oy: hit.y - p.y, x: p.x, y: p.y };
+      order = order.filter(i => i !== hit.i).concat(hit.i);
+      cv.setPointerCapture(e.pointerId);
+    }
+  } else if (step === 1) {
+    const s = hitScrew(p.x, p.y);
+    if (s) { const q = screwPos(s); twist = { s, last: Math.atan2(p.y - q.y, p.x - q.x), ang: Math.atan2(p.y - q.y, p.x - q.x) }; cv.setPointerCapture(e.pointerId); }
+  } else if (step >= 2 && !cmp) {
+    // a nudge makes the crooked stool rock
+    rock = Math.max(rock, .9);
+  }
+});
+cv.addEventListener('pointermove', e => {
+  const p = pt(e);
+  if (drag) { drag.x = p.x; drag.y = p.y; }
+  else if (twist) {
+    const q = screwPos(twist.s), d = Math.hypot(p.x - q.x, p.y - q.y), a = Math.atan2(p.y - q.y, p.x - q.x);
+    twist.ang = a;
+    if (d > 6) {
+      const da = wrap(a - twist.last);
+      if (da > 0) { twist.s.acc += da; }
+      twist.last = a;
+      if (twist.s.acc >= Math.PI * 4 && !twist.s.done) {
+        twist.s.done = true; twist.s.flash = 1; puff(q.x, q.y, 10); shake = .55;
+        twist = null;
+        const left = screws.filter(s => !s.done).length;
+        if (left) setStep(1, 'Bước 2 / 4 · Siết vít', left === 3 ? 'Một con xong. Còn ba.' : left === 2 ? 'Hai con. Cổ tay bắt đầu mỏi chưa?' : 'Con cuối cùng.', 'Xoay vòng quanh con vít theo chiều kim đồng hồ.');
+        else finish();
+      }
+    }
+  } else if (step === 0) {
+    bench.style.cursor = hitPart(p.x, p.y) ? 'grab' : '';
+  }
+});
+const up = () => {
+  if (drag) {
+    const p = drag.p, t = target(p.i, lay.cx, lay.floor, k), d = Math.hypot(drag.x + drag.ox - t.x, drag.y + drag.oy - t.y);
+    if (d < 34 * Math.max(1, k)) snap(p);
+    drag = null;
+  }
+  twist = null;
+};
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('pointerenter', () => cursorHover(true)); cv.addEventListener('pointerleave', () => cursorHover(false));
+
+function snap(p) {
+  p.placed = true;
+  // nobody's first stool is perfectly square
+  p.err = { x: rand(-2.5, 2.5), y: rand(-1.5, 1.5), a: rand(-.022, .022) };
+  const t = target(p.i, lay.cx, lay.floor, k);
+  puff(t.x, t.y, 18); shake = 1;
+  const left = parts.filter(q => !q.placed).length;
+  if (left) setStep(0, 'Bước 1 / 4 · Ráp khung', ['Khớp rồi.', 'Thêm một tấm.', 'Tấm cuối.'][3 - left] || 'Khớp rồi.', 'Kéo từng tấm gỗ vào đúng khung nét đứt.');
+  else {
+    step = 1;
+    setStep(1, 'Bước 2 / 4 · Siết vít', 'Khung đã đứng. Giờ là bốn con vít.', coarse ? 'Đặt ngón tay lên vít rồi vẽ vòng tròn theo chiều kim đồng hồ.' : 'Giữ chuột trên vít rồi xoay vòng theo chiều kim đồng hồ.');
+  }
+}
+function puff(x, y, n) {
+  if (reducedMotion) return;
+  for (let i = 0; i < n; i++) dust.push({ x, y, vx: rand(-90, 90), vy: rand(-120, 10), life: 1, r: rand(.8, 2.2) });
+}
+function finish() {
+  step = 2; doneT = 0; crookT = 0; shake = .8;
+  setStep(2, 'Bước 3 / 4 · Xong', 'Chiếc ghế của bạn. Hơi lệch, hơi cập kênh.', 'Nhưng chính tay bạn lắp. Chạm vào nó thử xem.');
+  setTimeout(() => { if (step === 2) nextB.hidden = false; }, 1600);
+}
+nextB.addEventListener('click', () => {
+  nextB.hidden = true; cmp = 1; cmpT = 0; step = 3;
+  setStep(3, 'Bước 4 / 4 · Định giá', 'Một chiếc y hệt, xưởng lắp sẵn, thẳng tắp.', 'Nếu mua, bạn trả bao nhiêu cho mỗi chiếc?');
+  priceBox.hidden = false; dealB.hidden = false;
+});
+const fmt = v => (v * 1000).toLocaleString('vi-VN') + 'đ';
+function showPrices() { pSelfV.textContent = fmt(+pSelf.value); pFacV.textContent = fmt(+pFac.value); }
+pSelf.addEventListener('input', showPrices); pFac.addEventListener('input', showPrices);
+dealB.addEventListener('click', () => {
+  dealt = true; dealB.hidden = true; priceBox.hidden = true; againB.hidden = false;
+  const a = +pSelf.value, b = +pFac.value;
+  let msg, sub;
+  if (a > b) {
+    const pct = b ? Math.round((a - b) / b * 100) : null;
+    msg = pct !== null ? `Bạn trả cho chiếc tự lắp nhiều hơn ${pct}%.` : 'Bạn trả tiền cho chiếc tự lắp, còn chiếc kia thì không.';
+    sub = 'Cùng thiết kế, cùng kích thước. Chiếc của bạn còn lệch. Thứ bạn trả thêm là mấy phút công sức của chính mình.';
+  } else if (a === b) {
+    msg = 'Bạn định giá hai chiếc ngang nhau.'; sub = 'Rất tỉnh táo. Đa số người làm thí nghiệm này thì không: họ trả nhiều hơn cho thứ mình lắp.';
+  } else {
+    msg = 'Bạn trả ít hơn cho chiếc mình lắp, vì nó lệch.'; sub = 'Công bằng. Nhưng trong thí nghiệm, đa số trả nhiều hơn cho thứ chính tay mình làm, dù nó kém hơn.';
+  }
+  setStep(3, 'Kết quả', msg, sub);
+});
+againB.addEventListener('click', () => { reset(); });
+for (const b of [nextB, dealB, againB]) { b.addEventListener('pointerenter', () => cursorHover(true)); b.addEventListener('pointerleave', () => cursorHover(false)); }
+
+S = setupCanvas(cv, () => { const had = parts.length; layout(); if (!had) reset(); else for (const p of parts) if (!p.placed) { p.x = lay.rest[p.i].x; p.y = lay.rest[p.i].y; } });
+layout(); reset();
+
+function priceTag(c, x, y, label, v, col, sway) {
+  c.save(); c.translate(x, y); c.rotate(sway);
+  c.strokeStyle = 'rgba(255,240,220,.35)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, -34); c.lineTo(0, 0); c.stroke();
+  const tw = 128, th = 54;
+  c.fillStyle = col; c.beginPath(); c.roundRect(-tw / 2, 0, tw, th, 6); c.fill();
+  c.fillStyle = '#0f0d0b'; c.beginPath(); c.arc(0, 8, 3, 0, 7); c.fill();
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.fillStyle = 'rgba(20,14,8,.75)'; c.font = '600 10px -apple-system, sans-serif'; c.fillText(label.toUpperCase(), 0, 25);
+  c.fillStyle = '#140e08'; c.font = `700 17px ${SERIF}`; c.fillText(v, 0, 45);
+  c.restore();
+}
+
+let lastNow = performance.now();
+loopWhileVisible(bench, (dt0, t) => {
+  const now = performance.now(), rdt = clamp((now - lastNow) / 1000, 0, .25); lastNow = now;
+  const dt = Math.min(rdt, .05);
+  const c = S.ctx, w = S.w, h = S.h;
+  if (!bg) return;
+  // drag follow + rotate toward target when near
+  if (drag) {
+    const p = drag.p, tg = target(p.i, lay.cx, lay.floor, k);
+    const tx = drag.x + drag.ox, ty = drag.y + drag.oy;
+    p.x = lerp(p.x, tx, 1 - Math.exp(-rdt * 30)); p.y = lerp(p.y, ty, 1 - Math.exp(-rdt * 30));
+    const near = clamp(1 - (Math.hypot(p.x - tg.x, p.y - tg.y) - 30 * k) / (200 * k), 0, 1);
+    const want = lerp(lay.rest[p.i].a + Math.sin(t * 3) * .015, tg.a, ease(near));
+    p.a = lerp(p.a, want, 1 - Math.exp(-rdt * 10));
+    p.lift = lerp(p.lift, 1, 1 - Math.exp(-rdt * 12));
+  }
+  for (const p of parts) if (!drag || drag.p !== p) p.lift = lerp(p.lift, 0, 1 - Math.exp(-rdt * 10));
+  // the stool settles crooked, rocks when nudged
+  if (step >= 2) { crookT += rdt; doneT += rdt; }
+  const lean = step >= 2 ? -.028 * ease(clamp(crookT / .8, 0, 1)) : 0;
+  rock = Math.max(0, rock - rdt * .9);
+  const rockA = reducedMotion ? 0 : Math.sin(t * 13) * .02 * rock * rock;
+  // compare: slide the stool over, bring in the factory one
+  if (cmp) cmpT = Math.min(1, cmpT + rdt / 1.2);
+  const ce = ease(cmpT);
+  const kk = lay.narrow ? lerp(k, k * .6, ce) : k;
+  const ox = lay.narrow ? lerp(lay.cx, w * .27, ce) : lerp(lay.cx, w * .32, ce);
+  const fx = lay.narrow ? lerp(w * 1.3, w * .73, ce) : lerp(w * 1.25, w * .68, ce);
+  const floor = lay.narrow ? lerp(lay.floor, lay.floor - 20, ce) : lay.floor;
+  for (const p of parts) if (p.placed) {
+    const tg = target(p.i, ox, floor, kk, lean + rockA);
+    const ex = (p.err.x * Math.cos(lean) - p.err.y * Math.sin(lean)) * kk, ey = (p.err.x * Math.sin(lean) + p.err.y * Math.cos(lean)) * kk;
+    const sn = 1 - Math.exp(-rdt * (step >= 2 ? 12 : 22));
+    p.x = lerp(p.x, tg.x + ex, sn); p.y = lerp(p.y, tg.y + ey, sn); p.a = lerp(p.a, tg.a + p.err.a, sn);
+  }
+
+  // ---- draw ----
+  c.save();
+  if (shake > 0 && !reducedMotion) { const s = shake * shake * 7; c.translate(rand(-s, s), rand(-s, s)); }
+  shake = Math.max(0, shake - rdt * 3.2);
+  c.drawImage(bg, 0, 0, w, h);
+  // floor shadow of the stool
+  c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(ox, floor + 3, 150 * kk, 9 * kk, 0, 0, 7); c.fill();
+  // ghost frame
+  if (step === 0) {
+    c.setLineDash([6, 6]); c.lineWidth = 1.5;
+    MODEL.forEach((m, i) => {
+      if (parts[i].placed) return;
+      const tg = target(i, lay.cx, lay.floor, k), hot = drag && drag.p.i === i;
+      const pulse = .35 + .25 * Math.sin(t * 3 + i);
+      c.strokeStyle = hot ? 'rgba(255,170,110,.95)' : `rgba(240,225,200,${pulse})`;
+      c.save(); c.translate(tg.x, tg.y); c.rotate(tg.a);
+      if (hot) { c.fillStyle = 'rgba(255,150,80,.08)'; c.fillRect(-m.L * k / 2, -m.T * k / 2, m.L * k, m.T * k); }
+      c.strokeRect(-m.L * k / 2, -m.T * k / 2, m.L * k, m.T * k);
+      c.restore();
+    });
+    c.setLineDash([]);
+    // first-time nudge: a hand-drawn arrow from a loose part to its slot
+    hintT += rdt;
+    if (!drag && parts.every(p => !p.placed) && hintT > 2.5) {
+      const p = parts[1], tg = target(1, lay.cx, lay.floor, k), pr = ((hintT - 2.5) * .5) % 1;
+      c.strokeStyle = `rgba(255,170,110,${.7 * Math.sin(pr * Math.PI)})`; c.lineWidth = 2; c.setLineDash([2, 6]);
+      c.beginPath(); c.moveTo(p.x, p.y); c.quadraticCurveTo((p.x + tg.x) / 2, Math.min(p.y, tg.y) - 60 * k, tg.x, tg.y); c.stroke(); c.setLineDash([]);
+      const hx = lerp(p.x, tg.x, ease(pr)), hy = lerp(p.y, tg.y, ease(pr)) - Math.sin(pr * Math.PI) * 30 * k;
+      c.fillStyle = `rgba(255,170,110,${Math.sin(pr * Math.PI)})`; c.beginPath(); c.arc(hx, hy, 6, 0, 7); c.fill();
+    }
+  }
+  // parts: placed first in model order, loose ones on top, dragged one last
+  const drawOrder = [...parts.filter(p => p.placed).sort((a, b) => a.i - b.i), ...order.map(i => parts[i]).filter(p => !p.placed)];
+  for (const p of drawOrder) {
+    const lift = p.lift;
+    if (lift > .01) { c.fillStyle = `rgba(0,0,0,${.25 * lift})`; c.save(); c.translate(p.x + 10 * lift, p.y + 18 * lift); c.rotate(p.a); c.beginPath(); c.roundRect(-p.m.L * k / 2, -p.m.T * k / 2, p.m.L * k, p.m.T * k, 4); c.fill(); c.restore(); }
+    const sc = p.placed ? kk : k;
+    drawPart(c, texY[p.i], p.m.L, p.m.T, sc, p.x, p.y - lift * 6, p.a, p.placed ? .25 : .45);
+  }
+  // pre-drilled holes and screws
+  const kRatio = kk / k;
+  for (const s of screws) {
+    const pp = parts[s.part]; if (!pp.placed) continue;
+    const q = partPoint(pp, s.lx * kRatio, s.ly, k);
+    if (step < 1) { hole(c, q.x, q.y, 3.2 * kk); continue; }
+    const prog = clamp(s.acc / (Math.PI * 4), 0, 1);
+    const r = 7.5 * kk * (1.35 - .35 * prog);
+    if (!s.done && step === 1) {
+      const pulse = (t * .9 + s.part * .3) % 1;
+      if (twist?.s !== s) { c.strokeStyle = `rgba(255,170,110,${.6 * (1 - pulse)})`; c.lineWidth = 1.5; c.beginPath(); c.arc(q.x, q.y, r + 6 + pulse * 18, 0, 7); c.stroke(); }
+      c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 3; c.beginPath(); c.arc(q.x, q.y, r + 7, 0, 7); c.stroke();
+      if (prog > 0) { c.strokeStyle = '#ffb27a'; c.lineWidth = 3; c.beginPath(); c.arc(q.x, q.y, r + 7, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2); c.stroke(); }
+    }
+    screwHead(c, q.x, q.y, r, s.acc * .5 + s.part, 1 - prog * .7);
+    if (s.flash > 0) { c.strokeStyle = `rgba(255,220,180,${s.flash})`; c.lineWidth = 2; c.beginPath(); c.arc(q.x, q.y, r + 4 + (1 - s.flash) * 26, 0, 7); c.stroke(); s.flash = Math.max(0, s.flash - rdt * 2); }
+    if (twist?.s === s) allenKey(c, q.x, q.y, twist.ang, 66 * kk, 7 * kk);
+  }
+  // the factory stool
+  if (cmp) {
+    MODEL.forEach((m, i) => { const tg = target(i, fx, floor, kk); drawPart(c, texF[i], m.L, m.T, kk, tg.x, tg.y, tg.a, .25); });
+    c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.ellipse(fx, floor + 3, 150 * kk, 9 * kk, 0, 0, 7); c.fill();
+    SCREWS.forEach(s => { const q = partPoint(target(s.part, fx, floor, kk), s.lx, s.ly, kk); screwHead(c, q.x, q.y, 7.5 * kk, .4, .3); });
+    // lacquer sheen sweeping across
+    const sx = fx - 200 * kk + ((t * .25) % 1.6) * 400 * kk;
+    const sg = c.createLinearGradient(sx - 40 * kk, 0, sx + 40 * kk, 0);
+    sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(.5, 'rgba(255,250,235,.10)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.save(); c.beginPath();
+    MODEL.forEach((m, i) => { const tg = target(i, fx, floor, kk), ca = Math.cos(tg.a), sa = Math.sin(tg.a), hl = m.L * kk / 2, ht = m.T * kk / 2;
+      [[-hl, -ht], [hl, -ht], [hl, ht], [-hl, ht]].forEach(([u, v], j) => c[j ? 'lineTo' : 'moveTo'](tg.x + u * ca - v * sa, tg.y + u * sa + v * ca)); c.closePath(); });
+    c.clip(); c.fillStyle = sg; c.fillRect(fx - 160 * kk, floor - 300 * kk, 320 * kk, 300 * kk); c.restore();
+    const top = floor - 300 * kk - (lay.narrow ? 70 : 92);
+    const sway = reducedMotion ? 0 : Math.sin(t * 1.3) * .03;
+    priceTag(c, ox, top, 'Bạn tự lắp', fmt(+pSelf.value), '#ffcf6b', sway);
+    priceTag(c, fx, top, 'Lắp sẵn', fmt(+pFac.value), '#e9dfcf', -sway * .8);
+  } else if (step >= 2) {
+    // a little hand-written tag on the finished stool
+    const a = clamp(doneT / 1, 0, 1), q = partPoint(parts[3], 60, -17, k);
+    c.save(); c.globalAlpha = a; c.translate(q.x + 10, q.y - 50 - (1 - a) * 10); c.rotate(-.06 + (reducedMotion ? 0 : Math.sin(t * 1.3) * .03));
+    c.strokeStyle = 'rgba(255,240,220,.4)'; c.beginPath(); c.moveTo(-14, 38); c.lineTo(0, 0); c.stroke();
+    c.fillStyle = '#efe2c6'; c.beginPath(); c.roundRect(-4, -26, 128, 30, 4); c.fill();
+    c.fillStyle = '#2a1a0c'; c.font = `italic 600 16px ${SERIF}`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('của tôi', 22, -11);
+    c.fillStyle = '#c0532a'; c.beginPath(); c.arc(9, -11, 4, 0, 7); c.fill();
+    c.restore();
+  }
+  // sawdust
+  c.fillStyle = '#e9c993';
+  for (const d of dust) { d.vy += 300 * dt; d.vx *= .98; d.x += d.vx * dt; d.y += d.vy * dt; d.life -= dt * 1.3; c.globalAlpha = Math.max(0, d.life); c.fillRect(d.x, d.y, d.r, d.r); }
+  c.globalAlpha = 1; dust = dust.filter(d => d.life > 0);
+  c.restore();
+});
+</script>
+</body>
+</html>

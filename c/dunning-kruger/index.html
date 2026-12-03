@@ -4,329 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hiệu ứng Dunning–Kruger · Sổ tay</title>
+<meta name="description" content="Biết càng ít, càng dễ tự tin quá mức.">
 <link rel="stylesheet" href="../../assets/base.css">
-<style>
-  .climb { height: 820vh; position: relative; }
-  .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .sticky::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 50%, rgba(5,4,10,.55) 100%); }
-  .layer { position: absolute; z-index: 3; pointer-events: none; transition: opacity .6s; }
-  .intro { left: 6vw; top: 15vh; max-width: 560px; text-shadow: 0 2px 30px rgba(0,0,0,.6); }
-  .intro .en { font-family: var(--serif); font-style: italic; font-size: 20px; color: #f3d9bd; margin: -6px 0 22px; }
-  .intro p { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: #fbeee0; margin: 0; max-width: 480px; }
-  .cue { left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
-    color: rgba(255,240,225,.75); white-space: nowrap; text-align: center; }
-  .cue::after { content: ''; display: block; width: 1px; height: 34px; margin: 10px auto 0; background: linear-gradient(#ffcf9f, transparent);
-    animation: drip 2s ease-in-out infinite; transform-origin: top; }
-  @keyframes drip { 0% { transform: scaleY(0); opacity: 1 } 70% { transform: scaleY(1); opacity: 1 } 100% { transform: scaleY(1); opacity: 0 } }
-
-  .stage { left: 6vw; top: 13vh; width: min(380px, 86vw); text-shadow: 0 2px 20px rgba(0,0,0,.7); }
-  .stage .n { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
-  .stage h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; margin: 8px 0 10px; }
-  .stage p { margin: 0; color: #eadccb; font-size: 16px; line-height: 1.5; }
-  .stage .swap { transition: opacity .35s, transform .35s; }
-  .stage.out .swap { opacity: 0; transform: translateY(8px); }
-
-  .gauges { left: 6vw; bottom: 7vh; display: flex; gap: 22px; }
-  .g { width: 118px; text-align: center; }
-  .g svg { width: 118px; height: 70px; display: block; overflow: visible; }
-  .g .val { font-family: var(--serif); font-size: 30px; line-height: 1; margin-top: -30px; font-variant-numeric: tabular-nums; color: #fff; }
-  .g .lab { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,240,225,.75); margin-top: 8px; }
-  .g .track { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 6; stroke-linecap: round; }
-  .g .fill { fill: none; stroke-width: 6; stroke-linecap: round; transition: stroke .4s; }
-
-  .bubble { position: absolute; z-index: 4; left: 0; top: 0; pointer-events: none; padding: 9px 15px; border-radius: 16px;
-    background: rgba(255,248,238,.95); color: #2a211b; font-family: var(--serif); font-size: 17px; white-space: nowrap;
-    box-shadow: 0 8px 30px rgba(0,0,0,.35); transition: opacity .35s; will-change: transform; }
-  .bubble::after { content: ''; position: absolute; left: 22px; bottom: -7px; width: 14px; height: 14px; background: inherit;
-    transform: rotate(45deg); border-radius: 2px; }
-
-  .station { position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; text-align: center; white-space: nowrap;
-    font-family: var(--serif); font-size: 21px; color: #fff3e6; text-shadow: 0 2px 14px rgba(0,0,0,.9); }
-  .station small { display: block; font-family: var(--sans); font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase; color: #ffad7a; margin-top: 2px; }
-  .station::after { content: ''; display: block; width: 1px; height: 22px; margin: 6px auto 0; background: linear-gradient(rgba(255,230,210,.8), transparent); }
-  @media (max-aspect-ratio: 4/5) {
-    .station { font-size: 15px; line-height: 1.15; white-space: normal; width: 7.5em; }
-    .station small { display: none; }
-    .station::after { height: 16px; margin-top: 4px; }
-  }
-  .reveal { left: 50%; top: 9vh; transform: translateX(-50%); width: min(680px, 90vw); text-align: center; text-shadow: 0 2px 24px rgba(0,0,0,.8); }
-  .reveal h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.6vw, 48px); line-height: 1.12; margin: 8px 0 10px; }
-  .reveal p { margin: 0 auto; color: #eadccb; font-size: 15.5px; max-width: 560px; }
-  .axis { position: absolute; z-index: 3; left: 0; top: 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #ffe9d6;
-    white-space: nowrap; pointer-events: none; transition: opacity .6s; text-shadow: 0 1px 10px #000; }
-  .honest { left: 50%; bottom: 5vh; transform: translateX(-50%); width: min(640px, 90vw); font-size: 14px; line-height: 1.5; color: #d9cdbd;
-    background: rgba(12,10,16,.72); border: 1px solid rgba(255,138,76,.35); border-radius: 14px; padding: 14px 18px; backdrop-filter: blur(6px); }
-  .honest b { color: var(--accent); font-weight: 600; }
-
-  .prose { max-width: 760px; margin: 0 auto; padding: 16vh 24px 4vh; }
-  .prose h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; margin: 10px 0 26px; }
-  .prose p { font-size: 18px; color: #d9cdbd; margin: 0 0 18px; }
-  figure { margin: 34px 0 10px; }
-  figure svg { width: 100%; height: auto; display: block; }
-  figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
-  .cards { max-width: 1080px; margin: 0 auto; padding: 6vh 24px 8vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .card { border: 1px solid rgba(239,230,216,.12); border-radius: 18px; padding: 26px 24px 28px; background: linear-gradient(160deg, rgba(255,138,76,.06), rgba(255,255,255,.01));
-    opacity: 0; transform: translateY(30px); transition: opacity 1s, transform 1s cubic-bezier(.2,.7,.2,1); }
-  .card.st-in { opacity: 1; transform: none; }
-  .card:nth-child(2) { transition-delay: .12s; } .card:nth-child(3) { transition-delay: .24s; }
-  .card .n { font-family: var(--serif); font-size: 44px; color: var(--accent); line-height: 1; }
-  .card h4 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 14px 0 8px; }
-  .card p { margin: 0; color: #cbbfaf; font-size: 15.5px; }
-  .outro { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 12vh 24px; }
-  .outro .q { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 50px); max-width: 860px; line-height: 1.25; margin: 0 auto 28px; }
-  .outro .tip { max-width: 560px; margin: 0 auto; color: #cbbfaf; font-size: 16px; }
-  .outro .tip b { color: var(--accent); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; font-size: 11px; display: block; margin-bottom: 8px; }
-  @media (max-width: 760px) {
-    .cards { grid-template-columns: 1fr; }
-    .intro { left: 24px; right: 24px; top: 11vh; }
-    .stage { left: 24px; top: 9vh; }
-    .stage h2 { font-size: 28px; }
-    .stage p { font-size: 14.5px; }
-    .gauges { left: 50%; transform: translateX(-50%); bottom: 4vh; gap: 14px; }
-    .g { width: 100px; } .g svg { width: 100px; height: 60px; } .g .val { font-size: 25px; margin-top: -26px; }
-    .bubble { font-size: 15px; }
-    .reveal { top: 8vh; }
-    .honest { font-size: 13px; bottom: 3vh; }
-  }
-  @media (prefers-reduced-motion: reduce) { .card { opacity: 1; transform: none; } .cue::after { animation: none; } }
-</style>
 </head>
-<body>
-<section class="climb" id="climb">
-  <div class="sticky">
-    <canvas id="gl"></canvas>
-    <div class="layer intro" id="intro">
-      <div class="st-field">Tâm lý</div>
-      <h1 class="st-title" data-split>Hiệu ứng Dunning–Kruger</h1>
-      <div class="en">Dunning–Kruger Effect</div>
-      <p data-split>Biết càng ít, càng dễ tự tin quá mức. Có một ngọn núi mà ai học điều gì mới cũng phải leo qua. Thử leo một lần xem.</p>
-    </div>
-    <div class="layer cue" id="cue">Cuộn để bắt đầu leo</div>
+<body style="--h: 22">
+<main class="st-art">
+  <header>
+    <div class="st-field">Tâm lý</div>
+    <h1 class="st-title" data-split>Hiệu ứng Dunning–Kruger</h1>
+    <p class="st-sub">Dunning–Kruger Effect</p>
+    <p class="st-lead" data-split>Biết càng ít, càng dễ tự tin quá mức.</p>
+  </header>
 
-    <div class="layer stage" id="stage" style="opacity:0">
-      <div class="swap">
-        <div class="n" id="stN">Chặng 1</div>
-        <h2 id="stH">Chân núi</h2>
-        <p id="stP"></p>
-      </div>
-    </div>
-    <div class="layer gauges" id="gauges" style="opacity:0">
-      <div class="g"><svg viewBox="-60 -56 120 66"><path class="track" d="M-50 0 A50 50 0 0 1 50 0"/><path class="fill" id="gC" d="M-50 0 A50 50 0 0 1 50 0" pathLength="100" stroke-dasharray="0 100" stroke="#ff8a4c"/></svg>
-        <div class="val" id="vC">0</div><div class="lab">Tự tin</div></div>
-      <div class="g"><svg viewBox="-60 -56 120 66"><path class="track" d="M-50 0 A50 50 0 0 1 50 0"/><path class="fill" id="gK" d="M-50 0 A50 50 0 0 1 50 0" pathLength="100" stroke-dasharray="0 100" stroke="#8fd0ff"/></svg>
-        <div class="val" id="vK">0</div><div class="lab">Hiểu biết</div></div>
-    </div>
-    <div class="bubble" id="bubble" style="opacity:0">Dễ mà!</div>
+  <section>
+    <h2>Ba câu hỏi</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Ba tháng chứng khoán</b><p>Bạn từng thắng vài lệnh đầu tay và thấy mình đọc thị trường còn hơn chuyên gia chưa? Cảm giác đó kéo dài đến đợt giảm đầu tiên được bao lâu?</p></li>
+      <li data-reveal><span class="n">02</span><b>Bác sĩ YouTube</b><p>Sau vài video dinh dưỡng, bạn có từng khuyên cả nhà bỏ cơm trắng không? Vì sao bác sĩ thật lại hay nói “còn tuỳ từng người”?</p></li>
+      <li data-reveal><span class="n">03</span><b>Lính mới và lính cũ</b><p>Ở chỗ bạn làm, ai hay nói “chắc chắn được”, và ai hay nói “để em kiểm tra lại đã”?</p></li>
+    </ol>
+  </section>
 
-    <div class="layer reveal" id="reveal" style="opacity:0">
-      <div class="st-field">Nhìn lại</div>
-      <h2>Bạn vừa đi hết một đường cong.</h2>
-      <p>Trục ngang là hiểu biết, trục dọc là tự tin. Đỉnh cao nhất không nằm ở chỗ biết nhiều nhất.</p>
-    </div>
-    <div class="axis" id="axX" style="opacity:0">Hiểu biết →</div>
-    <div class="axis" id="axY" style="opacity:0">↑ Tự tin</div>
-    <div class="layer honest" id="honest" style="opacity:0"><b>Nói cho đúng:</b> đường cong có “Đỉnh núi Ngốc” là hình phổ biến hoá trên mạng, không có trong bài báo gốc. Kruger &amp; Dunning (1999) cho thấy điều giản dị hơn: nhóm làm bài kém nhất tự đánh giá mình cao hơn thực tế rất nhiều.</div>
-  </div>
-</section>
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Muốn nhận ra mình sai, cần chính kỹ năng mà mình đang thiếu. Người mới học một thứ chưa có thước đo để thấy lỗ hổng của mình, nên dễ tưởng mình đã biết đủ. Học thêm thì thước đo tốt dần lên, và việc đầu tiên nó đo được là khoảng trống. Ở chiều ngược lại, người giỏi hay đánh giá mình hơi thấp, vì nghĩ việc dễ với mình cũng dễ với mọi người.</p>
+    <p>Kruger và Dunning (1999) cho sinh viên làm bài kiểm tra về logic, ngữ pháp và khiếu hài hước, rồi nhờ họ tự đoán thứ hạng của mình. Nhóm làm kém nhất tự xếp mình trên mức trung bình, cao hơn thực tế rất nhiều. Đường cong có “Đỉnh núi Ngốc” rồi “Thung lũng tuyệt vọng” hay thấy trên mạng là hình phổ biến hoá sau này, không có trong bài báo gốc.</p>
+    <h3>Soi lại ba câu hỏi</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Ba tháng chứng khoán</b><p>Người mới chưa có thước đo để thấy lỗ hổng của mình. Vài lệnh thắng nhờ thị trường đi lên trông giống hệt kỹ năng, cho đến khi thị trường đổi chiều.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Bác sĩ YouTube</b><p>Biết ít thì bức tranh trông đơn giản và chắc chắn. Biết nhiều mới thấy hết các ngoại lệ, nên người giỏi thường nói thận trọng hơn.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Lính mới và lính cũ</b><p>Người mới tự tin vì chưa thấy cái mình không biết. Người lâu năm đã va đủ lần để biết việc có thể sai ở đâu, và còn hay nghĩ việc dễ với mình thì cũng dễ với người khác.</p></div></li>
+    </ol>
+  </section>
 
-<section class="prose">
-  <div class="st-field">Vì sao lại thế</div>
-  <h3 data-split>Muốn thấy mình sai, cần chính kỹ năng mà mình đang thiếu.</h3>
-  <p data-split>Người mới học chưa có thước đo để nhận ra lỗ hổng của mình. Họ không thấy cái mình không biết, nên cứ tưởng mình đã biết đủ.</p>
-  <p data-split>Học thêm thì thước đo tốt dần lên, và việc đầu tiên nó đo được là khoảng trống. Ở chiều ngược lại, người giỏi hay nghĩ việc dễ với mình cũng dễ với người khác, nên lại tự đánh giá hơi thấp.</p>
-  <figure data-reveal>
-    <svg viewBox="0 0 640 300" role="img" aria-label="Minh hoạ: tự đánh giá gần như phẳng, điểm thật tăng dốc theo nhóm">
-      <defs><linearGradient id="gap" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff8a4c" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a4c" stop-opacity="0"/></linearGradient></defs>
-      <line x1="60" y1="250" x2="610" y2="250" stroke="rgba(239,230,216,.3)"/>
-      <line x1="60" y1="250" x2="60" y2="20" stroke="rgba(239,230,216,.3)"/>
-      <line x1="60" y1="135" x2="610" y2="135" stroke="rgba(239,230,216,.15)" stroke-dasharray="4 6"/>
-      <text x="606" y="128" fill="#9b8f7e" font-size="12" text-anchor="end">mức trung bình</text>
-      <path d="M110 112 L270 106 L430 90 L590 72 L590 50 L430 112 L270 170 L110 222 Z" fill="url(#gap)"/>
-      <polyline points="110,112 270,106 430,90 590,72" fill="none" stroke="#ff8a4c" stroke-width="3"/>
-      <polyline points="110,222 270,170 430,112 590,50" fill="none" stroke="#8fd0ff" stroke-width="3"/>
-      <g fill="#ff8a4c"><circle cx="110" cy="112" r="5"/><circle cx="270" cy="106" r="5"/><circle cx="430" cy="90" r="5"/><circle cx="590" cy="72" r="5"/></g>
-      <g fill="#8fd0ff"><circle cx="110" cy="222" r="5"/><circle cx="270" cy="170" r="5"/><circle cx="430" cy="112" r="5"/><circle cx="590" cy="50" r="5"/></g>
-      <text x="120" y="98" fill="#ff8a4c" font-size="14">Tự đánh giá</text>
-      <text x="120" y="244" fill="#8fd0ff" font-size="14">Điểm thật</text>
-      <g fill="#9b8f7e" font-size="12" text-anchor="middle">
-        <text x="110" y="274">Kém nhất</text><text x="270" y="274">Khá</text><text x="430" y="274">Tốt</text><text x="590" y="274">Giỏi nhất</text>
-      </g>
-      <text x="30" y="140" fill="#9b8f7e" font-size="12" transform="rotate(-90 30 140)" text-anchor="middle">thứ hạng</text>
-    </svg>
-    <figcaption>Hình dạng kết quả của Kruger &amp; Dunning (1999), vẽ minh hoạ, không phải số liệu gốc. Khoảng cam là phần tự tin “dư ra”.</figcaption>
-  </figure>
-</section>
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Kể ra ba điều mình chưa biết</b><span>Trước khi khẳng định điều gì, thử liệt kê ba thứ mình chưa rõ về chủ đề đó. Không kể được thứ nào, nhiều khả năng bạn đang đứng ở chân núi.</span></li>
+    <li data-reveal><b>Đối chiếu với kết quả thật</b><span>Ghi lại dự đoán của mình (cổ phiếu sẽ lên, dự án xong trong hai tuần) rồi so với điều xảy ra. Sổ ghi chép trung thực hơn cảm giác.</span></li>
+    <li data-reveal><b>Hỏi người làm lâu năm trước khi xuống tiền</b><span>Trước khi bỏ vài chục triệu vào một lĩnh vực mới, hỏi một người đã làm nghề đó năm năm. Họ thấy những rủi ro mà người mới chưa nhìn ra.</span></li>
+    </ul>
+  </section>
 
-<section class="cards">
-  <div class="card" data-reveal><div class="n">01</div><h4>Ba tháng chứng khoán</h4><p>Thắng vài lệnh đầu tay, thấy mình đọc thị trường hơn cả chuyên gia. Đến đợt giảm đầu tiên mới biết mình chưa biết gì.</p></div>
-  <div class="card" data-reveal><div class="n">02</div><h4>Bác sĩ YouTube</h4><p>Xem vài video dinh dưỡng, về khuyên cả nhà bỏ cơm trắng. Bác sĩ thật thì hay nói: “Còn tuỳ từng người.”</p></div>
-  <div class="card" data-reveal><div class="n">03</div><h4>Lính mới và lính cũ</h4><p>Người mới vào nghề hay nói “chắc chắn”. Người làm lâu năm hay nói “để em kiểm tra lại đã”.</p></div>
-</section>
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Coi “dễ mà” là đèn vàng</b><span>Cảm giác một việc mới quá dễ thường là dấu hiệu mình mới chạm bề mặt. Dùng nó làm lời nhắc để học sâu thêm, chứ không phải để dừng.</span></li>
+    <li data-reveal><b>Đánh giá người qua câu hỏi họ đặt ra</b><span>Khi tuyển người hay chọn thợ, để ý ai hỏi lại chi tiết và nói rõ giới hạn của mình. Sự thận trọng đúng chỗ thường đi kèm năng lực thật.</span></li>
+    <li data-reveal><b>Đừng để người giỏi im lặng</b><span>Người giỏi hay tự đánh giá thấp. Trong họp nhóm, chủ động hỏi ý kiến người ít nói nhưng làm chắc tay, vì họ thường biết nhiều hơn họ thể hiện.</span></li>
+    </ul>
+  </section>
 
-<section class="outro">
-  <div>
-    <p class="q" data-split>Cảm giác “dễ mà” thường là dấu hiệu bạn mới đứng ở chân núi.</p>
-    <p class="tip" data-reveal><b>Mẹo</b>Trước khi khẳng định điều gì, thử kể ra ba thứ mình chưa biết về chủ đề đó. Không kể được thứ nào, nhiều khả năng bạn đang đứng trên Đỉnh núi Ngốc.</p>
-  </div>
-</section>
-
-<script type="module">
-import { clamp, lerp, mouse, reducedMotion } from '../../assets/base.js';
-import * as THREE from '../../assets/vendor/three.module.js';
-import { createWorld, conf, ridgeY, kToX, X0, X1, BASE, PEAK } from './scene.js';
-
-const $ = id => document.getElementById(id);
-const sec = $('climb'), canvas = $('gl');
-const W = createWorld(canvas);
-const fit = () => { const r = canvas.getBoundingClientRect(); W.resize(r.width, r.height); };
-fit(); addEventListener('resize', fit);
-
-const smooth = t => t * t * (3 - 2 * t);
-const CMAX = conf(.12);
-// cuộn → hiểu biết k; dừng lâu hơn ở mỗi cột mốc
-const KP = [[.10, 0], [.25, .12], [.42, .36], [.57, .62], [.72, .92], [.80, 1]];
-function kOf(p) {
-  if (p <= KP[0][0]) return 0;
-  for (let i = 0; i < KP.length - 1; i++) {
-    const [p0, k0] = KP[i], [p1, k1] = KP[i + 1];
-    if (p <= p1) return lerp(k0, k1, smooth((p - p0) / (p1 - p0)));
-  }
-  return 1;
-}
-const STAGES = [
-  { to: .06, n: 'Chặng 1', h: 'Chân núi', p: 'Vừa học được vài điều đầu tiên. Mọi thứ trông thật đơn giản.' },
-  { to: .2, n: 'Chặng 2', h: 'Đỉnh núi Ngốc', p: 'Biết một chút là đủ để tự tin. Nhưng chưa đủ để thấy mình còn thiếu gì.' },
-  { to: .29, n: 'Chặng 3', h: 'Xuống dốc', p: 'Học thêm, mới thấy tấm bản đồ lớn hơn mình tưởng rất nhiều.' },
-  { to: .47, n: 'Chặng 4', h: 'Thung lũng Tuyệt vọng', p: 'Tự tin chạm đáy, dù hiểu biết thật ra vẫn đang tăng đều.' },
-  { to: .8, n: 'Chặng 5', h: 'Dốc Khai sáng', p: 'Mỗi bước lên giờ có nền móng thật bên dưới. Chậm, nhưng chắc.' },
-  { to: 9, n: 'Chặng 6', h: 'Cao nguyên Bền vững', p: 'Tự tin quay lại, lần này đi cùng hiểu biết.' },
-];
-const SAY = [[.03, 'Cái này dễ mà!'], [.09, 'Hiểu rồi! Chuyện nhỏ.'], [.165, 'Mình biết hết rồi. Hỏi mình đây!'], [.27, 'Khoan… sao nhiều thứ thế?'],
-  [.46, 'Mình chẳng biết gì cả…'], [.56, 'Hình như bắt đầu hiểu ra.'], [.76, 'À, hoá ra là vậy.'], [.9, 'Mình biết khá nhiều rồi.'], [9, '…và biết rõ chỗ mình chưa biết.']];
-// góc máy theo chặng: [k, azimuth, elevation, distance]
-const CAM = [[0, .7, .22, 8.5], [.12, .15, .1, 9.5], [.2, -.55, .22, 10], [.28, -.7, .25, 10], [.36, .1, .16, 8.5], [.62, .8, .26, 9], [.92, .45, .2, 9.5], [1, .45, .2, 9.5]];
-function camAt(k) {
-  for (let i = 0; i < CAM.length - 1; i++) {
-    const a = CAM[i], b = CAM[i + 1];
-    if (k <= b[0]) { const t = smooth((k - a[0]) / (b[0] - a[0] || 1)); return [lerp(a[1], b[1], t), lerp(a[2], b[2], t), lerp(a[3], b[3], t)]; }
-  }
-  return CAM.at(-1).slice(1);
-}
-
-const labels = W.STATIONS.map(st => { const d = document.createElement('div'); d.className = 'station'; d.innerHTML = `${st.name}<small>${st.sub}</small>`; document.querySelector('.sticky').appendChild(d); return d; });
-addEventListener('resize', () => labels.forEach(l => l._w = 0));
-let kNow = 0, stageI = -1, sayI = -1, dist = 0;
-const v3 = new THREE.Vector3(), camPos = new THREE.Vector3(-8, 30, 66), camLook = new THREE.Vector3(2, 8, -4);
-const tPos = new THREE.Vector3(), tLook = new THREE.Vector3();
-const heroPos = new THREE.Vector3(), heroLook = new THREE.Vector3(), sidePos = new THREE.Vector3(), sideLook = new THREE.Vector3();
-let first = true;
-
-function project(v, out) {
-  v3.copy(v).project(W.camera);
-  const r = canvas.getBoundingClientRect();
-  out.x = (v3.x * .5 + .5) * r.width; out.y = (-v3.y * .5 + .5) * r.height; out.z = v3.z;
-  return out;
-}
-const scr = {};
-
-let prev = performance.now(), on = false;
-new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(sec);
-function frame(now) {
-  requestAnimationFrame(frame);
-  if (!on) { prev = now; return; }
-  const dt = Math.min(.05, (now - prev) / 1000); prev = now;
-  const t = now / 1000;
-  const r = sec.getBoundingClientRect();
-  const p = clamp(-r.top / (r.height - innerHeight), 0, 1);
-  const kT = kOf(p);
-  const step = kT - kNow;
-  kNow += step * (reducedMotion ? 1 : Math.min(1, dt * 5));
-  dist += Math.abs(step * Math.min(1, dt * 5)) * 72;
-  const k = kNow;
-  const narrow = innerWidth / innerHeight < .8;
-
-  // người leo
-  const x = kToX(k), y = ridgeY(k);
-  W.climber.position.set(x, y, 0);
-  const slope = (ridgeY(k + .002) - ridgeY(k - .002)) / (.004 * 72);
-  W.climber.rotation.set(0, 0, 0);
-  W.climber.rotation.z = Math.atan(slope) * .25;
-  const moving = Math.abs(step) > .0004;
-  const swing = moving ? Math.sin(dist * 9) * .7 : 0;
-  W.legs[0].rotation.z = lerp(W.legs[0].rotation.z, swing, .3);
-  W.legs[1].rotation.z = lerp(W.legs[1].rotation.z, -swing, .3);
-  W.lamp.intensity = 4 + Math.sin(t * 7) * .4 + Math.sin(t * 13) * .3;
-  W.setTrail(k);
-
-  // tâm trạng bầu trời theo độ tự tin
-  const c = conf(k) / CMAX;
-  const reveal = smooth(clamp((p - .82) / .08, 0, 1));
-  W.setMood(lerp(.25 + c * .75, .75, reveal));
-
-  // máy quay: toàn cảnh → bám theo → nhìn ngang
-  const [az, el, d0] = camAt(k), d = d0 * (narrow ? 1.55 : 1);
-  tLook.set(x + 2.2 * clamp(az * 2, -.4, 1), y + .7, 0);
-  tPos.set(x - Math.sin(az) * Math.cos(el) * d, y + .7 + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d);
-  const drift = reducedMotion ? 0 : Math.sin(t * .12) * 5;
-  heroPos.set(-58 + drift, narrow ? 9 : 6.5, narrow ? 44 : 30); heroLook.set(narrow ? -27 : -22, 12.5, -6);
-  sidePos.set(0, narrow ? 16 : 11, narrow ? 150 : 78); sideLook.set(0, narrow ? 11 : 9.5, 0);
-  const intro = smooth(clamp((p - .02) / .09, 0, 1));
-  tPos.lerpVectors(heroPos, tPos, intro); tLook.lerpVectors(heroLook, tLook, intro);
-  tPos.lerp(sidePos, reveal); tLook.lerp(sideLook, reveal);
-  const a = first || reducedMotion ? 1 : Math.min(1, dt * 4);
-  camPos.lerp(tPos, a); camLook.lerp(tLook, a); first = false;
-  W.camera.position.copy(camPos); W.camera.lookAt(camLook);
-  W.axes.material.opacity = reveal * .7;
-  W.trailDone.material.depthTest = reveal < .4; W.trailDone.renderOrder = reveal < .4 ? 0 : 8;
-  W.scene.fog.density = lerp(lerp(.006, .012, intro), .0032, reveal);
-  W.flags.forEach((f, i) => {
-    const el = labels[i];
-    project(v3.set(kToX(f.s.k), ridgeY(f.s.k) + 2.3, 0), scr);
-    const ahead = kToX(f.s.k) - x;
-    const soon = ahead > 2 ? clamp((ahead - 2) / 4, 0, 1) * clamp(1 - (ahead - 12) / 20, 0, 1) : 0;
-    const o = scr.z < 1 ? lerp(soon * intro, 1, reveal) : 0;
-    el.style.opacity = o;
-    const hw = (el._w || (el._w = el.offsetWidth)) / 2 * lerp(1, .82, reveal);
-    const sx = narrow ? clamp(scr.x, hw + 6, innerWidth - hw - 6) : scr.x;
-    el.style.transform = `translate(${sx}px, ${scr.y}px) translate(-50%, -100%) scale(${lerp(1, .82, reveal)})`;
-  });
-  W.animate(t);
-  W.renderer.render(W.scene, W.camera);
-
-  // HUD
-  $('intro').style.opacity = 1 - clamp(p / .05, 0, 1);
-  $('cue').style.opacity = 1 - clamp(p / .02, 0, 1);
-  const hud = clamp((p - .08) / .03, 0, 1) * (1 - reveal);
-  $('stage').style.opacity = hud; $('gauges').style.opacity = hud;
-  const si = STAGES.findIndex(s => k < s.to);
-  if (si !== stageI) {
-    stageI = si;
-    const st = $('stage'); st.classList.add('out');
-    setTimeout(() => { const s = STAGES[stageI]; $('stN').textContent = s.n; $('stH').textContent = s.h; $('stP').textContent = s.p; st.classList.remove('out'); }, stageI === 0 && !$('stP').textContent ? 0 : 300);
-  }
-  const ci = Math.round(c * 100), ki = Math.round(k * 100);
-  $('vC').textContent = ci; $('vK').textContent = ki;
-  $('gC').setAttribute('stroke-dasharray', `${ci} 100`); $('gK').setAttribute('stroke-dasharray', `${ki} 100`);
-  $('gC').style.stroke = c > .85 && k < .3 ? '#ff5a3c' : '#ff8a4c';
-
-  const bi = SAY.findIndex(s => k < s[0]);
-  if (bi !== sayI) { sayI = bi; $('bubble').textContent = SAY[bi][1]; }
-  project(v3.set(x, y + 1.45, 0), scr);
-  const b = $('bubble');
-  b.style.opacity = hud * (scr.z < 1 ? 1 : 0);
-  const bw = b.offsetWidth;
-  b.style.transform = `translate(${clamp(scr.x - 22, 12, innerWidth - bw - 12)}px, ${scr.y - b.offsetHeight - 10}px)`;
-
-  $('reveal').style.opacity = reveal;
-  $('honest').style.opacity = smooth(clamp((p - .9) / .06, 0, 1));
-  project(v3.set(X1 + 6, BASE - .2, 1), scr);
-  $('axX').style.opacity = reveal; $('axX').style.transform = `translate(${Math.min(scr.x - 110, innerWidth - 130)}px, ${scr.y + 8}px)`;
-  project(v3.set(X0 - 2, BASE + PEAK + 4, 1), scr);
-  $('axY').style.opacity = reveal; $('axY').style.transform = `translate(${Math.max(8, scr.x - 8)}px, ${scr.y - (innerWidth / innerHeight < .8 ? 64 : 22)}px)`;
-}
-requestAnimationFrame(frame);
-</script>
+  <a class="st-demo" href="minh-hoa.html">Xem minh hoạ tương tác →</a>
+</main>
+<script type="module" src="../../assets/base.js"></script>
 </body>
 </html>

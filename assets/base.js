@@ -131,19 +131,26 @@ function chrome() {
     navigateImpl(a.href, e.clientX, e.clientY);
   });
   addEventListener('pageshow', e => { if (e.persisted) { wipe.style.transition = 'none'; wipe.style.clipPath = 'circle(0 at 50% 50%)'; } });
-  if (location.pathname.includes('/c/')) nextLink(b);
+  if (location.pathname.includes('/c/')) relatedLinks(b);
   splitWords();
 }
-async function nextLink(b) {
-  const { CONCEPTS, FIELDS } = await import('./concepts.js');
+// Cuối mỗi bài chỉ gợi ý các bài liên quan theo LINKS, không gợi ý "bài tiếp theo".
+async function relatedLinks(b) {
+  const { CONCEPTS, FIELDS, LINKS } = await import('./concepts.js');
   const slug = location.pathname.split('/c/')[1].split('/')[0];
-  const i = CONCEPTS.findIndex(c => c.slug === slug);
-  if (i < 0) return;
-  const next = CONCEPTS[(i + 1) % CONCEPTS.length];
-  const field = FIELDS.find(f => f.id === next.field);
-  const nav = document.createElement('a');
-  nav.className = 'st-next'; nav.href = `../${next.slug}/`;
-  nav.innerHTML = `<span class="st-sub">Tiếp theo · ${field.name}</span><span class="st-next-t">${next.title}</span><span class="st-next-b">${next.blurb}</span>`;
+  const kin = LINKS.filter(l => l.includes(slug)).map(l => l[0] === slug ? l[1] : l[0]);
+  const list = kin.map(s => CONCEPTS.find(c => c.slug === s)).filter(Boolean);
+  if (!list.length) return;
+  const nav = document.createElement('nav');
+  nav.className = 'st-rel'; nav.setAttribute('aria-label', 'Bài liên quan');
+  nav.innerHTML = '<h2>Bài liên quan</h2><div></div>';
+  for (const c of list) {
+    const f = FIELDS.find(x => x.id === c.field), a = document.createElement('a');
+    a.href = `../${c.slug}/`; a.style.setProperty('--rh', f.hue);
+    a.innerHTML = `<small></small><b></b><span></span>`;
+    a.querySelector('small').textContent = f.name; a.querySelector('b').textContent = c.title; a.querySelector('span').textContent = c.blurb;
+    nav.lastChild.appendChild(a);
+  }
   b.appendChild(nav);
 }
 function rootHref() {

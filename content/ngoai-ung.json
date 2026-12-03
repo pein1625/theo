@@ -1,0 +1,29 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Karaoke nhà bên",
+      "s": "Nhà hàng xóm có tiệc, hát karaoke tới 11 giờ đêm. Họ vui, còn bạn mất ngủ và sáng mai đi làm với đôi mắt thâm.",
+      "why": "Cái giá của bữa tiệc không chỉ là tiền bia và đồ ăn. Một phần rơi vào giấc ngủ của bạn, người không mời mà cũng không được ai đền." },
+    { "t": "Đốt rơm sau mùa gặt",
+      "s": "Ruộng ven đô thu hoạch xong, nhiều nơi đốt rơm cho nhanh. Khói bay vào thành phố, cả khu dân cư ho sặc sụa.",
+      "why": "Người đốt tiết kiệm được công dọn, còn chi phí sức khoẻ thì người thành phố gánh. Vì không phải trả phần đó, người đốt có xu hướng đốt nhiều hơn mức hợp lý." },
+    { "t": "Tiêm vắc-xin cho con",
+      "s": "Bạn đưa con đi tiêm sởi. Không chỉ con bạn được bảo vệ, những em bé chưa đủ tuổi tiêm trong xóm cũng ít nguy cơ bị lây hơn.",
+      "why": "Đây là ngoại ứng tốt: lợi ích lan sang người không trả tiền. Vì người tiêm không được ai trả công cho phần lợi đó, tự nguyện thì xã hội thường tiêm ít hơn mức nên có." }
+  ],
+  "concept": [
+    "Ngoại ứng là tác động của một hoạt động lên người thứ ba, người không tham gia mua bán và không được tính vào giá. Ngoại ứng xấu là khi người khác phải chịu thiệt: khói xe, tiếng ồn, nước thải. Ngoại ứng tốt là khi người khác được lợi không mất tiền: hàng xóm trồng hoa trước cửa, ai đó sửa ổ gà đầu ngõ.",
+    "Vấn đề là giá cả bỏ sót phần tác động đó. Ai không phải trả cho thiệt hại mình gây ra sẽ làm nhiều hơn mức hợp lý; ai không được trả cho lợi ích mình tạo ra sẽ làm ít hơn. Đây là một chỗ mà **bàn tay vô hình** của thị trường bị hụt.",
+    "Nhà kinh tế Anh Arthur Pigou đề xuất đánh thuế vào hoạt động gây ngoại ứng xấu để người gây hại tự tính phần đó vào chi phí, nay gọi là thuế Pigou. Năm 1960, Ronald Coase chỉ ra rằng nếu quyền được xác định rõ và việc thương lượng đủ rẻ, các bên có thể tự thoả thuận với nhau để giải quyết."
+  ],
+  "guard": [
+    { "t": "Tính cả phần người khác gánh", "d": "Trước khi làm gì có tiếng ồn, khói bụi hay chiếm lối đi, hỏi: ai đang chịu thiệt mà không được hỏi ý? Báo trước và giới hạn giờ là cách tối thiểu." },
+    { "t": "Đọc kỹ khi chọn nhà", "d": "Trước khi mua hay thuê, xem quanh đó có quán nhậu, xưởng, công trình hay bãi rác không. Ngoại ứng xấu của hàng xóm sẽ thành chi phí sống của bạn." },
+    { "t": "Lên tiếng đúng kênh", "d": "Khi chịu ngoại ứng xấu kéo dài, nói chuyện trực tiếp trước, rồi tới tổ dân phố hay chính quyền. Im lặng chịu đựng thì người gây hại không bao giờ biết cái giá của việc họ làm." }
+  ],
+  "use": [
+    { "t": "Tạo ngoại ứng tốt quanh mình", "d": "Trồng cây trước nhà, giữ lối đi sạch, chia sẻ kiến thức trong nhóm. Lợi ích lan ra và người xung quanh thường đáp lại theo cách tương tự." },
+    { "t": "Thương lượng thay vì cãi nhau", "d": "Theo tinh thần của Coase: nhà bên cần sửa nhà, thoả thuận giờ làm và việc dọn dẹp. Hai bên rõ ràng thì ai cũng dễ chịu hơn." },
+    { "t": "Chọn chỗ có ngoại ứng tốt", "d": "Ở gần công viên, thư viện, trường tốt, bạn hưởng lợi từ những thứ người khác đã đầu tư. Đó là lý do nhà ở những khu đó thường đắt hơn." }
+  ]
+}

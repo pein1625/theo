@@ -4,147 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khẩu độ · Sổ tay</title>
+<meta name="description" content="Mở to để xoá phông, khép lại để mọi thứ đều nét.">
 <link rel="stylesheet" href="../../assets/base.css">
-<style>
-  .scrolly { height: 460vh; position: relative; }
-  .sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .copy { position: absolute; z-index: 2; left: 6vw; top: 12vh; max-width: 420px; pointer-events: none; text-shadow: 0 2px 24px #000; }
-  .fnum { font-family: var(--serif); font-size: clamp(72px, 12vw, 168px); line-height: 1; color: #fff;
-    font-variant-numeric: tabular-nums; margin: 4px 0 18px; }
-  #caption { min-height: 3.2em; color: #d8cdbd; margin: 0 0 12px; }
-  .outro { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 10vh 24px; }
-  .outro p { font-family: var(--serif); font-size: clamp(24px, 3vw, 40px); max-width: 760px; line-height: 1.35; margin: 0 0 16px; }
-</style>
 </head>
-<body>
-<section class="scrolly" id="sec">
-  <div class="sticky">
-    <canvas id="cv"></canvas>
-    <div class="copy">
-      <div class="st-field">Chụp ảnh</div>
-      <h1 class="st-title" data-split>Khẩu độ</h1>
-      <div class="fnum" id="fnum">f/1.4</div>
-      <p id="caption"></p>
-      <div class="st-sub">Cuộn để khép khẩu · di chuột để đổi góc nhìn</div>
-    </div>
-  </div>
-</section>
-<section class="outro">
-  <div>
-    <p data-split>Đốm sáng ở hậu cảnh chính là hình của lỗ khẩu. Muốn xoá phông đẹp, mở to khẩu và đứng gần chủ thể.</p>
-    <div class="st-sub">Mở to: nền mờ, ảnh sáng · Khép lại: mọi thứ nét, ảnh tối</div>
-  </div>
-</section>
+<body style="--h: 200">
+<main class="st-art">
+  <header>
+    <div class="st-field">Chụp ảnh</div>
+    <h1 class="st-title" data-split>Khẩu độ</h1>
+    <p class="st-sub">Aperture</p>
+    <p class="st-lead" data-split>Mở to để xoá phông, khép lại để mọi thứ đều nét.</p>
+  </header>
 
-<script type="module">
-import { setupCanvas, local, clamp, loopWhileVisible } from '../../assets/base.js';
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Ảnh chân dung xoá phông</b><p>Bạn chụp người yêu trong quán cà phê, hậu cảnh lộn xộn bàn ghế và người qua lại. Mở khẩu f/1.8 và đứng gần, nền tan thành những mảng màu mềm.</p></li>
+      <li data-reveal><span class="n">02</span><b>Ảnh phong cảnh ruộng bậc thang</b><p>Đứng trên đèo ở Mù Cang Chải, bạn muốn cả ruộng lúa gần chân lẫn dãy núi xa đều rõ nét. Ảnh chụp ở f/2 thì phía xa lại nhoè.</p></li>
+      <li data-reveal><span class="n">03</span><b>Đèn đường hình ngôi sao</b><p>Chụp phố đi bộ Hồ Gươm buổi tối, có tấm đèn đường hiện thành những ngôi sao nhiều cánh, có tấm lại chỉ là đốm tròn.</p></li>
+    </ol>
+  </section>
 
-const sec = document.getElementById('sec');
-const A = setupCanvas(document.getElementById('cv'));
-const STOPS = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16];
-const lights = Array.from({ length: 80 }, () => ({
-  x: Math.random() * 1.1 - .05, y: Math.random() * .8 - .05, z: .35 + Math.random() * .65,
-  hue: [28, 38, 46, 205, 330, 12][Math.random() * 6 | 0], a: .3 + Math.random() * .5
-}));
-let open = 1, par = { x: 0, y: 0 }, lastCaption = '';
-const fnum = document.getElementById('fnum'), caption = document.getElementById('caption');
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Khẩu độ là độ mở của lỗ cho ánh sáng đi qua ống kính, được tạo bởi các lá thép xếp vòng tròn. Nó được ghi bằng số f như f/1.8, f/4, f/11. Số f là tiêu cự chia cho đường kính lỗ mở, nên <strong>số càng nhỏ thì lỗ càng to</strong>. Đây là điểm hay gây nhầm cho người mới.</p>
+    <p>Khẩu độ ảnh hưởng hai thứ. Một là lượng sáng: dãy f/1.4, f/2, f/2.8, f/4, f/5.6, f/8, f/11, f/16 mỗi nấc khép lại cho vào một nửa lượng sáng so với nấc trước. Hai là <strong>độ sâu trường ảnh</strong>, tức vùng từ gần tới xa trông nét: khẩu mở to cho vùng nét mỏng và nền mờ, khẩu khép lại cho vùng nét dày.</p>
+    <p>Độ mờ nền còn phụ thuộc khoảng cách và tiêu cự: đứng càng gần chủ thể, dùng ống càng dài, nền càng mờ. Điện thoại thường có khẩu cố định và cảm biến nhỏ, nên chế độ chân dung xoá phông bằng phần mềm chứ không phải bằng khẩu thật.</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Ảnh chân dung xoá phông</b><p>Khẩu mở to làm vùng nét mỏng lại. Chỉ khuôn mặt nằm trong vùng nét, mọi thứ phía sau bị mờ đi nên chủ thể nổi bật.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Ảnh phong cảnh ruộng bậc thang</b><p>Muốn từ gần tới xa đều nét cần vùng nét dày. Khép khẩu về f/8 hoặc f/11 làm vùng nét kéo dài ra, cả khung hình rõ hơn.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Đèn đường hình ngôi sao</b><p>Khi khép khẩu nhỏ như f/11 hay f/16, ánh sáng đi qua các cánh khẩu tạo thành tia sao. Khẩu mở to thì đèn ngoài vùng nét thành đốm tròn mờ, chính là hình của lỗ khẩu.</p></div></li>
+    </ol>
+  </section>
 
-function apertureShape(c, x, y, r, n, rot, round) {
-  const seg = 2 * Math.PI / n, steps = n * 12;
-  c.beginPath();
-  for (let i = 0; i <= steps; i++) {
-    const a = rot + i * 2 * Math.PI / steps;
-    const loc = ((a - rot) % seg + seg) % seg - seg / 2;
-    const rp = r * Math.cos(Math.PI / n) / Math.cos(loc);
-    const rr = rp + (r - rp) * round;
-    i ? c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)) : c.moveTo(x + rr * Math.cos(a), y + rr * Math.sin(a));
-  }
-  c.closePath();
-}
-function drawIris(c, cx, cy, R, open, rot) {
-  const n = 7, r = R * (.1 + .82 * open);
-  const pts = Array.from({ length: n }, (_, i) => {
-    const a = rot + i * 2 * Math.PI / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-  });
-  c.beginPath(); c.arc(cx, cy, R + 14, 0, 7); c.fillStyle = '#0c0c0e'; c.fill();
-  c.lineWidth = 2; c.strokeStyle = '#2c2c31'; c.stroke();
-  const glow = c.createRadialGradient(cx, cy, 0, cx, cy, R);
-  glow.addColorStop(0, 'rgba(255,214,160,.95)'); glow.addColorStop(1, 'rgba(255,140,80,.25)');
-  c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fillStyle = glow; c.fill();
-  const metal = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-  metal.addColorStop(0, '#1d1d21'); metal.addColorStop(.5, '#3f3f47'); metal.addColorStop(1, '#17171a');
-  c.beginPath(); c.arc(cx, cy, R, 0, 7);
-  c.moveTo(pts[0][0], pts[0][1]); for (let i = n - 1; i >= 0; i--) c.lineTo(pts[i][0], pts[i][1]); c.closePath();
-  c.fillStyle = metal; c.fill('evenodd');
-  c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1;
-  for (let i = 0; i < n; i++) {
-    const p = pts[i], q = pts[(i + 1) % n];
-    const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-    const ox = q[0] - cx, oy = q[1] - cy, b = ux * ox + uy * oy;
-    const t = -b + Math.sqrt(b * b - (ox * ox + oy * oy - R * R));
-    c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0] + ux * t, q[1] + uy * t); c.stroke();
-  }
-}
-function drawSubject(c, cx, h, s) {
-  const headR = s * .1, hy = h - s * .62;
-  c.save();
-  c.beginPath();
-  c.arc(cx, hy, headR, 0, 7);
-  c.moveTo(cx - s * .34, h + 2);
-  c.bezierCurveTo(cx - s * .33, h - s * .3, cx - s * .26, h - s * .4, cx - headR * .5, h - s * .44);
-  c.lineTo(cx - headR * .5, hy);
-  c.lineTo(cx + headR * .5, hy);
-  c.lineTo(cx + headR * .5, h - s * .44);
-  c.bezierCurveTo(cx + s * .26, h - s * .4, cx + s * .33, h - s * .3, cx + s * .34, h + 2);
-  c.closePath();
-  c.fillStyle = '#060506';
-  c.shadowColor = 'rgba(255,150,90,.95)'; c.shadowBlur = 26;
-  c.fill(); c.fill();
-  c.restore();
-}
+  <section>
+    <h2>Lỗi hay gặp</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Mở hết khẩu khi chụp nhóm</b><span>Chụp nhóm năm sáu người đứng hai hàng ở f/1.8, hàng sau sẽ mờ. Khép về f/4 tới f/5.6 để cả nhóm cùng nét.</span></li>
+    <li data-reveal><b>Khép quá nhỏ cho chắc ăn</b><span>Ở f/16 hay f/22, ảnh bắt đầu mềm đi do nhiễu xạ ánh sáng qua lỗ quá nhỏ. Phong cảnh thường nét nhất quanh f/8 tới f/11.</span></li>
+    <li data-reveal><b>Quên bù sáng khi khép khẩu</b><span>Khép từ f/2.8 xuống f/8 là mất ba nấc sáng. Trong nhà hay lúc chiều tối, nhớ tăng ISO, giảm tốc độ hoặc dùng chân máy, nếu không ảnh sẽ tối hoặc rung.</span></li>
+    </ul>
+  </section>
 
-loopWhileVisible(sec, () => {
-  const c = A.ctx, w = A.w, h = A.h;
-  const r0 = sec.getBoundingClientRect();
-  const p = clamp(-r0.top / (r0.height - innerHeight), 0, 1);
-  open += (1 / Math.pow(Math.SQRT2, p * 7) - open) * .12;
-  const f = 1.4 / open;
-  const m = local(A);
-  par.x += (clamp(m.x / w - .5, -.5, .5) - par.x) * .05;
-  par.y += (clamp(m.y / h - .5, -.5, .5) - par.y) * .05;
+  <section>
+    <h2>Chọn khẩu độ theo cảnh</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Chân dung, đồ ăn: f/1.4 tới f/2.8</b><span>Mở to để tách chủ thể khỏi nền. Lấy nét vào mắt; ở f/1.4 vùng nét rất mỏng nên chỉ lệch một chút là mắt đã mờ.</span></li>
+    <li data-reveal><b>Đường phố, du lịch, nhóm người: f/5.6 tới f/8</b><span>Vùng nét đủ dày cho cả người lẫn bối cảnh, ánh sáng vẫn dư khi trời sáng. Đây cũng là khoảng mà nhiều ống kính cho ảnh sắc nhất.</span></li>
+    <li data-reveal><b>Phong cảnh, kiến trúc, đèn đêm: f/8 tới f/11</b><span>Cho cả cảnh gần lẫn xa đều rõ, và tạo tia sao đẹp cho đèn. Dùng chân máy khi thiếu sáng.</span></li>
+    </ul>
+  </section>
 
-  c.globalCompositeOperation = 'source-over';
-  const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, '#0e1528'); g.addColorStop(1, '#040508');
-  c.fillStyle = g; c.fillRect(0, 0, w, h);
-
-  c.globalCompositeOperation = 'lighter';
-  const rot = .35 + (1 - open) * 1.3, round = clamp((open - .55) / .4, 0, 1), base = Math.min(w, h);
-  for (const L of lights) {
-    const r = 1.2 + base * .09 * open * L.z;
-    const x = L.x * w - par.x * 90 * L.z, y = L.y * h - par.y * 50 * L.z;
-    const a = L.a * clamp(16 / r, .16, 1);
-    apertureShape(c, x, y, r, 7, rot, round);
-    c.fillStyle = `hsla(${L.hue},90%,62%,${a * .5})`; c.fill();
-    c.lineWidth = Math.max(.8, r * .07);
-    c.strokeStyle = `hsla(${L.hue},100%,82%,${a * .75})`; c.stroke();
-  }
-  c.globalCompositeOperation = 'source-over';
-  drawSubject(c, w * .64 - par.x * 14, h, Math.min(h * .95, w * .7));
-  c.fillStyle = `rgba(0,0,0,${(1 - (.35 + .65 * Math.sqrt(open))) * .85})`;
-  c.fillRect(0, 0, w, h);
-  const R = Math.min(w, h) * .13;
-  drawIris(c, w - R - 48, h - R - 48, R, open, rot);
-
-  const near = STOPS.reduce((a, b) => Math.abs(b - f) < Math.abs(a - f) ? b : a);
-  fnum.textContent = 'f/' + near;
-  const cap = p < .18 ? 'Mở hết cỡ: ánh sáng tràn vào, hậu cảnh tan thành những đốm tròn mềm.'
-    : p < .5 ? 'Khép dần: để ý những đốm sáng. Chúng mang hình chính các lá khẩu.'
-    : p < .8 ? 'Mỗi nấc khép, lượng sáng vào máy giảm một nửa.'
-    : 'Khép hẳn: cả khung hình đều nét, nhưng ảnh tối đi rõ rệt.';
-  if (cap !== lastCaption) { lastCaption = cap; caption.textContent = cap; }
-});
-</script>
+  <a class="st-demo" href="minh-hoa.html">Xem minh hoạ tương tác →</a>
+</main>
+<script type="module" src="../../assets/base.js"></script>
 </body>
 </html>

@@ -1,0 +1,32 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Cốc cao, cốc thấp",
+      "s": "Đổ cùng một lượng nước từ cốc thấp sang cốc cao, đứa cháu bốn tuổi khăng khăng cốc cao nhiều nước hơn.",
+      "why": "Piaget dùng thí nghiệm kiểu này để chỉ ra trẻ không chép lại thế giới, mà dựng cách hiểu của riêng mình theo từng giai đoạn. Ý niệm “lượng nước không đổi” phải được trẻ tự xây dần." },
+    { "t": "Học thuộc rồi quên",
+      "s": "Bạn học thuộc công thức để thi, thi xong một tuần là quên. Còn cách thay bugi xe máy bố chỉ thì nhớ mãi.",
+      "why": "Theo chủ nghĩa kiến tạo, kiến thức bền khi người học tự làm và tự gắn nó với kinh nghiệm có sẵn. Thứ chỉ được rót vào thì dễ trôi đi." },
+    { "t": "Một câu gợi ý của anh khóa trên",
+      "s": "Bài tập bí cả buổi, anh khóa trên gợi đúng một câu là bạn làm tiếp được.",
+      "why": "Vygotsky gọi khoảng giữa điều người học tự làm được và điều làm được khi có người giúp là **vùng phát triển gần**. Học hiệu quả nhất diễn ra trong vùng ấy, qua tương tác với người khác." }
+  ],
+  "concept": [
+    "Chủ nghĩa kiến tạo cho rằng tri thức không nằm sẵn đó để được rót vào đầu, mà do chính người học dựng nên. Hiểu biết hình thành qua hoạt động, qua thử và sai, qua việc gắn điều mới với điều đã biết, và qua tương tác với người khác. Nó không phải bản sao thụ động của thế giới.",
+    "Jean Piaget, nhà tâm lý học Thụy Sĩ, nghiên cứu cách trẻ phát triển tư duy qua các giai đoạn nhờ hai quá trình: **đồng hóa**, đưa điều mới vào khuôn có sẵn, và **điều ứng**, sửa khuôn khi nó không còn vừa. Lev Vygotsky, nhà tâm lý học Nga, nhấn mạnh vai trò của ngôn ngữ, văn hóa và người hướng dẫn, nên hướng của ông thường gọi là kiến tạo xã hội. Ernst von Glasersfeld đẩy ý này xa hơn thành kiến tạo triệt để: tri thức là cái giúp ta xoay xở được, không nhất thiết là tấm bản đồ đúng của thực tại.",
+    "Trong giáo dục, kiến tạo là nền của học qua dự án, học qua trải nghiệm, lớp học lấy người học làm trung tâm. Người phê phán nhắc rằng với người mới bắt đầu, hướng dẫn rõ ràng thường hiệu quả hơn để tự khám phá hoàn toàn, và bản triệt để dễ trượt sang tương đối luận về sự thật."
+  ],
+  "people": "Jean Piaget, Lev Vygotsky, Ernst von Glasersfeld, Jerome Bruner",
+  "guardTitle": "Cạm bẫy",
+  "guard": [
+    { "t": "Thả người học tự bơi", "d": "Kiến tạo không có nghĩa để trẻ tự mò. Người mới cần ví dụ mẫu và hướng dẫn, rồi mới bớt dần sự trợ giúp." },
+    { "t": "Cách hiểu nào cũng đúng", "d": "Tự xây kiến thức không có nghĩa mọi kiến thức đều ngang nhau. Hiểu sai vẫn cần được chỉ ra và sửa." },
+    { "t": "Hoạt động cho vui", "d": "Lớp học nhiều trò chơi chưa chắc học được nhiều. Hoạt động phải buộc người học suy nghĩ về đúng điều cần học." }
+  ],
+  "useTitle": "Áp dụng vào cuộc sống",
+  "use": [
+    { "t": "Giảng lại cho người khác", "d": "Học xong một chương, thử giảng lại cho bạn hay cho con. Chỗ nào bạn vấp là chỗ mình chưa thật sự hiểu." },
+    { "t": "Gắn cái mới vào cái cũ", "d": "Gặp một khái niệm mới, hỏi nó giống và khác gì điều mình đã biết. Kiến thức có chỗ bám thì nhớ lâu." },
+    { "t": "Gợi ý thay vì làm hộ", "d": "Con hỏi bài, đừng giải luôn. Hỏi một câu gợi mở hoặc làm mẫu một bước, rồi để con làm phần còn lại." }
+  ]
+}

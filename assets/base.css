@@ -44,16 +44,42 @@ a { color: inherit; }
   [data-split] .st-w { transition: none; opacity: 1; transform: none; filter: none; }
 }
 
-.st-next { display: block; position: relative; z-index: 5; padding: 14vh 6vw 16vh; text-decoration: none; text-align: center;
-  border-top: 1px solid rgba(255,255,255,.07); background: var(--bg); }
-.st-next-t { display: block; font-family: var(--serif); font-size: clamp(36px, 6vw, 84px); line-height: 1.05; margin: 14px 0 10px;
-  transition: color .4s, letter-spacing .6s cubic-bezier(.2,.7,.2,1); }
-.st-next-b { color: var(--muted); }
-.st-next:hover .st-next-t { color: var(--accent); letter-spacing: .01em; }
+/* Bài viết: 3 tình huống mở bài, khái niệm và lời giải, phòng tránh, áp dụng. Màu nhấn theo lĩnh vực (--h đặt ở body). */
+body[style*="--h"] { --accent: hsl(var(--h) 80% 68%); }
+.st-art { max-width: 760px; margin: 0 auto; padding: 20vh 24px 8vh; }
+.st-art p { color: #d8cdbd; }
+.st-art .st-lead { font-family: var(--serif); font-size: clamp(22px, 2.8vw, 32px); line-height: 1.35; color: var(--ink); margin: 28px 0 0; }
+.st-art section { margin-top: 13vh; }
+.st-art h2 { font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); margin: 0 0 22px; }
+.st-art h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 44px 0 14px; }
+.st-art ol, .st-art ul { list-style: none; margin: 0; padding: 0; }
+.st-art .n { font: 500 12px var(--sans); letter-spacing: .12em; color: var(--accent); }
+.st-hook { display: grid; gap: 14px; }
+.st-hook li { padding: 20px 22px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); }
+.st-hook b { display: block; font-family: var(--serif); font-weight: 500; font-size: 21px; margin: 4px 0 6px; }
+.st-hook p { margin: 0; }
+.st-why li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.07); }
+.st-why .n { padding-top: 3px; }
+.st-why p { margin: 4px 0 0; }
+.st-people { font-size: 15px; }
+.st-people b { display: block; font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.st-tips { display: grid; gap: 12px; }
+.st-tips li { padding: 16px 20px 16px 22px; border-left: 2px solid var(--accent); background: linear-gradient(90deg, rgba(255,255,255,.04), transparent); border-radius: 0 12px 12px 0; }
+.st-tips.guard li { border-left-color: hsl(0 70% 62%); }
+.st-tips b { display: block; color: var(--ink); margin-bottom: 2px; }
+.st-tips span { color: #d8cdbd; }
+.st-art [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .8s, transform .8s cubic-bezier(.2,.7,.2,1); }
+.st-art [data-reveal].st-in { opacity: 1; transform: none; }
+.st-demo { display: inline-block; margin-top: 10vh; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); text-decoration: none; color: var(--accent); transition: border-color .3s, background .3s; }
+.st-demo:hover { border-color: var(--accent); background: rgba(255,255,255,.04); }
+@media (prefers-reduced-motion: reduce) { .st-art [data-reveal] { opacity: 1; transform: none; transition: none; } }
 
-/* Trang tóm tắt: khái niệm mới có chữ, chưa có phần tương tác riêng. */
-.st-simple { max-width: 760px; margin: 0 auto; padding: 22vh 24px 12vh; }
-.st-simple p { color: #d8cdbd; }
-.st-simple h2 { font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 40px 0 8px; }
-.st-simple .st-lead { font-family: var(--serif); font-size: clamp(22px, 2.8vw, 32px); line-height: 1.35; color: var(--ink); margin: 28px 0; }
-.st-simple .st-note { margin-top: 48px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); color: var(--muted); font-size: 14px; }
+/* Cuối bài: các bài liên quan (theo LINKS trong concepts.js), cùng hay khác lĩnh vực. */
+.st-rel { position: relative; z-index: 5; max-width: 1040px; margin: 0 auto; padding: 10vh 24px 14vh; border-top: 1px solid rgba(255,255,255,.07); }
+.st-rel h2 { font-size: 12px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+.st-rel div { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.st-rel a { display: block; padding: 18px 20px; border-radius: 14px; text-decoration: none; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); transition: border-color .3s, transform .3s; }
+.st-rel a:hover { border-color: hsl(var(--rh) 70% 66%); transform: translateY(-2px); }
+.st-rel small { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: hsl(var(--rh) 75% 70%); }
+.st-rel b { display: block; font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; margin: 6px 0; }
+.st-rel span { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; }

@@ -7,16 +7,54 @@
 <meta name="description" content="Mỗi người chọn điều tốt nhất cho mình, và cả hai cùng thiệt.">
 <link rel="stylesheet" href="../../assets/base.css">
 </head>
-<body>
-<main class="st-simple">
-  <div class="st-field">Tư duy</div>
-  <h1 class="st-title" data-split>Song đề tù nhân</h1>
-  <p class="st-sub">Prisoner's Dilemma</p>
-  <p class="st-lead" data-split>Mỗi người chọn điều tốt nhất cho mình, và cả hai cùng thiệt.</p>
-  <p>Hai tù nhân bị thẩm vấn riêng. Nếu cả hai im lặng, cả hai nhận án nhẹ. Nếu một người khai, người đó được thả và người kia lãnh án nặng. Vì sợ bị phản bội, cả hai đều khai và cùng lãnh án nặng hơn so với khi hợp tác.</p>
-  <h2>Ví dụ đời thường</h2>
-  <p>Hai đồng nghiệp cùng làm dự án: ai cũng muốn người kia gánh phần khó, cuối cùng dự án trễ hạn và cả hai cùng bị đánh giá thấp.</p>
-  <p class="st-note">Trang này mới là bản tóm tắt. Phần diễn giải bằng hình ảnh và tương tác sẽ được bổ sung sau.</p>
+<body style="--h: 232">
+<main class="st-art">
+  <header>
+    <div class="st-field">Tư duy</div>
+    <h1 class="st-title" data-split>Song đề tù nhân</h1>
+    <p class="st-sub">Prisoner's Dilemma</p>
+    <p class="st-lead" data-split>Mỗi người chọn điều tốt nhất cho mình, và cả hai cùng thiệt.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Dự án nhóm ở trường</b><p>Bốn bạn chung một bài tiểu luận. Ai cũng chờ người khác làm phần khó, sát hạn mới cuống cuồng ghép bài, và cả nhóm cùng nhận điểm 6.</p></li>
+      <li data-reveal><span class="n">02</span><b>Hai cửa hàng điện thoại cùng phố</b><p>Một cửa hàng treo băng rôn giảm 500k, cửa hàng đối diện lập tức giảm 700k. Hết tháng, cả hai bán nhiều máy hơn nhưng lãi đều mỏng đi.</p></li>
+      <li data-reveal><span class="n">03</span><b>Chen lấn khi lên xe</b><p>Xe buýt tới, mọi người cùng ùa vào cửa. Chen nhau nên lên chậm hơn hẳn so với xếp hàng, mà chẳng ai dám đứng yên chờ.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Hai nghi phạm bị thẩm vấn riêng. Nếu cả hai im lặng, mỗi người chỉ bị một năm tù. Nếu một người khai còn người kia im lặng, người khai được thả, người im lặng lãnh mười năm. Nếu cả hai cùng khai, mỗi người năm năm. Dù người kia chọn gì, khai luôn có lợi hơn cho bản thân, nên cả hai cùng khai và nhận năm năm, tệ hơn nhiều so với cùng im lặng.</p>
+    <p>Bài toán được hai nhà nghiên cứu Merrill Flood và Melvin Dresher ở RAND đưa ra năm 1950, rồi Albert Tucker kể lại bằng câu chuyện hai tù nhân. Điều đáng chú ý là không ai ngu dại cả: mỗi người đều chọn hợp lý cho mình, và chính sự hợp lý đó làm cả hai cùng thiệt.</p>
+    <p>Lối thoát xuất hiện khi trò chơi <strong>lặp lại</strong>. Trong các cuộc thi mô phỏng của Robert Axelrod những năm 1980, chiến lược đơn giản “ăn miếng trả miếng” (hợp tác trước, sau đó làm theo nước đi lần trước của đối phương) đạt kết quả rất tốt. Khi còn gặp lại nhau, hợp tác trở nên đáng giá.</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Dự án nhóm ở trường</b><p>Với mỗi người, lười một chút là có lợi: nếu người khác làm thì mình nhàn, nếu không thì mình cũng chẳng gánh một mình. Ai cũng tính vậy nên kết quả tệ cho tất cả.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Hai cửa hàng điện thoại cùng phố</b><p>Nếu đối thủ giảm mà mình không giảm thì mất khách, nên ai cũng giảm. Cả hai cùng giữ giá thì lợi hơn, nhưng không ai dám tin người kia giữ lời.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Chen lấn khi lên xe</b><p>Xếp hàng là lựa chọn tốt cho cả đám đông, nhưng đứng xếp hàng một mình giữa đám chen lấn thì thiệt. Lý trí cá nhân dẫn tới kết quả tập thể tệ hơn.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Nhận ra mình đang ở trong song đề</b><span>Dấu hiệu là: nếu mọi người cùng hợp tác thì ai cũng lợi, nhưng mỗi người lại có lý do riêng để không hợp tác. Gọi đúng tên tình huống giúp bạn bớt phản ứng theo bản năng.</span></li>
+    <li data-reveal><b>Đừng là người duy nhất trả giá</b><span>Hợp tác không có nghĩa là để người khác lợi dụng mãi. Bắt đầu thiện chí, nhưng nếu bị phản bội thì phản ứng rõ ràng ở lần sau.</span></li>
+    <li data-reveal><b>Cẩn thận với giao dịch một lần</b><span>Mua hàng của người lạ ven đường hay ở điểm du lịch, động lực giữ chữ tín của người bán thấp. Kiểm tra kỹ thay vì chỉ tin lời hứa.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Biến một lần thành nhiều lần</b><span>Muốn người khác hợp tác, hãy cho họ thấy hai bên còn làm việc lâu dài: hẹn hợp tác tiếp, mua hàng định kỳ, giới thiệu thêm khách.</span></li>
+    <li data-reveal><b>Đặt luật chung từ đầu</b><span>Trong nhóm, chia việc rõ ràng có tên từng người và mốc kiểm tra giữa chừng. Khi ai làm gì đều được thấy, lười biếng không còn lợi.</span></li>
+    <li data-reveal><b>Đi trước bằng thiện chí</b><span>Chủ động làm phần của mình trước, như gửi bản nháp sớm hay nhường một bước nhỏ. Thường người kia sẽ đáp lại, và vòng hợp tác bắt đầu.</span></li>
+    </ul>
+  </section>
 </main>
 <script type="module" src="../../assets/base.js"></script>
 </body>
