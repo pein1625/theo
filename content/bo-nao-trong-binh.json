@@ -1,0 +1,32 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Sao biết mình không mơ",
+      "s": "Có lần bạn mơ thấy rất thật, tỉnh dậy mới biết là mơ. Vậy lúc này, bằng cách nào bạn chắc mình đang tỉnh?",
+      "why": "Mọi bằng chứng bạn có đều đến qua giác quan. Nếu giác quan bị đánh lừa hoàn hảo, bạn không có cách nào nhận ra từ bên trong." },
+    { "t": "Nếu cảm giác như nhau",
+      "s": "Nếu một bộ não được nối với máy tính cho cảm giác giống hệt cuộc sống của bạn, giữa nó và bạn có gì khác?",
+      "why": "Từ bên trong, không có gì khác. Đây là lõi của thí nghiệm: kinh nghiệm không đủ để phân biệt thật và giả hoàn hảo." },
+    { "t": "Câu nói tự phá mình",
+      "s": "Nếu bạn là bộ não trong bình, thì khi bạn nói “tôi là bộ não trong bình”, chữ “bình” của bạn đang chỉ cái gì?",
+      "why": "Đây là cú lật của Putnam. Theo ông, bộ não trong bình chưa từng chạm vào chiếc bình thật, nên chữ của nó chỉ nói về những hình ảnh do máy tạo ra. Câu kia vì vậy không thể đúng." }
+  ],
+  "concept": [
+    "Hãy tưởng tượng một nhà khoa học tách bộ não của bạn ra, đặt trong một bình dung dịch nuôi sống, và nối các dây thần kinh với một siêu máy tính. Máy gửi vào não đúng những tín hiệu mà mắt, tai, tay bạn vẫn gửi. Bạn vẫn thấy mình đi làm, ăn phở, nói chuyện với bạn bè. Bạn có cách nào biết mình đang ở trong bình không?",
+    "Ý tưởng có gốc từ **René Descartes**, người năm 1641 tưởng tượng một con quỷ lừa đảo có thể làm mọi giác quan của ta sai. Phiên bản bộ não trong bình là cách hiện đại để đặt câu hỏi của **chủ nghĩa hoài nghi**: nếu ta không loại trừ được khả năng này, liệu ta có thật sự biết điều gì về thế giới bên ngoài? Bộ phim The Matrix (1999) đưa câu hỏi này đến đại chúng.",
+    "Năm 1981, trong cuốn Reason, Truth and History, **Hilary Putnam** dùng chính thí nghiệm này để phản bác hoài nghi. Theo ông, nghĩa của chữ phụ thuộc vào thứ ta thật sự tiếp xúc. Bộ não trong bình chưa từng chạm vào bình hay não thật, nên câu “tôi là bộ não trong bình” nói ra từ trong bình sẽ không bao giờ đúng. Nhiều người thấy lập luận này thông minh nhưng chưa trọn: nó chỉ cho thấy câu nói có vấn đề, chưa chắc cho thấy ta thật sự không ở trong bình."
+  ],
+  "people": "René Descartes, Hilary Putnam",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Kết luận “không gì là thật”", "d": "Thí nghiệm cho thấy ta không chứng minh được tuyệt đối. Nó không nói thế giới là giả. Không chắc chắn hoàn toàn khác với chắc là sai." },
+    { "t": "Để hoài nghi làm tê liệt", "d": "Nghi ngờ đến mức không dám hành động thì vô ích. Ngay cả Descartes cũng dùng hoài nghi để tìm chỗ đứng vững, không phải để buông xuôi." },
+    { "t": "Coi nó chỉ là chuyện phim viễn tưởng", "d": "Câu hỏi về giới hạn của hiểu biết có từ Descartes, không phải từ Hollywood. Nó vẫn có ích trong khoa học và đời sống thường ngày." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Phân biệt “chắc chắn” và “đủ tin”", "d": "Ta hiếm khi chắc chắn tuyệt đối về điều gì. Hỏi “bằng chứng có đủ để hành động không” hữu ích hơn hỏi “có chắc trăm phần trăm không”." },
+    { "t": "Nhớ rằng giác quan có thể bị lừa", "d": "Video ghép mặt, ảnh chỉnh sửa, tin giả được dựng kỹ đều là những chiếc bình nhỏ. Kiểm tra nguồn trước khi tin điều mình thấy." },
+    { "t": "Hiểu tranh luận về thực tế ảo", "d": "Khi bàn về metaverse hay thế giới mô phỏng, thí nghiệm này là nền tảng để hỏi: trải nghiệm trong đó có kém thật hơn không?" }
+  ]
+}

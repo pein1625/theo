@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Đọc review và ăn thật",
+      "s": "Bạn đọc hàng chục bài review bún chả Hà Nội, biết rõ thành phần, cách nướng, độ chua của nước chấm. Lần đầu được ăn, bạn vẫn thấy “à, ra là vị thế này”.",
+      "why": "Biết mọi thông tin về một món ăn khác với nếm nó. Câu hỏi của Mary là: lúc nếm, bạn có học thêm được điều gì mới không?" },
+    { "t": "Học bơi qua sách",
+      "s": "Một người thuộc lòng mọi kỹ thuật bơi trong sách, xem đủ video. Xuống nước lần đầu vẫn uống no nước.",
+      "why": "Đây là kiểu “biết cách” mà nhiều người dùng để trả lời Jackson: Mary ra khỏi phòng có thêm một khả năng mới, không hẳn là thêm một sự thật mới." },
+    { "t": "Nghe kể chuyện làm mẹ",
+      "s": "Trước khi sinh con, một chị đã đọc rất nhiều sách nuôi con. Bế con lần đầu, chị nói: “Không sách nào tả được cảm giác này”.",
+      "why": "Có những hiểu biết chỉ đến qua trải nghiệm. Nếu thế là đúng, mô tả vật lý về thế giới có thể chưa phải là tất cả." }
+  ],
+  "concept": [
+    "Năm 1982, trong bài Epiphenomenal Qualia, nhà triết học Úc **Frank Jackson** kể về Mary, một nhà khoa học xuất sắc về thị giác. Mary sống cả đời trong một căn phòng chỉ có màu đen và trắng, học qua sách và màn hình đen trắng. Cô biết **mọi sự thật vật lý** về màu: bước sóng ánh sáng, cách võng mạc phản ứng, cách não xử lý tín hiệu khi người ta nói “màu đỏ”.",
+    "Rồi một ngày Mary bước ra ngoài và thấy một quả cà chua chín. Jackson hỏi: cô có học được điều gì mới không? Nếu có, cô học được “cảm giác thấy màu đỏ là thế nào”, thứ triết học gọi là **qualia**. Mà cô đã biết hết mọi sự thật vật lý, vậy có những sự thật không phải là vật lý. Đây là **lập luận tri thức**, nhắm vào **chủ nghĩa duy vật**, quan điểm cho rằng mọi thứ, kể cả ý thức, đều là vật lý.",
+    "Phản bác chính: Mary không học thêm **sự thật** mà học thêm **khả năng** (nhận ra, tưởng tượng, nhớ lại màu đỏ), quan điểm của David Lewis và Laurence Nemirow. Daniel Dennett thì cho rằng nếu Mary thật sự biết hết, cô sẽ không ngạc nhiên. Đáng chú ý, chính Jackson về sau đổi ý và chấp nhận chủ nghĩa duy vật. Thí nghiệm vẫn là một trong những cách rõ nhất để thấy vì sao ý thức khó giải thích."
+  ],
+  "people": "Frank Jackson, David Lewis, Daniel Dennett",
+  "guard": [
+    { "t": "Đừng tưởng đọc là đủ", "d": "Đọc về nghề, về du lịch, về nuôi con giúp chuẩn bị, nhưng không thay được trải nghiệm. Đừng phán xét điều mình chỉ biết qua sách quá tự tin." },
+    { "t": "Đừng coi nhẹ cảm nhận của người khác", "d": "Bạn có thể biết hết số liệu về bệnh trầm cảm hay về nỗi đau sinh nở mà vẫn chưa biết nó là thế nào. Hãy lắng nghe người đã trải qua." },
+    { "t": "Đừng biến lập luận thành bằng chứng chắc chắn", "d": "Thí nghiệm khiến chủ nghĩa duy vật khó trả lời, nhưng chưa bác bỏ được nó. Chính tác giả còn đổi ý." }
+  ],
+  "use": [
+    { "t": "Kết hợp học và làm", "d": "Đọc lý thuyết rồi thử ngay, dù nhỏ. Phần hiểu biết đến từ trải nghiệm chỉ có được khi bước ra khỏi căn phòng." },
+    { "t": "Cho người khác thử thay vì chỉ kể", "d": "Dạy con, dạy nhân viên mới, cho họ làm thử một lần thì hơn giải thích mười lần. Có những điều chỉ hiểu khi tự thấy." },
+    { "t": "Hiểu vì sao ý thức là bài toán khó", "d": "Khi đọc tin về AI có ý thức hay không, câu hỏi của Mary nhắc rằng mô tả đầy đủ cách hệ thống chạy chưa chắc đã trả lời được “nó cảm thấy thế nào”." }
+  ]
+}

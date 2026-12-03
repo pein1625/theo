@@ -1,0 +1,32 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Bầu trời đêm ở quê",
+      "s": "Nằm trên sân phơi lúa nhìn lên trời sao, bạn biết mỗi ngôi sao là một mặt trời, nhiều cái có hành tinh. Vũ trụ rộng thế, sao ta chưa nghe thấy ai?",
+      "why": "Đây đúng là câu hỏi Fermi đặt ra: con số khả năng thì rất lớn, mà bằng chứng thì bằng không." },
+    { "t": "Khu rừng im lặng",
+      "s": "Nếu bạn đi trong rừng đêm và mọi tiếng động đều im bặt, đó là vì rừng không có con gì, hay vì chúng đang nín thở?",
+      "why": "Im lặng có nhiều cách giải thích: không có ai, có mà ở quá xa, có mà không muốn lên tiếng, hoặc ta chưa biết nghe. Các giả thuyết về Fermi cũng chia ra đúng như vậy." },
+    { "t": "Bộ lọc lớn ở phía trước hay sau",
+      "s": "Nếu đa số sự sống chết yểu trước khi thành văn minh, đó là tin tốt cho ta. Nếu đa số văn minh tự diệt vong khi đủ mạnh, đó là tin xấu. Ta đã qua cửa ải đó chưa?",
+      "why": "Đây là ý của **Bộ lọc lớn**: phải có một bước nào đó rất khó trên đường từ hành tinh chết đến văn minh vươn ra vũ trụ. Biết nó ở đâu sẽ nói nhiều về tương lai của chính ta." }
+  ],
+  "concept": [
+    "Năm 1950, trong một bữa trưa ở Los Alamos, nhà vật lý Enrico Fermi bàn với đồng nghiệp về khả năng có người ngoài hành tinh và hỏi: **“Mọi người đâu cả rồi?”** Lý lẽ đằng sau: dải Ngân Hà có hàng trăm tỷ ngôi sao, nhiều sao già hơn Mặt Trời rất nhiều. Nếu chỉ một phần nhỏ trong đó sinh ra văn minh biết du hành vũ trụ, thì với thời gian dài như vậy, lẽ ra họ đã có mặt khắp thiên hà. Vậy mà ta chưa thấy dấu hiệu nào.",
+    "Năm 1961, Frank Drake đưa ra **phương trình Drake** để ước lượng số nền văn minh có thể liên lạc được trong thiên hà, bằng cách nhân các yếu tố như số sao, tỉ lệ có hành tinh, tỉ lệ có sự sống… Vấn đề là nhiều yếu tố trong đó ta gần như không biết, nên kết quả có thể từ gần bằng không tới rất lớn.",
+    "Các hướng giải chia làm vài nhóm. **Ta là hiếm**: sự sống, hoặc sự sống thông minh, khó xuất hiện hơn ta nghĩ. **Bộ lọc lớn**, ý của Robin Hanson: có một bước gần như không thể vượt qua, có thể đã ở sau lưng ta, có thể đang chờ phía trước. **Họ có nhưng ta không thấy**: khoảng cách quá xa, văn minh tồn tại quá ngắn, họ chọn im lặng, hoặc ta tìm chưa đúng cách. Chưa có hướng nào được chứng minh."
+  ],
+  "people": "Enrico Fermi, Frank Drake, Robin Hanson",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Coi là bằng chứng không có người ngoài hành tinh", "d": "Chưa thấy không có nghĩa là không có. Ta mới tìm kiếm trong một khoảng thời gian rất ngắn, trên một phần rất nhỏ của bầu trời." },
+    { "t": "Tin vào một con số từ phương trình Drake", "d": "Phương trình là cách sắp xếp những điều ta chưa biết, không phải công cụ ra đáp án. Thay giả định một chút là kết quả đổi hẳn." },
+    { "t": "Chọn giả thuyết theo sở thích", "d": "Giả thuyết “họ đang giấu mình” hấp dẫn khi kể chuyện, nhưng hấp dẫn không làm nó đúng hơn. Hãy giữ nhiều khả năng mở cùng lúc." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Hỏi “nếu đúng thì lẽ ra phải thấy gì”", "d": "Fermi không cãi về xác suất, ông hỏi về bằng chứng phải có. Câu hỏi này dùng được cho mọi tuyên bố lớn, từ tin đồn tới cơ hội đầu tư." },
+    { "t": "Ước lượng kiểu Fermi", "d": "Chia câu hỏi lớn thành các phần nhỏ đoán được, rồi nhân lại. Fermi nổi tiếng với cách ước lượng này, và nó dùng tốt cả trong công việc hằng ngày." },
+    { "t": "Nghĩ về rủi ro của chính văn minh mình", "d": "Nếu Bộ lọc lớn ở phía trước, thì những rủi ro như chiến tranh hạt nhân hay biến đổi khí hậu không chỉ là chuyện thời sự, mà là bài thi của cả loài người." }
+  ]
+}

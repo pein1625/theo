@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Lên kế hoạch học cho kỳ thi",
+      "s": "Ba tuần nữa thi. Thay vì học từ chương 1, bạn bắt đầu từ ngày thi: tuần cuối làm đề, tuần giữa ôn phần yếu, tuần đầu học nốt chương mới.",
+      "why": "Đi ngược từ điểm cuối giúp mỗi bước trước đó được quyết dựa trên bước sau. Bạn biết hôm nay phải làm gì vì đã biết ngày cuối cần ở đâu." },
+    { "t": "Trò bốc que",
+      "s": "Trên bàn có 21 que, hai người lần lượt bốc 1 đến 3 que, ai bốc que cuối cùng thì thắng. Người biết mẹo luôn thắng.",
+      "why": "Đi ngược từ cuối: để lại 4 que là đối thủ thua chắc, nên cần để lại 8, rồi 12, 16, 20. Đi trước, bốc 1 que để còn 20, rồi đối thủ bốc bao nhiêu thì bạn bốc sao cho đủ 4, mỗi vòng giữ đúng bội số của 4." },
+    { "t": "Đàm phán giá thuê nhà",
+      "s": "Chủ nhà dọa tăng giá. Bạn nghĩ trước: nếu mình dọn đi, chủ nhà mất một tháng tìm người mới. Chủ nhà cũng biết điều đó.",
+      "why": "Nghĩ tới bước cuối (cả hai bỏ thoả thuận thì ai mất gì) giúp bạn biết lời dọa nào đáng tin, lời nào chỉ là nói vậy." }
+  ],
+  "concept": [
+    "Quy nạp ngược là cách giải một trò chơi có nhiều lượt đi nối tiếp nhau bằng cách **bắt đầu từ lượt cuối**. Ở lượt cuối, người chơi chỉ việc chọn điều tốt nhất cho mình. Biết điều đó, người ở lượt trước chọn điều tốt nhất cho mình khi đã biết lượt sau sẽ diễn ra thế nào. Cứ lùi dần cho tới lượt đầu tiên. Ernst Zermelo dùng ý này năm 1913 để chứng minh rằng trong cờ vua, một trong hai bên có cách đảm bảo thắng hoặc hoà, dù không ai biết cách đó là gì.",
+    "Reinhard Selten, năm 1965, dùng quy nạp ngược để loại những cân bằng dựa trên **lời dọa không đáng tin**: những lời dọa mà khi tới lúc phải làm thật, người dọa sẽ không làm vì làm thì thiệt chính mình. Cân bằng còn lại gọi là cân bằng hoàn hảo trong trò chơi con, và Selten nhận giải Nobel kinh tế năm 1994 một phần nhờ công trình này.",
+    "Quy nạp ngược mạnh nhất khi trò chơi ngắn và rõ ràng. Khi trò chơi dài, nó có thể dẫn tới kết luận trái với hành vi người thật, như trong **trò chơi con rết**: lý thuyết bảo dừng ngay từ đầu, còn người thật tin nhau và đi xa hơn, được nhiều hơn."
+  ],
+  "people": "Ernst Zermelo, Reinhard Selten",
+  "guard": [
+    { "t": "Đừng tin lời dọa không đáng tin", "d": "Trước khi lo sợ một lời dọa, hỏi: tới lúc đó họ có thật sự được lợi khi làm không? Nếu làm thì chính họ thiệt, nhiều khả năng đó chỉ là dọa." },
+    { "t": "Đừng dọa điều mình sẽ không làm", "d": "Lời dọa mà bạn không định thực hiện sẽ bị nhìn thấu. Một lần bị phát hiện là mất uy cho cả những lần sau." },
+    { "t": "Coi chừng suy luận quá dài", "d": "Chuỗi lập luận càng dài thì một giả định sai ở đâu đó càng dễ làm hỏng kết luận. Với trò chơi dài, kết hợp quy nạp ngược với hiểu biết về người thật." }
+  ],
+  "use": [
+    { "t": "Lên kế hoạch từ đích về", "d": "Muốn có 100 triệu sau hai năm, chia ngược ra mỗi tháng cần để dành bao nhiêu. Muốn ra mắt sản phẩm ngày 1/6, lùi ra từng mốc cần xong." },
+    { "t": "Nghĩ tới nước cuối của đối phương", "d": "Trong đàm phán, hình dung lúc hai bên không đạt thoả thuận thì mỗi bên còn gì. Bên nào có đường lui tốt hơn thì có lợi thế ở mọi lượt trước." },
+    { "t": "Biến lời dọa thành đáng tin", "d": "Nếu bạn cần lời cảnh báo của mình được tin, hãy làm sao cho thực hiện nó có lợi cho bạn, ví dụ ký trước điều khoản phạt hay công khai cam kết." }
+  ]
+}

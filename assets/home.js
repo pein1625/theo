@@ -121,7 +121,7 @@ function tick(c) {
       if (a < .03 || s === act || s.x < -50 || s.x > w + 50) continue;
       const right = m.on ? s.x >= m.x : true, off = 12 + (s.c.weight || 2) * 2;
       c.globalAlpha = Math.min(.85, a); c.textAlign = right ? 'left' : 'right';
-      c.fillText(s.c.title, s.x + (right ? off : -off), s.y);
+      c.fillText(s.c.draft ? s.c.title + ' · nháp' : s.c.title, s.x + (right ? off : -off), s.y);
     }
     c.globalAlpha = 1;
   }
@@ -154,7 +154,7 @@ function show(s) {
   shown = s; const c = s.c, f = fields[s.g.fi];
   card.style.setProperty('--h', f.hue);
   card.href = `c/${c.slug}/`;
-  card.querySelector('.f').textContent = f.name + (c.votes >= FRUIT_VOTES ? ' · nổi bật' : '');
+  card.querySelector('.f').textContent = f.name + (c.votes >= FRUIT_VOTES ? ' · nổi bật' : '') + (c.draft ? ' · nháp' : '');
   card.querySelector('.t').textContent = c.title;
   card.querySelector('.e').textContent = c.en;
   card.querySelector('.b').textContent = c.blurb;
@@ -216,6 +216,6 @@ addEventListener('keydown', e => {
 });
 
 // Danh sách ẩn cho bàn phím và trình đọc màn hình: Tab tới bài nào thì bay tới thiên hà của bài đó, ngôi sao sáng lên kèm thẻ tóm tắt.
-$('list').innerHTML = fields.map(f => f.list.length ? `<h2>${f.name}</h2><ul>${f.list.map(c => `<li><a href="c/${c.slug}/" data-slug="${c.slug}">${c.title}: ${c.blurb}</a></li>`).join('')}</ul>` : '').join('');
+$('list').innerHTML = fields.map(f => f.list.length ? `<h2>${f.name}</h2><ul>${f.list.map(c => `<li><a href="c/${c.slug}/" data-slug="${c.slug}">${c.title}${c.draft ? ' (nháp)' : ''}: ${c.blurb}</a></li>`).join('')}</ul>` : '').join('');
 $('list').addEventListener('focusin', e => { keyFocus = stars.find(s => s.c.slug === e.target.dataset.slug) || null; if (keyFocus) { touched = true; fly(keyFocus.g); show(keyFocus); } });
 $('list').addEventListener('focusout', () => { keyFocus = null; if (!hover && !pinned) hide(); });

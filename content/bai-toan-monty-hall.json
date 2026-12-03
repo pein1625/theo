@@ -1,0 +1,31 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Gameshow trên tivi",
+      "s": "Có ba cánh cửa, sau một cửa là xe máy, hai cửa kia là con dê. Bạn chọn cửa 1. Người dẫn chương trình biết xe ở đâu, mở cửa 3 ra con dê và hỏi: có muốn đổi sang cửa 2 không?",
+      "why": "Nên đổi. Lúc đầu bạn chỉ có 1/3 cơ hội chọn đúng. Người dẫn không mở ngẫu nhiên mà luôn tránh cửa có xe, nên 2/3 cơ hội còn lại dồn hết vào cánh cửa ông chừa lại." },
+    { "t": "Bốc thăm trúng thưởng",
+      "s": "Bạn bốc một phong bì trong 100 phong bì, chỉ một cái có giải. Người tổ chức biết phong bì nào trúng, bỏ đi 98 phong bì trượt, còn lại một phong bì bên cạnh của bạn. Bạn có đổi không?",
+      "why": "Phiên bản 100 cửa làm trực giác sáng ra: phong bì của bạn có 1/100 cơ hội, cái còn lại có 99/100. Ba cửa cũng cùng lý lẽ, chỉ là con số nhỏ hơn nên khó thấy." },
+    { "t": "Cố chấp với lựa chọn đầu",
+      "s": "Nhiều người không đổi cửa vì nghĩ “còn hai cửa thì 50/50”, và nếu đổi mà thua thì tiếc hơn là giữ mà thua.",
+      "why": "Hai lỗi chồng lên nhau: tưởng hai khả năng còn lại ngang nhau, và sợ hối tiếc khi tự tay đổi. Thông tin mới đã thay đổi xác suất, nhưng cảm xúc vẫn bám vào lựa chọn cũ." }
+  ],
+  "concept": [
+    "Bài toán lấy tên Monty Hall, người dẫn gameshow Mỹ “Let's Make a Deal”. Luật: ba cửa, một cửa có giải. Bạn chọn một cửa. Người dẫn, **biết giải ở đâu và luôn mở một cửa không có giải** trong hai cửa còn lại, rồi cho bạn đổi. Đáp án: **đổi cửa thắng với xác suất 2/3, giữ nguyên chỉ thắng 1/3**.",
+    "Lý do: lần chọn đầu đúng với xác suất 1/3. Khi đó đổi thì thua. Còn 2/3 trường hợp bạn chọn sai, và vì người dẫn buộc phải tránh cửa có giải, cửa ông để lại chắc chắn là cửa có giải. Đổi thì thắng. Hành động của người dẫn **không ngẫu nhiên**, nên nó mang thông tin. Nếu ông mở bừa và tình cờ ra dê, xác suất mới đúng là 1/2.",
+    "Năm 1990, Marilyn vos Savant trả lời câu đố này trên tạp chí Parade với đáp án “nên đổi”. Bà nhận hàng nghìn lá thư phản đối, nhiều lá từ người có học vị tiến sĩ, khẳng định bà sai. Bà đúng. Bài toán trở thành ví dụ kinh điển cho việc **trực giác xác suất** của ta yếu đến mức nào, kể cả với người giỏi toán. Cách dễ nhất để tự thuyết phục là chơi thử vài chục lần hoặc mô phỏng trên máy."
+  ],
+  "people": "Monty Hall, Marilyn vos Savant",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "“Còn hai cửa thì 50/50”", "d": "Chỉ đúng khi hai cửa còn lại đối xứng. Ở đây một cửa do bạn chọn mù, cửa kia được người biết đáp án chừa lại, nên chúng không ngang nhau." },
+    { "t": "Quên luật của người dẫn", "d": "Đáp án 2/3 phụ thuộc vào việc người dẫn luôn mở cửa có dê và luôn cho đổi. Nếu ông chỉ mời đổi khi bạn đã chọn đúng, đổi lại là tệ. Hỏi kỹ luật chơi trước khi tính." },
+    { "t": "Để sợ hối tiếc quyết định", "d": "Đổi mà thua đau hơn giữ mà thua, nhưng cảm giác đó không làm thay đổi xác suất. Hãy chọn theo con số, không theo nỗi sợ tự trách." }
+  ],
+  "use": [
+    { "t": "Coi hành động của người biết chuyện là thông tin", "d": "Khi ai đó nắm thông tin chọn cái để lộ ra cho bạn (người bán, người tuyển dụng, người môi giới), cái họ chừa lại nói lên nhiều điều." },
+    { "t": "Phóng to bài toán", "d": "Bí thì đẩy con số lên cực đoan, như từ 3 cửa lên 100 cửa. Trực giác thường tự sửa khi sự khác biệt đủ lớn." },
+    { "t": "Thử bằng tay", "d": "Lấy ba lá bài, nhờ một người làm người dẫn, chơi hai chục ván. Thấy kết quả tận mắt thường thuyết phục hơn mọi lời giải thích." }
+  ]
+}

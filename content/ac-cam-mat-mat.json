@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Mất năm trăm, nhặt năm trăm",
+      "s": "Sáng nhặt được năm trăm nghìn, bạn vui một lúc. Chiều đánh rơi năm trăm nghìn, bạn bực cả tối. Tính ra hoà vốn, mà ngày đó vẫn thấy là một ngày tệ.",
+      "why": "Cùng một số tiền, mất đau hơn được vui. Hai cảm xúc không triệt tiêu nhau, nên tổng lại vẫn thấy thiệt." },
+    { "t": "Ôm cổ phiếu lỗ",
+      "s": "Cổ phiếu mua giá 30 rớt còn 20. Bạn không bán, chờ “về bờ”, trong khi mã đang lãi thì lại vội bán chốt lời.",
+      "why": "Bán lỗ là biến khoản lỗ trên giấy thành mất thật, nên ta né. Kết quả ngược đời: giữ cái đang xấu, bán cái đang tốt." },
+    { "t": "“Chỉ còn hôm nay”",
+      "s": "Quảng cáo không nói “mua để được giảm 20%”, mà nói “bỏ lỡ hôm nay là mất ưu đãi 20%”.",
+      "why": "Người bán biết nói về cái sắp mất kéo mạnh hơn nói về cái sắp được. Cùng nội dung, khác khung, khác hành vi." }
+  ],
+  "concept": [
+    "Ác cảm mất mát là hiện tượng **nỗi đau khi mất lớn hơn niềm vui khi được** một thứ có giá trị tương đương. Daniel Kahneman và Amos Tversky đặt nó vào trung tâm **thuyết triển vọng** (1979), một trong những nền móng của kinh tế học hành vi. Trong nhiều thí nghiệm, người ta chỉ chịu chơi một ván tung đồng xu khi khoản có thể thắng lớn hơn khá nhiều so với khoản có thể thua, và tỷ lệ hay được nêu là khoảng gấp đôi.",
+    "Điểm quan trọng của thuyết triển vọng: ta không đánh giá tài sản tổng, mà đánh giá **được hay mất so với một điểm mốc**, thường là cái mình đang có hoặc đang kỳ vọng. Vì vậy cùng một kết quả có thể thấy như được hoặc mất tuỳ cách đặt mốc, và quyết định thay đổi theo.",
+    "Ác cảm mất mát giải thích nhiều thói quen khác: thiên kiến hiện trạng, hiệu ứng sở hữu, việc giữ cổ phiếu lỗ quá lâu. Nó không hẳn là lỗi: trong môi trường khắc nghiệt, mất phần ăn có thể nguy hiểm hơn là được thêm phần ăn. Vấn đề là ta mang phản xạ ấy vào cả những tình huống mà nó chỉ khiến ta thiệt."
+  ],
+  "people": "Daniel Kahneman, Amos Tversky, Richard Thaler",
+  "guard": [
+    { "t": "Dời điểm mốc", "d": "Với cổ phiếu, hỏi: nếu hôm nay đang cầm tiền mặt, mình có mua mã này ở giá này không? Giá mua cũ không còn liên quan." },
+    { "t": "Nhìn tổng, không nhìn từng ván", "d": "Một khoản lỗ nhỏ trong chuỗi nhiều quyết định tốt là chuyện bình thường. Đánh giá theo năm, đừng theo từng ngày." },
+    { "t": "Đọc kỹ lời mời “sắp hết”", "d": "Khi thấy mình muốn mua chỉ vì sợ lỡ, đổi câu lại: nếu không có hạn chót, mình có mua không?" }
+  ],
+  "use": [
+    { "t": "Tự cam kết bằng cái có thể mất", "d": "Đặt cọc một khoản với bạn bè, không đi tập đủ thì mất. Sợ mất thường giữ ta kỷ luật hơn mong được thưởng." },
+    { "t": "Nói về điều người nghe sẽ mất", "d": "Khi thuyết phục, nói “nếu không sửa, mỗi tháng ta mất mười khách” thường có sức nặng hơn “sửa thì được thêm mười khách”." },
+    { "t": "Cho mình một khoản “được phép thua”", "d": "Đầu tư, thử việc mới với một phần nhỏ đã chấp nhận mất. Biết trước giới hạn giúp ta dám thử mà không tê liệt." }
+  ]
+}

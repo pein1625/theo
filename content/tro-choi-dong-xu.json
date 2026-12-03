@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Sút phạt đền",
+      "s": "Cầu thủ đặt bóng, thủ môn nhún người. Nếu cầu thủ quen sút góc trái, thủ môn đã xem băng hình sẽ đổ về góc trái.",
+      "why": "Thủ môn muốn đoán trúng, cầu thủ muốn thủ môn đoán sai. Ai bị đoán ra thói quen là thua. Cách duy nhất không bị đọc vị là chọn khó đoán." },
+    { "t": "Giấu quà cho con",
+      "s": "Năm nào bố cũng giấu quà Trung thu trong tủ quần áo. Năm nay con mở tủ ra tìm ngay đầu tiên.",
+      "why": "Người giấu muốn chọn chỗ người tìm không nghĩ tới, người tìm muốn nghĩ đúng chỗ người giấu. Lặp lại một chỗ là đưa đáp án cho đối phương." },
+    { "t": "Kiểm tra bất chợt",
+      "s": "Quản lý cửa hàng luôn ghé kiểm tra chi nhánh vào sáng thứ Hai. Nhân viên chỉ dọn dẹp kỹ đúng sáng thứ Hai.",
+      "why": "Người kiểm tra muốn bắt gặp lúc lơ là, người bị kiểm tra muốn đoán trước lúc bị kiểm. Lịch cố định biến kiểm tra thành màn diễn." }
+  ],
+  "concept": [
+    "Hai người cùng úp một đồng xu, rồi mở ra một lúc. Nếu hai mặt **giống nhau**, người thứ nhất thắng đồng xu của người kia. Nếu **khác nhau**, người thứ hai thắng. Một người muốn trùng, người kia muốn lệch. Đây là **trò chơi tổng bằng không** đơn giản nhất: ai được bao nhiêu thì người kia mất đúng bấy nhiêu.",
+    "Trò chơi không có cân bằng nào nếu mỗi người chỉ chọn một mặt cố định: ai chọn cố định thì người kia luôn biết cách thắng. Cân bằng duy nhất là cả hai **chọn ngẫu nhiên, mỗi mặt một nửa**. Khi đó không ai đoán được ai, và về lâu dài không ai lời lỗ. Đây là ví dụ kinh điển của **chiến lược hỗn hợp**, và là trường hợp đơn giản nhất của định lý minimax mà John von Neumann chứng minh năm 1928.",
+    "Người thật rất kém trong việc ngẫu nhiên: ta hay đổi mặt quá đều, hoặc ngại lặp lại một mặt nhiều lần liền. Nhưng ở nơi có tiền và kinh nghiệm thật, kết quả lại gần lý thuyết. Năm 2003, Ignacio Palacios-Huerta phân tích hàng nghìn quả phạt đền trong bóng đá chuyên nghiệp và thấy cầu thủ và thủ môn chọn góc gần đúng với cách chơi ngẫu nhiên tối ưu."
+  ],
+  "people": "John von Neumann, Ignacio Palacios-Huerta",
+  "guard": [
+    { "t": "Đừng để thói quen thành điểm yếu", "d": "Khi đối đầu với người muốn đoán bạn (đối thủ, kẻ gian, người kiểm tra), lặp lại một kiểu là tự lộ bài. Để ý những gì bạn đang làm theo nếp." },
+    { "t": "Đừng tin “ngẫu nhiên” trong đầu mình", "d": "Tự nghĩ ra số ngẫu nhiên thường không ngẫu nhiên. Mật khẩu, mã số hay chỗ giấu đồ nên dùng công cụ tạo ngẫu nhiên thật." },
+    { "t": "Đừng cố đọc vị khi không có thông tin", "d": "Nếu đối phương đã chơi ngẫu nhiên tốt, cố đoán cũng không giúp gì. Lúc đó thứ duy nhất bạn làm được là đừng để mình bị đoán." }
+  ],
+  "use": [
+    { "t": "Kiểm tra theo lịch ngẫu nhiên", "d": "Kiểm kho, kiểm tra chất lượng hay chấm bài đột xuất nên chọn ngày bằng cách bốc thăm. Không ai đoán được thì ai cũng phải giữ nếp mọi ngày." },
+    { "t": "Đổi kiểu trong thi đấu", "d": "Giao bóng cầu lông, ra đòn trong võ, chọn góc sút: trộn các cách với tỷ lệ hợp lý thay vì dùng mãi một đòn tủ." },
+    { "t": "Tìm điểm lặp của đối phương", "d": "Nếu đối phương không ngẫu nhiên thật, quan sát đủ lâu sẽ thấy quy luật. Người đầu tiên nhận ra quy luật của người kia sẽ có lợi thế." }
+  ]
+}

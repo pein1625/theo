@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trò chơi đồng xu · Sổ tay</title>
+<meta name="description" content="Một người muốn trùng, người kia muốn lệch: ai bị đoán trúng thì thua.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body style="--h: 232">
+<main class="st-art">
+  <header>
+    <div class="st-field">Tư duy</div>
+    <h1 class="st-title" data-split>Trò chơi đồng xu</h1>
+    <p class="st-sub">Matching Pennies</p>
+    <p class="st-draft">Bản nháp · chưa review</p>
+    <p class="st-lead" data-split>Một người muốn trùng, người kia muốn lệch: ai bị đoán trúng thì thua.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Sút phạt đền</b><p>Cầu thủ đặt bóng, thủ môn nhún người. Nếu cầu thủ quen sút góc trái, thủ môn đã xem băng hình sẽ đổ về góc trái.</p></li>
+      <li data-reveal><span class="n">02</span><b>Giấu quà cho con</b><p>Năm nào bố cũng giấu quà Trung thu trong tủ quần áo. Năm nay con mở tủ ra tìm ngay đầu tiên.</p></li>
+      <li data-reveal><span class="n">03</span><b>Kiểm tra bất chợt</b><p>Quản lý cửa hàng luôn ghé kiểm tra chi nhánh vào sáng thứ Hai. Nhân viên chỉ dọn dẹp kỹ đúng sáng thứ Hai.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Hai người cùng úp một đồng xu, rồi mở ra một lúc. Nếu hai mặt <strong>giống nhau</strong>, người thứ nhất thắng đồng xu của người kia. Nếu <strong>khác nhau</strong>, người thứ hai thắng. Một người muốn trùng, người kia muốn lệch. Đây là <strong>trò chơi tổng bằng không</strong> đơn giản nhất: ai được bao nhiêu thì người kia mất đúng bấy nhiêu.</p>
+    <p>Trò chơi không có cân bằng nào nếu mỗi người chỉ chọn một mặt cố định: ai chọn cố định thì người kia luôn biết cách thắng. Cân bằng duy nhất là cả hai <strong>chọn ngẫu nhiên, mỗi mặt một nửa</strong>. Khi đó không ai đoán được ai, và về lâu dài không ai lời lỗ. Đây là ví dụ kinh điển của <strong>chiến lược hỗn hợp</strong>, và là trường hợp đơn giản nhất của định lý minimax mà John von Neumann chứng minh năm 1928.</p>
+    <p>Người thật rất kém trong việc ngẫu nhiên: ta hay đổi mặt quá đều, hoặc ngại lặp lại một mặt nhiều lần liền. Nhưng ở nơi có tiền và kinh nghiệm thật, kết quả lại gần lý thuyết. Năm 2003, Ignacio Palacios-Huerta phân tích hàng nghìn quả phạt đền trong bóng đá chuyên nghiệp và thấy cầu thủ và thủ môn chọn góc gần đúng với cách chơi ngẫu nhiên tối ưu.</p>
+    <p class="st-people"><b>Gương mặt tiêu biểu</b> John von Neumann, Ignacio Palacios-Huerta</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Sút phạt đền</b><p>Thủ môn muốn đoán trúng, cầu thủ muốn thủ môn đoán sai. Ai bị đoán ra thói quen là thua. Cách duy nhất không bị đọc vị là chọn khó đoán.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Giấu quà cho con</b><p>Người giấu muốn chọn chỗ người tìm không nghĩ tới, người tìm muốn nghĩ đúng chỗ người giấu. Lặp lại một chỗ là đưa đáp án cho đối phương.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Kiểm tra bất chợt</b><p>Người kiểm tra muốn bắt gặp lúc lơ là, người bị kiểm tra muốn đoán trước lúc bị kiểm. Lịch cố định biến kiểm tra thành màn diễn.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Đừng để thói quen thành điểm yếu</b><span>Khi đối đầu với người muốn đoán bạn (đối thủ, kẻ gian, người kiểm tra), lặp lại một kiểu là tự lộ bài. Để ý những gì bạn đang làm theo nếp.</span></li>
+    <li data-reveal><b>Đừng tin “ngẫu nhiên” trong đầu mình</b><span>Tự nghĩ ra số ngẫu nhiên thường không ngẫu nhiên. Mật khẩu, mã số hay chỗ giấu đồ nên dùng công cụ tạo ngẫu nhiên thật.</span></li>
+    <li data-reveal><b>Đừng cố đọc vị khi không có thông tin</b><span>Nếu đối phương đã chơi ngẫu nhiên tốt, cố đoán cũng không giúp gì. Lúc đó thứ duy nhất bạn làm được là đừng để mình bị đoán.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Kiểm tra theo lịch ngẫu nhiên</b><span>Kiểm kho, kiểm tra chất lượng hay chấm bài đột xuất nên chọn ngày bằng cách bốc thăm. Không ai đoán được thì ai cũng phải giữ nếp mọi ngày.</span></li>
+    <li data-reveal><b>Đổi kiểu trong thi đấu</b><span>Giao bóng cầu lông, ra đòn trong võ, chọn góc sút: trộn các cách với tỷ lệ hợp lý thay vì dùng mãi một đòn tủ.</span></li>
+    <li data-reveal><b>Tìm điểm lặp của đối phương</b><span>Nếu đối phương không ngẫu nhiên thật, quan sát đủ lâu sẽ thấy quy luật. Người đầu tiên nhận ra quy luật của người kia sẽ có lợi thế.</span></li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="../../assets/base.js"></script>
+</body>
+</html>

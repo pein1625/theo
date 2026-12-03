@@ -61,6 +61,8 @@ body[style*="--h"] { --accent: hsl(var(--h) 80% 68%); }
 .st-why li { display: grid; grid-template-columns: 34px 1fr; gap: 6px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.07); }
 .st-why .n { padding-top: 3px; }
 .st-why p { margin: 4px 0 0; }
+.st-draft { display: inline-block; margin: 14px 0 0; padding: 4px 12px; border-radius: 999px; border: 1px dashed rgba(255,255,255,.35);
+  font: 500 11px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .st-people { font-size: 15px; }
 .st-people b { display: block; font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .st-tips { display: grid; gap: 12px; }

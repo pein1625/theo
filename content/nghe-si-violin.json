@@ -1,0 +1,32 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Bị cắm ống khi đang ngủ",
+      "s": "Bạn tỉnh dậy, thấy cơ thể mình được nối với một người khác để lọc máu cho họ. Rút ống ra thì họ chết. Bạn có nghĩa vụ nằm yên chín tháng không?",
+      "why": "Đây chính là câu chuyện của Thomson. Phần lớn người nghe thấy ở lại là tử tế, nhưng không thấy rằng mình bắt buộc phải ở lại." },
+    { "t": "Quyền sống đi xa đến đâu",
+      "s": "Nếu ai cũng có quyền sống, quyền đó có bao gồm quyền dùng cơ thể của người khác để sống không?",
+      "why": "Thomson tách hai thứ này ra: quyền không bị giết oan khác với quyền đòi người khác dùng thân thể mình để giữ mình sống." },
+    { "t": "Tự nguyện hay bị ép",
+      "s": "Nếu chính bạn đồng ý cắm ống ngay từ đầu, câu trả lời có đổi không?",
+      "why": "Đây là phản bác mạnh nhất với thí nghiệm. Câu chuyện của Thomson giống trường hợp bị cưỡng ép, còn nhiều trường hợp ngoài đời có sự lựa chọn từ trước." }
+  ],
+  "concept": [
+    "Năm 1971, nhà triết học Mỹ **Judith Jarvis Thomson** công bố bài A Defense of Abortion. Trong đó, bạn tỉnh dậy và thấy mình bị nối thận với một nghệ sĩ violin nổi tiếng đang hôn mê. Một hội yêu nhạc đã bắt cóc bạn vì chỉ nhóm máu của bạn cứu được anh ta. Chín tháng sau anh sẽ khỏi. Rút ống trước đó thì anh chết.",
+    "Điểm khéo của Thomson là bà **chấp nhận luôn tiền đề mạnh nhất của phía phản đối**: cứ coi bào thai là một con người có quyền sống. Dù vậy, bà lập luận, quyền sống không có nghĩa là quyền được dùng thân thể của người khác. Ở lại với nghệ sĩ là một việc tốt, giống người Samari nhân hậu, nhưng không phải là nghĩa vụ mà người ngoài có quyền bắt buộc.",
+    "Các phản bác chính: câu chuyện giống trường hợp bị cưỡng ép, còn khi mang thai từ quan hệ tự nguyện thì người ta có **trách nhiệm với hệ quả** mình gây ra; rút ống là để người kia chết, còn phá thai là chủ động kết thúc một sự sống; và quan hệ cha mẹ với con khác với quan hệ giữa hai người lạ. Đây là chủ đề nhạy cảm. Giá trị của thí nghiệm là nó tách được câu hỏi “bào thai có phải là người” khỏi câu hỏi “ai có quyền với thân thể nào”."
+  ],
+  "people": "Judith Jarvis Thomson",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Gán nó cho một phe", "d": "Thí nghiệm là một lập luận, không phải khẩu hiệu. Người ở hai phía đều có thể dùng nó để làm rõ mình bất đồng ở chỗ nào." },
+    { "t": "Quên đoạn bị bắt cóc", "d": "Câu chuyện mạnh vì người kia bị ép. Đem nó áp lên mọi trường hợp mà không xét yếu tố tự nguyện là dùng sai." },
+    { "t": "Nhầm “nên” với “phải”", "d": "Thomson không nói ở lại là xấu. Bà nói ở lại là đáng khen, nhưng không phải điều người khác có quyền đòi." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Tách “tốt” khỏi “bắt buộc”", "d": "Hiến máu, chăm người thân, cho vay tiền: việc tốt mà ta làm khác với việc người khác có quyền đòi ta làm. Phân biệt rõ giúp bớt áy náy vô lý và bớt đòi hỏi người khác." },
+    { "t": "Hỏi “ai có quyền với cơ thể này?”", "d": "Trong chuyện tiêm chủng, hiến tạng, chăm sóc y tế, đây là câu hỏi giúp cuộc tranh luận đi đúng hướng." },
+    { "t": "Học cách lập luận khéo", "d": "Chấp nhận tiền đề mạnh nhất của đối phương rồi vẫn chỉ ra được kết luận của mình là cách thuyết phục hiệu quả, dùng được cả ngoài triết học." }
+  ]
+}

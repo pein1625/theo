@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy nạp ngược · Sổ tay</title>
+<meta name="description" content="Giải từ nước cuối ngược về nước đầu để biết bây giờ nên đi thế nào.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/base.css">
+</head>
+<body style="--h: 232">
+<main class="st-art">
+  <header>
+    <div class="st-field">Tư duy</div>
+    <h1 class="st-title" data-split>Quy nạp ngược</h1>
+    <p class="st-sub">Backward Induction</p>
+    <p class="st-draft">Bản nháp · chưa review</p>
+    <p class="st-lead" data-split>Giải từ nước cuối ngược về nước đầu để biết bây giờ nên đi thế nào.</p>
+  </header>
+
+  <section>
+    <h2>Ba tình huống quen thuộc</h2>
+    <ol class="st-hook">
+      <li data-reveal><span class="n">01</span><b>Lên kế hoạch học cho kỳ thi</b><p>Ba tuần nữa thi. Thay vì học từ chương 1, bạn bắt đầu từ ngày thi: tuần cuối làm đề, tuần giữa ôn phần yếu, tuần đầu học nốt chương mới.</p></li>
+      <li data-reveal><span class="n">02</span><b>Trò bốc que</b><p>Trên bàn có 21 que, hai người lần lượt bốc 1 đến 3 que, ai bốc que cuối cùng thì thắng. Người biết mẹo luôn thắng.</p></li>
+      <li data-reveal><span class="n">03</span><b>Đàm phán giá thuê nhà</b><p>Chủ nhà dọa tăng giá. Bạn nghĩ trước: nếu mình dọn đi, chủ nhà mất một tháng tìm người mới. Chủ nhà cũng biết điều đó.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Khái niệm</h2>
+    <p>Quy nạp ngược là cách giải một trò chơi có nhiều lượt đi nối tiếp nhau bằng cách <strong>bắt đầu từ lượt cuối</strong>. Ở lượt cuối, người chơi chỉ việc chọn điều tốt nhất cho mình. Biết điều đó, người ở lượt trước chọn điều tốt nhất cho mình khi đã biết lượt sau sẽ diễn ra thế nào. Cứ lùi dần cho tới lượt đầu tiên. Ernst Zermelo dùng ý này năm 1913 để chứng minh rằng trong cờ vua, một trong hai bên có cách đảm bảo thắng hoặc hoà, dù không ai biết cách đó là gì.</p>
+    <p>Reinhard Selten, năm 1965, dùng quy nạp ngược để loại những cân bằng dựa trên <strong>lời dọa không đáng tin</strong>: những lời dọa mà khi tới lúc phải làm thật, người dọa sẽ không làm vì làm thì thiệt chính mình. Cân bằng còn lại gọi là cân bằng hoàn hảo trong trò chơi con, và Selten nhận giải Nobel kinh tế năm 1994 một phần nhờ công trình này.</p>
+    <p>Quy nạp ngược mạnh nhất khi trò chơi ngắn và rõ ràng. Khi trò chơi dài, nó có thể dẫn tới kết luận trái với hành vi người thật, như trong <strong>trò chơi con rết</strong>: lý thuyết bảo dừng ngay từ đầu, còn người thật tin nhau và đi xa hơn, được nhiều hơn.</p>
+    <p class="st-people"><b>Gương mặt tiêu biểu</b> Ernst Zermelo, Reinhard Selten</p>
+    <h3>Soi lại ba tình huống</h3>
+    <ol class="st-why">
+      <li data-reveal><span class="n">01</span><div><b>Lên kế hoạch học cho kỳ thi</b><p>Đi ngược từ điểm cuối giúp mỗi bước trước đó được quyết dựa trên bước sau. Bạn biết hôm nay phải làm gì vì đã biết ngày cuối cần ở đâu.</p></div></li>
+      <li data-reveal><span class="n">02</span><div><b>Trò bốc que</b><p>Đi ngược từ cuối: để lại 4 que là đối thủ thua chắc, nên cần để lại 8, rồi 12, 16, 20. Đi trước, bốc 1 que để còn 20, rồi đối thủ bốc bao nhiêu thì bạn bốc sao cho đủ 4, mỗi vòng giữ đúng bội số của 4.</p></div></li>
+      <li data-reveal><span class="n">03</span><div><b>Đàm phán giá thuê nhà</b><p>Nghĩ tới bước cuối (cả hai bỏ thoả thuận thì ai mất gì) giúp bạn biết lời dọa nào đáng tin, lời nào chỉ là nói vậy.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Phòng tránh</h2>
+    <ul class="st-tips guard">
+    <li data-reveal><b>Đừng tin lời dọa không đáng tin</b><span>Trước khi lo sợ một lời dọa, hỏi: tới lúc đó họ có thật sự được lợi khi làm không? Nếu làm thì chính họ thiệt, nhiều khả năng đó chỉ là dọa.</span></li>
+    <li data-reveal><b>Đừng dọa điều mình sẽ không làm</b><span>Lời dọa mà bạn không định thực hiện sẽ bị nhìn thấu. Một lần bị phát hiện là mất uy cho cả những lần sau.</span></li>
+    <li data-reveal><b>Coi chừng suy luận quá dài</b><span>Chuỗi lập luận càng dài thì một giả định sai ở đâu đó càng dễ làm hỏng kết luận. Với trò chơi dài, kết hợp quy nạp ngược với hiểu biết về người thật.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Áp dụng</h2>
+    <ul class="st-tips use">
+    <li data-reveal><b>Lên kế hoạch từ đích về</b><span>Muốn có 100 triệu sau hai năm, chia ngược ra mỗi tháng cần để dành bao nhiêu. Muốn ra mắt sản phẩm ngày 1/6, lùi ra từng mốc cần xong.</span></li>
+    <li data-reveal><b>Nghĩ tới nước cuối của đối phương</b><span>Trong đàm phán, hình dung lúc hai bên không đạt thoả thuận thì mỗi bên còn gì. Bên nào có đường lui tốt hơn thì có lợi thế ở mọi lượt trước.</span></li>
+    <li data-reveal><b>Biến lời dọa thành đáng tin</b><span>Nếu bạn cần lời cảnh báo của mình được tin, hãy làm sao cho thực hiện nó có lợi cho bạn, ví dụ ký trước điều khoản phạt hay công khai cam kết.</span></li>
+    </ul>
+  </section>
+</main>
+<script type="module" src="../../assets/base.js"></script>
+</body>
+</html>

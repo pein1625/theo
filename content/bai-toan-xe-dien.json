@@ -1,0 +1,32 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Cắt giảm để cứu công ty",
+      "s": "Công ty sắp phá sản. Giám đốc phải chọn: cho nghỉ việc ba mươi người, hoặc để cả hai trăm người cùng mất việc vài tháng sau.",
+      "why": "Đây là chiếc xe điện đời thường: hy sinh ít người để cứu nhiều người. Ai cũng thấy con số rõ ràng, vậy mà vẫn day dứt, vì người ra quyết định là người trực tiếp gây hại cho ba mươi người kia." },
+    { "t": "Xe tự lái phải chọn ai",
+      "s": "Một chiếc xe tự lái mất phanh. Lập trình viên phải viết sẵn từ hôm nay: xe nên lao vào nhóm người đi bộ, hay đánh lái đâm vào tường và có thể làm chết người trong xe?",
+      "why": "Bài toán xe điện từ trên giấy đã thành câu hỏi kỹ thuật thật. Khác ở chỗ quyết định không được đưa ra trong một giây hoảng loạn, mà được viết bình tĩnh từ trước, cho hàng triệu chiếc xe." },
+    { "t": "Phân bổ máy thở",
+      "s": "Trong một đợt dịch, bệnh viện còn một máy thở mà có hai bệnh nhân nặng. Một người trẻ có khả năng hồi phục cao, một người lớn tuổi đến trước.",
+      "why": "Không chọn cũng là một lựa chọn. Bác sĩ buộc phải cân giữa “cứu được nhiều năm sống nhất” và “ai đến trước được trước”, đúng thế giằng co mà bài toán xe điện phơi ra." }
+  ],
+  "concept": [
+    "Một chiếc xe điện mất phanh đang lao về phía năm người bị trói trên đường ray. Bạn đứng cạnh cần gạt: gạt thì xe rẽ sang nhánh phụ, nơi có một người. Bạn có gạt không? Câu chuyện do nhà triết học Anh **Philippa Foot** đưa ra năm 1967, khi bàn về học thuyết “hệ quả kép”. Cái tên “bài toán xe điện” là của **Judith Jarvis Thomson**, người phát triển nó thành cả một họ biến thể từ năm 1976.",
+    "Biến thể nổi tiếng nhất là **cây cầu**: lần này không có cần gạt, cách duy nhất để chặn xe là đẩy một người to lớn từ trên cầu xuống đường ray. Con số vẫn là một đổi năm. Vậy mà phần lớn người được hỏi đồng ý gạt cần, còn đẩy người thì không. Bài toán không có đáp án, nó là chiếc kính lúp soi vào trực giác đạo đức: ta không chỉ tính kết quả, ta còn quan tâm **mình trực tiếp ra tay hay không**, và người kia bị dùng làm phương tiện hay chỉ là thiệt hại kèm theo.",
+    "Phản bác thường gặp là bài toán quá giả: ngoài đời không ai chắc chắn xe sẽ dừng, không ai biết chắc năm người kia sẽ chết. Người khác cho rằng nó chỉ đo phản xạ cảm xúc, không đo lý lẽ. Dù vậy, nó vẫn là cách nhanh nhất để thấy sự giằng co giữa **chủ nghĩa vị lợi** (tính tổng) và **đạo đức nghĩa vụ** (có việc không được làm, dù kết quả tốt hơn)."
+  ],
+  "people": "Philippa Foot, Judith Jarvis Thomson",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Tưởng có một đáp án đúng", "d": "Bài toán không đố mẹo. Nó dùng để thấy rõ mình đang dựa vào nguyên tắc nào khi chọn, chứ không để chấm điểm ai đạo đức hơn ai." },
+    { "t": "Quên rằng ngoài đời có lựa chọn thứ ba", "d": "Trên giấy chỉ có gạt hoặc không gạt. Ngoài đời thường còn cách khác: hét lên, tìm phanh, gọi người. Đừng vội chấp nhận khung hai lựa chọn mà người khác đưa cho bạn." },
+    { "t": "Coi con số là tất cả", "d": "“Một đổi năm” nghe hợp lý, nhưng nếu ai cũng được phép hy sinh người khác khi tính thấy có lợi, xã hội sẽ mất lòng tin. Cái giá đó không nằm trong phép tính." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Soi nguyên tắc của chính mình", "d": "Gặp quyết định khó, thử hỏi: mình đang tính tổng lợi ích, hay đang giữ một ranh giới không được vượt? Biết mình đứng ở đâu giúp giải thích quyết định rõ hơn với người khác." },
+    { "t": "Phân biệt “làm” và “để xảy ra”", "d": "Cắt giảm người và không cứu được người khác nhau ở trách nhiệm. Gọi đúng tên giúp bạn thấy vì sao một quyết định nghe hợp lý vẫn khiến mình áy náy." },
+    { "t": "Bàn quy tắc trước khi có khủng hoảng", "d": "Bệnh viện, công ty, gia đình nên thống nhất tiêu chí ưu tiên từ lúc bình tĩnh. Đến lúc xe đang lao tới thì không ai nghĩ được thấu đáo." }
+  ]
+}

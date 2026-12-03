@@ -29,7 +29,7 @@ function page(c, d) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(c.title)} · Sổ tay</title>
 <meta name="description" content="${esc(c.blurb)}">
-<link rel="stylesheet" href="../../assets/base.css">
+${c.draft ? '<meta name="robots" content="noindex">\n' : ''}<link rel="stylesheet" href="../../assets/base.css">
 </head>
 <body style="--h: ${f.hue}">
 <main class="st-art">
@@ -37,7 +37,7 @@ function page(c, d) {
     <div class="st-field">${esc(f.name)}</div>
     <h1 class="st-title" data-split>${esc(c.title)}</h1>
     <p class="st-sub">${esc(c.en)}</p>
-    <p class="st-lead" data-split>${esc(c.blurb)}</p>
+${c.draft ? '    <p class="st-draft">Bản nháp · chưa review</p>\n' : ''}    <p class="st-lead" data-split>${esc(c.blurb)}</p>
   </header>
 
   <section>

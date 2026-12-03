@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Tết nhà nội hay nhà ngoại",
+      "s": "Hai vợ chồng đều muốn đón Giao thừa cùng nhau. Chồng muốn về quê nội, vợ muốn về nhà ngoại. Năm nào cũng phải bàn lại từ đầu.",
+      "why": "Hai người cùng muốn ở bên nhau, chỉ khác ở chỗ ưu tiên nơi nào. Ở mỗi người một nơi là kết quả tệ nhất cho cả hai, nên vấn đề là ai nhường." },
+    { "t": "Hai phòng ban dùng chung phần mềm",
+      "s": "Phòng kế toán quen một phần mềm, phòng kinh doanh quen phần mềm khác. Cả hai đồng ý phải dùng chung một cái, nhưng mỗi bên muốn cái của mình.",
+      "why": "Dùng chung thì cả hai cùng lợi, nhưng bên nào phải chuyển sẽ tốn công học lại. Đây là phối hợp có xung đột: muốn đi cùng nhau, nhưng không cùng đích." },
+    { "t": "Chọn quán ăn tối",
+      "s": "Bạn muốn ăn lẩu, bạn thân muốn ăn nướng. Cả hai đều thà đi chung một quán còn hơn mỗi người ăn một nơi.",
+      "why": "Không ai muốn ăn một mình. Nếu một người nói chắc “mình đặt bàn quán lẩu rồi”, người kia thường đi theo." }
+  ],
+  "concept": [
+    "Tên trò chơi đến từ ví dụ trong cuốn “Games and Decisions” của R. Duncan Luce và Howard Raiffa năm 1957: một cặp đôi muốn đi chơi cùng nhau tối nay, chồng thích xem bóng đá, vợ thích xem kịch. Cả hai thà đi chung một chỗ không thích còn hơn mỗi người một nơi. Đi bóng đá thì chồng vui hơn, đi xem kịch thì vợ vui hơn, tách nhau thì cả hai buồn.",
+    "Trò chơi có hai **cân bằng Nash**: cùng đi bóng đá, hoặc cùng đi xem kịch. Khác **trò chơi phối hợp** thuần tuý, ở đây hai người không thờ ơ với việc chọn cân bằng nào: mỗi người thích một cân bằng khác. Còn một cân bằng thứ ba, khi mỗi người tự chọn ngẫu nhiên, nhưng khi đó họ thường lạc nhau và cả hai đều thiệt hơn.",
+    "Vì thế ai **đi trước** hoặc cam kết trước thường thắng: nếu chồng đã mua vé bóng đá, vợ tốt nhất là đi theo. Ngoài đời, cặp đôi thường giải bằng luân phiên (lần này anh, lần sau em) hoặc bằng một quy ước có sẵn, như năm chẵn nhà nội, năm lẻ nhà ngoại."
+  ],
+  "people": "R. Duncan Luce, Howard Raiffa",
+  "guard": [
+    { "t": "Đừng để giành phần biến thành tách nhau", "d": "Cố giữ lựa chọn của mình tới cùng có thể dẫn tới kết quả không ai muốn: mỗi người một nơi. Nhớ rằng mục tiêu chung là đi cùng nhau." },
+    { "t": "Coi chừng người luôn đi trước", "d": "Người lúc nào cũng quyết trước (đặt bàn sẵn, mua vé sẵn) sẽ luôn được theo ý mình. Lâu dần người kia thấy bị lấn át dù chưa từng cãi." },
+    { "t": "Đừng để ai cũng chờ người kia quyết", "d": "Nhường qua nhường lại quá lâu cũng tốn như cãi nhau. Có khi chọn nhanh một phương án còn tốt hơn bàn mãi để tìm phương án công bằng nhất." }
+  ],
+  "use": [
+    { "t": "Luân phiên có quy ước", "d": "Năm chẵn nhà nội, năm lẻ nhà ngoại. Tuần này bạn chọn quán, tuần sau tôi chọn. Quy ước luân phiên dập tắt cuộc tranh giành từ gốc." },
+    { "t": "Bù cho người nhường", "d": "Ai chịu theo lựa chọn của người kia thì được ưu tiên ở việc khác. Một lần nhường có bù trừ dễ chấp nhận hơn nhiều." },
+    { "t": "Biết lúc nên cam kết trước", "d": "Khi bạn thật sự cần một lựa chọn, quyết sớm và nói rõ. Người kia vẫn được lợi khi đi cùng, nên thường sẽ theo." }
+  ]
+}

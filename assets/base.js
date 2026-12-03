@@ -148,7 +148,7 @@ async function relatedLinks(b) {
     const f = FIELDS.find(x => x.id === c.field), a = document.createElement('a');
     a.href = `../${c.slug}/`; a.style.setProperty('--rh', f.hue);
     a.innerHTML = `<small></small><b></b><span></span>`;
-    a.querySelector('small').textContent = f.name; a.querySelector('b').textContent = c.title; a.querySelector('span').textContent = c.blurb;
+    a.querySelector('small').textContent = f.name + (c.draft ? ' · nháp' : ''); a.querySelector('b').textContent = c.title; a.querySelector('span').textContent = c.blurb;
     nav.lastChild.appendChild(a);
   }
   b.appendChild(nav);

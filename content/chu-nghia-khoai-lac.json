@@ -1,0 +1,31 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Trà sữa sau giờ làm",
+      "s": "Mệt cả ngày, bạn tự thưởng ly trà sữa. Ly đầu tuần thấy sướng, đến ly thứ năm trong tuần thì gần như chẳng cảm thấy gì.",
+      "why": "Khoái lạc nhanh chóng trở thành bình thường. Đây là lý do những người theo chủ nghĩa khoái lạc khôn ngoan như Epicurus khuyên chọn lọc niềm vui chứ không chạy theo mọi niềm vui." },
+    { "t": "Đi tập dù ngại",
+      "s": "Bạn chẳng thích chạy bộ lúc sáng sớm, nhưng vẫn đi vì biết sau vài tháng sẽ khoẻ, ngủ ngon, đầu óc nhẹ hơn.",
+      "why": "Chịu khó chịu bây giờ để có dễ chịu lâu dài vẫn là tính toán khoái lạc, chỉ là tính trên cả quãng đời, không trên một buổi sáng." },
+    { "t": "Bữa cơm đơn giản",
+      "s": "Sau chuyến đi dài toàn ăn nhà hàng, về nhà ăn bát canh rau, đĩa cá kho mà thấy ngon hơn mọi thứ.",
+      "why": "Epicurus cho rằng niềm vui bền nhất đến từ nhu cầu giản dị được đáp ứng và tâm trí yên ổn, không từ những thứ xa hoa." }
+  ],
+  "concept": [
+    "Chủ nghĩa khoái lạc cho rằng **niềm vui là điều tốt duy nhất có giá trị tự thân**, còn đau khổ là điều xấu. Mọi thứ khác như tiền, danh vọng, sức khoẻ chỉ đáng giá vì chúng đem lại vui hoặc bớt khổ. Cần phân biệt bản **tâm lý** (con người thực tế luôn tìm vui tránh khổ) với bản **đạo đức** (con người nên tìm vui tránh khổ).",
+    "Epicurus, triết gia Hy Lạp cổ đại, hay bị hiểu nhầm là người cổ vũ ăn chơi. Thật ra ông đề cao **sự thanh thản**: thân không đau, tâm không lo. Ông khuyên sống giản dị, có bạn bè, tránh những ham muốn khiến ta phụ thuộc. Thế kỷ 18–19, Jeremy Bentham và John Stuart Mill đưa khoái lạc vào trung tâm chủ nghĩa vị lợi. Mill thêm rằng có niềm vui **cao** và **thấp**, và viết rằng làm Socrates bất mãn còn hơn làm kẻ ngốc thoả mãn.",
+    "Phê bình lớn nhất: nếu chỉ có cảm giác vui là đáng giá, sao ta không cắm vào một cỗ máy tạo ra niềm vui suốt đời? Hầu hết mọi người từ chối, cho thấy ta còn coi trọng những thứ khác như sự thật, các mối quan hệ thật, việc mình tự làm."
+  ],
+  "people": "Epicurus, Jeremy Bentham, John Stuart Mill",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "Khoái lạc không đồng nghĩa ăn chơi", "d": "Bản gốc của Epicurus gần với sống điều độ hơn là tiệc tùng. Niềm vui nhất thời thường để lại cái giá dài hạn." },
+    { "t": "Coi chừng vòng chạy không đích", "d": "Cái gì quen rồi cũng nhạt. Nâng mức hưởng thụ liên tục chỉ khiến ta cần nhiều hơn để vui bằng cũ." },
+    { "t": "Săn niềm vui trực tiếp hay hụt", "d": "Người cứ hỏi “mình đã vui chưa” thường ít vui hơn. Niềm vui hay đến như phụ phẩm của việc làm có ý nghĩa." }
+  ],
+  "use": [
+    { "t": "Tính niềm vui trên cả năm, không trên một tối", "d": "Trước khi quyết, hỏi việc này làm mình dễ chịu bao lâu và sau đó có phải trả giá không." },
+    { "t": "Giữ những niềm vui rẻ mà bền", "d": "Bữa cơm với người thân, một giấc ngủ đủ, buổi đi bộ chiều. Chúng ít khi nhạt đi vì quen." },
+    { "t": "Tạo khoảng cách để món ngon còn ngon", "d": "Món mình thích, để dành cho cuối tuần thay vì ngày nào cũng có. Thiếu một chút giúp niềm vui còn nguyên." }
+  ]
+}

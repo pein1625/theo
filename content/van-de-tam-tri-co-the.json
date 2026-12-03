@@ -1,0 +1,32 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Vị đắng ở đâu?",
+      "s": "Bạn uống một ngụm cà phê và thấy đắng. Nhà khoa học có thể chỉ ra tế bào nào trên lưỡi, vùng nào trong não hoạt động. Nhưng cái cảm giác “đắng” mà bạn trải qua nằm ở đâu trong đó?",
+      "why": "Đây là cốt lõi của vấn đề: mô tả não bằng vật chất có vẻ không chạm tới được cảm giác từ bên trong. Triết gia gọi đó là khoảng trống giải thích." },
+    { "t": "Lo âu làm đau bụng?",
+      "s": "Trước buổi phỏng vấn, bạn lo đến đau bụng. Một ý nghĩ có thể làm dạ dày co thắt bằng cách nào?",
+      "why": "Nếu tâm trí và cơ thể là hai thứ khác hẳn nhau, ta phải giải thích chúng tác động lên nhau thế nào. Đây là câu hỏi từng làm khó Descartes." },
+    { "t": "Máy có cảm thấy không?",
+      "s": "Một chatbot nói “tôi buồn”. Nó có buồn thật không? Làm sao ta biết?",
+      "why": "Ta chỉ thấy hành vi của người khác, không thấy trải nghiệm của họ. Với người, ta tin họ có tâm trí. Với máy, vấn đề tâm trí và cơ thể quay lại theo cách mới." }
+  ],
+  "concept": [
+    "Vấn đề tâm trí và cơ thể hỏi: suy nghĩ, cảm xúc, ý thức liên quan thế nào với cơ thể vật chất, nhất là bộ não? René Descartes thế kỷ 17 cho rằng có **hai loại thực thể**: tâm trí biết nghĩ nhưng không chiếm chỗ, và vật chất chiếm chỗ nhưng không biết nghĩ. Đó là thuyết nhị nguyên. Khó khăn lớn của ông là giải thích hai thứ khác hẳn nhau lại tác động qua lại được.",
+    "Phần lớn nhà khoa học và triết gia ngày nay nghiêng về **thuyết duy vật**: tâm trí là hoạt động của não. Bằng chứng nhiều: chấn thương não làm đổi tính cách, thuốc làm đổi tâm trạng. Ca Phineas Gage thế kỷ 19, người bị thanh sắt xuyên qua não rồi tính tình thay đổi, là ví dụ kinh điển.",
+    "Nhưng chuyện chưa xong. Năm 1995, David Chalmers tách ra **vấn đề khó của ý thức**: kể cả khi giải thích hết não xử lý thông tin thế nào, vẫn còn câu hỏi vì sao quá trình đó lại **có cảm giác từ bên trong**. Đến nay chưa có câu trả lời được đồng thuận."
+  ],
+  "people": "René Descartes, Gilbert Ryle, Thomas Nagel, David Chalmers",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "“Chỉ là tâm lý” không có nghĩa là không thật", "d": "Đau do căng thẳng vẫn là đau thật. Tâm trí và cơ thể gắn chặt tới mức coi nhẹ một bên là bỏ sót nửa vấn đề." },
+    { "t": "Biết vùng não sáng lên chưa phải là giải thích", "d": "Ảnh chụp não cho biết ở đâu và lúc nào, chưa trả lời vì sao lại có cảm giác. Coi chừng các bài báo nói “khoa học đã giải mã tình yêu”." },
+    { "t": "Đừng vội kết luận về máy", "d": "Máy nói giống người không chứng minh nó có cảm giác, và cũng không chứng minh nó không có. Đây vẫn là câu hỏi mở." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Chăm thân để giữ tâm", "d": "Ngủ đủ, vận động, ăn uống đều thay đổi tâm trạng rõ rệt. Đây là mặt thực tế nhất của việc tâm và thân gắn liền." },
+    { "t": "Dùng tâm để đỡ thân", "d": "Hít thở chậm, đổi cách nghĩ về một chuyện căng thẳng có thể làm tim đập chậm lại. Chiều tác động ngược lại cũng có thật." },
+    { "t": "Khiêm tốn trước câu hỏi lớn", "d": "Ý thức là điều ta biết rõ nhất từ bên trong mà hiểu ít nhất từ bên ngoài. Giữ câu hỏi mở tốt hơn chốt sớm một đáp án." }
+  ]
+}

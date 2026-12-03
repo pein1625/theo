@@ -1,0 +1,32 @@
+{
+  "kind": "hoi",
+  "items": [
+    { "t": "Bạn chọn, hay đã được chọn?",
+      "s": "Sáng nay bạn chọn uống cà phê thay vì trà. Nếu biết hết gen, ký ức, cơn buồn ngủ và mùi quán bên đường, liệu ai đó có đoán trước được lựa chọn của bạn không?",
+      "why": "Đây là thách thức của thuyết tất định: nếu mọi thứ có nguyên nhân, lựa chọn của ta cũng có. Câu hỏi là “có nguyên nhân” có đồng nghĩa với “không tự do” hay không." },
+    { "t": "Có đáng bị phạt không?",
+      "s": "Một người lớn lên trong bạo lực rồi gây án. Nếu hoàn cảnh đẩy anh ta tới đó, anh ta có hoàn toàn chịu trách nhiệm không?",
+      "why": "Ý chí tự do gắn chặt với khen chê và trách nhiệm. Không ai trách một hòn đá rơi, nhưng ta trách con người, vì tin rằng họ đã có thể làm khác." },
+    { "t": "Nếu không tự do thì sao?",
+      "s": "Giả sử khoa học chứng minh ý chí tự do là ảo giác. Ngày mai bạn sống có khác đi không?",
+      "why": "Phần lớn ta vẫn phải cân nhắc, quyết định và chịu hệ quả. Nhiều triết gia cho rằng chính việc cân nhắc ấy đã là thứ tự do đáng có." }
+  ],
+  "concept": [
+    "Ý chí tự do là khả năng tự quyết định hành động của mình, theo nghĩa **ta đã có thể làm khác đi**. Câu hỏi khó là: nếu mọi sự kiện, kể cả hoạt động trong não, đều có nguyên nhân từ trước, thì chỗ nào còn cho lựa chọn?",
+    "Có ba hướng trả lời chính. **Thuyết tất định cứng** cho rằng mọi thứ đã được định sẵn nên tự do là ảo giác. **Thuyết tự do ý chí** (libertarianism, không phải nghĩa chính trị) cho rằng con người thật sự thoát được chuỗi nhân quả. **Thuyết tương thích**, theo hướng của Hume và nhiều triết gia ngày nay, cho rằng tự do không phải là thoát khỏi nguyên nhân, mà là **hành động theo mong muốn của chính mình**, không bị ép buộc.",
+    "Khoa học thần kinh góp thêm tranh cãi. Thập niên 1980, Benjamin Libet đo được hoạt động não chuẩn bị cử động trước khi người tham gia báo rằng họ đã quyết định cử động. Nhiều người coi đó là bằng chứng chống tự do, nhưng cách đọc kết quả này đến nay vẫn còn bị tranh luận."
+  ],
+  "people": "David Hume, Immanuel Kant, Benjamin Libet, Daniel Dennett",
+  "guardTitle": "Hiểu sai thường gặp",
+  "guard": [
+    { "t": "“Tất định nghĩa là buông xuôi”", "d": "Kể cả khi mọi thứ có nguyên nhân, nỗ lực của bạn cũng là một trong các nguyên nhân. Không cố thì kết quả khác." },
+    { "t": "“Ngẫu nhiên là tự do”", "d": "Một quyết định xảy ra do may rủi trong não cũng không phải của bạn hơn. Tự do không chỉ là thoát khỏi nhân quả." },
+    { "t": "Dùng hoàn cảnh để chối hết trách nhiệm", "d": "Hiểu nguyên nhân giúp ta thông cảm, không xoá đi việc mình đã làm và cần sửa." }
+  ],
+  "useTitle": "Dùng để nghĩ",
+  "use": [
+    { "t": "Khoan dung với người, nghiêm với mình", "d": "Nhìn hành vi người khác qua hoàn cảnh của họ. Với bản thân, cứ hành động như thể mình hoàn toàn chịu trách nhiệm." },
+    { "t": "Thiết kế môi trường thay vì dựa vào ý chí", "d": "Nếu lựa chọn chịu ảnh hưởng của hoàn cảnh, hãy sắp xếp hoàn cảnh: cất điện thoại đi khi làm việc, không mua bánh kẹo về nhà." },
+    { "t": "Dừng lại trước khi phản ứng", "d": "Khoảng dừng vài giây giữa cảm xúc và hành động là chỗ cân nhắc có cơ hội xen vào. Đó là phần tự do thực tế nhất ta có." }
+  ]
+}
