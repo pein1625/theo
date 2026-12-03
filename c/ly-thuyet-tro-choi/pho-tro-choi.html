@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phố Trò Chơi · Lý thuyết trò chơi · Sổ tay</title>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/game/game.css">
+<style>
+  .hero { position: relative; min-height: 64vh; min-height: 64dvh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 90px 20px 40px; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .in { position: relative; z-index: 1; max-width: 760px; }
+  .hero .st-title { font-size: clamp(52px, 10vw, 128px); text-shadow: 0 4px 40px rgba(0,0,0,.6); margin: 10px 0 8px; }
+  .hero .hook { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 26px); line-height: 1.4; color: #f3e8d6; margin: 18px auto 0; max-width: 32ch; }
+  .hero .play { display: inline-block; margin-top: 28px; padding: 15px 28px; font-size: 16px; text-decoration: none; }
+  .street { max-width: 1120px; margin: 0 auto; padding: 0 20px 10vh; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .bar .p { flex: 1; min-width: 200px; }
+  .bar .p small { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #a99d8a; }
+  .bar .meter { height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 6px; }
+  .bar .meter i { display: block; height: 100%; background: var(--accent); border-radius: 6px; transition: width .8s; }
+  .lvls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .lvl a, .lvl div.card { position: relative; display: flex; flex-direction: column; height: 100%; text-decoration: none; border-radius: 18px; overflow: hidden;
+    background: #18130f; border: 1px solid var(--line); transition: transform .3s, border-color .3s, box-shadow .3s; }
+  .lvl a:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+  .awn { height: 26px; background: repeating-linear-gradient(90deg, var(--c) 0 28px, #f2e4cc 28px 56px); -webkit-mask: radial-gradient(14px at 14px 100%, transparent 98%, #000) 0 0 / 28px 100%; mask: radial-gradient(14px at 14px 100%, transparent 98%, #000) 0 0 / 28px 100%; }
+  .lvl .body { padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .lvl .top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #a99d8a; }
+  .lvl .ic { font-size: 30px; line-height: 1; margin: 6px 0 4px; }
+  .lvl b { font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.15; color: #fffaf0; }
+  .lvl .idea { color: var(--accent); font-size: 14.5px; }
+  .lvl .learn { color: #a99d8a; font-size: 13.5px; }
+  .tag { border-radius: 999px; padding: 3px 9px; font-size: 10.5px; letter-spacing: .1em; background: rgba(255,255,255,.07); color: #d9cdb9; }
+  .tag.done { background: rgba(150,230,140,.16); color: #b6f0a8; }
+  .tag.go { background: var(--accent); color: #140f0a; }
+  .lvl.soon .card { opacity: .5; }
+  .lvl.soon .awn { filter: grayscale(1) brightness(.6); }
+  .foot { text-align: center; padding: 6vh 20px 4vh; }
+  .foot a { color: var(--accent); text-decoration: none; border: 1px solid rgba(255,255,255,.16); padding: 12px 20px; border-radius: 999px; }
+</style>
+</head>
+<body style="--h: 232">
+<header class="hero" id="hero">
+  <canvas id="cv"></canvas>
+  <div class="in">
+    <div class="st-field">Tư duy · Lý thuyết trò chơi</div>
+    <h1 class="st-title">Phố Trò Chơi</h1>
+    <div class="st-sub">10 game nhỏ · mỗi game một khái niệm</div>
+    <p class="hook">Trên con phố này, lãi lỗ của bạn luôn tuỳ vào người khác. Chơi từng game để hiểu vì sao. Đi theo thứ tự cho dễ, hoặc nhảy thẳng tới game bạn thích.</p>
+    <a class="btn me play" id="play" href="#"></a>
+  </div>
+</header>
+
+<section class="street">
+  <div class="bar">
+    <div class="p"><small id="pText"></small><div class="meter"><i id="pBar" style="width:0"></i></div></div>
+  </div>
+  <ol class="lvls" id="lvls"></ol>
+</section>
+
+<section class="foot"><a href="./">Đọc bài Lý thuyết trò chơi →</a></section>
+
+<script type="module">
+import { setupCanvas, loopWhileVisible, reducedMotion } from '../../assets/base.js';
+import { LEVELS, progress } from '../../assets/game/game.js';
+
+const HUES = ['#ff9a5c', '#4fd6c0', '#ffc23d', '#ff7aa8', '#8fb8ff', '#b6f07a', '#ffb86b', '#6fd3ff', '#d9a6ff'];
+
+function render() {
+  const p = progress(), ready = LEVELS.filter(l => l.ready), done = ready.filter(l => p.done[l.id]).length;
+  document.getElementById('pText').textContent = `Đã chơi ${done}/${ready.length} game · ${LEVELS.length - ready.length} game sắp ra`;
+  document.getElementById('pBar').style.width = `${done / ready.length * 100}%`;
+  const next = ready.find(l => !p.done[l.id]) || ready[0], play = document.getElementById('play');
+  play.href = next.href;
+  play.textContent = `▶ ${p.done[next.id] ? 'Chơi lại' : 'Chơi'} game ${LEVELS.indexOf(next) + 1}: ${next.name}`;
+  const ol = document.getElementById('lvls'); ol.innerHTML = '';
+  LEVELS.forEach((l, i) => {
+    const state = !l.ready ? 'soon' : p.done[l.id] ? 'done' : 'go';
+    const tag = { soon: 'Sắp ra', done: '✓ Đã chơi', go: 'Chơi ngay' }[state];
+    const li = document.createElement('li'); li.className = 'lvl ' + state; li.style.setProperty('--c', HUES[i % HUES.length]);
+    const inner = `<div class="awn"></div><div class="body"><div class="top"><span>Game ${i + 1}</span><span class="tag ${state}">${tag}</span></div>
+      <div class="ic">${l.icon}</div><b>${l.name}</b><span class="idea">${l.idea}</span><span class="learn">${l.learn}</span></div>`;
+    li.innerHTML = l.ready ? `<a href="${l.href}">${inner}</a>` : `<div class="card">${inner}</div>`;
+    ol.append(li);
+  });
+}
+render();
+addEventListener('pageshow', render);
+
+// Nền mở màn: dây đèn lồng đung đưa trên phố đêm.
+const hero = document.getElementById('hero');
+const cv = setupCanvas(document.getElementById('cv'));
+const ropes = [.16, .3, .44].map((y, k) => ({ y, sag: .08 + k * .03, n: 14 + k * 4, ph: k * 1.7 }));
+loopWhileVisible(hero, (dt, t) => {
+  const { ctx, w, h } = cv;
+  const g = ctx.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, '#0f0c16'); g.addColorStop(1, '#0b0a09');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  for (const r of ropes) {
+    const sway = reducedMotion ? 0 : Math.sin(t * .6 + r.ph) * h * .01;
+    const y0 = h * r.y, ym = y0 + h * r.sag + sway;
+    ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(-10, y0); ctx.quadraticCurveTo(w / 2, ym, w + 10, y0); ctx.stroke();
+    for (let k = 1; k < r.n; k++) {
+      const s = k / r.n, x = -10 + (w + 20) * s, y = (1 - s) * (1 - s) * y0 + 2 * s * (1 - s) * ym + s * s * y0;
+      const c = HUES[(k + r.n) % HUES.length], a = .5 + .4 * Math.sin(t * 1.3 + k * 1.9 + r.ph);
+      const gl = ctx.createRadialGradient(x, y + 10, 0, x, y + 10, 26);
+      gl.addColorStop(0, c + '55'); gl.addColorStop(1, c + '00');
+      ctx.fillStyle = gl; ctx.fillRect(x - 26, y - 16, 52, 52);
+      ctx.globalAlpha = a; ctx.fillStyle = c;
+      ctx.beginPath(); ctx.ellipse(x, y + 10, 6, 8, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,26 +1,32 @@
-// Phố Trò Chơi: danh sách màn, tiến độ người chơi, lời dẫn, bảng lợi ích. Dùng chung cho hub và mọi màn.
-import { clamp, reducedMotion } from '../../assets/base.js';
+// Game lý thuyết trò chơi: danh sách game, tiến độ người chơi, lời dẫn, bảng lợi ích. Dùng chung cho hub và mọi game.
+// Mỗi game là minh hoạ của một bài (c/{slug}/minh-hoa.html); game chưa có bài riêng nằm trong c/ly-thuyet-tro-choi/.
+// Thứ tự trong LEVELS là thứ tự gợi ý, không khoá game nào.
+import { clamp, reducedMotion } from '../base.js';
 
+export const HUB = '../ly-thuyet-tro-choi/pho-tro-choi.html';
 export const LEVELS = [
-  { id: 'quan-ben-kia-duong', name: 'Quán Bên Kia Đường', idea: 'Quyết định hay trò chơi', learn: 'Đọc bảng lợi ích', icon: '☕', ready: true },
-  { id: 'cuoc-chien-gia', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội', icon: '🏷️' },
-  { id: 'o-khong-ai-muon-roi', name: 'Ô Không Ai Muốn Rời', idea: 'Cân bằng Nash', learn: 'Phản ứng tốt nhất', icon: '🎯' },
-  { id: 'muoi-phien-cho', name: 'Mười Phiên Chợ', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng', icon: '🔁' },
-  { id: 'hen-ma-khong-hen', name: 'Hẹn Mà Không Hẹn', idea: 'Trò chơi phối hợp', learn: 'Nhiều cân bằng', icon: '🤝' },
-  { id: 'cham-phat-den', name: 'Chấm Phạt Đền', idea: 'Tổng bằng không', learn: 'Chiến lược hỗn hợp', icon: '⚽' },
-  { id: 'chia-banh-trung-thu', name: 'Chia Bánh Trung Thu', idea: 'Trò chơi tuần tự', learn: 'Suy ngược từ cuối', icon: '🥮' },
-  { id: 'ao-ca-lang', name: 'Ao Cá Làng', idea: 'Bi kịch tài sản chung', learn: 'Nhiều người chơi', icon: '🐟' },
-  { id: 'xuong-luat-choi', name: 'Xưởng Luật Chơi', idea: 'Sân tự do', learn: 'Tự đặt luật chơi', icon: '🛠️' },
+  { id: 'quan-ben-kia-duong', name: 'Quán Bên Kia Đường', idea: 'Quyết định hay trò chơi', learn: 'Đọc bảng lợi ích', icon: '☕', href: '../ly-thuyet-tro-choi/minh-hoa.html', ready: true },
+  { id: 'cuoc-chien-gia', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội', icon: '🏷️', href: '../song-de-tu-nhan/minh-hoa.html', ready: true },
+  { id: 'o-khong-ai-muon-roi', name: 'Ô Không Ai Muốn Rời', idea: 'Cân bằng Nash', learn: 'Phản ứng tốt nhất', icon: '🎯', href: '../can-bang-nash/minh-hoa.html' },
+  { id: 'ice-cream-wars', name: 'Ice Cream Wars', idea: 'Luật Hotelling', learn: 'Cạnh tranh vị trí', icon: '🍦', href: '../luat-hotelling/minh-hoa.html', ready: true },
+  { id: 'muoi-phien-cho', name: 'Mười Phiên Chợ', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng', icon: '🔁', href: '../ly-thuyet-tro-choi/muoi-phien-cho.html' },
+  { id: 'hen-ma-khong-hen', name: 'Hẹn Mà Không Hẹn', idea: 'Trò chơi phối hợp', learn: 'Nhiều cân bằng', icon: '🤝', href: '../ly-thuyet-tro-choi/hen-ma-khong-hen.html' },
+  { id: 'cham-phat-den', name: 'Chấm Phạt Đền', idea: 'Tổng bằng không', learn: 'Chiến lược hỗn hợp', icon: '⚽', href: '../tro-choi-tong-bang-khong/minh-hoa.html' },
+  { id: 'chia-banh-trung-thu', name: 'Chia Bánh Trung Thu', idea: 'Trò chơi tuần tự', learn: 'Suy ngược từ cuối', icon: '🥮', href: '../ly-thuyet-tro-choi/chia-banh-trung-thu.html' },
+  { id: 'ao-ca-lang', name: 'Ao Cá Làng', idea: 'Bi kịch tài sản chung', learn: 'Nhiều người chơi', icon: '🐟', href: '../bi-kich-tai-san-chung/minh-hoa.html' },
+  { id: 'xuong-luat-choi', name: 'Xưởng Luật Chơi', idea: 'Sân tự do', learn: 'Tự đặt luật chơi', icon: '🛠️', href: '../ly-thuyet-tro-choi/xuong-luat-choi.html' },
 ];
 
 const KEY = 'so-tay:pho-tro-choi';
 export function progress() {
-  try { return { done: {}, all: false, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { done: {}, all: false }; }
+  try { return { done: {}, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return { done: {} }; }
 }
-function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {} }
-export function markDone(id, info = {}) { const p = progress(); p.done[id] = { ...p.done[id], ...info, at: Date.now() }; save(p); }
-export function unlockAll() { const p = progress(); p.all = true; save(p); }
-export function isOpen(i, p = progress()) { return p.all || i === 0 || !!p.done[LEVELS[i - 1].id]; }
+export function markDone(id, info = {}) {
+  const p = progress(); p.done[id] = { ...p.done[id], ...info, at: Date.now() };
+  try { localStorage.setItem(KEY, JSON.stringify(p)); } catch {}
+}
+// Game kế tiếp đã làm xong (sau id), để màn kết thúc gợi ý chơi tiếp.
+export function nextLevel(id) { const i = LEVELS.findIndex(l => l.id === id); return LEVELS.slice(i + 1).find(l => l.ready) || null; }
 
 export const $ = id => document.getElementById(id);
 export const wait = s => new Promise(r => setTimeout(r, reducedMotion ? 0 : s * 1000));
