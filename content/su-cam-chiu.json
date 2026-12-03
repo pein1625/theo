@@ -1,0 +1,30 @@
+{
+  "kind": "vd",
+  "items": [
+    { "t": "Công việc không lối thoát",
+      "s": "Anh làm ở một chỗ lương thấp, sếp khó tính, đã mười năm. Hỏi sao không đổi, anh cười: “Tuổi này đi đâu nữa, thôi làm cho xong”.",
+      "why": "Cam chịu là khi ta thôi tin rằng có lựa chọn khác. Lời giải thích nghe hợp lý, nhưng thường anh chưa thật sự xem các lựa chọn ấy." },
+    { "t": "Cuộc hôn nhân lạnh",
+      "s": "Hai vợ chồng ít nói chuyện, mỗi người một điện thoại. Chị nghĩ “nhà nào chẳng thế”, và cũng thôi nghĩ tới chuyện cùng đi tư vấn.",
+      "why": "Coi tình trạng của mình là điều ai cũng phải chịu khiến nó nhẹ đi. Nhưng cũng chính suy nghĩ đó làm việc thay đổi trở nên không cần thiết." },
+    { "t": "Kẹt xe mỗi ngày",
+      "s": "Mỗi sáng mất một tiếng kẹt xe. Bạn chửi vài tuần, rồi thôi. Giờ bạn thấy việc mất hai tiếng mỗi ngày là đương nhiên.",
+      "why": "Có những điều thật sự nằm ngoài tầm tay, chấp nhận chúng là khôn ngoan. Cái khó là phân biệt chúng với những điều ta có thể đổi nhưng đã thôi thử, như giờ đi làm hay chỗ ở." }
+  ],
+  "concept": [
+    "Cam chịu là trạng thái thôi kỳ vọng thay đổi và chấp nhận hoàn cảnh hiện tại, kể cả khi nó gây khổ. Người cam chịu không nhất thiết buồn bã; nhiều người bình thản, thậm chí coi đó là sự trưởng thành. Điểm chung là họ **không còn hành động** để hoàn cảnh khác đi.",
+    "Cam chịu khác với **chấp nhận**. Chấp nhận là nhìn rõ điều không đổi được và thôi phí sức chống lại nó, để dành sức cho điều đổi được. Cam chịu là buông cả hai. Các nhà Khắc kỷ đã phân biệt điều này từ hơn hai nghìn năm trước: Epictetus dạy ta tách điều thuộc quyền mình khỏi điều không thuộc quyền mình. Tâm lý học hiện đại nói tương tự: Richard Lazarus và Susan Folkman (1984) chia cách ứng phó thành giải quyết vấn đề và điều chỉnh cảm xúc, và cách hợp lý tuỳ vào việc tình huống có đổi được hay không.",
+    "Cam chịu thường là chặng cuối của một quá trình: thử nhiều lần không được (bất lực tập nhiễm), quen dần với cái khổ (quen dần), coi cái sai là bình thường, và thấy ai xung quanh cũng sống như vậy (tuân thủ). Trong văn hoá đề cao nhẫn nhịn, “chịu khó”, “cố mà sống”, cam chịu còn dễ được xem là đức tính."
+  ],
+  "people": "Epictetus, Richard Lazarus, Susan Folkman",
+  "guard": [
+    { "t": "Viết ra cái mình đang chịu", "d": "Ghi rõ điều làm mình khổ, rồi chia hai cột: phần nào thật sự không đổi được, phần nào chỉ là đã lâu không thử. Cột thứ hai thường dài hơn ta nghĩ." },
+    { "t": "Cẩn thận với câu “nhà nào chẳng thế”", "d": "So với số đông giúp ta thấy nhẹ lòng, nhưng không nói gì về việc mình có thể sống tốt hơn không." },
+    { "t": "Đừng nhầm cam chịu với bình yên", "d": "Bình yên đến từ việc đã chọn. Cam chịu đến từ việc thấy không còn gì để chọn. Nếu bình thản mà vẫn mệt, có thể đó là cam chịu." }
+  ],
+  "use": [
+    { "t": "Thử một thay đổi nhỏ, có thời hạn", "d": "Không cần quyết bỏ việc hay chuyển nhà ngay. Thử một tháng: nộp vài đơn, đi một con đường khác, nói một điều chưa nói. Kết quả cho bạn thông tin mới." },
+    { "t": "Chấp nhận có chủ đích", "d": "Với điều thật sự không đổi được, chọn chấp nhận một cách rõ ràng rồi dồn sức vào chỗ khác. Chấp nhận do mình chọn khác hẳn bị buộc phải chịu." },
+    { "t": "Hỏi một người ngoài", "d": "Người không ở trong hoàn cảnh của bạn thường thấy những lối ra mà bạn đã thôi nhìn. Hỏi họ: nếu là bạn, họ sẽ làm gì?" }
+  ]
+}
