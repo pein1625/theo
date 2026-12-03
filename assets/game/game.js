@@ -6,7 +6,7 @@ import { clamp, reducedMotion } from '../base.js';
 export const HUB = '../game-theory/game-street.html';
 export const LEVELS = [
   { id: 'cafe-across-the-street', name: 'Quán Bên Kia Đường', idea: 'Quyết định hay trò chơi', learn: 'Đọc bảng lợi ích, cam kết', icon: '☕', href: '../game-theory/demo.html', ready: true, levels: 2 },
-  { id: 'price-war', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội, đổi luật chơi', icon: '🏷️', href: '../prisoners-dilemma/demo.html', ready: true, levels: 4 },
+  { id: 'price-war', name: 'Cuộc Chiến Giá', idea: 'Thế lưỡng nan của người tù', learn: 'Chiến lược trội, đổi luật chơi', icon: '🏷️', href: '../prisoners-dilemma/demo.html', ready: true, levels: 4 },
   { id: 'nobody-leaves', name: 'Ô Không Ai Muốn Rời', idea: 'Cân bằng Nash', learn: 'Phản ứng tốt nhất', icon: '🎯', href: '../nash-equilibrium/demo.html' },
   { id: 'ice-cream-wars', name: 'Ice Cream Wars', idea: 'Luật Hotelling', learn: 'Cạnh tranh vị trí', icon: '🍦', href: '../hotellings-law/demo.html', ready: true },
   { id: 'survival-tournament', name: 'Giải Đấu Sinh Tồn', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng, sinh tồn', icon: '🔁', href: '../game-theory/survival-tournament.html', ready: true },

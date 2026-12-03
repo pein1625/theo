@@ -6,7 +6,12 @@ export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const SERIF = '"Palatino","Palatino Linotype",Georgia,serif';
+export const SERIF = '"Cormorant Infant", Georgia, serif';
+// Canvas text only sees a web font once it is loaded, so wait for the faces before any page code runs (capped at 1.5s).
+await Promise.race([
+  Promise.all([document.fonts.load('500 40px "Cormorant Infant"', 'Ởa'), document.fonts.load('italic 500 20px "Cormorant Infant"', 'Ởa'), document.fonts.load('400 16px "Noto Sans"', 'Ởa'), document.fonts.load('700 16px "Noto Sans"', 'Ởa')]).catch(() => {}),
+  new Promise(r => setTimeout(r, 1500)),
+]);
 
 export const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false, moved: false };
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; });

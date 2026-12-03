@@ -13,13 +13,13 @@
   ],
   "concept": [
     "Một chiến lược là **ưu thế** khi nó tốt hơn mọi chiến lược khác của bạn, **bất kể người khác chọn gì**. Nếu có chiến lược như vậy, bạn không cần đoán đối phương: cứ chọn nó. Ngược lại, một chiến lược **bị áp đảo** là chiến lược luôn tệ hơn một lựa chọn khác, và người tỉnh táo không bao giờ nên dùng.",
-    "Ví dụ nổi tiếng nhất là **song đề tù nhân**: dù người kia im lặng hay khai, khai luôn có lợi hơn cho bạn, nên khai là chiến lược ưu thế. Điều trớ trêu là khi cả hai cùng dùng chiến lược ưu thế, kết quả lại tệ hơn khi cùng im lặng. Ưu thế cho từng người không có nghĩa là tốt cho cả nhóm.",
+    "Ví dụ nổi tiếng nhất là **thế lưỡng nan của người tù**: dù người kia im lặng hay khai, khai luôn có lợi hơn cho bạn, nên khai là chiến lược ưu thế. Điều trớ trêu là khi cả hai cùng dùng chiến lược ưu thế, kết quả lại tệ hơn khi cùng im lặng. Ưu thế cho từng người không có nghĩa là tốt cho cả nhóm.",
     "Phần lớn trò chơi không có chiến lược ưu thế, nhưng vẫn có thể loại dần các lựa chọn bị áp đảo để thu hẹp bài toán. Một ứng dụng đẹp là kiểu đấu giá kín giá thứ hai do William Vickrey phân tích năm 1961: người trả cao nhất thắng nhưng trả theo giá cao thứ hai. Với luật này, **trả đúng giá trị thật** là chiến lược ưu thế, nên không ai cần dò đoán hay giấu giá."
   ],
   "people": "William Vickrey",
   "guard": [
     { "t": "Đừng nhầm “thường tốt” với “luôn tốt”", "d": "Một lựa chọn tốt trong phần lớn kịch bản chưa phải là ưu thế. Kiểm tra cả những trường hợp xấu trước khi coi nó là nước đi chắc thắng." },
-    { "t": "Ưu thế cho mình có thể hại cả nhóm", "d": "Khi ai cũng chọn điều tốt nhất cho riêng mình, cả nhóm có thể cùng thiệt như trong song đề tù nhân. Hỏi thêm: nếu ai cũng làm thế thì sao?" },
+    { "t": "Ưu thế cho mình có thể hại cả nhóm", "d": "Khi ai cũng chọn điều tốt nhất cho riêng mình, cả nhóm có thể cùng thiệt như trong thế lưỡng nan của người tù. Hỏi thêm: nếu ai cũng làm thế thì sao?" },
     { "t": "Đừng dùng chiến lược bị áp đảo", "d": "Nếu có một lựa chọn luôn tốt hơn lựa chọn bạn đang định chọn, dù chuyện gì xảy ra, thì không có lý do gì để giữ lựa chọn cũ, kể cả vì thói quen." }
   ],
   "use": [

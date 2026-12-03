@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cuộc Chiến Giá · Song đề tù nhân · Sổ tay</title>
+<title>Cuộc Chiến Giá · Thế lưỡng nan của người tù · Sổ tay</title>
 <link rel="stylesheet" href="../../assets/base.css">
 <link rel="stylesheet" href="../../assets/game/game.css">
 <style>
@@ -26,7 +26,7 @@
 
   <aside class="side">
     <div class="lvhead">
-      <div class="t"><small id="lvTag">Song đề tù nhân</small><b>Cuộc Chiến Giá</b></div>
+      <div class="t"><small id="lvTag">Thế lưỡng nan của người tù</small><b>Cuộc Chiến Giá</b></div>
       <a class="chip" href="./">← Bài</a><a class="chip" href="?">☰ Cấp</a>
     </div>
     <div class="stats">
@@ -141,7 +141,7 @@ async function lv1() {
     ? `Cả hai cùng giảm, mỗi người <b>${money(r.x)}</b>. Bạn chọn đúng nước tốt nhất cho mình, chị Mai cũng vậy.`
     : `Bạn giữ giá, chị Mai giảm. Bạn chỉ còn <b>${money(r.x)}</b>, chị được ${money(r.y)}.`);
   st.hush();
-  await say(`Giờ nhìn ô viền vàng: nếu cả hai cùng giữ giá, mỗi người được ${money(pay(0, 0)[0])}. Ai cũng thấy ô đó tốt hơn, nhưng không ai dám ở lại đó một mình. Đó là <b>song đề tù nhân</b>.`);
+  await say(`Giờ nhìn ô viền vàng: nếu cả hai cùng giữ giá, mỗi người được ${money(pay(0, 0)[0])}. Ai cũng thấy ô đó tốt hơn, nhưng không ai dám ở lại đó một mình. Đó là <b>thế lưỡng nan của người tù</b>.`);
   return `<p>Bạn lãi <b>${money(r.x)}</b>, chị Mai ${money(r.y)}. Nếu cả hai cùng giữ giá, mỗi người đã có ${money(pay(0, 0)[0])}.</p><p>Mỗi người chọn đúng cho mình, và cả hai cùng thiệt.</p>`;
 }
 
@@ -174,7 +174,7 @@ async function lv3() {
   await say(r.me
     ? `Chị Mai giữ giá, bạn giảm và bị phạt: bạn còn ${money(r.x)}, ít hơn hẳn ${money(pay(0, 0)[0])} nếu giữ giá.`
     : `Cả hai cùng giữ giá, mỗi người <b>${money(r.x)}</b>. Không ai đổi tính, chỉ có luật chơi đổi, và ô tốt cho cả hai tự thành lựa chọn của mỗi người.`);
-  await say('Muốn thoát song đề, đừng chỉ trông vào lòng tốt. Hãy đổi bảng lợi ích: hợp đồng, tiền phạt, uy tín.');
+  await say('Muốn thoát thế lưỡng nan, đừng chỉ trông vào lòng tốt. Hãy đổi bảng lợi ích: hợp đồng, tiền phạt, uy tín.');
   return `<p>Bạn lãi <b>${money(r.x)}</b>, chị Mai ${money(r.y)}.</p><p>Luật phạt đổi con số trong bảng, nên giữ giá thành chiến lược trội và cả hai cùng có lợi.</p>`;
 }
 
@@ -208,12 +208,12 @@ async function lv4() {
   const score = (q1 ? 1 : 0) + (q2 ? 1 : 0);
   return `<p>Bạn trả lời đúng ${score}/2 câu.</p><ul>
     <li><b>Chiến lược trội:</b> một lựa chọn tốt hơn dù đối phương làm gì, nên ai tỉnh táo cũng chọn nó.</li>
-    <li><b>Song đề:</b> hai lựa chọn khôn ngoan cộng lại thành kết quả tệ cho cả hai.</li>
+    <li><b>Thế lưỡng nan:</b> hai lựa chọn khôn ngoan cộng lại thành kết quả tệ cho cả hai.</li>
     <li><b>Lối ra:</b> lời hứa suông không đủ. Phải đổi luật chơi, hoặc gặp nhau nhiều lần. Chuyện gặp nhau nhiều lần là chủ đề của game <b>Mười Phiên Chợ</b>, sắp ra.</li></ul>`;
 }
 
 const k = levelFromUrl(LEVELS.length);
-if (!k) levelMenu({ id: ID, field: 'Song đề tù nhân · Game 2', title: 'Cuộc Chiến Giá', sub: 'Hai quán cà phê, một cuộc chiến giá. Mỗi cấp thêm một tình tiết.', levels: LEVELS });
+if (!k) levelMenu({ id: ID, field: 'Thế lưỡng nan của người tù · Game 2', title: 'Cuộc Chiến Giá', sub: 'Hai quán cà phê, một cuộc chiến giá. Mỗi cấp thêm một tình tiết.', levels: LEVELS });
 else {
   $('lvTag').textContent = `Cấp ${k} · ${LEVELS[k - 1].name}`; $('sLv').textContent = `${k}/${LEVELS.length}`;
   document.title = `Cấp ${k} · ${document.title}`;

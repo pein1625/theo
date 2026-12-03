@@ -115,7 +115,7 @@ export const CONCEPTS = [
     blurb: 'Thế giới tồn tại độc lập với việc ta nghĩ gì về nó.' },
   { slug: 'game-theory', field: 'thinking', title: 'Lý thuyết trò chơi', en: 'Game Theory',
     blurb: 'Khi kết quả của bạn phụ thuộc vào lựa chọn của người khác, hãy nghĩ xem họ sẽ nghĩ gì.', weight: 4 },
-  { slug: 'prisoners-dilemma', field: 'thinking', title: 'Song đề tù nhân', en: "Prisoner's Dilemma",
+  { slug: 'prisoners-dilemma', field: 'thinking', title: 'Thế lưỡng nan của người tù', en: "Prisoner's Dilemma",
     blurb: 'Mỗi người chọn điều tốt nhất cho mình, và cả hai cùng thiệt.', weight: 3 },
   { slug: 'nash-equilibrium', field: 'thinking', title: 'Cân bằng Nash', en: 'Nash Equilibrium',
     blurb: 'Một thế cờ mà không ai muốn đổi nước đi một mình.' },

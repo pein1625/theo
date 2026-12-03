@@ -355,7 +355,7 @@ function draw(dt, t) {
     ctx.fillStyle = lg; ctx.fillRect(w / 2 - 34, y - 34, 68, 68);
     ctx.fillStyle = '#ff5a4a'; ctx.beginPath(); ctx.ellipse(w / 2, y, 7, 9, 0, 0, 7); ctx.fill();
   }
-  ctx.font = `600 12px -apple-system, "Segoe UI", sans-serif`; ctx.fillStyle = 'rgba(255,240,220,.55)'; ctx.textAlign = 'center';
+  ctx.font = `600 12px "Noto Sans", -apple-system, sans-serif`; ctx.fillStyle = 'rgba(255,240,220,.55)'; ctx.textAlign = 'center';
   ctx.fillText('BÊN TRÁI', w / 4, top - 22); ctx.fillText('BÊN PHẢI', w * .75, top - 22);
   for (const p of people) {
     const target = alive.has(p.id) ? 1 : .1;

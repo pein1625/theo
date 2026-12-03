@@ -558,7 +558,7 @@ loopWhileVisible(stage, (dt, time) => {
         c.beginPath(); c.arc(bx, by, 10 + (1 - b.ping) * 26, 0, TAU); c.stroke();
       }
       c.fillStyle = '#ff4b33'; c.beginPath(); c.arc(bx, by, 10, 0, TAU); c.fill();
-      c.fillStyle = '#fff'; c.font = `700 11px ${'-apple-system, Segoe UI, sans-serif'}`;
+      c.fillStyle = '#fff'; c.font = `700 11px ${'"Noto Sans", -apple-system, sans-serif'}`;
       c.fillText(b.pings > 9 ? '9+' : b.pings, bx, by + .5);
     }
     if (b === hover && b.state === 'live') {

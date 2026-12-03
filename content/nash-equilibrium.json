@@ -14,7 +14,7 @@
   "concept": [
     "Cân bằng Nash là trạng thái mà mỗi người đã chọn cách tốt nhất cho mình, khi biết những người còn lại đang chọn gì. Ở đó không ai muốn đổi nước đi **một mình**, vì đổi một mình chỉ làm mình thiệt hơn.",
     "Khái niệm mang tên John Nash, người chứng minh năm 1950 rằng trong rất nhiều loại trò chơi luôn tồn tại ít nhất một trạng thái như vậy (khi cho phép người chơi chọn ngẫu nhiên giữa các nước đi). Công trình này góp phần đưa ông tới giải Nobel kinh tế năm 1994; cuộc đời ông được kể trong phim “A Beautiful Mind”.",
-    "Điều quan trọng: cân bằng không có nghĩa là tốt nhất. **Song đề tù nhân** có cân bằng là cả hai cùng khai, dù cùng im lặng tốt hơn. Nhiều thói quen xã hội cũng vậy: bền vững vì không ai dám đổi trước, chứ không phải vì nó hay."
+    "Điều quan trọng: cân bằng không có nghĩa là tốt nhất. **Thế lưỡng nan của người tù** có cân bằng là cả hai cùng khai, dù cùng im lặng tốt hơn. Nhiều thói quen xã hội cũng vậy: bền vững vì không ai dám đổi trước, chứ không phải vì nó hay."
   ],
   "guard": [
     { "t": "Đừng nhầm ổn định với hợp lý", "d": "Một cách làm tồn tại lâu chưa chắc là cách tốt. Có thể nó chỉ là cân bằng mà mọi người mắc kẹt, như họp dài vì ai cũng ngại là người đầu tiên đề nghị rút ngắn." },

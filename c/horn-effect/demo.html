@@ -162,7 +162,7 @@
 <script type="module">
 import { setupCanvas, loopWhileVisible, clamp, lerp, reducedMotion, SERIF, dpr } from '../../assets/base.js';
 
-const TAU = Math.PI * 2, SANS = '-apple-system, "Segoe UI", Roboto, sans-serif';
+const TAU = Math.PI * 2, SANS = '"Noto Sans", -apple-system, sans-serif';
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 // ---------- Gray–Scott reaction–diffusion: the ink ----------

@@ -373,7 +373,7 @@ function draw(t) {
   }
   const line = (v, col, label, dash) => {
     ctx.save(); ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(R, Y(v)); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = col; ctx.font = '600 12px -apple-system, "Segoe UI", sans-serif'; ctx.textAlign = 'left'; ctx.fillText(label, L + 6, Y(v) + (label.startsWith('đáy') ? 12 : -10));
+    ctx.fillStyle = col; ctx.font = '600 12px "Noto Sans", -apple-system, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(label, L + 6, Y(v) + (label.startsWith('đáy') ? 12 : -10));
   };
   line(city.goal, 'rgba(255,190,120,.85)', `mục tiêu ${num(city.goal)}`, [6, 6]);
   if (floorOn) line(city.H, 'hsl(96 80% 68%)', `đáy = entropy ${num(city.H)} bit`, []);

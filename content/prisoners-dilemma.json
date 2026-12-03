@@ -17,7 +17,7 @@
     "Lối thoát xuất hiện khi trò chơi **lặp lại**. Trong các cuộc thi mô phỏng của Robert Axelrod những năm 1980, chiến lược đơn giản “ăn miếng trả miếng” (hợp tác trước, sau đó làm theo nước đi lần trước của đối phương) đạt kết quả rất tốt. Khi còn gặp lại nhau, hợp tác trở nên đáng giá."
   ],
   "guard": [
-    { "t": "Nhận ra mình đang ở trong song đề", "d": "Dấu hiệu là: nếu mọi người cùng hợp tác thì ai cũng lợi, nhưng mỗi người lại có lý do riêng để không hợp tác. Gọi đúng tên tình huống giúp bạn bớt phản ứng theo bản năng." },
+    { "t": "Nhận ra mình đang ở trong thế lưỡng nan", "d": "Dấu hiệu là: nếu mọi người cùng hợp tác thì ai cũng lợi, nhưng mỗi người lại có lý do riêng để không hợp tác. Gọi đúng tên tình huống giúp bạn bớt phản ứng theo bản năng." },
     { "t": "Đừng là người duy nhất trả giá", "d": "Hợp tác không có nghĩa là để người khác lợi dụng mãi. Bắt đầu thiện chí, nhưng nếu bị phản bội thì phản ứng rõ ràng ở lần sau." },
     { "t": "Cẩn thận với giao dịch một lần", "d": "Mua hàng của người lạ ven đường hay ở điểm du lịch, động lực giữ chữ tín của người bán thấp. Kiểm tra kỹ thay vì chỉ tin lời hứa." }
   ],

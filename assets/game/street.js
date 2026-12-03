@@ -88,9 +88,9 @@ export function street(scene, { shops, fmt = v => v, bubbleTitle = 'Đối thủ
     const shown = (s.flip < .5 ? s.prev : s.sign) ?? '';
     ctx.fillStyle = s.lit ? '#fff3dc' : '#6d6356'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     let fs = Math.round(sh * .42);
-    ctx.font = `700 ${fs}px -apple-system, "Segoe UI", sans-serif`;
+    ctx.font = `700 ${fs}px "Noto Sans", -apple-system, sans-serif`;
     const tw = ctx.measureText(shown).width;
-    if (tw > sw * .9) { fs = Math.floor(fs * sw * .9 / tw); ctx.font = `700 ${fs}px -apple-system, "Segoe UI", sans-serif`; }
+    if (tw > sw * .9) { fs = Math.floor(fs * sw * .9 / tw); ctx.font = `700 ${fs}px "Noto Sans", -apple-system, sans-serif`; }
     ctx.fillText(shown, 0, 1);
     ctx.restore();
     ctx.fillStyle = s.color; ctx.font = `600 ${Math.round(clamp(kw * .1, 11, 14))}px -apple-system, sans-serif`; ctx.textAlign = 'center';

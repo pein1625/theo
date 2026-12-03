@@ -231,7 +231,7 @@ function draw(dt) {
   if (jar.horiz) { ctx.textAlign = 'left'; ctx.fillText(`QUỸ · ${fmt(shownFund)}`, jar.x, jar.y - 6); }
   else {
     ctx.textAlign = 'center'; ctx.fillText('QUỸ', jar.x + jar.w / 2, jar.y - 10);
-    ctx.font = `500 22px ${'"Palatino", Georgia, serif'}`; ctx.fillStyle = neg ? '#ff8a70' : '#fff7ea';
+    ctx.font = `500 22px ${'"Cormorant Infant", Georgia, serif'}`; ctx.fillStyle = neg ? '#ff8a70' : '#fff7ea';
     ctx.fillText(fmt(shownFund), jar.x + jar.w / 2, jar.y + jar.h + 28);
   }
 

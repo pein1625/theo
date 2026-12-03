@@ -6,7 +6,7 @@
 <title>Hiệu ứng đám đông · Sổ tay</title>
 <link rel="stylesheet" href="../../assets/base.css">
 <style>
-  :root { --serif: "Palatino", "Palatino Linotype", Georgia, serif; }
+  :root { --serif: "Cormorant Infant", Georgia, serif; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .hero { height: 100vh; position: relative; overflow: hidden; }
   .hero .copy { position: absolute; left: 6vw; bottom: 14vh; max-width: min(620px, 88vw); z-index: 2; pointer-events: none; text-shadow: 0 2px 26px #000; }
@@ -406,7 +406,7 @@ function drawShopsLive(c, t) {
 let t = 0;
 buildScene();
 init();
-document.fonts.load(`600 20px Palatino`, 'Ở').then(() => buildScene());
+document.fonts.load(`600 20px Cormorant Infant`, 'Ở').then(() => buildScene());
 loopWhileVisible(street, (dt) => {
   const c = S.ctx, w = S.w, h = S.h; t += dt;
   const sdt = reducedMotion ? dt * .5 : dt;

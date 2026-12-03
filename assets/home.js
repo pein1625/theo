@@ -115,7 +115,7 @@ function tick(c) {
   // Article names show next to stars near the ship, stars related to the article being viewed, and highlighted stars (weight 4 and up).
   // Hidden in the overview, because the text would overlap.
   if (z > .6) {
-    c.font = '12px -apple-system, "Segoe UI", Roboto, sans-serif'; c.textBaseline = 'middle'; c.fillStyle = '#efe6d8';
+    c.font = '12px "Noto Sans", -apple-system, sans-serif'; c.textBaseline = 'middle'; c.fillStyle = '#efe6d8';
     for (const s of stars) {
       const a = Math.max((s.prox - .25) * 1.3, s.rel * .85, (s.c.weight || 2) >= 4 ? .5 : 0) * (S.focus >= 0 && S.focus !== s.g.fi && s.rel < .1 ? .3 : 1);
       if (a < .03 || s === act || s.x < -50 || s.x > w + 50) continue;
