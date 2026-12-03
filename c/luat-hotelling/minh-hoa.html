@@ -25,23 +25,27 @@
   .clock { font: 500 12px var(--sans); letter-spacing: .08em; color: #f6ead6; padding: 0 8px 0 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   .toast { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); width: min(680px, calc(100% - 28px)); pointer-events: none; display: flex; flex-direction: column-reverse; align-items: center; gap: 6px; transition: opacity .4s; }
-  .toast div { border-radius: 14px; padding: 9px 16px; font-size: 14px; line-height: 1.45; color: #f6ecdc; text-align: center; transition: opacity .6s; animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
-  .toast div + div { opacity: .55; font-size: 13px; }
+  .toast div { border-radius: 14px; padding: 11px 20px; font-size: 16px; line-height: 1.5; color: #f6ecdc; text-align: center; transition: opacity .6s; animation: drop .45s cubic-bezier(.2,.9,.3,1.2); }
+  .toast div + div { opacity: .55; font-size: 14px; }
   .toast div + div + div { display: none; }
   .stage.picking .hud, .stage.picking .toast, .stage.picking .mind { opacity: 0; pointer-events: none; }
-  .mind { position: absolute; z-index: 3; right: clamp(14px, 2.4vw, 32px); width: 320px; border-radius: 18px; display: flex; flex-direction: column; padding: 12px 0 6px; transition: opacity .35s, transform .35s; }
+  .mind { position: absolute; z-index: 3; right: clamp(14px, 2.4vw, 32px); width: 380px; border-radius: 18px; display: flex; flex-direction: column; padding: 12px 0 6px; transition: opacity .35s, transform .35s; }
   .mind.hide { opacity: 0; transform: translateX(18px); pointer-events: none; }
   .mind .mh { display: flex; justify-content: space-between; align-items: center; padding: 0 10px 8px 16px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #cfc3b0; border-bottom: 1px solid var(--line); }
   .mind .mh button { border: 0; background: none; color: #cfc3b0; font-size: 20px; line-height: 1; padding: 2px 8px; }
   .mind ol { list-style: none; margin: 0; padding: 4px 16px 6px; overflow-y: auto; flex: 1; scrollbar-width: thin; }
-  .mind li { font-size: 13.5px; line-height: 1.5; color: #e9dfcf; padding: 7px 0; animation: drop .4s; }
-  .mind li.h { margin-top: 10px; padding: 8px 0 2px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #a99d8a; border-top: 1px dashed var(--line); }
+  .mind li { font-size: 15.5px; line-height: 1.55; color: #e9dfcf; padding: 7px 0; animation: drop .4s; }
+  .mind li.h { margin-top: 10px; padding: 10px 0 2px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #a99d8a; border-top: 1px dashed var(--line); }
   .mind li.h:first-child { border-top: 0; margin-top: 0; }
-  .mind li.t q { font-family: var(--serif); font-size: 15px; color: #fff7ea; }
+  .mind li.t q { font-family: var(--serif); font-size: 18px; line-height: 1.45; color: #fff7ea; }
   .mind li.t q::before { content: "“"; } .mind li.t q::after { content: "”"; }
-  .mind li small { display: block; font-size: 11.5px; color: #a99d8a; margin-top: 2px; font-variant-numeric: tabular-nums; }
-  .mind li.r { color: #cfeeff; font-size: 13px; }
-  .stage.mind-wide .toast { display: none; }
+  .mind li small { display: block; font-size: 13px; color: #a99d8a; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .mind li.r { color: #cfeeff; font-size: 15px; }
+  .mind .mh { font-size: 12px; }
+  .think { display: inline-flex; gap: 8px; }
+  .think[hidden] { display: none; }
+  .stage.thinking .actions > :not(.think) { opacity: .35; pointer-events: none; }
+  .stage.mind-wide .toast, .stage.thinking .toast { opacity: 0; }
   .btn.warn { background: #ff9e6b; }
   .hud { transition: opacity .5s; }
   .btn.ghost { background: var(--glass); color: #fff3dc; border: 1px solid var(--line); box-shadow: none; }
@@ -119,7 +123,7 @@
     .clock { font-size: 11px; padding: 0 4px 0 6px; }
     .role { padding: 13px; } .role b { font-size: 17px; } .role span { font-size: 12px; } .role i { width: 26px; height: 26px; margin-bottom: 8px; }
     .pick .hook { margin-bottom: 18px; }
-    .toast div { font-size: 12.5px; padding: 7px 12px; }
+    .toast div { font-size: 14.5px; padding: 9px 14px; }
     .toast div + div { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -142,6 +146,7 @@
 
   <div class="hud bottom" id="hudBot">
     <div class="actions">
+      <span class="think" id="thinkCtl" hidden><button class="btn" id="tNext">Tiếp ›</button><button class="btn ghost" id="tSkip">Bỏ qua ››</button></span>
       <button class="btn" id="next">Mở tiệm thứ 2 →</button>
       <button class="btn warn" id="shake" hidden>⚡ Phá cân bằng</button>
       <button class="btn cool" id="opt" hidden>Xếp tốt nhất cho khách</button>
@@ -305,6 +310,20 @@ function tweenTo(i, x, dur = .75) {
 }
 const wait = s => new Promise(r => setTimeout(r, reducedMotion ? 0 : s * 1000));
 
+// Each thought stays long enough to be read (longer text, longer pause); the player can turn the page or skip.
+let advance = null, skipping = false;
+function showThought(t, step = '') {
+  const sec = clamp(2.5 + t.text.length / 15, 4.5, 12);
+  thought = { ...t, step, dur: sec, t0: performance.now() };
+  $('thinkCtl').hidden = false; stage.classList.add('thinking');
+  return new Promise(r => {
+    const done = () => { clearTimeout(timer); advance = null; r(); };
+    const timer = setTimeout(done, sec * 1000);
+    advance = done;
+  });
+}
+function endThoughts() { thought = null; skipping = false; $('thinkCtl').hidden = true; stage.classList.remove('thinking'); }
+
 // Computer shops play best responses offline until nobody gains by moving; only the result gets animated.
 // Every move considered on the way is kept so the reasoning can be told afterwards.
 // With three shops this may never settle, so keep the visited layout where the strongest urge to move is smallest.
@@ -349,23 +368,23 @@ async function respond(trigger, first = -1) {
   if (first >= 0) ai = [first, ...ai.filter(i => i !== first)];
   const start = pos.slice(0, open), { Q, stable, steps } = settle(ai);
   if (ai.length) mindAdd('h', trigger || 'Các tiệm cân nhắc lại');
-  const show = steps.slice(0, 4);
+  const show = steps.slice(0, 4), extra = steps.length - show.length, total = show.length + (extra > 0 ? 1 : 0);
+  skipping = false;
   for (let k = 0; k < show.length; k++) {
     const st = show[k], text = reason(st, show[k - 1], start);
     mindAdd('t', `${tag(st.i)} <q>${text}</q><small>nghĩ tới ${meters(st.x)} · ${fmt(st.from)} → ${fmt(st.to)} cây/ngày</small>`);
-    thought = { i: st.i, x: st.x, text: `${name(st.i)}: “${text}”`, t0: performance.now() };
-    await wait((show.length > 1 ? 1.7 : 1.3) / (speed > 1 ? 2 : 1));
+    if (skipping) continue;
+    await showThought({ i: st.i, x: st.x, head: `${name(st.i)} nghĩ`, text, sub: `${fmt(st.from)} → ${fmt(st.to)} cây/ngày` }, total > 1 ? `${k + 1}/${total}` : '');
     if (my !== gen) return false;
   }
-  if (steps.length > show.length) {
-    const m = median(), toMid = ai.every(i => Math.abs(Q[i] - m) < Math.abs(start[i] - m) + .01);
-    const text = `…cứ thế nghĩ qua nghĩ lại thêm ${steps.length - show.length} lần${toMid ? ', mỗi lần lại nhích gần người thứ 500 hơn' : ''}.`;
+  if (extra > 0) {
+    const m = median(), toMid = ai.every(i => Math.abs(Q[i] - m) < Math.abs(start[i] - m) + .01), last = steps[steps.length - 1];
+    const text = `…cứ thế nghĩ qua nghĩ lại thêm ${extra} lần${toMid ? ', mỗi lần lại nhích gần người thứ 500 hơn' : ''}.`;
     mindAdd('t', `<q>${text}</q>`);
-    thought = { i: steps[steps.length - 1].i, x: steps[steps.length - 1].x, text, t0: performance.now() };
-    await wait(1.5 / (speed > 1 ? 2 : 1));
+    if (!skipping) await showThought({ i: last.i, x: last.x, head: 'Rồi sao nữa?', text }, `${total}/${total}`);
     if (my !== gen) return false;
   }
-  thought = null;
+  endThoughts();
   const moves = ai.filter(i => Math.abs(Q[i] - pos[i]) > .002), cnt = evaluate(Q).cnt;
   if (moves.length) log(moves.map(i => `${tag(i)} → ${meters(Q[i])} (${fmt(cnt[i])} cây/ngày)`).join(' · '));
   await Promise.all(moves.map(i => tweenTo(i, Q[i], 1.2)));
@@ -393,11 +412,12 @@ async function shake() {
   const after = evaluate(P()).cnt, lost = before[k] - after[k];
   const others = [...Array(open).keys()].filter(j => j !== k).map(j => `${tag(j)} ${after[j] >= before[j] ? '+' : ''}${fmt(after[j] - before[j])}`).join(', ');
   log(`${tag(k)} dời tới ${meters(x)}: từ ${fmt(before[k])} ${lost >= 0 ? 'còn' : 'lên'} ${fmt(after[k])} cây/ngày. Các tiệm khác: ${others}.`);
-  thought = { i: k, x, ghost: false, t0: performance.now(),
-    text: lost > 0 ? `${name(k)}: “Ôi, vừa mất ${fmt(lost)} khách!”` : `${name(k)}: “Được thêm ${fmt(-lost)} khách, nhưng các tiệm khác sẽ không đứng yên.”` };
-  await wait(2.2);
+  await showThought({ i: k, x, ghost: false, head: `${name(k)} vừa tự ý dời đi`,
+    text: lost > 0 ? `Ôi, vừa mất ${fmt(lost)} khách! Khách ở giữa giờ thuộc về tiệm khác.` : `Được thêm ${fmt(-lost)} khách, nhưng các tiệm khác sẽ không đứng yên.`,
+    sub: `${fmt(before[k])} → ${fmt(after[k])} cây/ngày` });
+  endThoughts();
   if (my !== gen) return;
-  thought = null; busy = false;
+  busy = false;
   if (!(await respond(`Cả bãi phản ứng với cú dời của ${name(k)}`))) return;
   const back = P().every((q, j) => Math.abs(q - snap[j]) < .03);
   if (back) log(`Mọi thứ quay về như cũ. Phá cân bằng một mình chỉ làm ${tag(k)} mất khách, nên nó tự quay lại: vì vậy cân bằng đứng vững.`);
@@ -462,7 +482,7 @@ function reset() {
   gen++; busy = false; tweens.forEach(t => t.res()); tweens = []; walkers = [];
   open = 0; pos = [.35, .5, .5]; placed = false; sold = [0, 0, 0]; yesterday = [null, null, null]; day = 1;
   people.forEach(p => { p.walking = false; });
-  logEl.innerHTML = ''; mindList.innerHTML = ''; thought = null;
+  logEl.innerHTML = ''; mindList.innerHTML = ''; endThoughts(); advance?.();
   newDay();
   enter(0);
   refreshUI();
@@ -530,6 +550,8 @@ $('openSeg').addEventListener('click', e => { const b = e.target.closest('[data-
 $('distSeg').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; distKey = b.dataset.d; makeCrowd(distKey); reset(); });
 $('next').addEventListener('click', () => openTo(open + 1));
 $('shake').addEventListener('click', shake);
+$('tNext').addEventListener('click', () => advance?.());
+$('tSkip').addEventListener('click', () => { skipping = true; advance?.(); });
 const mind = $('mind');
 let mindOpen = innerWidth >= 1100;
 function setMind(on) { mindOpen = on; mind.classList.toggle('hide', !on); layout(); }
@@ -559,10 +581,10 @@ function layout() {
   stage.classList.toggle('mind-wide', wide);
   const m = $('mind');
   m.style.top = `${top + 10}px`; m.style.bottom = `${hb + 10}px`;
-  m.style.width = w >= 1100 ? '320px' : `calc(100% - ${2 * Math.max(14, w * .024)}px)`;
+  m.style.width = w >= 1100 ? '380px' : `calc(100% - ${2 * Math.max(14, w * .024)}px)`;
   const seaY = top + clamp(free * .24, 56, 150);
   const b0 = seaY + 34, b1 = h - bot - 34;
-  L = { w, h, x0: px, x1: wide ? w - 320 - Math.max(14, w * .024) - 28 : w - px, top, bot, seaY, band: [b0, b1], shopY: (b0 + b1) / 2, ruler: h - bot - 14, s: clamp(Math.min(w / 1250, free / 430), .62, 1.15) };
+  L = { w, h, x0: px, x1: wide ? w - 380 - Math.max(14, w * .024) - 28 : w - px, top, bot, seaY, band: [b0, b1], shopY: (b0 + b1) / 2, ruler: h - bot - 14, s: clamp(Math.min(w / 1250, free / 430), .62, 1.15) };
   logEl.style.bottom = `${hb + 8}px`; logEl.style.left = `${(L.x0 + L.x1) / 2}px`;
 }
 new ResizeObserver(layout).observe($('hudTop'));
@@ -740,17 +762,38 @@ function drawThought(ctx) {
     ctx.globalAlpha = a; ctx.setLineDash([4, 4]); ctx.strokeStyle = DEEP[i]; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.stroke(); ctx.restore();
   }
   ctx.save(); ctx.globalAlpha = a;
-  ctx.font = `500 13.5px ${SERIF}`;
-  const lines = wrap(ctx, thought.text, Math.min(320, L.x1 - L.x0 - 24) - 26);
-  const bw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 26, bh = lines.length * 19 + 16;
-  const bx = clamp(gx - bw / 2, L.x0, L.x1 - bw), by = Math.max(L.seaY + 28, gy - 46 * s - bh - 12);
-  const tx = clamp(gx, bx + 16, bx + bw - 16);
-  ctx.fillStyle = 'rgba(255,250,240,.97)'; ctx.shadowColor = 'rgba(40,20,0,.25)'; ctx.shadowBlur = 16;
-  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.fill(); ctx.shadowBlur = 0;
-  ctx.beginPath(); ctx.moveTo(tx - 7, by + bh - 1); ctx.lineTo(tx, by + bh + 9); ctx.lineTo(tx + 7, by + bh - 1); ctx.fill();
-  ctx.fillStyle = DEEP[i]; ctx.fillRect(bx, by + 10, 3, bh - 20);
-  ctx.fillStyle = '#2a1d12'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  lines.forEach((l, k) => ctx.fillText(l, bx + 14, by + 9 + k * 19));
+  const fs = L.w < 600 ? 16 : 19, lh = Math.round(fs * 1.4), pad = L.w < 600 ? 14 : 18;
+  const maxW = Math.min(L.w < 600 ? 340 : 470, L.x1 - L.x0 - 8);
+  ctx.font = `500 ${fs}px ${SERIF}`;
+  const lines = wrap(ctx, thought.text, maxW - pad * 2);
+  ctx.font = `700 ${fs - 4}px system-ui, sans-serif`;
+  const headW = ctx.measureText(thought.head || '').width + 60;
+  ctx.font = `500 ${fs}px ${SERIF}`;
+  const bw = Math.min(maxW, Math.max(headW, ...lines.map(l => ctx.measureText(l).width)) + pad * 2);
+  const bh = pad + (fs + 6) + lines.length * lh + (thought.sub ? fs + 4 : 0) + pad + 4;
+  let by = gy - 46 * s - bh - 14, below = false;
+  if (by < L.seaY + 8) { by = gy + 44 * s + 14; below = true; }
+  const bx = clamp(gx - bw / 2, L.x0, L.x1 - bw), tx = clamp(gx, bx + 20, bx + bw - 20);
+  thought.rect = [bx, by, bw, bh];
+  ctx.fillStyle = 'rgba(255,250,240,.98)'; ctx.shadowColor = 'rgba(40,20,0,.3)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 16); ctx.fill(); ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.beginPath();
+  if (below) { ctx.moveTo(tx - 9, by + 1); ctx.lineTo(tx, by - 11); ctx.lineTo(tx + 9, by + 1); }
+  else { ctx.moveTo(tx - 9, by + bh - 1); ctx.lineTo(tx, by + bh + 11); ctx.lineTo(tx + 9, by + bh - 1); }
+  ctx.fill();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.fillStyle = DEEP[i]; ctx.font = `700 ${fs - 4}px system-ui, sans-serif`;
+  ctx.fillText((thought.head || '').toUpperCase(), bx + pad, by + pad);
+  if (thought.step) { ctx.textAlign = 'right'; ctx.fillStyle = '#9a8a74'; ctx.fillText(thought.step, bx + bw - pad, by + pad); ctx.textAlign = 'left'; }
+  ctx.fillStyle = '#24180e'; ctx.font = `500 ${fs}px ${SERIF}`;
+  const ty = by + pad + fs + 6;
+  lines.forEach((l, k) => ctx.fillText(l, bx + pad, ty + k * lh));
+  if (thought.sub) { ctx.fillStyle = '#7a6a55'; ctx.font = `600 ${fs - 4}px system-ui, sans-serif`; ctx.fillText(thought.sub, bx + pad, ty + lines.length * lh + 4); }
+  if (thought.dur) {
+    const f = clamp((performance.now() - thought.t0) / 1000 / thought.dur, 0, 1);
+    ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(bx + pad, by + bh - 9, bw - pad * 2, 3);
+    ctx.fillStyle = COLORS[i]; ctx.fillRect(bx + pad, by + bh - 9, (bw - pad * 2) * f, 3);
+  }
   ctx.restore();
 }
 
@@ -811,10 +854,12 @@ const cv = $('bc');
 const toBeach = e => { const r = cv.getBoundingClientRect(); return clamp((e.clientX - r.left - L.x0) / (L.x1 - L.x0), .01, .99); };
 cv.addEventListener('pointerdown', e => {
   if (!open) return;
+  const r = thought?.rect, cr = cv.getBoundingClientRect(), mx = e.clientX - cr.left, my = e.clientY - cr.top;
+  if (r && mx >= r[0] && mx <= r[0] + r[2] && my >= r[1] && my <= r[1] + r[3]) { advance?.(); return; }
   const x = toBeach(e);
   if (isShop()) { if (!playerOpen()) return; drag = role; }
   else drag = [...Array(open).keys()].reduce((a, b) => Math.abs(pos[b] - x) < Math.abs(pos[a] - x) ? b : a, 0);
-  gen++; busy = false; thought = null;
+  gen++; busy = false; endThoughts(); advance?.();
   tweens = tweens.filter(t => { if (t.i === drag) { t.res(); return false; } return true; });
   cv.setPointerCapture(e.pointerId);
   pos[drag] = x;
