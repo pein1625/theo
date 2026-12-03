@@ -1,0 +1,79 @@
+// Kết luận sau mỗi trận và sau cả giải, sinh từ dữ liệu thật của lần mô phỏng.
+import { C, D } from './payoff.js';
+import { byId } from './strategies/index.js';
+
+const nm = id => byId[id].name;
+export const fmt = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
+const sum = o => Object.values(o).reduce((s, v) => s + v, 0);
+const top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1])[0];
+
+export function matchInsight(m) {
+  const n = m.rounds.length, A = nm(m.a), B = nm(m.b);
+  const cc = m.rounds.filter(r => r.a === C && r.b === C).length;
+  const dd = m.rounds.filter(r => r.a === D && r.b === D).length;
+  const aSuck = m.rounds.filter(r => r.a === C && r.b === D).length;
+  const bSuck = m.rounds.filter(r => r.a === D && r.b === C).length;
+  const first = m.rounds.find(r => r.a === D || r.b === D);
+  const out = [];
+  if (cc === n) out.push(`Hai bên hợp tác trọn ${n} lượt: mỗi bên ${fmt(n)}. Hợp tác đôi bên cùng có lợi.`);
+  else if (dd === n) out.push(`Hai bên cùng phản bội ${n} lượt: 0 – 0. Phản bội gặp phản bội chẳng ai được gì.`);
+  else if (Math.abs(m.net.a - m.net.b) >= 3) {
+    const [w, l, wn, ln, ls] = m.net.a > m.net.b ? [A, B, m.net.a, m.net.b, bSuck] : [B, A, m.net.b, m.net.a, aSuck];
+    out.push(`${w} khai thác ${l}: ${w} ${fmt(wn)}, ${l} ${fmt(ln)}. ${l} hợp tác ${ls} lần mà bị phản bội.`);
+  } else {
+    out.push(`Trận giằng co: ${A} ${fmt(m.net.a)}, ${B} ${fmt(m.net.b)}.`);
+  }
+  if (first && cc < n && dd < n) {
+    const who = first.a === D && first.b === D ? 'cả hai' : first.a === D ? A : B;
+    out.push(`Phản bội đầu tiên ở lượt ${first.n} (${who}).`);
+  }
+  if (cc > 0 && dd >= 3) out.push(`Hợp tác đổ vỡ: ${dd} lượt cả hai cùng phản bội, mỗi lượt 0 điểm.`);
+  if (m.eliminated.length === 2) out.push(`Cả hai cùng hết điểm ở lượt ${m.rounds.length} nên cùng bị loại.`);
+  else if (m.eliminated.length === 1) {
+    const x = m.eliminated[0], r = m.rounds[m.rounds.length - 1];
+    out.push(`${nm(x)} hết điểm ở lượt ${r.n} nên bị loại, trận dừng sớm.`);
+  }
+  const w = m.result.winner;
+  out.push(w ? `Thắng trận: ${nm(w)}.` : 'Trận hoà.');
+  return out.join(' ');
+}
+
+export function tournamentInsights(T) {
+  const ps = Object.values(T.players), out = T.outcome(), rank = T.ranking();
+  const cfg = T.config, items = [];
+  const rankOf = id => rank.findIndex(p => p.id === id) + 1;
+
+  // 1. Ai tồn tại lâu nhất
+  if (out.kind === 'winner') items.push(['⏳', 'Tồn tại lâu nhất', `${nm(out.winner)} là chiến lược duy nhất còn sống, với ${T.players[out.winner].score} điểm.`]);
+  else if (out.kind === 'shared') items.push(['⏳', 'Tồn tại lâu nhất', `${out.alive.length} chiến lược còn sống khi hết lịch Round Robin (${out.alive.map(nm).join(', ')}), nên không có người thắng duy nhất. Dẫn đầu về điểm: ${nm(rank[0].id)} (${rank[0].score}).`]);
+  else items.push(['⏳', 'Tồn tại lâu nhất', `Không ai sống sót. Người rơi cuối cùng: ${nm(T.eliminations[T.eliminations.length - 1].id)}.`]);
+
+  // 2. Dễ bị khai thác nhất
+  const sucker = ps.map(p => [p.id, sum(p.suckered)]).sort((x, y) => y[1] - x[1])[0];
+  if (sucker && sucker[1] > 0) {
+    const [by, k] = top(T.players[sucker[0]].suckered);
+    items.push(['🪤', 'Dễ bị khai thác nhất', `${nm(sucker[0])} hợp tác ${sucker[1]} lần mà bị phản bội (mỗi lần −1 điểm), nhiều nhất là trước ${nm(by)} (${k} lần).${!T.players[sucker[0]].alive ? ' Và nó đã bị loại.' : ''}`]);
+  } else items.push(['🪤', 'Dễ bị khai thác nhất', 'Lần này không ai bị phản bội khi đang hợp tác.']);
+
+  // 3. Gây thiệt hại nhiều nhất
+  const hurt = ps.map(p => [p.id, sum(p.exploited)]).sort((x, y) => y[1] - x[1])[0];
+  if (hurt && hurt[1] > 0) items.push(['🗡️', 'Gây thiệt hại nhiều nhất', `${nm(hurt[0])} phản bội người đang hợp tác ${hurt[1]} lần, mỗi lần ăn +2 và làm đối thủ mất 1 điểm.`]);
+
+  // 4. Thắng trận ≠ thắng giải
+  const byWins = [...ps].sort((x, y) => y.wins - x.wins || y.score - x.score)[0];
+  const lostOut = ps.filter(p => !p.alive && p.wins > 0).sort((x, y) => y.wins - x.wins)[0];
+  let why = '';
+  if (out.winner && byWins.id !== out.winner && byWins.wins > T.players[out.winner].wins)
+    why = `${nm(byWins.id)} thắng ${byWins.wins} trận, nhiều hơn ${nm(out.winner)} (${T.players[out.winner].wins}), nhưng chỉ xếp hạng ${rankOf(byWins.id)} về điểm${byWins.alive ? '' : ' và đã bị loại'}.`;
+  else if (lostOut) why = `${nm(lostOut.id)} thắng ${lostOut.wins} trận nhưng vẫn bị loại, vì thắng trận chỉ cần hơn đối thủ, còn sống sót cần tổng điểm không chạm 0.`;
+  else if (byWins.wins > 0) why = `${nm(byWins.id)} thắng nhiều trận nhất (${byWins.wins}), xếp hạng ${rankOf(byWins.id)} về điểm.`;
+  items.push(['⚖️', 'Thắng trận khác thắng giải', `${why ? why + ' ' : ''}Thắng trận là hơn đối thủ trong một cuộc đối đầu; điểm giải là tổng của mọi trận, và điểm không reset giữa các trận. Phản bội thắng được từng trận nhưng gặp đối thủ biết trả đũa thì chỉ còn 0 điểm.`]);
+
+  // 5. Hợp tác sinh ra điểm
+  let cc = 0, dd = 0, all = 0;
+  for (const m of T.schedule) for (const r of m.rounds) { all++; if (r.a === C && r.b === C) cc++; if (r.a === D && r.b === D) dd++; }
+  if (all) items.push(['🤝', 'Hợp tác đôi bên', `${cc}/${all} lượt cả hai cùng hợp tác (mỗi bên +1), ${dd}/${all} lượt cùng phản bội (0 – 0). Tổng điểm cả giải tăng 2 mỗi lượt hợp tác đôi bên, chỉ tăng 1 mỗi lượt phản bội người hợp tác, và không tăng khi cùng phản bội.`]);
+
+  items.push(['🔬', 'Đừng kết luận quá tay', `Đây chỉ là một lần mô phỏng (seed ${cfg.seed}, ${cfg.strategies.length} chiến lược, ${cfg.rounds} lượt/trận, khởi đầu ${cfg.startScore} điểm). Chiến lược dẫn đầu ở đây chưa chắc tốt nhất trong mọi môi trường: đổi seed, đổi đối thủ hay số lượt, thứ hạng có thể đảo.`]);
+  return items;
+}

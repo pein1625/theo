@@ -9,7 +9,7 @@ export const LEVELS = [
   { id: 'cuoc-chien-gia', name: 'Cuộc Chiến Giá', idea: 'Song đề tù nhân', learn: 'Chiến lược trội, đổi luật chơi', icon: '🏷️', href: '../song-de-tu-nhan/minh-hoa.html', ready: true, levels: 4 },
   { id: 'o-khong-ai-muon-roi', name: 'Ô Không Ai Muốn Rời', idea: 'Cân bằng Nash', learn: 'Phản ứng tốt nhất', icon: '🎯', href: '../can-bang-nash/minh-hoa.html' },
   { id: 'ice-cream-wars', name: 'Ice Cream Wars', idea: 'Luật Hotelling', learn: 'Cạnh tranh vị trí', icon: '🍦', href: '../luat-hotelling/minh-hoa.html', ready: true },
-  { id: 'muoi-phien-cho', name: 'Mười Phiên Chợ', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng', icon: '🔁', href: '../ly-thuyet-tro-choi/muoi-phien-cho.html' },
+  { id: 'giai-dau-sinh-ton', name: 'Giải Đấu Sinh Tồn', idea: 'Trò chơi lặp lại', learn: 'Ăn miếng trả miếng, sinh tồn', icon: '🔁', href: '../ly-thuyet-tro-choi/giai-dau-song-sot.html', ready: true },
   { id: 'hen-ma-khong-hen', name: 'Hẹn Mà Không Hẹn', idea: 'Trò chơi phối hợp', learn: 'Nhiều cân bằng', icon: '🤝', href: '../ly-thuyet-tro-choi/hen-ma-khong-hen.html' },
   { id: 'cham-phat-den', name: 'Chấm Phạt Đền', idea: 'Tổng bằng không', learn: 'Chiến lược hỗn hợp', icon: '⚽', href: '../tro-choi-tong-bang-khong/minh-hoa.html' },
   { id: 'chia-banh-trung-thu', name: 'Chia Bánh Trung Thu', idea: 'Trò chơi tuần tự', learn: 'Suy ngược từ cuối', icon: '🥮', href: '../ly-thuyet-tro-choi/chia-banh-trung-thu.html' },

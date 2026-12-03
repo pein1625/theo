@@ -12,6 +12,8 @@ khiến người xem **tự cảm nhận** hiệu ứng trên chính mình, rồ
 - `assets/game/` — ngoại lệ có chủ ý cho chuỗi game lý thuyết trò chơi (hub `c/ly-thuyet-tro-choi/pho-tro-choi.html`):
   `game.js` (danh sách game, tiến độ, lời dẫn, bảng lợi ích), `street.js` (cảnh con phố), `game.css`. Mỗi game là
   `c/{slug}/minh-hoa.html` của bài tương ứng và import từ đây; thêm game mới thì thêm một dòng vào `LEVELS`.
+  Ngoại lệ: Giải Đấu Sinh Tồn (`c/ly-thuyet-tro-choi/giai-dau-song-sot.html`) tự chứa code trong `c/ly-thuyet-tro-choi/giai-dau/`
+  (`engine.js` lịch + loại bỏ, `payoff.js`, `strategies/` mỗi chiến lược một file, `insights.js`, `ui.js`; engine không đụng DOM).
 - `assets/vendor/three.module.js` — three.js r187 (import `../../assets/vendor/three.module.js`).
 - `c/{slug}/index.html` — một trang = một khái niệm. Mỗi trang tự chứa CSS + JS của nó (có thể thêm file
   cạnh nó trong cùng thư mục). Các trang không phụ thuộc nhau.
