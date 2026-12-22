@@ -11,4 +11,4 @@ services:
 networks:
   edge:
     external: true
-    name: omniroute_default
+    name: edge

@@ -37,10 +37,10 @@ The script ssh-es into the VPS, runs `git pull --ff-only` in the clone and print
 On the VPS:
 
 - The clone lives at `/home/deploy/apps/theo`.
-- The `theo-web` container (Caddy, file server) mounts the whole repo read-only at `/srv` and sits in the `omniroute_default` network.
+- The `theo-web` container (Caddy, file server) mounts the whole repo read-only at `/srv` and sits in the `edge` network.
   `deploy/Caddyfile` answers 404 for everything that is not the site (`.git`, `tools/`, `deploy/`, `BRIEF.md`, `package.json`…).
-- The main Caddy (`omniroute-caddy`) points the subdomain at the container through `sites/theo.hapk.space.caddy` in
-  `/home/deploy/apps/omniroute/caddy/`. After editing that file, run `/home/deploy/apps/omniroute/caddy-apply.sh "description"`.
+- The main Caddy (`caddy`) points the subdomain at the container through `sites/theo.hapk.space.caddy` in
+  `/home/deploy/apps/caddy/config/`. After editing that file, run `/home/deploy/apps/caddy/bin/apply.sh "description"`.
 
 After changing `deploy/Caddyfile`, restart the container so it reads the new file:
 
