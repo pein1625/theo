@@ -3,6 +3,17 @@ services:
     image: caddy:2
     container_name: theo-web
     restart: unless-stopped
+    # Own uid, read-only, no capability but binding :80 (the caddy binary needs NET_BIND_SERVICE in the bounding set).
+    user: "10102:10102"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    environment:
+      XDG_CONFIG_HOME: /tmp
+      XDG_DATA_HOME: /tmp
     volumes:
       - .:/srv:ro
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
